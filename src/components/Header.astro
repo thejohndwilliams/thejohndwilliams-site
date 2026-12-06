@@ -20,11 +20,14 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
         <span aria-hidden="true">JW</span>
       </a>
 
-      {/* Desktop navigation + Contact CTA. On mobile the header is just the
-          wordmark - navigation lives in the bottom tab bar (BaseLayout), in
-          the thumb zone, so there is no hamburger menu. */}
-      <div class="hidden md:flex items-center gap-8">
-        <ul class="flex items-center gap-8">
+      {/* Desktop navigation + Contact CTA. On mobile the header is the
+          wordmark and the icon row, so there is no hamburger menu.
+          gap-8 is the 64px step. With Contact it runs about 42px past a
+          768px viewport and the page scrolls sideways. gap-5 (the 40px step)
+          keeps every label and the Contact control inside the shell from md
+          until lg, where gap-8 fits again. */}
+      <div class="hidden md:flex items-center gap-5 lg:gap-8">
+        <ul class="flex items-center gap-5 lg:gap-8">
           {navItems.map((item) => {
             const baseHref = item.href.replace(/\/$/, '');
             const isExact = currentPath === baseHref;
