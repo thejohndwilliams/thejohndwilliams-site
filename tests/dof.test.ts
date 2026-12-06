@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   adjacentLayer,
+  blurBucket,
+  blurCacheKey,
   boxesForGauss,
   cocAt,
   cocLimit,
@@ -18,11 +20,14 @@ import {
   fieldOfViewDeg,
   focusShares,
   formatDistance,
+  fstopFromT,
   holdFrameDistance,
   hyperfocal,
   metresFromRelativeDepth,
   nearLimit,
   reduceLens,
+  sceneBlurRadius,
+  SENSORS,
   sigmaOfBoxes,
   tFromDist,
   totalDof,
@@ -261,6 +266,19 @@ describe('scene hit testing', () => {
     }
   });
 
+  it('rejects a non-finite point', () => {
+    expect(hitScene(Number.NaN, 10, 50, 36, 24, 960, 640)).toBeNull();
+    expect(hitScene(10, Number.NaN, 50, 36, 24, 960, 640)).toBeNull();
+    expect(hitScene(10, 10, Number.NaN, 36, 24, 960, 640)).toBeNull();
+  });
+
+  it('the colonnade keeps a real target, not two slivers beside the arch', () => {
+    const cover = layerCoverage('colonnade', 50, 36, 24, 960, 640);
+    expect(cover).toBeGreaterThan(0.02);
+    const aim = aimFor('colonnade', 50, 36, 24, 960, 640);
+    expect(hitScene(aim.x * 960, aim.y * 640, 50, 36, 24, 960, 640)).toBe('colonnade');
+  });
+
   it('a representative click selects that layer at the view size in use', () => {
     for (const id of ['glass', 'colonnade', 'trees'] as const) {
       for (const [viewW, viewH] of views) {
@@ -268,6 +286,61 @@ describe('scene hit testing', () => {
         expect(hitScene(aim.x * viewW, aim.y * viewH, 50, 36, 24, viewW, viewH)).toBe(id);
       }
     }
+  });
+});
+
+describe('blur cache', () => {
+  const distances = [1.5, 1.85, 2.2, 3.1, 4, 5.5, 7, 9.5, 10, 15, 18, 34, 50];
+
+  function buckets(fNumber: number, focus = 4, focal = 50, sensor = SENSORS['full-frame'], viewW = 1200, viewH = 800) {
+    return distances.map((dist) => blurBucket(sceneBlurRadius(
+      dist,
+      focus,
+      focal,
+      fNumber,
+      sensor.w,
+      sensor.h,
+      viewW,
+      viewH,
+    )));
+  }
+
+  it('a second slider step in the same bucket reuses the entry', () => {
+    let slower = 0;
+    let faster = 0;
+    for (let t = 0; t <= 100 && faster === 0; t += 0.4) {
+      const left = fstopFromT(t);
+      const right = fstopFromT(t + 0.4);
+      if (buckets(left).join() !== buckets(right).join()) continue;
+      const cache = new Map<string, true>();
+      let misses = 0;
+      const visit = (fNumber: number) => {
+        for (const dist of distances) {
+          const radius = sceneBlurRadius(dist, 4, 50, fNumber, 36, 24, 1200, 800);
+          const key = blurCacheKey('glass', 'full-frame', 50, 1200, 800, radius);
+          if (cache.has(key)) continue;
+          cache.set(key, true);
+          misses += 1;
+        }
+      };
+      visit(left);
+      const first = misses;
+      visit(right);
+      slower = first;
+      faster = misses - first;
+    }
+    expect(slower).toBeGreaterThan(0);
+    expect(faster).toBe(0);
+  });
+
+  it('focal length and sensor stay in the key, so a later control cannot reuse the wrong drawing', () => {
+    const base = blurCacheKey('glass', 'full-frame', 50, 960, 640, 12.2);
+    expect(base).toBe(blurCacheKey('glass', 'full-frame', 50, 960, 640, 11.8));
+    expect(base).not.toBe(blurCacheKey('glass', 'aps-c', 50, 960, 640, 12));
+    expect(base).not.toBe(blurCacheKey('glass', 'full-frame', 85, 960, 640, 12));
+    expect(blurCacheKey('trees', 'full-frame', 85, 1440, 960, 8)).toBe(
+      blurCacheKey('trees', 'full-frame', 85, 1440, 960, 8),
+    );
   });
 });
 

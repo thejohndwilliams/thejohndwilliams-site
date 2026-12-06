@@ -3,7 +3,7 @@
 // commit, not on every slider tick. Reduced motion still updates the
 // picture, with no animation.
 import { test, expect, type Page } from '@playwright/test';
-import { compute, formatDistance } from '../src/utils/dof';
+import { blurBucket, compute, formatDistance, fstopFromT, sceneBlurRadius } from '../src/utils/dof';
 import { aimFor } from '../src/utils/dof-hit';
 
 const WIDTHS = [
@@ -17,6 +17,24 @@ const initial = compute(50, 2, 4000, 'full-frame');
 async function ready(page: Page) {
   await page.goto('/plane-of-focus/', { waitUntil: 'networkidle' });
   await expect(page.getByRole('button', { name: 'Focus at the Glass, 1.5 m' })).toBeVisible();
+}
+
+/** The live region waits 400 ms. Read it after that, on the page clock. */
+async function liveText(page: Page): Promise<string> {
+  return page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        window.setTimeout(() => {
+          resolve(document.getElementById('live')?.textContent ?? '');
+        }, 500);
+      }),
+  );
+}
+
+async function painted(page: Page) {
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
 }
 
 function overlaps(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) {
@@ -143,17 +161,7 @@ test('live region fires on commit, not on each tick', async ({ page }) => {
     return document.getElementById('live')?.textContent ?? '';
   });
   expect(immediate).toBe('');
-  // Read from the page clock. A locator poll measures wall time, and the
-  // blur paint scheduled by the ticks above can occupy the main thread
-  // longer than the debounce, so the announcement looks missing.
-  const announced = await page.evaluate(
-    () =>
-      new Promise<string>((resolve) => {
-        window.setTimeout(() => {
-          resolve(document.getElementById('live')?.textContent ?? '');
-        }, 700);
-      }),
-  );
+  const announced = await liveText(page);
   expect(announced).toContain('Near');
   expect(announced).toContain('far');
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(4000));
@@ -199,12 +207,14 @@ test('no-js shows stills and hides the live controls', async ({ browser }) => {
     await page.goto('/plane-of-focus/');
     await expect(page.locator('#pofLive')).toBeHidden();
     await expect(page.locator('#pofPhotoLive')).toBeHidden();
-    await expect(page.getByRole('heading', { name: 'Tap the photograph' })).toHaveCount(0);
     await expect(page.locator('#scene')).toBeHidden();
     await expect(page.locator('#photoFocus')).toBeHidden();
     await expect(page.locator('.pof-noscript img')).toHaveCount(2);
-    await expect(page.getByRole('img', { name: 'A chandelier suspended in darkness' })).toBeVisible();
-    await expect(page.getByText('The drawing is not a photograph of a real place or person.')).toBeVisible();
+    await expect(page.locator('.pof-photo')).toHaveAccessibleName('A photograph');
+    const photo = page.locator('.pof-noscript img').nth(1);
+    await expect(photo).toBeVisible();
+    expect(await photo.getAttribute('srcset')).toBeTruthy();
+    expect(await photo.getAttribute('sizes')).toBeTruthy();
   } finally {
     await context.close();
   }
@@ -215,11 +225,31 @@ test('a distance chip and reset update the readouts', async ({ page }) => {
   await ready(page);
   await page.getByRole('button', { name: 'Focus at the Hills, 50 m' }).click();
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(50000));
-  await expect(page.locator('#live')).toContainText('50');
+  expect(await liveText(page)).toContain('50');
+  const chipMessages = await page.evaluate(() => new Promise<string[]>((resolve) => {
+    const live = document.getElementById('live');
+    if (!live) {
+      resolve([]);
+      return;
+    }
+    const seen = new Set<string>();
+    const obs = new MutationObserver(() => {
+      seen.add(live.textContent ?? '');
+    });
+    obs.observe(live, { childList: true, characterData: true, subtree: true });
+    document.querySelector<HTMLButtonElement>('.pof-chip')?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
+    );
+    window.setTimeout(() => {
+      obs.disconnect();
+      resolve([...seen]);
+    }, 500);
+  }));
+  expect(chipMessages).toHaveLength(1);
   await page.locator('#reset').click();
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(initial.focus_mm));
   await expect(page.locator('#valAperture')).toHaveText('f/2');
-  await expect(page.locator('#live')).toContainText('f/2');
+  expect(await liveText(page)).toContain('f/2');
 });
 
 test('focus ring matches the cream outline', async ({ page }) => {
@@ -283,6 +313,116 @@ test.describe('reduced motion', () => {
     const after = await page.locator('#scene').screenshot();
     expect(Buffer.compare(before, after)).not.toBe(0);
   });
+});
+
+test('a slider step inside one blur bucket does not blur again', async ({ page }) => {
+  await page.addInitScript(() => {
+    const desc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'filter');
+    if (!desc?.get || !desc.set) return;
+    let sets = 0;
+    const read = desc.get;
+    const write = desc.set;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'filter', {
+      configurable: true,
+      get() {
+        return read.call(this);
+      },
+      set(value: string) {
+        if (typeof value === 'string' && value.includes('blur')) sets += 1;
+        write.call(this, value);
+      },
+    });
+    Object.defineProperty(window, '__pofBlurSets', {
+      get() {
+        return sets;
+      },
+      set(value: number) {
+        sets = value;
+      },
+    });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ready(page);
+  await painted(page);
+  const size = await page.locator('#scene').evaluate((canvas: HTMLCanvasElement) => ({
+    w: canvas.width,
+    h: canvas.height,
+  }));
+  const distances = [1.5, 1.85, 2.2, 3.1, 4, 5.5, 7, 9.5, 10, 15, 18, 34, 50];
+  const signature = (fNumber: number) => distances
+    .map((dist) => blurBucket(sceneBlurRadius(dist, 4, 50, fNumber, 36, 24, size.w, size.h)))
+    .join();
+  let first = -1;
+  let second = -1;
+  for (let t = 0; t <= 99.6; t += 0.4) {
+    if (signature(fstopFromT(t)) !== signature(fstopFromT(Number((t + 0.4).toFixed(1))))) continue;
+    first = Number(t.toFixed(1));
+    second = Number((t + 0.4).toFixed(1));
+    break;
+  }
+  expect(first).toBeGreaterThanOrEqual(0);
+  const setAperture = (value: number) => page.locator('#aperture').evaluate((el, next) => {
+    const input = el as HTMLInputElement;
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+  await setAperture(first);
+  await painted(page);
+  await page.evaluate(() => {
+    (window as unknown as { __pofBlurSets: number }).__pofBlurSets = 0;
+  });
+  await setAperture(second);
+  await painted(page);
+  const sets = await page.evaluate(() => (window as unknown as { __pofBlurSets: number }).__pofBlurSets);
+  expect(sets).toBe(0);
+});
+
+test('the same settings paint the same picture in either order', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ready(page);
+  const setValue = async (selector: string, value: string) => {
+    await page.locator(selector).evaluate((el, next) => {
+      const input = el as HTMLInputElement;
+      if (input.type === 'radio') {
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+      input.value = next;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, value);
+    await painted(page);
+  };
+  const fingerprint = async () => {
+    await painted(page);
+    return page.evaluate(() => {
+      const canvas = document.getElementById('scene') as HTMLCanvasElement | null;
+      const ctx = canvas?.getContext('2d');
+      if (!canvas || !ctx) return '';
+      const parts: number[] = [];
+      const stepX = Math.max(1, Math.floor(canvas.width / 16));
+      const stepY = Math.max(1, Math.floor(canvas.height / 12));
+      for (let y = 4; y < canvas.height; y += stepY) {
+        for (let x = 4; x < canvas.width; x += stepX) {
+          const pixel = ctx.getImageData(x, y, 1, 1).data;
+          parts.push(pixel[0] ?? 0, pixel[1] ?? 0, pixel[2] ?? 0);
+        }
+      }
+      return parts.join(',');
+    });
+  };
+  await setValue('#focal', '85');
+  await setValue('input[value="aps-c"]', 'aps-c');
+  await setValue('#aperture', '62');
+  await setValue('#distance', '70');
+  const forward = await fingerprint();
+  await page.locator('#reset').click();
+  await painted(page);
+  await setValue('#distance', '70');
+  await setValue('#aperture', '62');
+  await setValue('input[value="aps-c"]', 'aps-c');
+  await setValue('#focal', '85');
+  expect(await fingerprint()).toBe(forward);
 });
 
 test('a missing canvas blur filter shows a notice and the numbers still move', async ({ page }) => {

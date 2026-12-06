@@ -1,7 +1,7 @@
 /**
- * Screen hit tests for the staged scene. Each target is the drawn body,
- * projected and given a few pixels of padding. The front-most body that
- * contains the point wins, so an opening in the arch can reach the colonnade.
+ * Screen hit tests for the staged scene. The front-most drawn body under
+ * the point wins. Padding is applied only after that search misses, so a
+ * nearer shape's margin cannot shave a farther body down to a sliver.
  */
 
 export const SCENE_YCAM = 0.92;
@@ -82,14 +82,14 @@ function bodyRect(
   sensorH: number,
   viewW: number,
   viewH: number,
-): { x0: number; y0: number; x1: number; y1: number } {
+  pad: number,
+): { x0: number; y0: number; x1: number; y1: number } | null {
   const corners = [
     projectScene(body.x0, body.y0, body.z, focalMm, sensorW, sensorH, viewW, viewH),
     projectScene(body.x1, body.y0, body.z, focalMm, sensorW, sensorH, viewW, viewH),
     projectScene(body.x0, body.y1, body.z, focalMm, sensorW, sensorH, viewW, viewH),
     projectScene(body.x1, body.y1, body.z, focalMm, sensorW, sensorH, viewW, viewH),
   ];
-  const pad = Math.max(4, viewW * 0.006);
   let x0 = Math.min(...corners.map((p) => p[0])) - pad;
   let x1 = Math.max(...corners.map((p) => p[0])) + pad;
   let y0 = Math.min(...corners.map((p) => p[1])) - pad;
@@ -98,11 +98,37 @@ function bodyRect(
   y0 = Math.max(0, y0);
   x1 = Math.min(viewW, x1);
   y1 = Math.min(viewH, y1);
+  if (x1 <= x0 || y1 <= y0) return null;
   return { x0, y0, x1, y1 };
 }
 
+function frontMost(
+  px: number,
+  py: number,
+  focalMm: number,
+  sensorW: number,
+  sensorH: number,
+  viewW: number,
+  viewH: number,
+  pad: number,
+): string | null {
+  let bestId: string | null = null;
+  let bestZ = Number.POSITIVE_INFINITY;
+  for (const body of SCENE_BODIES) {
+    const rect = bodyRect(body, focalMm, sensorW, sensorH, viewW, viewH, pad);
+    if (!rect) continue;
+    if (px < rect.x0 || px > rect.x1 || py < rect.y0 || py > rect.y1) continue;
+    if (body.z < bestZ) {
+      bestZ = body.z;
+      bestId = body.id;
+    }
+  }
+  return bestId;
+}
+
 /**
- * Front-most drawn body under the point. Null when the point misses every body.
+ * Front-most drawn body under the point. Null when the point misses every
+ * body, including a few pixels of padding, and null for a non-finite input.
  */
 export function hitScene(
   px: number,
@@ -113,18 +139,12 @@ export function hitScene(
   viewW: number,
   viewH: number,
 ): string | null {
-  let bestId: string | null = null;
-  let bestZ = Number.POSITIVE_INFINITY;
-  for (const body of SCENE_BODIES) {
-    const rect = bodyRect(body, focalMm, sensorW, sensorH, viewW, viewH);
-    if (rect.x1 <= rect.x0 || rect.y1 <= rect.y0) continue;
-    if (px < rect.x0 || px > rect.x1 || py < rect.y0 || py > rect.y1) continue;
-    if (body.z < bestZ) {
-      bestZ = body.z;
-      bestId = body.id;
-    }
-  }
-  return bestId;
+  if (![px, py, focalMm, sensorW, sensorH, viewW, viewH].every(Number.isFinite)) return null;
+  if (viewW <= 0 || viewH <= 0) return null;
+  const exact = frontMost(px, py, focalMm, sensorW, sensorH, viewW, viewH, 0);
+  if (exact) return exact;
+  const pad = Math.max(4, viewW * 0.006);
+  return frontMost(px, py, focalMm, sensorW, sensorH, viewW, viewH, pad);
 }
 
 /** Share of the view whose front-most target is this layer. */

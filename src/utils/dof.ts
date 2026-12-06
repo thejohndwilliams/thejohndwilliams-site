@@ -270,6 +270,56 @@ export function fallbackBlurSigma(sigma: number): number {
   return sigmaOfBoxes(boxesForGauss(reduced)) * factor;
 }
 
+/** Screen blur is capped so a far layer cannot request an unbounded kernel. */
+export const SCENE_BLUR_CAP = 56;
+export const SCENE_BLUR_GAIN = 2;
+
+/**
+ * Pixel radius of the stand-in blur for a subject at distM. The integer
+ * bucket of this radius, not the f-stop or the focus distance, is what a
+ * repeated slider step can reuse.
+ */
+export function sceneBlurRadius(
+  distM: number,
+  focusM: number,
+  focalMm: number,
+  fNumber: number,
+  sensorW: number,
+  sensorH: number,
+  viewW: number,
+  viewH: number,
+): number {
+  const coc = cocAt(distM * 1000, focusM * 1000, focalMm, fNumber);
+  const scale = Math.max(viewW / sensorW, viewH / sensorH);
+  const cap = SCENE_BLUR_CAP * (viewW / 960);
+  if (!Number.isFinite(coc)) return cap;
+  const radius = ((coc * scale) / 2) * SCENE_BLUR_GAIN;
+  if (radius < 0.4) return 0;
+  return Math.min(cap, radius);
+}
+
+/** Integer blur radius. Sub-pixel radii share the sharp frame. */
+export function blurBucket(radius: number): number {
+  if (!Number.isFinite(radius) || radius < 0.35) return 0;
+  return Math.round(radius);
+}
+
+/**
+ * Cache identity for one blurred layer. Focal length and sensor change the
+ * drawing. The bucket already covers f-stop and focus distance, so those
+ * stay out of the key and a small slider step can reuse the frame.
+ */
+export function blurCacheKey(
+  id: string,
+  sensor: string,
+  focalMm: number,
+  viewW: number,
+  viewH: number,
+  radius: number,
+): string {
+  return [id, sensor, focalMm.toFixed(2), viewW, viewH, blurBucket(radius)].join(':');
+}
+
 export const LAYER_DISTANCE_M = [1.5, 2.2, 4, 7, 10, 18, 50] as const;
 
 /** Move to the next layer in the list. One step, from the nearest layer. */

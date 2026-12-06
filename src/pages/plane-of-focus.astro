@@ -7,6 +7,8 @@ import '../styles/plane-of-focus.css';
 // Header photograph is a placeholder. John chooses the real one.
 // img-6552 is already in the archive: "Sun failing behind a lone silhouette".
 const HERO = 'img-6552';
+const PHOTO = 'img-0132';
+const photoSizes = '(min-width: 640px) min(45rem, calc(100vw - 3rem)), calc(100vw - 2rem)';
 const hero = photoTiers(HERO);
 const heroAlt = 'Sun failing behind a lone silhouette';
 
@@ -200,7 +202,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="pof-photo" aria-labelledby="photoHeading">
+    <section class="pof-photo" id="pofPhoto" aria-labelledby="photoStillHeading">
       <div id="pofPhotoLive" hidden>
         <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
         <h2 id="photoHeading" class="pof-h2">Tap the photograph</h2>
@@ -213,9 +215,20 @@ const jsonLd = {
       <noscript>
         <div class="pof-noscript">
           <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
-          <h2 class="pof-h2">A photograph</h2>
+          <h2 class="pof-h2" id="photoStillHeading">A photograph</h2>
           <p>The depth tap needs JavaScript. This is the photograph on its own.</p>
-          <img src="/images/photography/gallery/img-0132.webp" width="900" height="1200" alt="A chandelier suspended in darkness" />
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(PHOTO, 'avif')} sizes={photoSizes} />
+            <source type="image/webp" srcset={photoSrcset(PHOTO, 'webp')} sizes={photoSizes} />
+            <img
+              src={`/images/photography/gallery/${PHOTO}.webp`}
+              srcset={photoSrcset(PHOTO, 'webp')}
+              sizes={photoSizes}
+              width="900"
+              height="1200"
+              alt="A chandelier suspended in darkness"
+            />
+          </picture>
         </div>
       </noscript>
     </section>

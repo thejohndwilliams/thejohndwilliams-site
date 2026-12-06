@@ -12,6 +12,8 @@ import {
   DEFAULT_LENS,
   SENSORS,
   adjacentLayer,
+  blurBucket,
+  blurCacheKey,
   blurDownsampleFactor,
   boxesForGauss,
   cocAt,
@@ -26,15 +28,15 @@ import {
   isSensorId,
   metresFromRelativeDepth,
   reduceLens,
+  sceneBlurRadius,
   tFromDist,
   tFromFstop,
 } from '../utils/dof';
 import { hitScene } from '../utils/dof-hit';
 
 const YCAM = 0.92;
-const BLUR_CAP = 56;
-const BLUR_GAIN = 2;
 const PAD = 80;
+const BLUR_CACHE_LIMIT = 80;
 const IVORY = [244, 234, 222] as const;
 
 interface Layer {
@@ -584,40 +586,32 @@ function init(): void {
     blurCache.clear();
   };
 
-  const blurCap = (): number => BLUR_CAP * (W / 960);
-
   const blurPxFor = (distM: number, viewW = W, viewH = H): number => {
     const sensor = sensorOf(state.sensor);
-    const coc = cocAt(distM * 1000, state.focus * 1000, state.focal, state.fstop);
-    const scale = Math.max(viewW / sensor.w, viewH / sensor.h);
-    if (!Number.isFinite(coc)) return blurCap() * (viewW / W);
-    const radius = ((coc * scale) / 2) * BLUR_GAIN;
-    if (radius < 0.4) return 0;
-    return Math.min(blurCap() * (viewW / Math.max(1, W)), radius);
+    return sceneBlurRadius(distM, state.focus, state.focal, state.fstop, sensor.w, sensor.h, viewW, viewH);
+  };
+
+  const rememberBlur = (key: string, out: HTMLCanvasElement): HTMLCanvasElement => {
+    blurCache.set(key, out);
+    if (blurCache.size > BLUR_CACHE_LIMIT) {
+      const oldest = blurCache.keys().next().value;
+      if (oldest) blurCache.delete(oldest);
+    }
+    return out;
   };
 
   const cachedBlur = (buf: HTMLCanvasElement, id: string, radius: number): HTMLCanvasElement => {
-    const bucket = radius < 0.35 ? 0 : Math.round(radius);
-    const key = [
-      id,
-      state.sensor,
-      state.focal.toFixed(2),
-      state.fstop.toFixed(3),
-      state.focus.toFixed(3),
-      W,
-      H,
-      bucket,
-    ].join(':');
+    const key = blurCacheKey(id, state.sensor, state.focal, W, H, radius);
     const hit = blurCache.get(key);
     if (hit) return hit;
+    const bucket = blurBucket(radius);
     let out: HTMLCanvasElement;
     if (bucket === 0) {
       out = document.createElement('canvas');
       out.width = buf.width;
       out.height = buf.height;
       out.getContext('2d')?.drawImage(buf, 0, 0);
-      blurCache.set(key, out);
-      return out;
+      return rememberBlur(key, out);
     }
     if (blurOk) {
       out = document.createElement('canvas');
@@ -635,12 +629,7 @@ function init(): void {
     } else {
       out = gaussianBlur(buf, bucket);
     }
-    blurCache.set(key, out);
-    if (blurCache.size > 80) {
-      const oldest = blurCache.keys().next().value;
-      if (oldest) blurCache.delete(oldest);
-    }
-    return out;
+    return rememberBlur(key, out);
   };
 
   const blit = (buf: HTMLCanvasElement, id: string, blur: number): void => {
@@ -902,17 +891,19 @@ function init(): void {
       apply({ type: 'focus', focus: layer.z });
       queueAnnounce();
     }, { signal });
-    btn.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      const next = adjacentLayer(layer.z, event.key === 'ArrowRight' ? 1 : -1);
-      apply({ type: 'focus', focus: next });
-      queueAnnounce();
-      buttons.find((item) => Number(item.dataset.z) === next)?.focus();
-    }, { signal });
     chips.append(btn);
     buttons.push(btn);
   }
+
+  chips.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const target = event.target;
+    if (!(target instanceof HTMLButtonElement) || !target.classList.contains('pof-chip')) return;
+    event.preventDefault();
+    const direction: -1 | 1 = event.key === 'ArrowRight' ? 1 : -1;
+    apply({ type: 'focus', focus: adjacentLayer(state.focus, direction) });
+    queueAnnounce();
+  }, { signal });
 
   const layout = (): void => layoutChips(buttons);
   layout();
@@ -971,6 +962,7 @@ function init(): void {
     apply({ type: 'hold', hold: (event.target as HTMLInputElement).checked });
   }, { signal });
 
+  let activePointer: number | null = null;
   const bindSpin = (id: string, nudge: (direction: -1 | 1) => void): void => {
     const el = root.querySelector<HTMLElement>(id);
     if (!el) return;
@@ -983,7 +975,9 @@ function init(): void {
     }, { signal });
     el.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return;
+      if (activePointer !== null) return;
       const pointerId = event.pointerId;
+      activePointer = pointerId;
       const startX = event.clientX;
       let applied = 0;
       const move = (ev: PointerEvent) => {
@@ -997,6 +991,7 @@ function init(): void {
       };
       const end = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return;
+        activePointer = null;
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', end);
         window.removeEventListener('pointercancel', end);
@@ -1046,6 +1041,7 @@ function init(): void {
   if (shell) shell.hidden = false;
   const photoShell = document.querySelector<HTMLElement>('#pofPhotoLive');
   if (photoShell) photoShell.hidden = false;
+  document.querySelector('#pofPhoto')?.setAttribute('aria-labelledby', 'photoHeading');
   layout();
   sync();
   updateReadouts(figures());
