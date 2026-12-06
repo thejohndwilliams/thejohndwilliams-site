@@ -739,6 +739,54 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(robots).toContain('Disallow: /depth');
   });
 
+  it('grown: ships outside the sitemap, with the study assets and no inline style or script', () => {
+    const html = fs.readFileSync(path.join(distDir, 'grown/index.html'), 'utf8');
+    expect(html).toContain('>Grown');
+    expect(html).toContain('PLACEHOLDER');
+    expect((html.match(/PLACEHOLDER/g) || []).length).toBeGreaterThanOrEqual(6);
+    expect(html).toContain('role="img"');
+    expect(html).toContain('aria-describedby="nca-howto"');
+    expect(html).toContain('id="nca-howto"');
+    expect(html).toContain('https://distill.pub/2020/growing-ca/');
+    expect(html).toContain('Mordvintsev, Randazzo, Niklasson and Levin');
+    expect(html).toContain('/grown/nca_still.png');
+    expect(html).toContain('/grown/nca_og.png');
+    expect(html).toContain('With damage');
+    expect(html).toContain('Without damage');
+    expect(html).toContain('8,320');
+    expect(html).not.toContain('btn-primary');
+    expect(html).toContain('>Contact<');
+    expect(html).not.toContain('\u2014');
+    expect(html).not.toMatch(/<style[\s\S]*?<\/style>/);
+    expect(html.includes('<script type="module">')).toBe(false);
+    expect(html.includes('<script>')).toBe(false);
+    expect(html).not.toMatch(/\sstyle="/);
+    const lower = html.toLowerCase();
+    for (const phrase of ['satellite communications', 'incident command', 'enterprise operations']) {
+      expect(lower, phrase).not.toContain(phrase);
+    }
+    expect(html).not.toContain('href="/grown/"');
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    expect(sitemap).not.toContain('/grown');
+    for (const rel of ['index.html', 'beyond/index.html', 'photography/index.html', 'work/index.html']) {
+      const page = fs.readFileSync(path.join(distDir, rel), 'utf8');
+      expect(page, rel).not.toContain('href="/grown');
+    }
+    for (const name of ['nca_bundle.bin', 'nca_bundle_nodamage.bin']) {
+      const buf = fs.readFileSync(path.join(distDir, 'grown', name));
+      expect(buf.subarray(0, 4).toString('utf8')).toBe('NCA2');
+      expect(buf.readUInt16LE(4)).toBe(16);
+      expect(buf.readUInt16LE(6)).toBe(128);
+      expect(buf.readUInt16LE(8)).toBe(40);
+      expect(buf.readUInt16LE(10)).toBe(56);
+      expect(buf.readUInt16LE(12)).toBe(400);
+      expect(buf.length).toBe(104976);
+    }
+    expect(fs.statSync(path.join(distDir, 'grown', 'nca_still.png')).size).toBeGreaterThan(1000);
+    expect(fs.statSync(path.join(distDir, 'grown', 'nca_og.png')).size).toBeGreaterThan(1000);
+    expect(fs.statSync(path.join(distDir, 'grown', 'nca_print.png')).size).toBeGreaterThan(1000);
+  });
+
   it('footer: the inquiry stands beside the verse on every page', () => {
     const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
     const footIdx = beyond.indexOf('John 15:13');

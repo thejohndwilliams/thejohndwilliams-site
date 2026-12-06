@@ -1,0 +1,453 @@
+/* /grown/. The study sits in a column, never full-screen. Controls are
+   quiet tools: sentence case, hairline, no fill. The nav Contact link
+   stays the only ivory call to action. Labels clear AA on midnight.
+   The negative channel in the canvas is a false-color slate drawn in
+   the script. It is not the retired navy-hour token. */
+
+.grown {
+  min-width: 0;
+  max-width: 100%;
+  color: #f4eade;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: break-word;
+}
+
+.grown-col {
+  width: min(45rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 0 0 5.5rem;
+}
+
+.grown-col--head {
+  padding-top: 2.25rem;
+  padding-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .grown-col {
+    width: min(45rem, calc(100% - 3rem));
+  }
+}
+
+@supports (padding: max(0px)) {
+  .grown-col {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+.grown h1,
+.grown h2,
+.grown h3 {
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #f4eade;
+}
+
+.grown h1 {
+  margin: 0 0 1.25rem;
+}
+
+.grown-h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+}
+
+.grown h3 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.35rem);
+  line-height: 1.3;
+}
+
+.grown-tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #a89f8c;
+  color: #0a0a0a;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+.grown-piece {
+  margin: 0;
+}
+
+.grown-piece {
+  scroll-margin-top: calc(var(--header-h, 88px) + 1rem);
+}
+
+.grown-stage {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #0a0a0a;
+  padding: 12px;
+}
+
+.grown-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 56 / 40;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.grown #still {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.grown #still.is-hidden {
+  visibility: hidden;
+}
+
+.grown #c {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  background: transparent;
+  cursor: none;
+  touch-action: none;
+}
+
+.grown #c:focus-visible,
+.grown button:focus-visible,
+.grown a:focus-visible {
+  outline: 2px solid #f4eade;
+  outline-offset: 3px;
+}
+
+.grown-again,
+.grown-fail {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(10, 10, 10, 0.82);
+}
+
+.grown-again[hidden],
+.grown-fail[hidden] {
+  display: none;
+}
+
+.grown-again-msg,
+.grown-fail p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #f4eade;
+}
+
+.grown-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.grown-row[hidden],
+.grown-switch[hidden],
+.grown-inside[hidden],
+.grown-hint[hidden] {
+  display: none;
+}
+
+.grown button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid rgba(244, 234, 222, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: #f4eade;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.grown button:hover {
+  border-color: rgba(244, 234, 222, 0.6);
+}
+
+.grown button:disabled {
+  color: #868686;
+  border-color: rgba(244, 234, 222, 0.16);
+  cursor: not-allowed;
+}
+
+.grown button[aria-pressed="true"] {
+  border-color: #f4eade;
+  background: rgba(244, 234, 222, 0.08);
+}
+
+.grown-status {
+  margin-left: auto;
+  color: #868686;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.grown-switch-label {
+  margin-right: 4px;
+  color: #868686;
+  font-size: 0.875rem;
+}
+
+.grown-inside {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grown #chan {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #0a0a0a;
+  image-rendering: pixelated;
+}
+
+.grown-legend {
+  margin: 8px 0 0;
+  color: #a89f8c;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.grown-caption {
+  margin-top: 16px;
+  color: #f4eade;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.grown-hint {
+  margin-top: 8px;
+  color: #868686;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.grown-explainer,
+.grown-facts {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grown-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: grown-step;
+}
+
+.grown-step {
+  position: relative;
+  padding: 0 0 1.25rem 40px;
+  counter-increment: grown-step;
+}
+
+.grown-step::before {
+  content: counter(grown-step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(244, 234, 222, 0.28);
+  border-radius: 50%;
+  color: #a89f8c;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.grown-step.is-current::before {
+  border-color: #f4eade;
+  color: #f4eade;
+}
+
+.grown-step p {
+  margin: 0 0 10px;
+  color: #f4eade;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.grown .step-btn[hidden] {
+  display: none;
+}
+
+.grown-facts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+}
+
+.grown-facts-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grown-facts-list dt {
+  color: #a89f8c;
+  font-size: 0.9375rem;
+}
+
+.grown-facts-list dd {
+  min-width: 0;
+  margin: 0;
+  color: #f4eade;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.grown-colophon {
+  margin-top: 16px;
+  color: #868686;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.grown-colophon a {
+  color: #f4eade;
+}
+
+@media (max-width: 420px) {
+  .grown-col--head {
+    padding-top: 1.25rem;
+  }
+
+  .grown-caption {
+    font-size: 1rem;
+  }
+
+  .grown button {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .grown-switch .seg {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .grown-switch-label {
+    flex: 1 1 100%;
+  }
+
+  .grown-status {
+    flex: 1 1 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .grown-facts-list div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .grown-facts-list dd {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grown {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .grown-stage {
+    border: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .grown-viewport {
+    aspect-ratio: auto;
+    background: #fff;
+  }
+
+  .grown #c,
+  .grown #still,
+  .grown .grown-row,
+  .grown .grown-switch,
+  .grown .grown-inside,
+  .grown .grown-again,
+  .grown .grown-fail,
+  .grown .grown-hint,
+  .grown .step-btn,
+  .grown .grown-tag {
+    display: none !important;
+  }
+
+  .grown #viewport::after {
+    content: url("/grown/nca_print.png");
+    display: block;
+  }
+
+  .grown,
+  .grown .grown-caption,
+  .grown .grown-step p,
+  .grown .grown-facts-list dd {
+    color: #111;
+  }
+
+  .grown .grown-facts-list dt,
+  .grown .grown-colophon,
+  .grown .grown-legend {
+    color: #444;
+  }
+
+  .grown .grown-colophon a {
+    color: #111;
+  }
+
+  .grown-explainer,
+  .grown-facts {
+    border-top-color: #ccc;
+  }
+
+  .grown-facts-list div {
+    border-bottom-color: #ddd;
+  }
+}
