@@ -1,0 +1,176 @@
+/**
+ * Thin-lens depth of field and geometric circle of confusion.
+ *
+ * Lengths are millimetres unless a helper says otherwise. The formulas are
+ * the standard thin-lens ones (hyperfocal with the +f term, Zeiss circle of
+ * confusion = sensor diagonal / 1500). Nothing here is copied from another
+ * project's source.
+ *
+ * Changing the sensor keeps the same lens and focus distance. It does not
+ * match field of view. The smaller frame crops the picture and tightens the
+ * circle of confusion.
+ */
+
+export const COC_DIVISOR = 1500;
+
+export type SensorId = 'full-frame' | 'aps-c' | 'super-35';
+
+export interface Sensor {
+  id: SensorId;
+  label: string;
+  w: number;
+  h: number;
+}
+
+export const SENSORS: Record<SensorId, Sensor> = {
+  'full-frame': { id: 'full-frame', label: 'Full frame', w: 36, h: 24 },
+  'aps-c': { id: 'aps-c', label: 'APS-C', w: 23.6, h: 15.6 },
+  'super-35': { id: 'super-35', label: 'Super 35', w: 24.89, h: 18.66 },
+};
+
+export interface DofResult {
+  sensor_id: SensorId;
+  sensor_label: string;
+  sensor_w: number;
+  sensor_h: number;
+  coc_limit_mm: number;
+  focal_mm: number;
+  f_number: number;
+  focus_mm: number;
+  hyperfocal_mm: number;
+  near_mm: number;
+  far_mm: number;
+  total_mm: number;
+  fov_h_deg: number;
+  fov_v_deg: number;
+}
+
+/** Log slider for aperture, f/1.4 through f/22. */
+export const APERTURE = { min: 1.4, max: 22 } as const;
+/** Log slider for subject distance, in metres. */
+export const DISTANCE_M = { min: 0.5, max: 60 } as const;
+
+export function diagonal(widthMm: number, heightMm: number): number {
+  return Math.hypot(widthMm, heightMm);
+}
+
+export function cocLimit(widthMm: number, heightMm: number, divisor: number = COC_DIVISOR): number {
+  if (divisor <= 0) throw new Error('divisor must be positive');
+  return diagonal(widthMm, heightMm) / divisor;
+}
+
+/** Hyperfocal distance in mm. H = f^2 / (N c) + f. */
+export function hyperfocal(focalMm: number, fNumber: number, cocMm: number): number {
+  if (focalMm <= 0 || fNumber <= 0 || cocMm <= 0) {
+    throw new Error('focal length, f-number and CoC must be positive');
+  }
+  return (focalMm * focalMm) / (fNumber * cocMm) + focalMm;
+}
+
+/** Near limit in mm. Assumes focus is beyond the focal length. */
+export function nearLimit(focusMm: number, hyperfocalMm: number, focalMm: number): number {
+  const denom = hyperfocalMm + focusMm - 2 * focalMm;
+  if (denom <= 0) return 0;
+  return (focusMm * (hyperfocalMm - focalMm)) / denom;
+}
+
+/** Far limit in mm, or infinity when focused at or beyond H. */
+export function farLimit(focusMm: number, hyperfocalMm: number, focalMm: number): number {
+  if (focusMm >= hyperfocalMm) return Number.POSITIVE_INFINITY;
+  const denom = hyperfocalMm - focusMm;
+  if (denom <= 0) return Number.POSITIVE_INFINITY;
+  return (focusMm * (hyperfocalMm - focalMm)) / denom;
+}
+
+export function totalDof(nearMm: number, farMm: number): number {
+  if (!Number.isFinite(farMm)) return Number.POSITIVE_INFINITY;
+  return farMm - nearMm;
+}
+
+/**
+ * Geometric image-plane blur diameter in mm for a point at distanceMm.
+ * Thin-lens disc, not diffraction and not a Gaussian sigma.
+ */
+export function cocAt(distanceMm: number, focusMm: number, focalMm: number, fNumber: number): number {
+  if (distanceMm <= 0 || fNumber <= 0 || focalMm <= 0) {
+    throw new Error('distance, focal length and f-number must be positive');
+  }
+  if (focusMm <= focalMm) return Number.POSITIVE_INFINITY;
+  return (focalMm * focalMm * Math.abs(distanceMm - focusMm)) / (fNumber * distanceMm * (focusMm - focalMm));
+}
+
+/** Full angle of view, in degrees, across a frame dimension of frameMm. */
+export function fieldOfViewDeg(focalMm: number, frameMm: number): number {
+  if (focalMm <= 0 || frameMm <= 0) {
+    throw new Error('focal length and frame size must be positive');
+  }
+  return (2 * Math.atan(frameMm / (2 * focalMm)) * 180) / Math.PI;
+}
+
+export function isSensorId(value: string): value is SensorId {
+  return Object.prototype.hasOwnProperty.call(SENSORS, value);
+}
+
+export function compute(focalMm: number, fNumber: number, focusMm: number, sensorId: string = 'full-frame'): DofResult {
+  if (!isSensorId(sensorId)) throw new Error(`unknown sensor: ${sensorId}`);
+  if (focusMm <= focalMm) throw new Error('focus distance must be greater than focal length');
+  const sensor = SENSORS[sensorId];
+  const c = cocLimit(sensor.w, sensor.h);
+  const hyper = hyperfocal(focalMm, fNumber, c);
+  const near = nearLimit(focusMm, hyper, focalMm);
+  const far = farLimit(focusMm, hyper, focalMm);
+  return {
+    sensor_id: sensorId,
+    sensor_label: sensor.label,
+    sensor_w: sensor.w,
+    sensor_h: sensor.h,
+    coc_limit_mm: c,
+    focal_mm: focalMm,
+    f_number: fNumber,
+    focus_mm: focusMm,
+    hyperfocal_mm: hyper,
+    near_mm: near,
+    far_mm: far,
+    total_mm: totalDof(near, far),
+    fov_h_deg: fieldOfViewDeg(focalMm, sensor.w),
+    fov_v_deg: fieldOfViewDeg(focalMm, sensor.h),
+  };
+}
+
+export function formatDistance(mm: number, digits = 2): string {
+  if (!Number.isFinite(mm)) return 'infinity';
+  if (mm < 0) return 'n/a';
+  const metres = mm / 1000;
+  if (metres < 0.01) return `${mm.toFixed(1)} mm`;
+  if (metres < 1) return `${(metres * 100).toFixed(digits)} cm`;
+  if (metres < 10) return `${metres.toFixed(digits + 1)} m`;
+  if (metres < 100) return `${metres.toFixed(digits)} m`;
+  return `${metres.toFixed(0)} m`;
+}
+
+const NAMED_STOPS = [1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
+
+export function formatFstop(fNumber: number): string {
+  for (const stop of NAMED_STOPS) {
+    if (Math.abs(fNumber - stop) < 0.05) return `f/${stop}`;
+  }
+  return `f/${fNumber.toFixed(1)}`;
+}
+
+export function fstopFromT(t: number): number {
+  return APERTURE.min * Math.pow(APERTURE.max / APERTURE.min, t / 100);
+}
+
+export function tFromFstop(fNumber: number): number {
+  return (Math.log(fNumber / APERTURE.min) / Math.log(APERTURE.max / APERTURE.min)) * 100;
+}
+
+export function distFromT(t: number): number {
+  return DISTANCE_M.min * Math.pow(DISTANCE_M.max / DISTANCE_M.min, t / 100);
+}
+
+export function tFromDist(metres: number): number {
+  const clamped = Math.min(DISTANCE_M.max, Math.max(DISTANCE_M.min, metres));
+  const t = (Math.log(clamped / DISTANCE_M.min) / Math.log(DISTANCE_M.max / DISTANCE_M.min)) * 100;
+  return Math.min(100, Math.max(0, t));
+}

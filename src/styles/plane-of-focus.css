@@ -1,0 +1,350 @@
+/* /plane-of-focus/. The photograph is the header. The study sits in a
+   column, never full-screen. Controls are quiet tools. The nav Contact
+   link stays the only ivory call to action. Labels at 10-12px use
+   #8C8C8C so they clear AA on midnight; the site mute token is short
+   of that at this size. */
+
+.pof-hero {
+  min-height: 42vh;
+  min-height: 42svh;
+}
+
+@media (min-width: 768px) {
+  .pof-hero {
+    min-height: 52vh;
+    min-height: 52svh;
+  }
+}
+
+.pof-hero__img {
+  object-position: center 62%;
+}
+
+.pof-ph {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c7c0af;
+}
+
+.pof-hero .pof-ph {
+  color: #f4eade;
+}
+
+.pof-col {
+  width: min(45rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.25rem 0 5.5rem;
+}
+
+@media (min-width: 640px) {
+  .pof-col {
+    width: min(45rem, calc(100% - 3rem));
+  }
+}
+
+.pof-copy {
+  margin: 0 0 1.5rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: rgba(244, 234, 222, 0.85);
+}
+
+.pof-stage {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #0a0a0a;
+  padding: 12px;
+}
+
+.pof-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background: #0a0a0a;
+  touch-action: manipulation;
+}
+
+.pof-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 14px 0 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #c7c0af;
+}
+
+@media (min-width: 560px) {
+  .pof-readout {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.pof-readout dt {
+  margin: 0;
+  color: #8c8c8c;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pof-readout dd {
+  margin: 2px 0 0;
+  color: #f4eade;
+  font-size: 13px;
+}
+
+.pof-bar-label {
+  margin: 0 0 6px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 11px;
+  color: #8c8c8c;
+}
+
+.pof-bar {
+  position: relative;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #0c0c0c;
+}
+
+.pof-track {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 2px;
+  background: rgba(244, 234, 222, 0.16);
+  transform: translateY(-50%);
+  --pof-near: 20%;
+  --pof-span: 12%;
+  --pof-focus: 43%;
+  --pof-hyper: 80%;
+}
+
+.pof-range {
+  position: absolute;
+  top: 0;
+  left: var(--pof-near);
+  width: var(--pof-span);
+  height: 100%;
+  background: #f4eade;
+  opacity: 0.85;
+  border-radius: 1px;
+}
+
+.pof-mark {
+  position: absolute;
+  top: -5px;
+  left: var(--pof-focus);
+  width: 2px;
+  height: 12px;
+  background: #f4eade;
+  transform: translateX(-1px);
+}
+
+.pof-mark--hyper {
+  top: -3px;
+  left: var(--pof-hyper);
+  height: 8px;
+  background: #c7c0af;
+}
+
+.pof-chips {
+  position: relative;
+  height: calc(var(--pof-chip-rows, 1) * 44px);
+  margin: 2px 10px 0;
+}
+
+.pof-chip {
+  position: absolute;
+  left: var(--pof-chip-x, 0px);
+  top: calc(var(--pof-chip-row, 0) * 44px);
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #c7c0af;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pof-chip:hover {
+  color: #f4eade;
+}
+
+.pof-controls {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.pof-ctrl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.pof-ctrl label,
+.pof-sensors legend {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(244, 234, 222, 0.9);
+}
+
+.pof-ctrl .pof-val {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #f4eade;
+}
+
+.pof-ctrl input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  background: transparent;
+  accent-color: #f4eade;
+  cursor: pointer;
+}
+
+.pof-sensors {
+  margin: 0;
+  padding: 10px 12px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.pof-sensors legend {
+  padding: 0 6px;
+}
+
+.pof-sensors__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pof-sensors label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(244, 234, 222, 0.28);
+  border-radius: 999px;
+  color: #f4eade;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pof-sensors input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #f4eade;
+}
+
+.pof-sensors label:has(input:checked) {
+  border-color: rgba(244, 234, 222, 0.7);
+}
+
+.pof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* Quiet tool. Not the header Contact link: sentence case, no tracking,
+   hairline only, no fill. */
+.pof-tool {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid rgba(244, 234, 222, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: #f4eade;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.pof-tool:hover {
+  border-color: rgba(244, 234, 222, 0.6);
+}
+
+.pof-note,
+.pof-credit,
+.pof-filter-note,
+.pof-noscript p {
+  margin: 14px 0 0;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #8c8c8c;
+}
+
+.pof-filter-note {
+  margin: 10px 0 0;
+  color: rgba(244, 234, 222, 0.9);
+}
+
+.pof-credit a {
+  color: #c7c0af;
+}
+
+.pof-noscript img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.pof-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pof-study input[type='range']:focus-visible,
+.pof-study .pof-chip:focus-visible,
+.pof-study .pof-tool:focus-visible,
+.pof-study canvas:focus-visible,
+.pof-study .pof-sensors label:has(input:focus-visible) {
+  outline: 1.5px solid rgba(244, 234, 222, 0.7);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pof-study,
+  .pof-study *,
+  .pof-study *::before,
+  .pof-study *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

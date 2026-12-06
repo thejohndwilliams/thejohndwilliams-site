@@ -739,6 +739,32 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(robots).toContain('Disallow: /depth');
   });
 
+  it('plane of focus: ships, stays out of the sitemap, and carries no inline style or script', () => {
+    const html = fs.readFileSync(path.join(distDir, 'plane-of-focus/index.html'), 'utf8');
+    expect(html).toContain('The plane of focus');
+    expect(html).toContain('Placeholder copy. For John or Steward to replace.');
+    expect(html).toContain('Placeholder photograph. John will choose the header.');
+    expect(html).toContain('https://github.com/jherr/depth-of-field');
+    expect(html).toContain('id="reset"');
+    expect(html).not.toContain('btn-primary');
+    expect(html).not.toContain('__dof');
+    expect(html).not.toContain('\u2014');
+    expect(html).not.toMatch(/<style[\s\S]*?<\/style>/);
+    expect(html.includes('<script type="module">')).toBe(false);
+    expect(html.includes('<script>')).toBe(false);
+    expect(html).not.toMatch(/\sstyle="/);
+    const lower = html.toLowerCase();
+    for (const phrase of ['satellite communications', 'incident command', 'enterprise operations']) {
+      expect(lower, phrase).not.toContain(phrase);
+    }
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    expect(sitemap).not.toContain('/plane-of-focus');
+    const photo = fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8');
+    expect(photo).toContain('href="/plane-of-focus/"');
+    expect(photo).toContain('Photographs cut as relief');
+    expect(photo).toContain('href="/beyond/"');
+  });
+
   it('footer: the inquiry stands beside the verse on every page', () => {
     const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
     const footIdx = beyond.indexOf('John 15:13');
