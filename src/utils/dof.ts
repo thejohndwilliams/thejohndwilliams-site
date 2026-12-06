@@ -320,6 +320,34 @@ export function blurCacheKey(
   return [id, sensor, focalMm.toFixed(2), viewW, viewH, blurBucket(radius)].join(':');
 }
 
+/**
+ * Read or fill one cache entry. A hit moves the entry to the newest end,
+ * so the cap drops the frame that has gone longest unused. A miss that
+ * produces nothing is not stored. `hit` is false when the producer ran.
+ */
+export function cachedBlur<T>(
+  cache: Map<string, T>,
+  key: string,
+  limit: number,
+  miss: () => T | null,
+): { value: T | null; hit: boolean } {
+  const found = cache.get(key);
+  if (found !== undefined) {
+    cache.delete(key);
+    cache.set(key, found);
+    return { value: found, hit: true };
+  }
+  const value = miss();
+  if (value === null) return { value: null, hit: false };
+  cache.set(key, value);
+  while (cache.size > limit) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+  return { value, hit: false };
+}
+
 export const LAYER_DISTANCE_M = [1.5, 2.2, 4, 7, 10, 18, 50] as const;
 
 /** Move to the next layer in the list. One step, from the nearest layer. */

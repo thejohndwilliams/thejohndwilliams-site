@@ -14,6 +14,7 @@ import {
   adjacentLayer,
   blurBucket,
   blurCacheKey,
+  cachedBlur,
   blurDownsampleFactor,
   boxesForGauss,
   cocAt,
@@ -591,49 +592,38 @@ function init(): void {
     return sceneBlurRadius(distM, state.focus, state.focal, state.fstop, sensor.w, sensor.h, viewW, viewH);
   };
 
-  const rememberBlur = (key: string, out: HTMLCanvasElement): HTMLCanvasElement => {
-    blurCache.set(key, out);
-    if (blurCache.size > BLUR_CACHE_LIMIT) {
-      const oldest = blurCache.keys().next().value;
-      if (oldest) blurCache.delete(oldest);
-    }
-    return out;
-  };
-
-  const cachedBlur = (buf: HTMLCanvasElement, id: string, radius: number): HTMLCanvasElement => {
-    const key = blurCacheKey(id, state.sensor, state.focal, W, H, radius);
-    const hit = blurCache.get(key);
-    if (hit) return hit;
+  const paintBlur = (buf: HTMLCanvasElement, radius: number): HTMLCanvasElement | null => {
     const bucket = blurBucket(radius);
-    let out: HTMLCanvasElement;
+    const out = document.createElement('canvas');
+    out.width = buf.width;
+    out.height = buf.height;
     if (bucket === 0) {
-      out = document.createElement('canvas');
-      out.width = buf.width;
-      out.height = buf.height;
       out.getContext('2d')?.drawImage(buf, 0, 0);
-      return rememberBlur(key, out);
+      return out;
     }
     if (blurOk) {
-      out = document.createElement('canvas');
-      out.width = buf.width;
-      out.height = buf.height;
       const g = out.getContext('2d');
-      if (!g) return buf;
+      if (!g) return null;
       try {
         g.filter = `blur(${bucket}px)`;
         g.drawImage(buf, 0, 0);
         g.filter = 'none';
       } catch {
-        out = gaussianBlur(buf, bucket);
+        return gaussianBlur(buf, bucket);
       }
-    } else {
-      out = gaussianBlur(buf, bucket);
+      return out;
     }
-    return rememberBlur(key, out);
+    return gaussianBlur(buf, bucket);
+  };
+
+  const blurredSprite = (buf: HTMLCanvasElement, id: string, radius: number): HTMLCanvasElement => {
+    const key = blurCacheKey(id, state.sensor, state.focal, W, H, radius);
+    const frame = cachedBlur(blurCache, key, BLUR_CACHE_LIMIT, () => paintBlur(buf, radius));
+    return frame.value ?? buf;
   };
 
   const blit = (buf: HTMLCanvasElement, id: string, blur: number): void => {
-    const sprite = cachedBlur(buf, id, blur);
+    const sprite = blurredSprite(buf, id, blur);
     ctx.filter = 'none';
     ctx.drawImage(sprite, -PAD, -PAD);
   };
@@ -895,14 +885,20 @@ function init(): void {
     buttons.push(btn);
   }
 
+  let chipStep = false;
   chips.addEventListener('keydown', (event) => {
+    if (chipStep) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const target = event.target;
     if (!(target instanceof HTMLButtonElement) || !target.classList.contains('pof-chip')) return;
     event.preventDefault();
     const direction: -1 | 1 = event.key === 'ArrowRight' ? 1 : -1;
-    apply({ type: 'focus', focus: adjacentLayer(state.focus, direction) });
+    const next = adjacentLayer(Number(target.dataset.z), direction);
+    chipStep = true;
+    apply({ type: 'focus', focus: next });
     queueAnnounce();
+    buttons.find((item) => Number(item.dataset.z) === next)?.focus();
+    chipStep = false;
   }, { signal });
 
   const layout = (): void => layoutChips(buttons);
@@ -963,6 +959,10 @@ function init(): void {
   }, { signal });
 
   let activePointer: number | null = null;
+  let releaseDrag: ((announce: boolean) => void) | null = null;
+  window.addEventListener('blur', () => {
+    releaseDrag?.(true);
+  }, { signal });
   const bindSpin = (id: string, nudge: (direction: -1 | 1) => void): void => {
     const el = root.querySelector<HTMLElement>(id);
     if (!el) return;
@@ -980,6 +980,7 @@ function init(): void {
       activePointer = pointerId;
       const startX = event.clientX;
       let applied = 0;
+      let announced = false;
       const move = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return;
         const steps = Math.trunc((ev.clientX - startX) / 12);
@@ -989,17 +990,38 @@ function init(): void {
         const direction: -1 | 1 = delta > 0 ? 1 : -1;
         for (let i = 0; i < Math.abs(delta); i++) nudge(direction);
       };
-      const end = (ev: PointerEvent) => {
+      const onLost = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return;
+        release(true);
+      };
+      const release = (announce: boolean) => {
+        if (activePointer !== pointerId) return;
         activePointer = null;
+        releaseDrag = null;
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', end);
         window.removeEventListener('pointercancel', end);
-        queueAnnounce();
+        el.removeEventListener('lostpointercapture', onLost);
+        if (el.hasPointerCapture(pointerId)) el.releasePointerCapture(pointerId);
+        if (announce && !announced) {
+          announced = true;
+          queueAnnounce();
+        }
       };
+      const end = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return;
+        release(true);
+      };
+      releaseDrag = release;
+      el.addEventListener('lostpointercapture', onLost, { signal });
       window.addEventListener('pointermove', move, { signal });
       window.addEventListener('pointerup', end, { signal });
       window.addEventListener('pointercancel', end, { signal });
+      try {
+        el.setPointerCapture(pointerId);
+      } catch {
+        // The pointer can already be gone. The window listeners still end the drag.
+      }
     }, { signal });
   };
   bindSpin('#spinAperture', (direction) => {

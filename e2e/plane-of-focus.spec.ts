@@ -211,10 +211,12 @@ test('no-js shows stills and hides the live controls', async ({ browser }) => {
     await expect(page.locator('#photoFocus')).toBeHidden();
     await expect(page.locator('.pof-noscript img')).toHaveCount(2);
     await expect(page.locator('.pof-photo')).toHaveAccessibleName('A photograph');
-    const photo = page.locator('.pof-noscript img').nth(1);
+    const photo = page.locator('.pof-photo .pof-noscript img');
     await expect(photo).toBeVisible();
-    expect(await photo.getAttribute('srcset')).toBeTruthy();
-    expect(await photo.getAttribute('sizes')).toBeTruthy();
+    expect(await photo.getAttribute('srcset')).toBeNull();
+    const webp = page.locator('.pof-photo .pof-noscript source[type="image/webp"]');
+    expect(await webp.getAttribute('srcset')).toBeTruthy();
+    expect(await webp.getAttribute('sizes')).toBeTruthy();
   } finally {
     await context.close();
   }
@@ -226,30 +228,42 @@ test('a distance chip and reset update the readouts', async ({ page }) => {
   await page.getByRole('button', { name: 'Focus at the Hills, 50 m' }).click();
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(50000));
   expect(await liveText(page)).toContain('50');
-  const chipMessages = await page.evaluate(() => new Promise<string[]>((resolve) => {
-    const live = document.getElementById('live');
-    if (!live) {
-      resolve([]);
-      return;
-    }
-    const seen = new Set<string>();
-    const obs = new MutationObserver(() => {
-      seen.add(live.textContent ?? '');
-    });
-    obs.observe(live, { childList: true, characterData: true, subtree: true });
-    document.querySelector<HTMLButtonElement>('.pof-chip')?.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
-    );
-    window.setTimeout(() => {
-      obs.disconnect();
-      resolve([...seen]);
-    }, 500);
-  }));
-  expect(chipMessages).toHaveLength(1);
   await page.locator('#reset').click();
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(initial.focus_mm));
   await expect(page.locator('#valAperture')).toHaveText('f/2');
   expect(await liveText(page)).toContain('f/2');
+});
+
+test('arrow keys follow the focused chip and Enter keeps that distance', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ready(page);
+  await page.evaluate(() => {
+    const live = document.getElementById('live');
+    if (!live) return;
+    let updates = 0;
+    const obs = new MutationObserver(() => {
+      updates += 1;
+    });
+    obs.observe(live, { childList: true });
+    Object.defineProperty(live, 'updateCount', { configurable: true, get: () => updates });
+  });
+  const count = () => page.evaluate(() => {
+    const live = document.getElementById('live') as (HTMLElement & { updateCount?: number }) | null;
+    return live?.updateCount ?? -1;
+  });
+  const glass = page.getByRole('button', { name: 'Focus at the Glass, 1.5 m' });
+  await glass.focus();
+  await page.keyboard.press('ArrowRight');
+  await liveText(page);
+  expect(await count()).toBe(1);
+  await page.keyboard.press('ArrowRight');
+  await liveText(page);
+  expect(await count()).toBe(2);
+  await expect(page.locator('#outFocus')).toHaveText(formatDistance(4000));
+  const focused = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+  expect(focused).toBe('Focus at the Figure, 4 m');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#outFocus')).toHaveText(formatDistance(4000));
 });
 
 test('focus ring matches the cream outline', async ({ page }) => {
@@ -393,12 +407,13 @@ test('the same settings paint the same picture in either order', async ({ page }
     }, value);
     await painted(page);
   };
+  let missingCanvas = 0;
   const fingerprint = async () => {
     await painted(page);
-    return page.evaluate(() => {
+    const value = await page.evaluate(() => {
       const canvas = document.getElementById('scene') as HTMLCanvasElement | null;
       const ctx = canvas?.getContext('2d');
-      if (!canvas || !ctx) return '';
+      if (!canvas || !ctx) return null;
       const parts: number[] = [];
       const stepX = Math.max(1, Math.floor(canvas.width / 16));
       const stepY = Math.max(1, Math.floor(canvas.height / 12));
@@ -410,6 +425,11 @@ test('the same settings paint the same picture in either order', async ({ page }
       }
       return parts.join(',');
     });
+    if (value === null) {
+      missingCanvas += 1;
+      return `missing-canvas-${missingCanvas}`;
+    }
+    return value;
   };
   await setValue('#focal', '85');
   await setValue('input[value="aps-c"]', 'aps-c');

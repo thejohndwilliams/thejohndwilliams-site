@@ -7,6 +7,7 @@ import {
   adjacentLayer,
   blurBucket,
   blurCacheKey,
+  cachedBlur,
   boxesForGauss,
   cocAt,
   cocLimit,
@@ -331,6 +332,28 @@ describe('blur cache', () => {
     }
     expect(slower).toBeGreaterThan(0);
     expect(faster).toBe(0);
+  });
+
+  it('a miss stores the frame and the next read of that key is a hit', () => {
+    const cache = new Map<string, string>();
+    const miss = cachedBlur(cache, 'glass', 2, () => 'sharp');
+    expect(miss).toEqual({ value: 'sharp', hit: false });
+    const hit = cachedBlur(cache, 'glass', 2, () => 'replaced');
+    expect(hit).toEqual({ value: 'sharp', hit: true });
+    const empty = cachedBlur(cache, 'missing', 2, () => null);
+    expect(empty).toEqual({ value: null, hit: false });
+    expect(cache.has('missing')).toBe(false);
+  });
+
+  it('a hit moves the entry behind frames that have not been used', () => {
+    const cache = new Map<string, string>();
+    cachedBlur(cache, 'glass', 2, () => 'glass');
+    cachedBlur(cache, 'chair', 2, () => 'chair');
+    expect(cachedBlur(cache, 'glass', 2, () => 'nope').hit).toBe(true);
+    cachedBlur(cache, 'hills', 2, () => 'hills');
+    expect(cache.has('glass')).toBe(true);
+    expect(cache.has('chair')).toBe(false);
+    expect(cache.has('hills')).toBe(true);
   });
 
   it('focal length and sensor stay in the key, so a later control cannot reuse the wrong drawing', () => {
