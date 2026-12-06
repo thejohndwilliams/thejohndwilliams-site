@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/grown.css';
+
+// /grown/. Its own page, outside Beyond, with the same column, stage, and
+// chrome as /plane-of-focus/. No nav item, no home card, no sitemap entry
+// until the copy is final. Every sentence below is the prototype's text,
+// still marked PLACEHOLDER. Steward's caption options are not used.
+const pageTitle = 'Grown';
+const description = 'PLACEHOLDER: a small learned rule grows the letters J W from one cell and repairs itself.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/grown/',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  isPartOf: { '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage="/grown/nca_og.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <div id="grown" class="grown">
+    <header class="grown-col grown-col--head">
+      <h1 class="t-title font-serif tracking-tight">Grown <span class="grown-tag">PLACEHOLDER</span></h1>
+    </header>
+
+    <article class="grown-col">
+      <figure class="grown-piece" id="piece">
+        <div class="grown-stage">
+          <div class="grown-viewport" id="viewport">
+            <img id="still" src="/grown/nca_still.png" width="448" height="320" alt="The finished J W monogram." fetchpriority="high" decoding="async">
+            <canvas id="c" width="896" height="640" tabindex="0" role="img"
+              aria-label="A small neural cellular automaton forming the letters J W."
+              aria-describedby="nca-howto"></canvas>
+            <div class="grown-again" id="again" hidden>
+              <p class="grown-again-msg">Nothing is left to repair.</p>
+              <button id="again-btn" type="button">Grow again</button>
+            </div>
+            <div class="grown-fail" id="fail" hidden>
+              <p>The live model did not load. This is the finished monogram.</p>
+            </div>
+          </div>
+          <div class="grown-row" id="controls" hidden>
+            <button id="regrow" type="button">Regrow from seed</button>
+            <button id="erase" type="button">Erase a patch</button>
+            <button id="pp" type="button" aria-pressed="false">Pause</button>
+            <button id="inside-btn" type="button" aria-pressed="false" aria-controls="inside">Inside the model</button>
+            <span class="grown-status" id="st" aria-hidden="true"></span>
+          </div>
+          <div class="grown-row grown-switch" id="switch" role="group" aria-label="Which training to run" data-twin="1" hidden>
+            <span class="grown-switch-label">Training <span class="grown-tag">PLACEHOLDER</span></span>
+            <button type="button" class="seg" data-model="repair" aria-pressed="true">With damage</button>
+            <button type="button" class="seg" data-model="plain" aria-pressed="false">Without damage</button>
+          </div>
+          <div class="grown-inside" id="inside" hidden>
+            <canvas id="chan" width="600" height="268" role="img"
+              aria-label="Fifteen hidden channels of the cells, shown as small false color tiles. Ivory is positive, slate is negative."></canvas>
+            <p class="grown-legend"><span class="grown-tag">PLACEHOLDER</span> Each tile is one of the fifteen numbers every cell carries besides brightness. Nobody assigned them a meaning; training did. Ivory is positive, slate is negative, and each tile is scaled to its own range.</p>
+          </div>
+          <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+        </div>
+        <figcaption id="caption" class="grown-caption"><span class="grown-tag">PLACEHOLDER</span> A small neural cellular automaton grows the letters J W from a single seed cell. Every cell follows one small learned rule and talks only to its neighbors. Erase part of it and watch it repair itself.</figcaption>
+        <p class="grown-hint" id="nca-howto" hidden>Click, tap or drag on the letters to erase. With the keyboard, focus the picture, move the ring with the arrow keys and press Space to erase. R grows it again. P pauses.</p>
+      </figure>
+
+      <section class="grown-explainer" aria-labelledby="how-h">
+        <h2 id="how-h" class="grown-h2">How it works <span class="grown-tag">PLACEHOLDER for Steward and John</span></h2>
+        <ol class="grown-steps">
+          <li class="grown-step step">
+            <h3>One cell</h3>
+            <p>When it regrows, the grid starts empty except for one live cell in the middle. The letters are not copied in; they come out of the rule.</p>
+            <button type="button" class="step-btn" data-step="seed" hidden>Show the seed</button>
+          </li>
+          <li class="grown-step step">
+            <h3>One rule, every cell</h3>
+            <p>Each step, every cell looks at itself and its eight neighbors, runs the same small network, and nudges its own numbers. Cells update at random moments, so there is no shared clock.</p>
+            <button type="button" class="step-btn" data-step="grow" hidden>Watch it grow</button>
+          </li>
+          <li class="grown-step step">
+            <h3>Numbers you cannot see</h3>
+            <p>Each cell carries sixteen numbers. One is the brightness you see. The other fifteen are a private signal the cells use to coordinate.</p>
+            <button type="button" class="step-btn" data-step="inside" hidden>Show the hidden numbers</button>
+          </li>
+          <li class="grown-step step">
+            <h3>Damage during training</h3>
+            <p>While it learned, the shape was cut again and again, and the rule was scored on what grew back. Repair was never written as code. A twin trained without damage shows the difference.</p>
+            <button type="button" class="step-btn" data-step="damage" hidden>Cut it</button>
+          </li>
+        </ol>
+      </section>
+
+      <section class="grown-facts" aria-labelledby="facts-h">
+        <h2 id="facts-h" class="grown-h2">Measured <span class="grown-tag">PLACEHOLDER labels</span></h2>
+        <dl class="grown-facts-list">
+          <div><dt>Learned parameters</dt><dd>8,320</dd></div>
+          <div><dt>Weights on disk</dt><dd>32.5 KB</dd></div>
+          <div><dt>Model file, with a grown snapshot</dt><dd>102.5 KB</dd></div>
+          <div><dt>Grid</dt><dd>56 by 40 cells, 16 numbers each</dd></div>
+          <div><dt>Hidden units per cell</dt><dd>128</dd></div>
+          <div><dt>Training</dt><dd>about 96 minutes on two CPU threads, 6,500 updates</dd></div>
+          <div><dt>Twin trained without damage</dt><dd>same size, about 73 minutes, 4,000 updates, 0 cuts</dd></div>
+          <div><dt>One step, measured on a test machine</dt><dd>6.5 ms (headless Chrome, no GPU, on the build machine)</dd></div>
+          <div><dt>One step, on this device</dt><dd id="ms-live">measuring when it runs</dd></div>
+        </dl>
+        <p class="grown-colophon"><span class="grown-tag">PLACEHOLDER</span> Method after Mordvintsev, Randazzo, Niklasson and Levin, "<a href="https://distill.pub/2020/growing-ca/" rel="noopener noreferrer" target="_blank">Growing Neural Cellular Automata</a>", Distill, 2020. The <a href="/grown/nca_bundle.bin" download>model file</a> holds every weight this page uses.</p>
+      </section>
+    </article>
+  </div>
+
+  <script src="../scripts/grown.ts"></script>
+</BaseLayout>
