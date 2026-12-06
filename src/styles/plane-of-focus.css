@@ -1,8 +1,7 @@
 /* /plane-of-focus/. The photograph is the header. The study sits in a
    column, never full-screen. Controls are quiet tools. The nav Contact
-   link stays the only ivory call to action. Labels at 10-12px use
-   #8C8C8C so they clear AA on midnight; the site mute token is short
-   of that at this size. */
+   link stays the only ivory call to action. Labels are at least 12px
+   and use #8C8C8C so they clear AA on midnight. */
 
 .pof-hero {
   min-height: 42vh;
@@ -24,7 +23,7 @@
   display: block;
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.6875rem;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #c7c0af;
@@ -84,14 +83,14 @@
 
 @media (min-width: 560px) {
   .pof-readout {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .pof-readout dt {
   margin: 0;
   color: #8c8c8c;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -105,7 +104,7 @@
 .pof-bar-label {
   margin: 0 0 6px;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   color: #8c8c8c;
 }
 
@@ -173,9 +172,10 @@
   min-width: 44px;
   height: 44px;
   padding: 8px 10px;
-  border: 0;
-  background: transparent;
-  color: #c7c0af;
+  border: 1px solid rgba(244, 234, 222, 0.28);
+  border-radius: 999px;
+  background: rgba(244, 234, 222, 0.06);
+  color: #f4eade;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 12px;
   line-height: 1;
@@ -183,8 +183,11 @@
   cursor: pointer;
 }
 
-.pof-chip:hover {
+.pof-chip:hover,
+.pof-chip[aria-pressed="true"] {
   color: #f4eade;
+  border-color: rgba(244, 234, 222, 0.7);
+  background: rgba(244, 234, 222, 0.14);
 }
 
 .pof-controls {
@@ -333,17 +336,122 @@
 .pof-study input[type='range']:focus-visible,
 .pof-study .pof-chip:focus-visible,
 .pof-study .pof-tool:focus-visible,
-.pof-study canvas:focus-visible,
-.pof-study .pof-sensors label:has(input:focus-visible) {
-  outline: 1.5px solid rgba(244, 234, 222, 0.7);
+.pof-study .pof-spin:focus-visible,
+.pof-study .pof-sensors label:has(input:focus-visible),
+.pof-study .pof-hold:has(input:focus-visible) {
+  outline: 3px solid rgba(244, 234, 222, 0.7);
   outline-offset: 3px;
+}
+
+.pof-sentence {
+  margin: 0 0 12px;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: rgba(244, 234, 222, 0.88);
+}
+
+.pof-spin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border-bottom: 1px solid rgba(244, 234, 222, 0.45);
+  color: #f4eade;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.pof-equiv {
+  display: block;
+  color: #8c8c8c;
+  font-size: 12px;
+  text-align: right;
+}
+
+.pof-hold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #f4eade;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pof-h2 {
+  margin: 0 0 0.75rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+  color: #f4eade;
+}
+
+.pof-diagrams,
+.pof-photo {
+  margin-top: 2.75rem;
+}
+
+.pof-diagrams__row {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 720px) {
+  .pof-diagrams__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pof-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0c0c0c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.pof-svg__ray { stroke: rgba(244, 234, 222, 0.55); stroke-width: 1.5; }
+.pof-svg__plane { stroke: rgba(244, 234, 222, 0.4); stroke-width: 1; }
+.pof-svg__disc { stroke: #f4eade; stroke-width: 4; stroke-linecap: round; }
+.pof-svg__dim { stroke: rgba(244, 234, 222, 0.22); stroke-width: 3; }
+.pof-svg__axis { stroke: #8c8c8c; stroke-width: 1; }
+.pof-svg__curve { fill: none; stroke: #f4eade; stroke-width: 1.75; }
+
+.pof-photo__stage {
+  margin-top: 12px;
+}
+
+.pof-photo canvas,
+.pof-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: #0a0a0a;
+}
+
+.pof-photo canvas {
+  cursor: crosshair;
+  touch-action: manipulation;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pof-study,
   .pof-study *,
   .pof-study *::before,
-  .pof-study *::after {
+  .pof-study *::after,
+  .pof-diagrams,
+  .pof-diagrams *,
+  .pof-photo,
+  .pof-photo * {
     transition: none !important;
     animation: none !important;
   }

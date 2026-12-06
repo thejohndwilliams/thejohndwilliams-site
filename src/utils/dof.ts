@@ -13,7 +13,7 @@
 
 export const COC_DIVISOR = 1500;
 
-export type SensorId = 'full-frame' | 'aps-c' | 'super-35';
+export type SensorId = 'full-frame' | 'aps-c' | 'super-35' | 'mft' | 'one-inch' | 'phone';
 
 export interface Sensor {
   id: SensorId;
@@ -26,6 +26,13 @@ export const SENSORS: Record<SensorId, Sensor> = {
   'full-frame': { id: 'full-frame', label: 'Full frame', w: 36, h: 24 },
   'aps-c': { id: 'aps-c', label: 'APS-C', w: 23.6, h: 15.6 },
   'super-35': { id: 'super-35', label: 'Super 35', w: 24.89, h: 18.66 },
+  // Four Thirds standard. Micro Four Thirds uses the same frame.
+  mft: { id: 'mft', label: 'Micro Four Thirds', w: 17.3, h: 13 },
+  // 1-inch type (13.2 x 8.8 mm), the usual compact-camera size.
+  'one-inch': { id: 'one-inch', label: '1-inch', w: 13.2, h: 8.8 },
+  // A common flagship phone main sensor, about 1/1.28 inch type. Not a
+  // claim about any particular handset.
+  phone: { id: 'phone', label: 'Phone', w: 9.8, h: 7.3 },
 };
 
 export interface DofResult {
@@ -173,4 +180,126 @@ export function tFromDist(metres: number): number {
   const clamped = Math.min(DISTANCE_M.max, Math.max(DISTANCE_M.min, metres));
   const t = (Math.log(clamped / DISTANCE_M.min) / Math.log(DISTANCE_M.max / DISTANCE_M.min)) * 100;
   return Math.min(100, Math.max(0, t));
+}
+
+/** Full-frame diagonal over this sensor's diagonal. */
+export function cropFactor(sensorId: SensorId): number {
+  const sensor = SENSORS[sensorId];
+  return diagonal(36, 24) / diagonal(sensor.w, sensor.h);
+}
+
+/**
+ * f-number times crop factor. This is the full-frame depth-of-field
+ * equivalent for the same angle of view, not a change in exposure.
+ */
+export function equivalentFNumber(fNumber: number, sensorId: SensorId): number {
+  if (fNumber <= 0) throw new Error('f-number must be positive');
+  return fNumber * cropFactor(sensorId);
+}
+
+export function focusShares(focusMm: number, nearMm: number, farMm: number): { frontMm: number; rearMm: number } {
+  return {
+    frontMm: Math.max(0, focusMm - nearMm),
+    rearMm: Number.isFinite(farMm) ? Math.max(0, farMm - focusMm) : Number.POSITIVE_INFINITY,
+  };
+}
+
+export function clampFocusMetres(metres: number): number {
+  return Math.min(DISTANCE_M.max, Math.max(DISTANCE_M.min, metres));
+}
+
+export function clampFocalMm(focalMm: number): number {
+  return Math.min(135, Math.max(24, focalMm));
+}
+
+export function clampFNumber(fNumber: number): number {
+  return Math.min(APERTURE.max, Math.max(APERTURE.min, fNumber));
+}
+
+/** Keep subject magnification when focal length changes. s scales with f. */
+export function holdFrameDistance(prevFocalMm: number, nextFocalMm: number, focusMetres: number): number {
+  if (prevFocalMm <= 0) return clampFocusMetres(focusMetres);
+  return clampFocusMetres(focusMetres * (nextFocalMm / prevFocalMm));
+}
+
+/** Relative nearness, 0 far to 1 near, onto the study's distance range. */
+export function metresFromRelativeDepth(nearness: number): number {
+  const t = Math.min(1, Math.max(0, nearness));
+  return DISTANCE_M.max * Math.pow(DISTANCE_M.min / DISTANCE_M.max, t);
+}
+
+export function diffractionLikely(fNumber: number): boolean {
+  return fNumber >= 11;
+}
+
+export const LAYER_DISTANCE_M = [1.5, 2.2, 4, 7, 10, 18, 50] as const;
+
+/** Move to the next layer in the list. One step, from the nearest layer. */
+export function adjacentLayer(metres: number, direction: -1 | 1): number {
+  let index = 0;
+  let best = Number.POSITIVE_INFINITY;
+  for (let i = 0; i < LAYER_DISTANCE_M.length; i++) {
+    const delta = Math.abs(LAYER_DISTANCE_M[i] - metres);
+    if (delta < best) {
+      best = delta;
+      index = i;
+    }
+  }
+  const next = Math.min(LAYER_DISTANCE_M.length - 1, Math.max(0, index + direction));
+  return LAYER_DISTANCE_M[next];
+}
+
+export interface LensState {
+  focal: number;
+  fstop: number;
+  focus: number;
+  sensor: SensorId;
+  hold: boolean;
+}
+
+export const DEFAULT_LENS: LensState = {
+  focal: 50,
+  fstop: 2,
+  focus: 4,
+  sensor: 'full-frame',
+  hold: false,
+};
+
+export type LensAction =
+  | { type: 'aperture'; fstop: number }
+  | { type: 'focal'; focal: number }
+  | { type: 'focus'; focus: number }
+  | { type: 'sensor'; sensor: SensorId }
+  | { type: 'hold'; hold: boolean }
+  | { type: 'hyperfocal' }
+  | { type: 'reset' };
+
+/** Focus stays canonical unless the action itself sets distance. */
+export function reduceLens(state: LensState, action: LensAction): LensState {
+  switch (action.type) {
+    case 'aperture':
+      return { ...state, fstop: clampFNumber(action.fstop) };
+    case 'focal': {
+      const focal = clampFocalMm(action.focal);
+      const focus = state.hold ? holdFrameDistance(state.focal, focal, state.focus) : state.focus;
+      return { ...state, focal, focus };
+    }
+    case 'focus':
+      return { ...state, focus: clampFocusMetres(action.focus) };
+    case 'sensor':
+      return { ...state, sensor: action.sensor };
+    case 'hold':
+      return { ...state, hold: action.hold };
+    case 'hyperfocal': {
+      const focusMm = Math.max(state.focus * 1000, state.focal + 1);
+      const result = compute(state.focal, state.fstop, focusMm, state.sensor);
+      return { ...state, focus: clampFocusMetres(result.hyperfocal_mm / 1000) };
+    }
+    case 'reset':
+      return { ...DEFAULT_LENS };
+    default: {
+      const unreachable: never = action;
+      return unreachable;
+    }
+  }
 }

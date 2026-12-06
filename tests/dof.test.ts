@@ -4,16 +4,27 @@
 // published magnitudes (about 10.884 m, 3.432 m, 9.206 m).
 import { describe, expect, it } from 'vitest';
 import {
+  adjacentLayer,
   cocAt,
   cocLimit,
   compute,
+  cropFactor,
+  DEFAULT_LENS,
+  distFromT,
+  equivalentFNumber,
   farLimit,
   fieldOfViewDeg,
+  focusShares,
   formatDistance,
+  holdFrameDistance,
   hyperfocal,
+  metresFromRelativeDepth,
   nearLimit,
+  reduceLens,
+  tFromDist,
   totalDof,
 } from '../src/utils/dof';
+import { hitScene, sampleFraction, SCENE_HITS } from '../src/utils/dof-hit';
 
 function expectedZeiss(focal: number, fNumber: number, focusMm: number, width: number, height: number) {
   const c = Math.hypot(width, height) / 1500;
@@ -153,5 +164,99 @@ describe('formatting', () => {
     expect(formatDistance(Number.POSITIVE_INFINITY)).toBe('infinity');
     expect(formatDistance(3389.37)).toBe('3.389 m');
     expect(formatDistance(80)).toBe('8.00 cm');
+  });
+});
+
+describe('equivalent f-number and the sharp zone', () => {
+  it('full frame equivalent of f/2 is f/2', () => {
+    expect(cropFactor('full-frame')).toBeCloseTo(1, 8);
+    expect(equivalentFNumber(2, 'full-frame')).toBeCloseTo(2, 8);
+  });
+
+  it('a smaller sensor raises the full-frame equivalent f-number', () => {
+    const phone = equivalentFNumber(2, 'phone');
+    const mft = equivalentFNumber(2, 'mft');
+    const aps = equivalentFNumber(2, 'aps-c');
+    expect(phone).toBeGreaterThan(mft);
+    expect(mft).toBeGreaterThan(aps);
+    expect(aps).toBeGreaterThan(2);
+    expect(phone).toBeCloseTo(2 * cropFactor('phone'), 8);
+  });
+
+  it('front share is focus minus near, rear share is far minus focus', () => {
+    const got = compute(50, 2, 4000, 'full-frame');
+    const share = focusShares(got.focus_mm, got.near_mm, got.far_mm);
+    expect(share.frontMm).toBeCloseTo(got.focus_mm - got.near_mm, 6);
+    expect(share.rearMm).toBeCloseTo(got.far_mm - got.focus_mm, 6);
+    expect(share.frontMm).toBeGreaterThan(0);
+    expect(share.rearMm).toBeGreaterThan(share.frontMm);
+  });
+
+  it('hyperfocal snap sets focus to H, and H does not depend on the old focus', () => {
+    const snapped = reduceLens(DEFAULT_LENS, { type: 'hyperfocal' });
+    const fromH = compute(DEFAULT_LENS.focal, DEFAULT_LENS.fstop, snapped.focus * 1000, 'full-frame');
+    expect(Math.abs(snapped.focus - fromH.hyperfocal_mm / 1000)).toBeLessThan(1e-6);
+    expect(snapped.focal).toBe(DEFAULT_LENS.focal);
+    expect(snapped.fstop).toBe(DEFAULT_LENS.fstop);
+  });
+});
+
+describe('canonical focus', () => {
+  it('an aperture step does not move focus, including after the 18 m chip', () => {
+    const atFour = reduceLens(DEFAULT_LENS, { type: 'aperture', fstop: 8 });
+    expect(atFour.focus).toBe(4);
+    const atEighteen = reduceLens({ ...DEFAULT_LENS, focus: 18 }, { type: 'aperture', fstop: 2.8 });
+    expect(atEighteen.focus).toBe(18);
+  });
+
+  it('the distance slider step does not round-trip 4 m', () => {
+    const snapped = Math.round(tFromDist(4) * 10) / 10;
+    expect(Math.abs(distFromT(snapped) - 4)).toBeGreaterThan(0.001);
+  });
+
+  it('arrow keys move one layer', () => {
+    expect(adjacentLayer(4, 1)).toBe(7);
+    expect(adjacentLayer(7, 1)).toBe(10);
+    expect(adjacentLayer(10, 1)).toBe(18);
+    expect(adjacentLayer(18, 1)).toBe(50);
+    expect(adjacentLayer(18, -1)).toBe(10);
+    expect(adjacentLayer(1.5, -1)).toBe(1.5);
+  });
+
+  it('hold framing scales distance with focal length', () => {
+    expect(holdFrameDistance(50, 85, 4)).toBeCloseTo(6.8, 8);
+    const held = reduceLens({ ...DEFAULT_LENS, hold: true, focus: 4 }, { type: 'focal', focal: 85 });
+    expect(held.focus).toBeCloseTo(6.8, 8);
+    expect(held.focal).toBe(85);
+    const free = reduceLens({ ...DEFAULT_LENS, hold: false, focus: 4 }, { type: 'focal', focal: 85 });
+    expect(free.focus).toBe(4);
+  });
+
+  it('relative depth maps near to the close end of the range', () => {
+    expect(metresFromRelativeDepth(1)).toBeCloseTo(0.5, 8);
+    expect(metresFromRelativeDepth(0)).toBeCloseTo(60, 8);
+    expect(metresFromRelativeDepth(1)).toBeLessThan(metresFromRelativeDepth(0));
+  });
+});
+
+describe('scene hit testing', () => {
+  const viewW = 960;
+  const viewH = 640;
+
+  function hitAt(id: string, focal: number) {
+    const sample = SCENE_HITS.find((item) => item.id === id);
+    if (!sample) throw new Error(id);
+    const fraction = sampleFraction(sample, focal, 36, 24, viewW, viewH);
+    const px = fraction.x * viewW;
+    const py = fraction.y * viewH;
+    return hitScene(px, py, focal, 36, 24, viewW, viewH);
+  }
+
+  it('a click on the glass selects the glass', () => {
+    expect(hitAt('glass', 50)).toBe('glass');
+  });
+
+  it('a click on an outer tree selects the trees', () => {
+    expect(hitAt('trees', 24)).toBe('trees');
   });
 });

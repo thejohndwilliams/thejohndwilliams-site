@@ -4,6 +4,7 @@
 // picture, with no animation.
 import { test, expect, type Page } from '@playwright/test';
 import { compute, formatDistance } from '../src/utils/dof';
+import { hitScene, sampleFraction, SCENE_HITS } from '../src/utils/dof-hit';
 
 const WIDTHS = [
   { name: 'phone', width: 390, height: 844 },
@@ -102,6 +103,23 @@ for (const vp of WIDTHS) {
       const resetClass = await page.locator('#reset').getAttribute('class');
       expect(resetClass || '').not.toContain('btn-primary');
       expect(await page.evaluate(() => Object.prototype.hasOwnProperty.call(window, '__dof'))).toBe(false);
+      expect(await page.locator('#scene').getAttribute('tabindex')).toBeNull();
+      const labelSize = await page.locator('.pof-readout dt').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(labelSize).toBeGreaterThanOrEqual(12);
+      const chipBorder = await page.locator('.pof-chip').first().evaluate((el) => getComputedStyle(el).borderTopWidth);
+      expect(parseFloat(chipBorder)).toBeGreaterThan(0);
+      await expect(page.getByRole('button', { name: 'Hyperfocal' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'The circle of confusion' })).toBeVisible();
+      await expect(page.locator('#photoFocus')).toBeVisible();
+      await expect(page.locator('#cocCurveLine')).toBeVisible();
+
+      const focusBefore = await page.locator('#outFocus').innerText();
+      await page.locator('#aperture').evaluate((el) => {
+        const input = el as HTMLInputElement;
+        input.value = '70';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await expect(page.locator('#outFocus')).toHaveText(focusBefore);
     });
   });
 }
@@ -123,8 +141,42 @@ test('live region fires on commit, not on each tick', async ({ page }) => {
   await page.locator('#aperture').evaluate((el) => {
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  await expect(live).toContainText('Near');
+  await expect(live).toHaveText('');
+  await expect(live).toContainText('Near', { timeout: 2000 });
   await expect(live).toContainText('far');
+  await expect(page.locator('#outFocus')).toHaveText(formatDistance(4000));
+});
+
+test('clicks land on the glass and on the trees, and a chip does not drift', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await ready(page);
+  const glass = SCENE_HITS.find((item) => item.id === 'glass');
+  const tree = SCENE_HITS.find((item) => item.id === 'trees');
+  if (!glass || !tree) throw new Error('missing sample');
+  const box = await page.locator('#scene').boundingBox();
+  if (!box) throw new Error('missing canvas');
+  const glassAt = sampleFraction(glass, 50, 36, 24, 960, 640);
+  await page.locator('#scene').click({ position: { x: glassAt.x * box.width, y: glassAt.y * box.height } });
+  await expect(page.locator('#outFocus')).toHaveText('1.500 m');
+  expect(hitScene(glassAt.x * 960, glassAt.y * 640, 50, 36, 24, 960, 640)).toBe('glass');
+
+  await page.locator('#focal').evaluate((el) => {
+    const input = el as HTMLInputElement;
+    input.value = '24';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const treeAt = sampleFraction(tree, 24, 36, 24, 960, 640);
+  const box2 = await page.locator('#scene').boundingBox();
+  if (!box2) throw new Error('missing canvas');
+  await page.locator('#scene').click({ position: { x: treeAt.x * box2.width, y: treeAt.y * box2.height } });
+  await expect(page.locator('#outFocus')).toHaveText('18.00 m');
+
+  await page.locator('#aperture').evaluate((el) => {
+    const input = el as HTMLInputElement;
+    input.value = '40';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.locator('#outFocus')).toHaveText('18.00 m');
 });
 
 test('a distance chip and reset update the readouts', async ({ page }) => {
@@ -147,8 +199,10 @@ test('focus ring matches the cream outline', async ({ page }) => {
     const cs = getComputedStyle(el);
     return { style: cs.outlineStyle, color: cs.outlineColor.replace(/\s/g, '') };
   });
-  expect(slider.style).toBe('solid');
-  expect(slider.color).toContain('244,234,222');
+      expect(slider.style).toBe('solid');
+      expect(slider.color).toContain('244,234,222');
+      const width = await page.locator('#aperture').evaluate((el) => getComputedStyle(el).outlineWidth);
+      expect(width).toBe('3px');
 
   await page.getByRole('button', { name: 'Focus at the Glass, 1.5 m' }).focus();
   const chip = await page.getByRole('button', { name: 'Focus at the Glass, 1.5 m' }).evaluate((el) => {
@@ -194,6 +248,7 @@ test.describe('reduced motion', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     await expect(page.locator('#outNear')).not.toHaveText(nearBefore);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(undefined)))));
     const after = await page.locator('#scene').screenshot();
     expect(Buffer.compare(before, after)).not.toBe(0);
   });

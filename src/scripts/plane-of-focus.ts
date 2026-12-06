@@ -5,19 +5,29 @@
 // transition cannot stack them.
 import {
   type DofResult,
+  type LensAction,
+  type LensState,
   type Sensor,
   type SensorId,
+  DEFAULT_LENS,
   SENSORS,
+  adjacentLayer,
   cocAt,
   compute,
+  diffractionLikely,
   distFromT,
+  equivalentFNumber,
+  focusShares,
   formatDistance,
   formatFstop,
   fstopFromT,
   isSensorId,
+  metresFromRelativeDepth,
+  reduceLens,
   tFromDist,
   tFromFstop,
 } from '../utils/dof';
+import { hitScene } from '../utils/dof-hit';
 
 const YCAM = 0.92;
 const BLUR_CAP = 56;
@@ -45,15 +55,16 @@ const LAYERS: readonly Layer[] = [
 const FLOOR = [1.5, 2.2, 4, 7, 12, 18, 50];
 const DRAW = ['hills', 'trees', 'colonnade', 'arch', 'figure', 'chair', 'glass'] as const;
 
-interface StudyState {
-  focal: number;
-  fstop: number;
-  focus: number;
-  sensor: SensorId;
-}
+const LIGHTS: readonly { x: number; y: number; z: number }[] = [
+  { x: -0.28, y: 1.02, z: 1.5 },
+  { x: -4.5, y: 2.7, z: 10 },
+  { x: 4.5, y: 2.7, z: 10 },
+  { x: 9, y: 6, z: 18 },
+];
 
 let abort: AbortController | null = null;
 let resizeObs: ResizeObserver | null = null;
+let announceTimer = 0;
 
 function must<T extends Element>(root: ParentNode, selector: string): T {
   const el = root.querySelector<T>(selector);
@@ -88,6 +99,7 @@ function init(): void {
   abort = null;
   resizeObs?.disconnect();
   resizeObs = null;
+  window.clearTimeout(announceTimer);
 
   const root = document.querySelector<HTMLElement>('[data-pof]');
   if (!root) return;
@@ -99,13 +111,15 @@ function init(): void {
   abort = new AbortController();
   const { signal } = abort;
 
-  const W = canvas.width;
-  const H = canvas.height;
+  let W = canvas.width;
+  let H = canvas.height;
   const blurOk = detectBlur(ctx);
   const filterNote = root.querySelector<HTMLElement>('#pof-filter-note');
   if (filterNote) filterNote.hidden = blurOk;
 
-  let state: StudyState = { focal: 50, fstop: 2, focus: 4, sensor: 'full-frame' };
+  let state: LensState = { ...DEFAULT_LENS };
+  let blades: number | 'round' = 'round';
+  const blurCache = new Map<string, HTMLCanvasElement>();
   let reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let dirtyGeom = true;
   let lastAnnounce = '';
@@ -482,25 +496,111 @@ function init(): void {
     dirtyGeom = false;
   };
 
-  const blurPxFor = (distM: number): number => {
+  const blurCap = (): number => BLUR_CAP * (W / 960);
+
+  const blurPxFor = (distM: number, viewW = W, viewH = H): number => {
     const sensor = sensorOf(state.sensor);
     const coc = cocAt(distM * 1000, state.focus * 1000, state.focal, state.fstop);
-    if (!Number.isFinite(coc)) return BLUR_CAP;
-    const radius = ((coc * sensorScale(sensor)) / 2) * BLUR_GAIN;
+    const scale = Math.max(viewW / sensor.w, viewH / sensor.h);
+    if (!Number.isFinite(coc)) return blurCap() * (viewW / W);
+    const radius = ((coc * scale) / 2) * BLUR_GAIN;
     if (radius < 0.4) return 0;
-    return Math.min(BLUR_CAP, radius);
+    return Math.min(blurCap() * (viewW / Math.max(1, W)), radius);
   };
 
-  const blit = (buf: HTMLCanvasElement, blur: number): void => {
-    ctx.save();
-    try {
-      if (blurOk && blur >= 0.4) ctx.filter = `blur(${blur.toFixed(2)}px)`;
-      else ctx.filter = 'none';
-      ctx.drawImage(buf, -PAD, -PAD);
-    } finally {
-      ctx.filter = 'none';
-      ctx.restore();
+  const pyramidBlur = (src: HTMLCanvasElement, radius: number): HTMLCanvasElement => {
+    const out = document.createElement('canvas');
+    out.width = src.width;
+    out.height = src.height;
+    const g = out.getContext('2d');
+    if (!g) return src;
+    g.imageSmoothingEnabled = true;
+    if (radius < 0.6) {
+      g.drawImage(src, 0, 0);
+      return out;
     }
+    const steps = Math.max(1, Math.min(5, Math.round(Math.log2(Math.max(2, radius)))));
+    let current: HTMLCanvasElement = src;
+    let w = src.width;
+    let h = src.height;
+    for (let i = 0; i < steps; i++) {
+      w = Math.max(1, Math.round(w / 2));
+      h = Math.max(1, Math.round(h / 2));
+      const step = document.createElement('canvas');
+      step.width = w;
+      step.height = h;
+      const sg = step.getContext('2d');
+      if (!sg) break;
+      sg.imageSmoothingEnabled = true;
+      sg.drawImage(current, 0, 0, w, h);
+      current = step;
+    }
+    g.drawImage(current, 0, 0, src.width, src.height);
+    return out;
+  };
+
+  const cachedBlur = (buf: HTMLCanvasElement, id: string, radius: number): HTMLCanvasElement => {
+    const bucket = radius < 0.5 ? 0 : Math.round(radius);
+    const key = `${id}:${W}x${H}:${bucket}`;
+    const hit = blurCache.get(key);
+    if (hit) return hit;
+    if (bucket === 0) {
+      blurCache.set(key, buf);
+      return buf;
+    }
+    let out: HTMLCanvasElement;
+    if (blurOk) {
+      out = document.createElement('canvas');
+      out.width = buf.width;
+      out.height = buf.height;
+      const g = out.getContext('2d');
+      if (!g) return buf;
+      try {
+        g.filter = `blur(${bucket}px)`;
+        g.drawImage(buf, 0, 0);
+        g.filter = 'none';
+      } catch {
+        out = pyramidBlur(buf, bucket);
+      }
+    } else {
+      out = pyramidBlur(buf, bucket);
+    }
+    blurCache.set(key, out);
+    if (blurCache.size > 80) {
+      const oldest = blurCache.keys().next().value;
+      if (oldest) blurCache.delete(oldest);
+    }
+    return out;
+  };
+
+  const blit = (buf: HTMLCanvasElement, id: string, blur: number): void => {
+    const sprite = cachedBlur(buf, id, blur);
+    ctx.filter = 'none';
+    ctx.drawImage(sprite, -PAD, -PAD);
+  };
+
+  const drawBokeh = (x: number, y: number, radius: number): void => {
+    const r = Math.max(1.1, radius);
+    ctx.beginPath();
+    if (blades === 'round' || r < 2) {
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    } else {
+      const count = blades;
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+        const px = x + Math.cos(angle) * r;
+        const py = y + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+    const shade = ctx.createRadialGradient(x, y, r * 0.45, x, y, r);
+    shade.addColorStop(0, 'rgba(244,234,222,0.28)');
+    shade.addColorStop(0.7, 'rgba(244,234,222,0.5)');
+    shade.addColorStop(1, 'rgba(244,234,222,0.95)');
+    ctx.fillStyle = shade;
+    ctx.fill();
   };
 
   const placeBar = (result: DofResult): void => {
@@ -515,53 +615,149 @@ function init(): void {
     hyperMark.hidden = hyperP > 99;
   };
 
+  const setText = (selector: string, text: string): void => {
+    const el = root.querySelector<HTMLElement>(selector);
+    if (el) el.textContent = text;
+  };
+
+  const syncDiagrams = (result: DofResult): void => {
+    const disc = document.querySelector<SVGLineElement>('#cocDisc');
+    const sensorLine = document.querySelector<SVGLineElement>('#cocSensor');
+    const focusLine = document.querySelector<SVGLineElement>('#cocFocus');
+    const curve = document.querySelector<SVGPolylineElement>('#cocCurveLine');
+    const curveFocus = document.querySelector<SVGLineElement>('#cocCurveFocus');
+    const sample = Math.min(60, Math.max(0.5, state.focus * 2));
+    const coc = cocAt(sample * 1000, result.focus_mm, result.focal_mm, result.f_number);
+    const spread = Math.min(36, 4 + (Number.isFinite(coc) ? coc / Math.max(0.01, result.coc_limit_mm) : 20) * 8);
+    if (disc && sensorLine && focusLine) {
+      sensorLine.setAttribute('x1', String(214));
+      sensorLine.setAttribute('x2', String(214));
+      disc.setAttribute('x1', String(214));
+      disc.setAttribute('x2', String(214));
+      disc.setAttribute('y1', String(90 - spread));
+      disc.setAttribute('y2', String(90 + spread));
+      focusLine.setAttribute('x1', '168');
+      focusLine.setAttribute('x2', '168');
+    }
+    if (curve) {
+      const parts: string[] = [];
+      for (let i = 0; i <= 40; i++) {
+        const metres = 0.5 * Math.pow(60 / 0.5, i / 40);
+        const blur = cocAt(metres * 1000, result.focus_mm, result.focal_mm, result.f_number);
+        const x = 8 + (i / 40) * 304;
+        const y = 128 - Math.min(116, (Number.isFinite(blur) ? blur : result.coc_limit_mm * 12) / Math.max(0.02, result.coc_limit_mm) * 18);
+        parts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      curve.setAttribute('points', parts.join(' '));
+    }
+    if (curveFocus) {
+      const t = Math.log(state.focus / 0.5) / Math.log(60 / 0.5);
+      const x = 8 + Math.min(1, Math.max(0, t)) * 304;
+      curveFocus.setAttribute('x1', x.toFixed(1));
+      curveFocus.setAttribute('x2', x.toFixed(1));
+    }
+  };
+
   const updateReadouts = (result: DofResult): void => {
-    must<HTMLElement>(root, '#outNear').textContent = formatDistance(result.near_mm);
-    must<HTMLElement>(root, '#outFocus').textContent = formatDistance(result.focus_mm);
-    must<HTMLElement>(root, '#outFar').textContent = formatDistance(result.far_mm);
-    must<HTMLElement>(root, '#outTotal').textContent = formatDistance(result.total_mm);
-    must<HTMLElement>(root, '#outHyper').textContent = formatDistance(result.hyperfocal_mm);
+    const share = focusShares(result.focus_mm, result.near_mm, result.far_mm);
+    const equiv = equivalentFNumber(result.f_number, state.sensor);
+    setText('#outNear', formatDistance(result.near_mm));
+    setText('#outFocus', formatDistance(result.focus_mm));
+    setText('#outFar', formatDistance(result.far_mm));
+    setText('#outTotal', formatDistance(result.total_mm));
+    setText('#outHyper', formatDistance(result.hyperfocal_mm));
+    setText('#outFront', formatDistance(share.frontMm));
+    setText('#outRear', formatDistance(share.rearMm));
+    setText('#valAperture', formatFstop(state.fstop));
+    setText('#valFocal', `${Math.round(state.focal)} mm`);
+    setText('#valDistance', formatDistance(state.focus * 1000));
+    setText('#valEquiv', formatFstop(equiv));
+    setText('#spinAperture', formatFstop(state.fstop));
+    setText('#spinFocal', `${Math.round(state.focal)} mm`);
+    setText('#spinFocus', formatDistance(state.focus * 1000));
+    setText('#spinNear', formatDistance(result.near_mm));
+    setText('#spinFar', formatDistance(result.far_mm));
+    aperture.setAttribute('aria-valuetext', formatFstop(state.fstop));
+    focal.setAttribute('aria-valuetext', `${Math.round(state.focal)} millimetres`);
+    distance.setAttribute('aria-valuetext', formatDistance(state.focus * 1000));
+    const spinA = root.querySelector<HTMLElement>('#spinAperture');
+    const spinF = root.querySelector<HTMLElement>('#spinFocal');
+    const spinD = root.querySelector<HTMLElement>('#spinFocus');
+    spinA?.setAttribute('aria-valuetext', formatFstop(state.fstop));
+    spinF?.setAttribute('aria-valuetext', `${Math.round(state.focal)} millimetres`);
+    spinD?.setAttribute('aria-valuetext', formatDistance(state.focus * 1000));
+    const diffraction = root.querySelector<HTMLElement>('#diffractionNote');
+    if (diffraction) diffraction.hidden = !diffractionLikely(state.fstop);
     placeBar(result);
+    syncDiagrams(result);
     const setting = `Focus at ${formatDistance(result.focus_mm)}, sharp from ${formatDistance(result.near_mm)} to ${formatDistance(result.far_mm)}, on ${result.sensor_label} at ${Math.round(result.focal_mm)} millimetres, ${formatFstop(result.f_number)}.`;
-    must<HTMLElement>(root, '#sceneSetting').textContent = setting;
-    must<HTMLElement>(root, '#bar').setAttribute(
+    setText('#sceneSetting', setting);
+    root.querySelector('#bar')?.setAttribute(
       'aria-label',
       `Acceptable sharpness from ${formatDistance(result.near_mm)} to ${formatDistance(result.far_mm)}. Hyperfocal ${formatDistance(result.hyperfocal_mm)}.`,
     );
+    for (const btn of root.querySelectorAll<HTMLButtonElement>('.pof-chip')) {
+      btn.setAttribute('aria-pressed', String(Math.abs(Number(btn.dataset.z) - state.focus) < 0.02));
+    }
   };
 
-  const render = (): void => {
-    const result = figures();
+  const resizeCanvas = (): void => {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cssW = Math.max(2, rect.width);
+    const cssH = Math.max(2, rect.height || (cssW * 2) / 3);
+    const bw = Math.max(2, Math.round(cssW * dpr));
+    const bh = Math.max(2, Math.round(cssH * dpr));
+    if (bw === W && bh === H) return;
+    canvas.width = bw;
+    canvas.height = bh;
+    W = bw;
+    H = bh;
+    dirtyGeom = true;
+    blurCache.clear();
+    for (const key of Object.keys(buffers)) delete buffers[key];
+    for (const key of Object.keys(floorBuf)) delete floorBuf[key];
+  };
+
+  const paintScene = (): void => {
     try {
+      resizeCanvas();
       if (dirtyGeom) rebuildGeom();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.filter = 'none';
       drawSky(ctx);
       for (let i = FLOOR.length - 1; i >= 0; i--) {
         const z = FLOOR[i];
         const zMid = i === 0 ? z : (FLOOR[i - 1] + z) / 2;
         const buf = floorBuf[z];
-        if (buf) blit(buf, blurPxFor(zMid));
+        if (buf) blit(buf, `floor-${z}`, blurPxFor(zMid));
       }
       for (const id of DRAW) {
         const layer = LAYERS.find((item) => item.id === id);
         const buf = buffers[id];
-        if (layer && buf) blit(buf, blurPxFor(layer.z));
+        if (layer && buf) blit(buf, id, blurPxFor(layer.z));
       }
       ctx.filter = 'none';
-      drawFocusRibbon(ctx, state.focal, sensorOf(state.sensor), state.focus);
+      const sensor = sensorOf(state.sensor);
+      for (const light of LIGHTS) {
+        const point = project(light.x, light.y, light.z, state.focal, sensor);
+        drawBokeh(point[0], point[1], blurPxFor(light.z));
+      }
+      drawFocusRibbon(ctx, state.focal, sensor, state.focus);
     } catch {
       // Numbers still move if the canvas blur path throws.
     }
-    updateReadouts(result);
   };
 
-  const paintLabels = (): void => {
-    must<HTMLElement>(root, '#valAperture').textContent = formatFstop(state.fstop);
-    must<HTMLElement>(root, '#valFocal').textContent = `${Math.round(state.focal)} mm`;
-    must<HTMLElement>(root, '#valDistance').textContent = formatDistance(state.focus * 1000);
-    aperture.setAttribute('aria-valuetext', formatFstop(state.fstop));
-    focal.setAttribute('aria-valuetext', `${Math.round(state.focal)} millimetres`);
-    distance.setAttribute('aria-valuetext', formatDistance(state.focus * 1000));
+  let paintPhoto = (): void => {};
+  let raf = 0;
+  const schedulePaint = (): void => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      paintScene();
+      paintPhoto();
+    });
   };
 
   const sync = (): void => {
@@ -571,30 +767,31 @@ function init(): void {
     root.querySelectorAll<HTMLInputElement>('input[name="sensor"]').forEach((el) => {
       el.checked = el.value === state.sensor;
     });
-    paintLabels();
+    root.querySelectorAll<HTMLInputElement>('input[name="blades"]').forEach((el) => {
+      el.checked = el.value === String(blades);
+    });
+    const hold = root.querySelector<HTMLInputElement>('#holdFrame');
+    if (hold) hold.checked = state.hold;
   };
 
-  const readForm = (): void => {
-    state.fstop = fstopFromT(parseFloat(aperture.value));
-    const nextFocal = parseFloat(focal.value);
-    if (nextFocal !== state.focal) dirtyGeom = true;
-    state.focal = nextFocal;
-    state.focus = distFromT(parseFloat(distance.value));
-    const selected = root.querySelector<HTMLInputElement>('input[name="sensor"]:checked');
-    const next = selected?.value ?? state.sensor;
-    if (isSensorId(next) && next !== state.sensor) {
-      state.sensor = next;
-      dirtyGeom = true;
-    }
-    paintLabels();
+  const queueAnnounce = (): void => {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      const result = figures();
+      const msg = `${formatFstop(result.f_number)}, ${Math.round(result.focal_mm)} millimetres, focus ${formatDistance(result.focus_mm)}, ${result.sensor_label}. Near ${formatDistance(result.near_mm)}, far ${formatDistance(result.far_mm)}.`;
+      if (msg === lastAnnounce) return;
+      lastAnnounce = msg;
+      live.textContent = msg;
+    }, 400);
   };
 
-  const announce = (): void => {
-    const result = figures();
-    const msg = `${formatFstop(result.f_number)}, ${Math.round(result.focal_mm)} millimetres, focus ${formatDistance(result.focus_mm)}, ${result.sensor_label}. Near ${formatDistance(result.near_mm)}, far ${formatDistance(result.far_mm)}.`;
-    if (msg === lastAnnounce) return;
-    lastAnnounce = msg;
-    live.textContent = msg;
+  const apply = (action: LensAction): void => {
+    const next = reduceLens(state, action);
+    if (next.focal !== state.focal || next.sensor !== state.sensor) dirtyGeom = true;
+    state = next;
+    sync();
+    updateReadouts(figures());
+    schedulePaint();
   };
 
   const layoutChips = (buttons: HTMLButtonElement[]): void => {
@@ -632,10 +829,16 @@ function init(): void {
     btn.dataset.z = String(layer.z);
     btn.setAttribute('aria-label', `Focus at the ${layer.label}, ${layer.short}`);
     btn.addEventListener('click', () => {
-      state.focus = layer.z;
-      sync();
-      render();
-      announce();
+      apply({ type: 'focus', focus: layer.z });
+      queueAnnounce();
+    }, { signal });
+    btn.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = adjacentLayer(layer.z, event.key === 'ArrowRight' ? 1 : -1);
+      apply({ type: 'focus', focus: next });
+      queueAnnounce();
+      buttons.find((item) => Number(item.dataset.z) === next)?.focus();
     }, { signal });
     chips.append(btn);
     buttons.push(btn);
@@ -643,100 +846,280 @@ function init(): void {
 
   const layout = (): void => layoutChips(buttons);
   layout();
-  resizeObs = new ResizeObserver(() => layout());
+  resizeObs = new ResizeObserver(() => {
+    layout();
+    schedulePaint();
+  });
   resizeObs.observe(chips);
+  resizeObs.observe(canvas);
   void document.fonts.ready.then(() => {
     if (signal.aborted) return;
     layout();
   });
 
   aperture.addEventListener('input', () => {
-    readForm();
-    render();
+    apply({ type: 'aperture', fstop: fstopFromT(parseFloat(aperture.value)) });
   }, { signal });
   focal.addEventListener('input', () => {
-    dirtyGeom = true;
-    readForm();
-    render();
+    apply({ type: 'focal', focal: parseFloat(focal.value) });
   }, { signal });
   distance.addEventListener('input', () => {
-    readForm();
-    render();
+    apply({ type: 'focus', focus: distFromT(parseFloat(distance.value)) });
   }, { signal });
   form.addEventListener('change', () => {
-    readForm();
-    render();
-    announce();
+    const selected = root.querySelector<HTMLInputElement>('input[name="sensor"]:checked');
+    if (selected && isSensorId(selected.value) && selected.value !== state.sensor) {
+      apply({ type: 'sensor', sensor: selected.value });
+    }
+    const blade = root.querySelector<HTMLInputElement>('input[name="blades"]:checked');
+    if (blade) {
+      blades = blade.value === 'round' ? 'round' : Number(blade.value);
+      schedulePaint();
+    }
+    queueAnnounce();
   }, { signal });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
   }, { signal });
   reset.addEventListener('click', () => {
-    state = { focal: 50, fstop: 2, focus: 4, sensor: 'full-frame' };
+    blades = 'round';
     dirtyGeom = true;
-    sync();
-    render();
-    announce();
+    apply({ type: 'reset' });
+    queueAnnounce();
+  }, { signal });
+  root.querySelector<HTMLButtonElement>('#hyperfocal')?.addEventListener('click', () => {
+    apply({ type: 'hyperfocal' });
+    queueAnnounce();
+  }, { signal });
+  root.querySelector<HTMLInputElement>('#holdFrame')?.addEventListener('change', (event) => {
+    apply({ type: 'hold', hold: (event.target as HTMLInputElement).checked });
   }, { signal });
 
-  canvas.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    const zs = LAYERS.map((layer) => layer.z).sort((a, b) => a - b);
-    let best = 0;
-    let dmin = 1e9;
-    for (let i = 0; i < zs.length; i++) {
-      const d = Math.abs(zs[i] - state.focus);
-      if (d < dmin) {
-        dmin = d;
-        best = i;
-      }
-    }
-    if (event.key === 'ArrowLeft' && best > 0) state.focus = zs[best - 1];
-    if (event.key === 'ArrowRight' && best < zs.length - 1) state.focus = zs[best + 1];
-    sync();
-    render();
-    announce();
-  }, { signal });
+  const bindSpin = (id: string, nudge: (direction: -1 | 1) => void): void => {
+    const el = root.querySelector<HTMLElement>(id);
+    if (!el) return;
+    el.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction: -1 | 1 = event.key === 'ArrowUp' || event.key === 'ArrowRight' ? 1 : -1;
+      nudge(direction);
+      queueAnnounce();
+    }, { signal });
+    el.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      const startX = event.clientX;
+      let applied = 0;
+      const move = (ev: PointerEvent) => {
+        const steps = Math.trunc((ev.clientX - startX) / 12);
+        const delta = steps - applied;
+        if (delta === 0) return;
+        applied = steps;
+        const direction: -1 | 1 = delta > 0 ? 1 : -1;
+        for (let i = 0; i < Math.abs(delta); i++) nudge(direction);
+      };
+      const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        queueAnnounce();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    }, { signal });
+  };
+  bindSpin('#spinAperture', (direction) => {
+    apply({ type: 'aperture', fstop: fstopFromT(Math.min(100, Math.max(0, tFromFstop(state.fstop) + direction * 4))) });
+  });
+  bindSpin('#spinFocal', (direction) => {
+    apply({ type: 'focal', focal: state.focal + direction });
+  });
+  bindSpin('#spinFocus', (direction) => {
+    const next = state.focus * (direction > 0 ? 1.04 : 1 / 1.04);
+    apply({ type: 'focus', focus: next });
+  });
 
   canvas.addEventListener('click', (event) => {
     const rect = canvas.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * W;
     const y = ((event.clientY - rect.top) / rect.height) * H;
-    const f = state.focal;
     const sensor = sensorOf(state.sensor);
-    let best: Layer | null = null;
-    let bestD = 1e9;
-    for (const layer of LAYERS) {
-      const gnd = project(0, 0, layer.z, f, sensor);
-      const midY = layer.id === 'hills' ? 6 : layer.id === 'trees' ? 8 : 1.2;
-      const mid = project(0, midY, layer.z, f, sensor);
-      const anchor = layer.id === 'chair'
-        ? project(0.55, 0.5, layer.z, f, sensor)
-        : layer.id === 'glass'
-          ? project(-0.28, 0.95, layer.z, f, sensor)
-          : gnd;
-      const d = Math.abs(y - gnd[1]) * 0.35 + Math.abs(y - mid[1]) * 0.2 + Math.abs(x - anchor[0]) * 0.6;
-      if (d < bestD) {
-        bestD = d;
-        best = layer;
-      }
-    }
-    if (!best) return;
-    state.focus = best.z;
-    sync();
-    render();
-    announce();
+    const id = hitScene(x, y, state.focal, sensor.w, sensor.h, W, H);
+    if (!id) return;
+    const layer = LAYERS.find((item) => item.id === id);
+    if (!layer) return;
+    apply({ type: 'focus', focus: layer.z });
+    queueAnnounce();
   }, { signal });
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   motion.addEventListener('change', (event) => {
     reduce = event.matches;
-    render();
+    schedulePaint();
   }, { signal });
 
+  paintPhoto = initPhoto(signal, (focus) => {
+    apply({ type: 'focus', focus });
+    queueAnnounce();
+  }, (metres, viewW, viewH) => blurPxFor(metres, viewW, viewH));
+
+  const shell = root.querySelector<HTMLElement>('#pofLive');
+  if (shell) shell.hidden = false;
+  layout();
   sync();
-  render();
+  updateReadouts(figures());
+  schedulePaint();
 }
+
+const PHOTO_BANDS = 8;
+
+function initPhoto(
+  signal: AbortSignal,
+  setFocus: (metres: number) => void,
+  sceneBlur: (metres: number, viewW?: number, viewH?: number) => number,
+): () => void {
+  const canvas = document.querySelector<HTMLCanvasElement>('#photoFocus');
+  if (!canvas) return () => {};
+  const photoUrl = canvas.dataset.photo;
+  const depthUrl = canvas.dataset.depth;
+  if (!photoUrl || !depthUrl) return () => {};
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return () => {};
+  const photo = new Image();
+  const depth = new Image();
+  photo.decoding = 'async';
+  depth.decoding = 'async';
+  photo.src = photoUrl;
+  depth.src = depthUrl;
+
+  let layers: { canvas: HTMLCanvasElement; nearness: number }[] = [];
+  let depthCanvas: HTMLCanvasElement | null = null;
+  let ready = false;
+  const cache = new Map<string, HTMLCanvasElement>();
+
+  const build = (): void => {
+    const long = Math.max(photo.naturalWidth, photo.naturalHeight);
+    const scale = Math.min(1, 800 / long);
+    const w = Math.max(2, Math.round(photo.naturalWidth * scale));
+    const h = Math.max(2, Math.round(photo.naturalHeight * scale));
+    const base = document.createElement('canvas');
+    base.width = w;
+    base.height = h;
+    const bg = base.getContext('2d');
+    if (!bg) return;
+    bg.drawImage(photo, 0, 0, w, h);
+    depthCanvas = document.createElement('canvas');
+    depthCanvas.width = w;
+    depthCanvas.height = h;
+    const dg = depthCanvas.getContext('2d');
+    if (!dg) return;
+    dg.drawImage(depth, 0, 0, w, h);
+    const pixels = dg.getImageData(0, 0, w, h).data;
+    layers = [];
+    for (let band = 0; band < PHOTO_BANDS; band++) {
+      const mask = document.createElement('canvas');
+      mask.width = w;
+      mask.height = h;
+      const mg = mask.getContext('2d');
+      if (!mg) continue;
+      const image = mg.createImageData(w, h);
+      for (let p = 0; p < w * h; p++) {
+        const near = pixels[p * 4] / 255;
+        const index = Math.min(PHOTO_BANDS - 1, Math.floor(near * PHOTO_BANDS));
+        image.data[p * 4 + 3] = index === band ? 255 : 0;
+      }
+      mg.putImageData(image, 0, 0);
+      const layer = document.createElement('canvas');
+      layer.width = w;
+      layer.height = h;
+      const lg = layer.getContext('2d');
+      if (!lg) continue;
+      lg.drawImage(base, 0, 0);
+      lg.globalCompositeOperation = 'destination-in';
+      lg.drawImage(mask, 0, 0);
+      layers.push({ canvas: layer, nearness: (band + 0.5) / PHOTO_BANDS });
+    }
+    ready = true;
+  };
+
+  const blurred = (src: HTMLCanvasElement, index: number, radius: number): HTMLCanvasElement => {
+    const bucket = radius < 0.5 ? 0 : Math.round(radius);
+    const key = `${index}:${src.width}:${bucket}`;
+    const hit = cache.get(key);
+    if (hit) return hit;
+    const out = document.createElement('canvas');
+    out.width = src.width;
+    out.height = src.height;
+    const g = out.getContext('2d');
+    if (!g) return src;
+    g.imageSmoothingEnabled = true;
+    if (bucket === 0) {
+      g.drawImage(src, 0, 0);
+    } else {
+      const steps = Math.max(1, Math.min(5, Math.round(Math.log2(Math.max(2, bucket)))));
+      let current: HTMLCanvasElement = src;
+      let w = src.width;
+      let h = src.height;
+      for (let i = 0; i < steps; i++) {
+        w = Math.max(1, Math.round(w / 2));
+        h = Math.max(1, Math.round(h / 2));
+        const step = document.createElement('canvas');
+        step.width = w;
+        step.height = h;
+        const sg = step.getContext('2d');
+        if (!sg) break;
+        sg.imageSmoothingEnabled = true;
+        sg.drawImage(current, 0, 0, w, h);
+        current = step;
+      }
+      g.drawImage(current, 0, 0, src.width, src.height);
+    }
+    cache.set(key, out);
+    if (cache.size > 48) {
+      const oldest = cache.keys().next().value;
+      if (oldest) cache.delete(oldest);
+    }
+    return out;
+  };
+
+  const paint = (): void => {
+    if (!ready || !depthCanvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const bw = Math.max(2, Math.round(rect.width * dpr));
+    const bh = Math.max(2, Math.round(rect.height * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, bw, bh);
+    const ordered = [...layers].sort((a, b) => a.nearness - b.nearness);
+    ordered.forEach((layer, index) => {
+      const metres = metresFromRelativeDepth(layer.nearness);
+      const radius = sceneBlur(metres, layer.canvas.width, layer.canvas.height);
+      const sprite = blurred(layer.canvas, index, radius);
+      ctx.drawImage(sprite, 0, 0, bw, bh);
+    });
+  };
+
+  canvas.addEventListener('click', (event) => {
+    if (!depthCanvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.min(depthCanvas.width - 1, Math.max(0, Math.round(((event.clientX - rect.left) / rect.width) * depthCanvas.width)));
+    const y = Math.min(depthCanvas.height - 1, Math.max(0, Math.round(((event.clientY - rect.top) / rect.height) * depthCanvas.height)));
+    const sample = depthCanvas.getContext('2d')?.getImageData(x, y, 1, 1).data;
+    if (!sample) return;
+    setFocus(metresFromRelativeDepth(sample[0] / 255));
+  }, { signal });
+
+  void Promise.all([photo.decode(), depth.decode()]).then(() => {
+    if (signal.aborted) return;
+    build();
+    paint();
+  }).catch(() => {});
+
+  return paint;
+}
+
+document.addEventListener('astro:page-load', init);
 
 document.addEventListener('astro:page-load', init);
