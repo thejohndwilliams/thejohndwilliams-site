@@ -30,6 +30,12 @@
 /data/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Grown study assets. Stable names, so not immutable. A week, then a day
+# of stale-while-revalidate, same posture as /data. The model files can be
+# replaced without a year-long edge cache.
+/grown/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /video/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
