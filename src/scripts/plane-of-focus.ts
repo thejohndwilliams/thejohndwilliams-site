@@ -12,6 +12,8 @@ import {
   DEFAULT_LENS,
   SENSORS,
   adjacentLayer,
+  blurDownsampleFactor,
+  boxesForGauss,
   cocAt,
   compute,
   diffractionLikely,
@@ -84,6 +86,91 @@ function detectBlur(context: CanvasRenderingContext2D): boolean {
     context.filter = 'none';
     return false;
   }
+}
+
+function blurHorizontal(src: Float32Array, dst: Float32Array, width: number, height: number, radius: number, vertical: boolean): void {
+  const span = radius + radius + 1;
+  const lines = vertical ? width : height;
+  const length = vertical ? height : width;
+  for (let line = 0; line < lines; line++) {
+    for (let channel = 0; channel < 4; channel++) {
+      const at = (index: number): number => {
+        const clamped = Math.min(length - 1, Math.max(0, index));
+        const x = vertical ? line : clamped;
+        const y = vertical ? clamped : line;
+        return (y * width + x) * 4 + channel;
+      };
+      let sum = 0;
+      for (let i = -radius; i <= radius; i++) sum += src[at(i)] ?? 0;
+      for (let i = 0; i < length; i++) {
+        dst[at(i)] = sum / span;
+        sum += (src[at(i + radius + 1)] ?? 0) - (src[at(i - radius)] ?? 0);
+      }
+    }
+  }
+}
+
+function blurImage(image: ImageData, sigma: number): ImageData {
+  const { width, height } = image;
+  const count = width * height;
+  const pixels = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const alpha = (image.data[i * 4 + 3] ?? 0) / 255;
+    pixels[i * 4] = (image.data[i * 4] ?? 0) * alpha;
+    pixels[i * 4 + 1] = (image.data[i * 4 + 1] ?? 0) * alpha;
+    pixels[i * 4 + 2] = (image.data[i * 4 + 2] ?? 0) * alpha;
+    pixels[i * 4 + 3] = image.data[i * 4 + 3] ?? 0;
+  }
+  const scratch = new Float32Array(pixels.length);
+  for (const box of boxesForGauss(Math.max(0.5, sigma))) {
+    const radius = (box - 1) / 2;
+    blurHorizontal(pixels, scratch, width, height, radius, false);
+    blurHorizontal(scratch, pixels, width, height, radius, true);
+  }
+  const next = new ImageData(width, height);
+  for (let i = 0; i < count; i++) {
+    const alpha = pixels[i * 4 + 3] ?? 0;
+    const scale = alpha > 0.5 ? 255 / alpha : 0;
+    next.data[i * 4] = Math.max(0, Math.min(255, (pixels[i * 4] ?? 0) * scale));
+    next.data[i * 4 + 1] = Math.max(0, Math.min(255, (pixels[i * 4 + 1] ?? 0) * scale));
+    next.data[i * 4 + 2] = Math.max(0, Math.min(255, (pixels[i * 4 + 2] ?? 0) * scale));
+    next.data[i * 4 + 3] = Math.max(0, Math.min(255, alpha));
+  }
+  return next;
+}
+
+/**
+ * Same standard deviation as canvas filter blur(px). Large radii are
+ * blurred on a reduced copy and scaled back, so the spread still tracks
+ * the filter instead of stalling at a downsample step.
+ */
+function gaussianBlur(src: HTMLCanvasElement, sigma: number): HTMLCanvasElement {
+  const out = document.createElement('canvas');
+  out.width = src.width;
+  out.height = src.height;
+  const dest = out.getContext('2d');
+  if (!dest || sigma < 0.5) {
+    dest?.drawImage(src, 0, 0);
+    return out;
+  }
+  const factor = blurDownsampleFactor(sigma);
+  const width = Math.max(1, Math.round(src.width / factor));
+  const height = Math.max(1, Math.round(src.height / factor));
+  const small = document.createElement('canvas');
+  small.width = width;
+  small.height = height;
+  const smallCtx = small.getContext('2d', { willReadFrequently: true });
+  if (!smallCtx) {
+    dest.drawImage(src, 0, 0);
+    return out;
+  }
+  smallCtx.imageSmoothingEnabled = true;
+  smallCtx.drawImage(src, 0, 0, width, height);
+  const blurred = blurImage(smallCtx.getImageData(0, 0, width, height), sigma / factor);
+  smallCtx.putImageData(blurred, 0, 0);
+  dest.imageSmoothingEnabled = true;
+  dest.drawImage(small, 0, 0, src.width, src.height);
+  return out;
 }
 
 function barPos(meters: number): number {
@@ -494,6 +581,7 @@ function init(): void {
       painters[id](g, f, sensor);
     }
     dirtyGeom = false;
+    blurCache.clear();
   };
 
   const blurCap = (): number => BLUR_CAP * (W / 960);
@@ -508,47 +596,29 @@ function init(): void {
     return Math.min(blurCap() * (viewW / Math.max(1, W)), radius);
   };
 
-  const pyramidBlur = (src: HTMLCanvasElement, radius: number): HTMLCanvasElement => {
-    const out = document.createElement('canvas');
-    out.width = src.width;
-    out.height = src.height;
-    const g = out.getContext('2d');
-    if (!g) return src;
-    g.imageSmoothingEnabled = true;
-    if (radius < 0.6) {
-      g.drawImage(src, 0, 0);
-      return out;
-    }
-    const steps = Math.max(1, Math.min(5, Math.round(Math.log2(Math.max(2, radius)))));
-    let current: HTMLCanvasElement = src;
-    let w = src.width;
-    let h = src.height;
-    for (let i = 0; i < steps; i++) {
-      w = Math.max(1, Math.round(w / 2));
-      h = Math.max(1, Math.round(h / 2));
-      const step = document.createElement('canvas');
-      step.width = w;
-      step.height = h;
-      const sg = step.getContext('2d');
-      if (!sg) break;
-      sg.imageSmoothingEnabled = true;
-      sg.drawImage(current, 0, 0, w, h);
-      current = step;
-    }
-    g.drawImage(current, 0, 0, src.width, src.height);
-    return out;
-  };
-
   const cachedBlur = (buf: HTMLCanvasElement, id: string, radius: number): HTMLCanvasElement => {
-    const bucket = radius < 0.5 ? 0 : Math.round(radius);
-    const key = `${id}:${W}x${H}:${bucket}`;
+    const bucket = radius < 0.35 ? 0 : Math.round(radius);
+    const key = [
+      id,
+      state.sensor,
+      state.focal.toFixed(2),
+      state.fstop.toFixed(3),
+      state.focus.toFixed(3),
+      W,
+      H,
+      bucket,
+    ].join(':');
     const hit = blurCache.get(key);
     if (hit) return hit;
-    if (bucket === 0) {
-      blurCache.set(key, buf);
-      return buf;
-    }
     let out: HTMLCanvasElement;
+    if (bucket === 0) {
+      out = document.createElement('canvas');
+      out.width = buf.width;
+      out.height = buf.height;
+      out.getContext('2d')?.drawImage(buf, 0, 0);
+      blurCache.set(key, out);
+      return out;
+    }
     if (blurOk) {
       out = document.createElement('canvas');
       out.width = buf.width;
@@ -560,10 +630,10 @@ function init(): void {
         g.drawImage(buf, 0, 0);
         g.filter = 'none';
       } catch {
-        out = pyramidBlur(buf, bucket);
+        out = gaussianBlur(buf, bucket);
       }
     } else {
-      out = pyramidBlur(buf, bucket);
+      out = gaussianBlur(buf, bucket);
     }
     blurCache.set(key, out);
     if (blurCache.size > 80) {
@@ -866,6 +936,9 @@ function init(): void {
   distance.addEventListener('input', () => {
     apply({ type: 'focus', focus: distFromT(parseFloat(distance.value)) });
   }, { signal });
+  for (const control of [aperture, focal, distance]) {
+    control.addEventListener('change', () => queueAnnounce(), { signal });
+  }
   form.addEventListener('change', () => {
     const selected = root.querySelector<HTMLInputElement>('input[name="sensor"]:checked');
     if (selected && isSensorId(selected.value) && selected.value !== state.sensor) {
@@ -873,8 +946,11 @@ function init(): void {
     }
     const blade = root.querySelector<HTMLInputElement>('input[name="blades"]:checked');
     if (blade) {
-      blades = blade.value === 'round' ? 'round' : Number(blade.value);
-      schedulePaint();
+      const nextBlades = blade.value === 'round' ? 'round' : Number(blade.value);
+      if (nextBlades !== blades) {
+        blades = nextBlades;
+        schedulePaint();
+      }
     }
     queueAnnounce();
   }, { signal });
@@ -907,9 +983,11 @@ function init(): void {
     }, { signal });
     el.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return;
+      const pointerId = event.pointerId;
       const startX = event.clientX;
       let applied = 0;
       const move = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return;
         const steps = Math.trunc((ev.clientX - startX) / 12);
         const delta = steps - applied;
         if (delta === 0) return;
@@ -917,13 +995,16 @@ function init(): void {
         const direction: -1 | 1 = delta > 0 ? 1 : -1;
         for (let i = 0; i < Math.abs(delta); i++) nudge(direction);
       };
-      const up = () => {
+      const end = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return;
         window.removeEventListener('pointermove', move);
-        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
         queueAnnounce();
       };
-      window.addEventListener('pointermove', move);
-      window.addEventListener('pointerup', up);
+      window.addEventListener('pointermove', move, { signal });
+      window.addEventListener('pointerup', end, { signal });
+      window.addEventListener('pointercancel', end, { signal });
     }, { signal });
   };
   bindSpin('#spinAperture', (direction) => {
@@ -963,6 +1044,8 @@ function init(): void {
 
   const shell = root.querySelector<HTMLElement>('#pofLive');
   if (shell) shell.hidden = false;
+  const photoShell = document.querySelector<HTMLElement>('#pofPhotoLive');
+  if (photoShell) photoShell.hidden = false;
   layout();
   sync();
   updateReadouts(figures());
@@ -1051,26 +1134,10 @@ function initPhoto(
     const g = out.getContext('2d');
     if (!g) return src;
     g.imageSmoothingEnabled = true;
-    if (bucket === 0) {
-      g.drawImage(src, 0, 0);
-    } else {
-      const steps = Math.max(1, Math.min(5, Math.round(Math.log2(Math.max(2, bucket)))));
-      let current: HTMLCanvasElement = src;
-      let w = src.width;
-      let h = src.height;
-      for (let i = 0; i < steps; i++) {
-        w = Math.max(1, Math.round(w / 2));
-        h = Math.max(1, Math.round(h / 2));
-        const step = document.createElement('canvas');
-        step.width = w;
-        step.height = h;
-        const sg = step.getContext('2d');
-        if (!sg) break;
-        sg.imageSmoothingEnabled = true;
-        sg.drawImage(current, 0, 0, w, h);
-        current = step;
-      }
-      g.drawImage(current, 0, 0, src.width, src.height);
+    if (bucket === 0) g.drawImage(src, 0, 0);
+    else {
+      const blurredLayer = gaussianBlur(src, bucket);
+      g.drawImage(blurredLayer, 0, 0);
     }
     cache.set(key, out);
     if (cache.size > 48) {
@@ -1119,7 +1186,5 @@ function initPhoto(
 
   return paint;
 }
-
-document.addEventListener('astro:page-load', init);
 
 document.addEventListener('astro:page-load', init);

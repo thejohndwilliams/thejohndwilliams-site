@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   adjacentLayer,
+  boxesForGauss,
   cocAt,
   cocLimit,
   compute,
@@ -12,6 +13,7 @@ import {
   DEFAULT_LENS,
   distFromT,
   equivalentFNumber,
+  fallbackBlurSigma,
   farLimit,
   fieldOfViewDeg,
   focusShares,
@@ -21,10 +23,11 @@ import {
   metresFromRelativeDepth,
   nearLimit,
   reduceLens,
+  sigmaOfBoxes,
   tFromDist,
   totalDof,
 } from '../src/utils/dof';
-import { hitScene, sampleFraction, SCENE_HITS } from '../src/utils/dof-hit';
+import { aimFor, hitScene, layerCoverage, reachableLayers, SCENE_LAYER_IDS } from '../src/utils/dof-hit';
 
 function expectedZeiss(focal: number, fNumber: number, focusMm: number, width: number, height: number) {
   const c = Math.hypot(width, height) / 1500;
@@ -240,23 +243,49 @@ describe('canonical focus', () => {
 });
 
 describe('scene hit testing', () => {
-  const viewW = 960;
-  const viewH = 640;
+  const views = [
+    [480, 320],
+    [900, 600],
+    [1440, 960],
+  ] as const;
 
-  function hitAt(id: string, focal: number) {
-    const sample = SCENE_HITS.find((item) => item.id === id);
-    if (!sample) throw new Error(id);
-    const fraction = sampleFraction(sample, focal, 36, 24, viewW, viewH);
-    const px = fraction.x * viewW;
-    const py = fraction.y * viewH;
-    return hitScene(px, py, focal, 36, 24, viewW, viewH);
-  }
-
-  it('a click on the glass selects the glass', () => {
-    expect(hitAt('glass', 50)).toBe('glass');
+  it('every layer is reachable, and the glass is not a third of the frame', () => {
+    for (const [viewW, viewH] of views) {
+      const found = reachableLayers(50, 36, 24, viewW, viewH);
+      for (const id of SCENE_LAYER_IDS) {
+        expect(found, `${id} at ${viewW}x${viewH}`).toContain(id);
+      }
+      const glass = layerCoverage('glass', 50, 36, 24, viewW, viewH);
+      expect(glass).toBeGreaterThan(0.005);
+      expect(glass).toBeLessThan(0.16);
+    }
   });
 
-  it('a click on an outer tree selects the trees', () => {
-    expect(hitAt('trees', 24)).toBe('trees');
+  it('a representative click selects that layer at the view size in use', () => {
+    for (const id of ['glass', 'colonnade', 'trees'] as const) {
+      for (const [viewW, viewH] of views) {
+        const aim = aimFor(id, 50, 36, 24, viewW, viewH);
+        expect(hitScene(aim.x * viewW, aim.y * viewH, 50, 36, 24, viewW, viewH)).toBe(id);
+      }
+    }
+  });
+});
+
+describe('fallback blur matches a gaussian sigma', () => {
+  it('three box widths stay near the requested sigma', () => {
+    for (const sigma of [2, 6, 12, 28, 48]) {
+      const got = sigmaOfBoxes(boxesForGauss(sigma));
+      expect(Math.abs(got - sigma) / sigma).toBeLessThan(0.2);
+    }
+  });
+
+  it('the reduced-copy blur keeps growing with sigma and stays within a fifth', () => {
+    let previous = 0;
+    for (const sigma of [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64]) {
+      const got = fallbackBlurSigma(sigma);
+      expect(Math.abs(got - sigma) / sigma).toBeLessThan(0.2);
+      expect(got).toBeGreaterThan(previous);
+      previous = got;
+    }
   });
 });

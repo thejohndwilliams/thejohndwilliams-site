@@ -1,41 +1,61 @@
 /**
- * Screen hit tests for the staged scene. A click lands on the front-most
- * layer whose drawn body is within reach, so the glass and the outer trees
- * can win instead of the figure always taking the point.
+ * Screen hit tests for the staged scene. Each target is the drawn body,
+ * projected and given a few pixels of padding. The front-most body that
+ * contains the point wins, so an opening in the arch can reach the colonnade.
  */
 
 export const SCENE_YCAM = 0.92;
 
-export interface HitSample {
+export const SCENE_LAYER_IDS = ['glass', 'chair', 'figure', 'arch', 'colonnade', 'trees', 'hills'] as const;
+
+export interface HitBody {
   id: string;
   z: number;
-  x: number;
-  y: number;
-  /** World-space reach, in metres, around this sample. */
-  reach: number;
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
 }
 
-export const SCENE_HITS: readonly HitSample[] = [
-  { id: 'glass', z: 1.5, x: -0.28, y: 0.95, reach: 0.22 },
-  { id: 'glass', z: 1.5, x: -0.28, y: 0.7, reach: 0.16 },
-  { id: 'chair', z: 2.2, x: 0.55, y: 0.5, reach: 0.28 },
-  { id: 'figure', z: 4, x: 0, y: 1.1, reach: 0.34 },
-  { id: 'figure', z: 4, x: 0, y: 0.4, reach: 0.28 },
-  { id: 'arch', z: 7, x: -1.2, y: 1.6, reach: 0.45 },
-  { id: 'arch', z: 7, x: 1.2, y: 1.6, reach: 0.45 },
-  { id: 'arch', z: 7, x: 0, y: 2.8, reach: 0.4 },
-  { id: 'colonnade', z: 10, x: -4.5, y: 1.7, reach: 0.4 },
-  { id: 'colonnade', z: 10, x: 4.5, y: 1.7, reach: 0.4 },
-  { id: 'colonnade', z: 10, x: -1.5, y: 1.7, reach: 0.35 },
-  { id: 'colonnade', z: 10, x: 1.5, y: 1.7, reach: 0.35 },
-  { id: 'trees', z: 18, x: -7, y: 4, reach: 2.2 },
-  { id: 'trees', z: 18, x: -3.5, y: 5, reach: 2.2 },
-  { id: 'trees', z: 18, x: 5.5, y: 5, reach: 2.2 },
-  { id: 'trees', z: 18, x: 9, y: 4, reach: 2.2 },
-  { id: 'trees', z: 18, x: 13, y: 5, reach: 2.4 },
-  { id: 'hills', z: 50, x: -30, y: 6, reach: 12 },
-  { id: 'hills', z: 50, x: 0, y: 4, reach: 10 },
-  { id: 'hills', z: 50, x: 40, y: 8, reach: 12 },
+const pillar = (x: number): HitBody => ({
+  id: 'colonnade',
+  z: 10,
+  x0: x - 0.24,
+  x1: x + 0.24,
+  y0: 0.2,
+  y1: 3.45,
+});
+
+const tree = (x: number): HitBody => ({
+  id: 'trees',
+  z: 18,
+  x0: x - 0.85,
+  x1: x + 0.85,
+  y0: 0.2,
+  y1: 4.2,
+});
+
+export const SCENE_BODIES: readonly HitBody[] = [
+  { id: 'glass', z: 1.5, x0: -0.42, x1: -0.14, y0: 0.8, y1: 1.12 },
+  { id: 'chair', z: 2.2, x0: 0.32, x1: 0.82, y0: 0, y1: 1.0 },
+  { id: 'figure', z: 4, x0: -0.32, x1: 0.34, y0: 0, y1: 1.75 },
+  { id: 'arch', z: 7, x0: -1.58, x1: -1.12, y0: 0, y1: 2.35 },
+  { id: 'arch', z: 7, x0: 1.12, x1: 1.58, y0: 0, y1: 2.35 },
+  { id: 'arch', z: 7, x0: -1.2, x1: 1.2, y0: 2.4, y1: 3.55 },
+  pillar(-7.5),
+  pillar(-4.5),
+  pillar(-1.5),
+  pillar(1.5),
+  pillar(4.5),
+  pillar(7.5),
+  tree(-11),
+  tree(-7),
+  tree(-3.5),
+  tree(1.2),
+  tree(5.5),
+  tree(9),
+  tree(13),
+  { id: 'hills', z: 50, x0: -40, x1: 40, y0: 0.3, y1: 9 },
 ];
 
 export function projectScene(
@@ -55,22 +75,34 @@ export function projectScene(
   ];
 }
 
-export function metresPerPixel(
-  z: number,
+function bodyRect(
+  body: HitBody,
   focalMm: number,
   sensorW: number,
   sensorH: number,
   viewW: number,
   viewH: number,
-): number {
-  const scale = Math.max(viewW / sensorW, viewH / sensorH);
-  const ppm = (focalMm / z) * scale;
-  return ppm > 0 ? 1 / ppm : Number.POSITIVE_INFINITY;
+): { x0: number; y0: number; x1: number; y1: number } {
+  const corners = [
+    projectScene(body.x0, body.y0, body.z, focalMm, sensorW, sensorH, viewW, viewH),
+    projectScene(body.x1, body.y0, body.z, focalMm, sensorW, sensorH, viewW, viewH),
+    projectScene(body.x0, body.y1, body.z, focalMm, sensorW, sensorH, viewW, viewH),
+    projectScene(body.x1, body.y1, body.z, focalMm, sensorW, sensorH, viewW, viewH),
+  ];
+  const pad = Math.max(4, viewW * 0.006);
+  let x0 = Math.min(...corners.map((p) => p[0])) - pad;
+  let x1 = Math.max(...corners.map((p) => p[0])) + pad;
+  let y0 = Math.min(...corners.map((p) => p[1])) - pad;
+  let y1 = Math.max(...corners.map((p) => p[1])) + pad;
+  x0 = Math.max(0, x0);
+  y0 = Math.max(0, y0);
+  x1 = Math.min(viewW, x1);
+  y1 = Math.min(viewH, y1);
+  return { x0, y0, x1, y1 };
 }
 
 /**
- * Front-most sample within reach of the point. Null when the point is
- * far from every body.
+ * Front-most drawn body under the point. Null when the point misses every body.
  */
 export function hitScene(
   px: number,
@@ -83,29 +115,80 @@ export function hitScene(
 ): string | null {
   let bestId: string | null = null;
   let bestZ = Number.POSITIVE_INFINITY;
-  for (const sample of SCENE_HITS) {
-    const [sx, sy] = projectScene(sample.x, sample.y, sample.z, focalMm, sensorW, sensorH, viewW, viewH);
-    const reachPx = sample.reach / metresPerPixel(sample.z, focalMm, sensorW, sensorH, viewW, viewH);
-    const dx = px - sx;
-    const dy = py - sy;
-    if (dx * dx + dy * dy > reachPx * reachPx) continue;
-    if (sample.z < bestZ) {
-      bestZ = sample.z;
-      bestId = sample.id;
+  for (const body of SCENE_BODIES) {
+    const rect = bodyRect(body, focalMm, sensorW, sensorH, viewW, viewH);
+    if (rect.x1 <= rect.x0 || rect.y1 <= rect.y0) continue;
+    if (px < rect.x0 || px > rect.x1 || py < rect.y0 || py > rect.y1) continue;
+    if (body.z < bestZ) {
+      bestZ = body.z;
+      bestId = body.id;
     }
   }
   return bestId;
 }
 
-/** CSS fraction (0 to 1) of a sample, for tests and click placement. */
-export function sampleFraction(
-  sample: HitSample,
+/** Share of the view whose front-most target is this layer. */
+export function layerCoverage(
+  id: string,
+  focalMm: number,
+  sensorW: number,
+  sensorH: number,
+  viewW: number,
+  viewH: number,
+  cols = 40,
+  rows = 28,
+): number {
+  let hits = 0;
+  const total = cols * rows;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const px = ((col + 0.5) / cols) * viewW;
+      const py = ((row + 0.5) / rows) * viewH;
+      if (hitScene(px, py, focalMm, sensorW, sensorH, viewW, viewH) === id) hits += 1;
+    }
+  }
+  return hits / total;
+}
+
+/** Layers that receive at least one sample on this view. */
+export function reachableLayers(
+  focalMm: number,
+  sensorW: number,
+  sensorH: number,
+  viewW: number,
+  viewH: number,
+  cols = 40,
+  rows = 28,
+): string[] {
+  const found = new Set<string>();
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const px = ((col + 0.5) / cols) * viewW;
+      const py = ((row + 0.5) / rows) * viewH;
+      const id = hitScene(px, py, focalMm, sensorW, sensorH, viewW, viewH);
+      if (id) found.add(id);
+    }
+  }
+  return [...found];
+}
+
+/** A point, as a fraction of the view, that selects this layer. */
+export function aimFor(
+  id: string,
   focalMm: number,
   sensorW: number,
   sensorH: number,
   viewW: number,
   viewH: number,
 ): { x: number; y: number } {
-  const [sx, sy] = projectScene(sample.x, sample.y, sample.z, focalMm, sensorW, sensorH, viewW, viewH);
-  return { x: sx / viewW, y: sy / viewH };
+  const cols = 48;
+  const rows = 32;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const x = (col + 0.5) / cols;
+      const y = (row + 0.5) / rows;
+      if (hitScene(x * viewW, y * viewH, focalMm, sensorW, sensorH, viewW, viewH) === id) return { x, y };
+    }
+  }
+  throw new Error(`no click reaches ${id}`);
 }

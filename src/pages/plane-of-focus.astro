@@ -97,7 +97,7 @@ const jsonLd = {
       <p class="pof-sr" id="sceneLabel">A staged scene receding from a glass in the foreground, past a chair and a standing figure, through an arch to trees and hills. Layers soften as they leave the plane of focus.</p>
       <p class="pof-sr" id="sceneHint">Click a layer to focus on it. The distance chips move one layer at a time with the arrow keys.</p>
       <p class="pof-sr" id="sceneSetting"></p>
-      <p id="pof-filter-note" class="pof-filter-note" hidden>This browser has no canvas filter. A stacked blur is used instead. The numbers stay exact.</p>
+      <p id="pof-filter-note" class="pof-filter-note" hidden>This browser has no canvas filter. A box blur matched to the same radius is used instead. The numbers stay exact.</p>
       <dl class="pof-readout">
         <div><dt>Near</dt><dd id="outNear">{formatDistance(initial.near_mm)}</dd></div>
         <div><dt>Focus</dt><dd id="outFocus">{formatDistance(initial.focus_mm)}</dd></div>
@@ -201,19 +201,29 @@ const jsonLd = {
     </section>
 
     <section class="pof-photo" aria-labelledby="photoHeading">
-      <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
-      <h2 id="photoHeading" class="pof-h2">Tap the photograph</h2>
-      <p class="pof-note">A tap reads an estimated depth and moves the plane of focus. The distances are relative, not a survey of the room. The photograph is separate from the staged drawing above.</p>
-      <div class="pof-photo__stage">
-        <canvas id="photoFocus" width="900" height="1200" data-photo="/images/photography/gallery/img-0132.webp" data-depth="/images/plane-of-focus/img-0132-depth.webp" role="img" aria-label="A chandelier suspended in darkness. Tap to set the plane of focus from an estimated depth map."></canvas>
+      <div id="pofPhotoLive" hidden>
+        <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
+        <h2 id="photoHeading" class="pof-h2">Tap the photograph</h2>
+        <p class="pof-note">A tap reads an estimated depth and moves the plane of focus. The distances are relative, not a survey of the room. The photograph is separate from the staged drawing above.</p>
+        <div class="pof-photo__stage">
+          <canvas id="photoFocus" width="900" height="1200" data-photo="/images/photography/gallery/img-0132.webp" data-depth="/images/plane-of-focus/img-0132-depth.webp" role="img" aria-label="A chandelier suspended in darkness. Tap to set the plane of focus from an estimated depth map."></canvas>
+        </div>
+        <p class="pof-credit">Depth estimate by <a href="https://github.com/DepthAnything/Depth-Anything-V2" rel="noopener noreferrer" target="_blank">Depth Anything V2</a> Small (Apache-2.0). The photograph is by John D. Williams.</p>
       </div>
       <noscript>
-        <img src="/images/photography/gallery/img-0132.webp" width="900" height="1200" alt="A chandelier suspended in darkness" />
+        <div class="pof-noscript">
+          <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
+          <h2 class="pof-h2">A photograph</h2>
+          <p>The depth tap needs JavaScript. This is the photograph on its own.</p>
+          <img src="/images/photography/gallery/img-0132.webp" width="900" height="1200" alt="A chandelier suspended in darkness" />
+        </div>
       </noscript>
-      <p class="pof-credit">Depth estimate by <a href="https://github.com/DepthAnything/Depth-Anything-V2" rel="noopener noreferrer" target="_blank">Depth Anything V2</a> Small (Apache-2.0). The photograph is by John D. Williams.</p>
     </section>
 
-    <p class="pof-credit">Inspired by <a href="https://github.com/jherr/depth-of-field" rel="noopener noreferrer" target="_blank">Jack Herrington's Depth Of Field Simulator</a> (MIT license). The formulas, the scene, and the page are original to this study. Nothing here is a photograph of a real place or person.</p>
+    <p class="pof-credit">
+      <span class="pof-ph">Placeholder copy. For John or Steward to replace.</span>
+      Inspired by <a href="https://github.com/jherr/depth-of-field" rel="noopener noreferrer" target="_blank">Jack Herrington's Depth Of Field Simulator</a> (MIT license). The formulas and the staged drawing are original to this study. The drawing is not a photograph of a real place or person.
+    </p>
   </article>
 
   <script src="../scripts/plane-of-focus.ts"></script>

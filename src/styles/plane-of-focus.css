@@ -339,7 +339,7 @@
 .pof-study .pof-spin:focus-visible,
 .pof-study .pof-sensors label:has(input:focus-visible),
 .pof-study .pof-hold:has(input:focus-visible) {
-  outline: 3px solid rgba(244, 234, 222, 0.7);
+  outline: 3px solid #f4eade;
   outline-offset: 3px;
 }
 

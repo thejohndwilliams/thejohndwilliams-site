@@ -232,6 +232,44 @@ export function diffractionLikely(fNumber: number): boolean {
   return fNumber >= 11;
 }
 
+/** Odd box widths whose combined blur matches a Gaussian of this sigma. */
+export function boxesForGauss(sigma: number, passes = 3): number[] {
+  const wIdeal = Math.sqrt((12 * sigma * sigma) / passes + 1);
+  let lower = Math.floor(wIdeal);
+  if (lower % 2 === 0) lower -= 1;
+  if (lower < 1) lower = 1;
+  const upper = lower + 2;
+  const ideal = (12 * sigma * sigma - passes * lower * lower - 4 * passes * lower - 3 * passes) / (-4 * lower - 4);
+  const narrow = Math.round(ideal);
+  const sizes: number[] = [];
+  for (let i = 0; i < passes; i++) sizes.push(i < narrow ? lower : upper);
+  return sizes;
+}
+
+/** Standard deviation of successive box blurs, in pixels. */
+export function sigmaOfBoxes(widths: number[]): number {
+  let variance = 0;
+  for (const width of widths) variance += (width * width - 1) / 12;
+  return Math.sqrt(Math.max(0, variance));
+}
+
+/**
+ * How far to shrink a bitmap before the box blur. The reduced copy is
+ * blurred by sigma divided by this factor and scaled back, so the spread
+ * keeps growing with the CSS blur() sigma instead of stalling at a step cap.
+ */
+export function blurDownsampleFactor(sigma: number): number {
+  if (!Number.isFinite(sigma) || sigma <= 0) return 1;
+  return Math.max(1, sigma / 2);
+}
+
+/** On-screen sigma of that reduced box blur, before the sampler's own soften. */
+export function fallbackBlurSigma(sigma: number): number {
+  const factor = blurDownsampleFactor(sigma);
+  const reduced = Math.max(0.5, sigma / factor);
+  return sigmaOfBoxes(boxesForGauss(reduced)) * factor;
+}
+
 export const LAYER_DISTANCE_M = [1.5, 2.2, 4, 7, 10, 18, 50] as const;
 
 /** Move to the next layer in the list. One step, from the nearest layer. */

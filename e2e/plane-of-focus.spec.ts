@@ -4,7 +4,7 @@
 // picture, with no animation.
 import { test, expect, type Page } from '@playwright/test';
 import { compute, formatDistance } from '../src/utils/dof';
-import { hitScene, sampleFraction, SCENE_HITS } from '../src/utils/dof-hit';
+import { aimFor } from '../src/utils/dof-hit';
 
 const WIDTHS = [
   { name: 'phone', width: 390, height: 844 },
@@ -138,37 +138,49 @@ test('live region fires on commit, not on each tick', async ({ page }) => {
   });
   await expect(live).toHaveText('');
   await expect(page.locator('#valAperture')).not.toHaveText('f/2');
-  await page.locator('#aperture').evaluate((el) => {
+  const immediate = await page.locator('#aperture').evaluate((el) => {
     el.dispatchEvent(new Event('change', { bubbles: true }));
+    return document.getElementById('live')?.textContent ?? '';
   });
-  await expect(live).toHaveText('');
-  await expect(live).toContainText('Near', { timeout: 2000 });
-  await expect(live).toContainText('far');
+  expect(immediate).toBe('');
+  // Read from the page clock. A locator poll measures wall time, and the
+  // blur paint scheduled by the ticks above can occupy the main thread
+  // longer than the debounce, so the announcement looks missing.
+  const announced = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        window.setTimeout(() => {
+          resolve(document.getElementById('live')?.textContent ?? '');
+        }, 700);
+      }),
+  );
+  expect(announced).toContain('Near');
+  expect(announced).toContain('far');
   await expect(page.locator('#outFocus')).toHaveText(formatDistance(4000));
 });
 
 test('clicks land on the glass and on the trees, and a chip does not drift', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await ready(page);
-  const glass = SCENE_HITS.find((item) => item.id === 'glass');
-  const tree = SCENE_HITS.find((item) => item.id === 'trees');
-  if (!glass || !tree) throw new Error('missing sample');
-  const box = await page.locator('#scene').boundingBox();
-  if (!box) throw new Error('missing canvas');
-  const glassAt = sampleFraction(glass, 50, 36, 24, 960, 640);
-  await page.locator('#scene').click({ position: { x: glassAt.x * box.width, y: glassAt.y * box.height } });
+  const clickLayer = async (id: string, focal: number) => {
+    const size = await page.locator('#scene').evaluate((canvas: HTMLCanvasElement) => ({
+      w: canvas.width,
+      h: canvas.height,
+    }));
+    const aim = aimFor(id, focal, 36, 24, size.w, size.h);
+    const box = await page.locator('#scene').boundingBox();
+    if (!box) throw new Error('missing canvas');
+    await page.locator('#scene').click({ position: { x: aim.x * box.width, y: aim.y * box.height } });
+  };
+  await clickLayer('glass', 50);
   await expect(page.locator('#outFocus')).toHaveText('1.500 m');
-  expect(hitScene(glassAt.x * 960, glassAt.y * 640, 50, 36, 24, 960, 640)).toBe('glass');
 
   await page.locator('#focal').evaluate((el) => {
     const input = el as HTMLInputElement;
     input.value = '24';
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  const treeAt = sampleFraction(tree, 24, 36, 24, 960, 640);
-  const box2 = await page.locator('#scene').boundingBox();
-  if (!box2) throw new Error('missing canvas');
-  await page.locator('#scene').click({ position: { x: treeAt.x * box2.width, y: treeAt.y * box2.height } });
+  await clickLayer('trees', 24);
   await expect(page.locator('#outFocus')).toHaveText('18.00 m');
 
   await page.locator('#aperture').evaluate((el) => {
@@ -177,6 +189,25 @@ test('clicks land on the glass and on the trees, and a chip does not drift', asy
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await expect(page.locator('#outFocus')).toHaveText('18.00 m');
+});
+
+test('no-js shows stills and hides the live controls', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/plane-of-focus/');
+    await expect(page.locator('#pofLive')).toBeHidden();
+    await expect(page.locator('#pofPhotoLive')).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Tap the photograph' })).toHaveCount(0);
+    await expect(page.locator('#scene')).toBeHidden();
+    await expect(page.locator('#photoFocus')).toBeHidden();
+    await expect(page.locator('.pof-noscript img')).toHaveCount(2);
+    await expect(page.getByRole('img', { name: 'A chandelier suspended in darkness' })).toBeVisible();
+    await expect(page.getByText('The drawing is not a photograph of a real place or person.')).toBeVisible();
+  } finally {
+    await context.close();
+  }
 });
 
 test('a distance chip and reset update the readouts', async ({ page }) => {
@@ -199,8 +230,8 @@ test('focus ring matches the cream outline', async ({ page }) => {
     const cs = getComputedStyle(el);
     return { style: cs.outlineStyle, color: cs.outlineColor.replace(/\s/g, '') };
   });
-      expect(slider.style).toBe('solid');
-      expect(slider.color).toContain('244,234,222');
+  expect(slider.style).toBe('solid');
+  expect(slider.color.replace(/\s/g, '')).toBe('rgb(244,234,222)');
       const width = await page.locator('#aperture').evaluate((el) => getComputedStyle(el).outlineWidth);
       expect(width).toBe('3px');
 
