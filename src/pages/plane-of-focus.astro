@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+import { compute, equivalentFNumber, focusShares, formatDistance, formatFstop, tFromDist, tFromFstop } from '../utils/dof';
+import '../styles/plane-of-focus.css';
+
+// Header photograph is a placeholder. John chooses the real one.
+// img-6552 is already in the archive: "Sun failing behind a lone silhouette".
+const HERO = 'img-6552';
+const PHOTO = 'img-0132';
+const photoSizes = '(min-width: 640px) min(45rem, calc(100vw - 3rem)), calc(100vw - 2rem)';
+const hero = photoTiers(HERO);
+const heroAlt = 'Sun failing behind a lone silhouette';
+
+const initial = compute(50, 2, 4000, 'full-frame');
+const share = focusShares(initial.focus_mm, initial.near_mm, initial.far_mm);
+const equiv = formatFstop(equivalentFNumber(2, 'full-frame'));
+const apertureT = tFromFstop(2);
+const distanceT = tFromDist(4);
+
+const pageTitle = 'The plane of focus';
+const description = 'A small study of depth of field. Aperture, focal length, subject distance, and sensor size set the near and far limits of a staged scene.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/plane-of-focus/',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  isPartOf: { '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage={`/og/photography/${HERO}.jpg`}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  lcpImage={HERO}
+  lcpImageSizes="100vw"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <section class="pof-hero hero-bleed relative flex items-end overflow-hidden" data-hero-under>
+    <picture>
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
+      <img
+        src={`/images/photography/hero/${HERO}.webp`}
+        width={hero.hero.w}
+        height={hero.hero.h}
+        alt={heroAlt}
+        class="pof-hero__img absolute inset-0 h-full w-full object-cover"
+        data-bleed-short
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <div class="hero-scrim-left absolute inset-0"></div>
+    <div class="hero-lockup relative z-10 w-full pb-10 sm:pb-14 md:pb-16">
+      <p class="pof-ph" data-placeholder="header-photo">Placeholder photograph. John will choose the header.</p>
+      <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
+    </div>
+  </section>
+
+  <article class="pof-col">
+    <p class="pof-copy" data-copy="placeholder">
+      <span class="pof-ph">Placeholder copy. For John or Steward to replace.</span>
+      A lens does not see the world as one sharp plane. It holds one distance in focus, and everything nearer or farther falls off by a rule you can measure: aperture, focal length, how far the subject stands, and the size of the frame. Move the sliders and watch the near and far limits travel. This is a small study of that rule, not a picture of any particular place.
+    </p>
+
+    <div class="pof-stage pof-study" data-pof>
+      <noscript>
+        <div class="pof-noscript">
+        <p>This study needs JavaScript to draw the scene and update the limits. The rule itself is standard thin-lens depth of field.</p>
+        <picture>
+          <source type="image/avif" srcset="/images/plane-of-focus/still.avif" />
+          <source type="image/webp" srcset="/images/plane-of-focus/still.webp" />
+          <img
+            src="/images/plane-of-focus/still.webp"
+            width="960"
+            height="640"
+            alt="A staged line drawing at the default setting: a standing figure sharp at four metres, with a glass and chair nearer and an arch farther, softly out of focus."
+          />
+        </picture>
+        </div>
+      </noscript>
+      <div id="pofLive" hidden>
+      <p class="pof-sentence" id="sentence">
+        At <span class="pof-spin" id="spinAperture" role="spinbutton" tabindex="0" aria-label="Aperture">{formatFstop(2)}</span>
+        {' '}on <span class="pof-spin" id="spinFocal" role="spinbutton" tabindex="0" aria-label="Focal length">50 mm</span>,
+        {' '}focused at <span class="pof-spin" id="spinFocus" role="spinbutton" tabindex="0" aria-label="Focus distance">{formatDistance(4000)}</span>,
+        {' '}sharp runs from <span id="spinNear">{formatDistance(initial.near_mm)}</span>
+        {' '}to <span id="spinFar">{formatDistance(initial.far_mm)}</span>.
+      </p>
+      <canvas id="scene" width="960" height="640" role="img" aria-labelledby="sceneLabel" aria-describedby="sceneHint sceneSetting"></canvas>
+      <p class="pof-sr" id="sceneLabel">A staged scene receding from a glass in the foreground, past a chair and a standing figure, through an arch to trees and hills. Layers soften as they leave the plane of focus.</p>
+      <p class="pof-sr" id="sceneHint">Click a layer to focus on it. The distance chips move one layer at a time with the arrow keys.</p>
+      <p class="pof-sr" id="sceneSetting"></p>
+      <p id="pof-filter-note" class="pof-filter-note" hidden>This browser has no canvas filter. A box blur matched to the same radius is used instead. The numbers stay exact.</p>
+      <dl class="pof-readout">
+        <div><dt>Near</dt><dd id="outNear">{formatDistance(initial.near_mm)}</dd></div>
+        <div><dt>Focus</dt><dd id="outFocus">{formatDistance(initial.focus_mm)}</dd></div>
+        <div><dt>Far</dt><dd id="outFar">{formatDistance(initial.far_mm)}</dd></div>
+        <div><dt>Total DoF</dt><dd id="outTotal">{formatDistance(initial.total_mm)}</dd></div>
+        <div><dt>Hyperfocal</dt><dd id="outHyper">{formatDistance(initial.hyperfocal_mm)}</dd></div>
+        <div><dt>Front</dt><dd id="outFront">{formatDistance(share.frontMm)}</dd></div>
+        <div><dt>Rear</dt><dd id="outRear">{formatDistance(share.rearMm)}</dd></div>
+      </dl>
+      <div class="pof-bar-wrap">
+        <p class="pof-bar-label" id="barLabel">Acceptable sharpness along the line of sight</p>
+        <div class="pof-bar" id="bar" role="img" aria-labelledby="barLabel">
+          <div class="pof-track" id="barTrack">
+            <div class="pof-range" id="barRange"></div>
+            <div class="pof-mark pof-mark--hyper" id="barHyper"></div>
+            <div class="pof-mark" id="barFocus"></div>
+          </div>
+        </div>
+        <div class="pof-chips" id="barChips" role="group" aria-label="Focus on a layer in the scene"></div>
+      </div>
+      <form id="form" class="pof-controls" action="#">
+        <div class="pof-ctrl">
+          <label for="aperture">Aperture</label>
+          <span class="pof-val"><span id="valAperture">{formatFstop(2)}</span> <span class="pof-equiv">equivalent <span id="valEquiv">{equiv}</span></span></span>
+          <input type="range" id="aperture" name="aperture" min="0" max="100" step="0.1" value={apertureT} aria-valuetext="f/2" />
+        </div>
+        <div class="pof-ctrl">
+          <label for="focal">Focal length</label>
+          <span class="pof-val" id="valFocal">50 mm</span>
+          <input type="range" id="focal" name="focal" min="24" max="135" step="1" value="50" aria-valuetext="50 millimetres" />
+        </div>
+        <div class="pof-ctrl">
+          <label for="distance">Subject distance</label>
+          <span class="pof-val" id="valDistance">{formatDistance(4000)}</span>
+          <input type="range" id="distance" name="distance" min="0" max="100" step="0.1" value={distanceT} aria-valuetext="4.000 m" />
+        </div>
+        <fieldset class="pof-sensors">
+          <legend>Sensor size</legend>
+          <div class="pof-sensors__row">
+            <label><input type="radio" name="sensor" value="full-frame" checked /> Full frame</label>
+            <label><input type="radio" name="sensor" value="aps-c" /> APS-C</label>
+            <label><input type="radio" name="sensor" value="super-35" /> Super 35</label>
+            <label><input type="radio" name="sensor" value="mft" /> Micro Four Thirds</label>
+            <label><input type="radio" name="sensor" value="one-inch" /> 1-inch</label>
+            <label><input type="radio" name="sensor" value="phone" /> Phone</label>
+          </div>
+        </fieldset>
+        <fieldset class="pof-sensors">
+          <legend>Aperture blades</legend>
+          <div class="pof-sensors__row">
+            <label><input type="radio" name="blades" value="round" checked /> Round</label>
+            <label><input type="radio" name="blades" value="5" /> 5</label>
+            <label><input type="radio" name="blades" value="6" /> 6</label>
+            <label><input type="radio" name="blades" value="7" /> 7</label>
+            <label><input type="radio" name="blades" value="8" /> 8</label>
+            <label><input type="radio" name="blades" value="9" /> 9</label>
+          </div>
+        </fieldset>
+        <label class="pof-hold" for="holdFrame">
+          <input type="checkbox" id="holdFrame" />
+          Hold framing
+        </label>
+      </form>
+      <div class="pof-actions">
+        <button type="button" class="pof-tool" id="hyperfocal">Hyperfocal</button>
+        <button type="button" class="pof-tool" id="reset">Reset</button>
+      </div>
+      <p class="pof-note">Same lens and focus distance when the sensor changes, not a matched field of view. The smaller frame crops the picture and uses a tighter circle of confusion. Acceptable sharpness uses the Zeiss convention: sensor diagonal divided by 1500. The blur you see is a Gaussian stand-in for the geometric blur disc, scaled by two so the falloff reads on a small screen, and capped for speed. Bright points take the shape of the aperture. The near, far, and hyperfocal numbers stay exact. This is a teaching picture, not a measured bokeh shape.</p>
+      <p class="pof-note" id="diffractionNote" hidden>
+        <span class="pof-ph">Placeholder copy. For John or Steward to replace.</span>
+        At small apertures, diffraction softens detail even where the circle of confusion is inside the limit. This study does not add that softness.
+      </p>
+      <p class="pof-note">
+        <span class="pof-ph">Placeholder copy. For John or Steward to replace.</span>
+        Equivalent f-number is the full-frame depth of field for the same angle of view. It multiplies by the crop factor. Focal length stays where you set it, unless hold framing is on. Hold framing scales the focus distance with focal length so the subject stays the same size.
+      </p>
+      <div class="pof-sr" id="live" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <section class="pof-diagrams" aria-labelledby="cocHeading">
+      <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
+      <h2 id="cocHeading" class="pof-h2">The circle of confusion</h2>
+      <p class="pof-note">A point off the plane of focus draws a cone through the lens. The sensor slices that cone. The width of the slice is the blur disc. The curve is that disc against distance. Neither drawing is to scale.</p>
+      <div class="pof-diagrams__row">
+        <svg class="pof-svg" viewBox="0 0 320 180" role="img" aria-labelledby="cocHeading">
+          <line class="pof-svg__dim" x1="36" y1="28" x2="36" y2="152" />
+          <line class="pof-svg__ray" x1="36" y1="36" x2="250" y2="90" />
+          <line class="pof-svg__ray" x1="36" y1="144" x2="250" y2="90" />
+          <line class="pof-svg__plane" id="cocFocus" x1="168" y1="24" x2="168" y2="156" />
+          <line class="pof-svg__plane" id="cocSensor" x1="214" y1="24" x2="214" y2="156" />
+          <line class="pof-svg__disc" id="cocDisc" x1="214" y1="70" x2="214" y2="110" />
+        </svg>
+        <svg class="pof-svg" viewBox="0 0 320 150" role="img" aria-label="Blur against distance">
+          <line class="pof-svg__axis" x1="8" y1="128" x2="312" y2="128" />
+          <line class="pof-svg__axis" x1="8" y1="12" x2="8" y2="128" />
+          <polyline class="pof-svg__curve" id="cocCurveLine" points="8,128 312,128" />
+          <line class="pof-svg__plane" id="cocCurveFocus" x1="80" y1="12" x2="80" y2="128" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="pof-photo" id="pofPhoto" aria-labelledby="photoStillHeading">
+      <div id="pofPhotoLive" hidden>
+        <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
+        <h2 id="photoHeading" class="pof-h2">Tap the photograph</h2>
+        <p class="pof-note">A tap reads an estimated depth and moves the plane of focus. The distances are relative, not a survey of the room. The photograph is separate from the staged drawing above.</p>
+        <div class="pof-photo__stage">
+          <canvas id="photoFocus" width="900" height="1200" data-photo="/images/photography/gallery/img-0132.webp" data-depth="/images/plane-of-focus/img-0132-depth.webp" role="img" aria-label="A chandelier suspended in darkness. Tap to set the plane of focus from an estimated depth map."></canvas>
+        </div>
+        <p class="pof-credit">Depth estimate by <a href="https://github.com/DepthAnything/Depth-Anything-V2" rel="noopener noreferrer" target="_blank">Depth Anything V2</a> Small (Apache-2.0). The photograph is by John D. Williams.</p>
+      </div>
+      <noscript>
+        <div class="pof-noscript">
+          <p class="pof-ph">Placeholder copy. For John or Steward to replace.</p>
+          <h2 class="pof-h2" id="photoStillHeading">A photograph</h2>
+          <p>The depth tap needs JavaScript. This is the photograph on its own.</p>
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(PHOTO, 'avif')} sizes={photoSizes} />
+            <source type="image/webp" srcset={photoSrcset(PHOTO, 'webp')} sizes={photoSizes} />
+            <img
+              src={`/images/photography/gallery/${PHOTO}.webp`}
+              sizes={photoSizes}
+              width="900"
+              height="1200"
+              alt="A chandelier suspended in darkness"
+            />
+          </picture>
+        </div>
+      </noscript>
+    </section>
+
+    <p class="pof-credit">
+      <span class="pof-ph">Placeholder copy. For John or Steward to replace.</span>
+      Inspired by <a href="https://github.com/jherr/depth-of-field" rel="noopener noreferrer" target="_blank">Jack Herrington's Depth Of Field Simulator</a> (MIT license). The formulas and the staged drawing are original to this study. The drawing is not a photograph of a real place or person.
+    </p>
+  </article>
+
+  <script src="../scripts/plane-of-focus.ts"></script>
+</BaseLayout>
