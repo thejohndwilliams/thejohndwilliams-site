@@ -277,6 +277,7 @@ const PAGES = [
   { slug: 'agent-governance', hero: 'dscf0331', eyebrow: 'Case study', title: 'Human Oversight for a Multi-Agent System' },
   { slug: 'verification-gate', hero: 'dscf0331', eyebrow: 'Case study', title: 'Adversarial Verification for AI Claims' },
   { slug: 'signal-triage', hero: 'dscf0331', eyebrow: 'Case study', title: 'Public-Signal Triage and Outage Detection' },
+  { slug: 'figure-proof', hero: 'dscf0331', eyebrow: 'Case study', title: 'Figures That Carry Their Proof' },
 ];
 
 async function renderPageOg({ slug, hero, eyebrow, title }) {
