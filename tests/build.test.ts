@@ -984,6 +984,54 @@ describe('Verification gate case study (2026-11-24)', () => {
   });
 });
 
+describe('No orphaned pages (owner ruling 2026-12-13)', () => {
+  // Every indexable page the build emits must be reachable by following
+  // links from the home page. Exempt: noindex pages (gated drafts, 404) and
+  // redirect stubs. HELD lists a page kept unlinked on purpose, with the
+  // reason; an entry here is a decision waiting on John, not a pass.
+  const HELD: Record<string, string> = {
+    '/grown/': 'placeholder copy; unlinking is locked until the copy is final',
+  };
+  it('every indexable page is reachable from /', () => {
+    const pages = new Map<string, string>();
+    const walk = (dir: string): void => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (e.name.endsWith('.html')) {
+          const rel = '/' + path.relative(distDir, full).split(path.sep).join('/');
+          pages.set(rel.endsWith('index.html') ? rel.slice(0, -'index.html'.length) : rel, full);
+        }
+      }
+    };
+    walk(distDir);
+    const linksOf = (file: string): string[] => {
+      const html = fs.readFileSync(file, 'utf8');
+      return [...html.matchAll(/href="([^"#?]*)/g)]
+        .map((m) => m[1].replace(/^https:\/\/thejohndwilliams\.com/, ''))
+        .filter((h) => h.startsWith('/') && !h.startsWith('//'))
+        .map((h) => (h.endsWith('/') || h.split('/').pop()!.includes('.') ? h : `${h}/`));
+    };
+    const seen = new Set(['/']);
+    const queue = ['/'];
+    while (queue.length) {
+      const file = pages.get(queue.pop()!);
+      if (!file) continue;
+      for (const l of linksOf(file)) if (pages.has(l) && !seen.has(l)) { seen.add(l); queue.push(l); }
+    }
+    const orphans: string[] = [];
+    for (const [url, file] of pages) {
+      if (seen.has(url) || url in HELD) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      if (/http-equiv="refresh"/.test(html) || /name="robots"[^>]*noindex/.test(html)) continue;
+      orphans.push(url);
+    }
+    expect(orphans).toEqual([]);
+    expect(seen.has('/work/figure-proof/')).toBe(true);
+    expect(seen.has('/links/')).toBe(true);
+  });
+});
+
 describe('Figure proof case study (2026-12-12)', () => {
   const html = () => fs.readFileSync(path.join(distDir, 'work/figure-proof/index.html'), 'utf8');
   it('rides the case-study grammar, refuses the incomplete change and states its limits', () => {
