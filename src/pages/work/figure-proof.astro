@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  deriveState, displayCount, signedPct, COUNT_EXAMPLE, READERS, READ_N, interval,
+  BARS, STATE_LABEL, type Envelope, type DeriveOptions,
+} from '../../utils/figure-proof';
+import { photoSrcset, photoTiers } from '../../utils/photo-src';
+import '../../styles/enforcement-gates.css';
+import '../../styles/figure-proof.css';
+import '../../styles/case-study-print.css';
+
+// Case study: John's December 2026 research program on dashboards drawn by
+// a model from many live data streams. Synthetic and public data only; the
+// research build (Python and PostgreSQL) is personal and not public. Three
+// of its rules are ported to src/utils/figure-proof.ts and unit-tested in
+// tests/figure-proof.test.ts: envelope to state, the incomplete-count rule,
+// and the pixel readback. The reading-test counts are first-run counts out
+// of 96 from the scored evidence files, not two-run means. OPSEC: no
+// employer, product, customer or volume figure appears; every number on the
+// page comes from synthetic requests or synthetic data (2026-12-12).
+const pageTitle = 'Figures That Carry Their Proof';
+const description = 'A dashboard drawn by a model from live data: every figure bound to its source, a state derived by code, no figure ever final, and a picture that checks its own pixels.';
+
+const HERO = 'img-3094';
+const hero = photoTiers(HERO);
+
+// Worked cases for the state rule. Same options the live console uses.
+const H = 3600_000;
+const now = 30 * H;
+const base: Envelope = { status: 'ok', returnedCount: 900, totalCount: 900, dataAsOf: now - 60_000, minTs: 1, maxTs: 24 * H - 1, appliedFilters: { region: 'all' } };
+const opts: DeriveOptions = { windowStart: 0, windowEnd: 24 * H, now, filtersRequested: { region: 'all' }, settleS: 3600 };
+const stateCases: Array<{ label: string; env: Envelope; o?: Partial<DeriveOptions> }> = [
+  { label: 'Every row back, fresh, disclosed, settled', env: base },
+  { label: 'The period closed ten minutes ago', env: base, o: { now: 24 * H + 600_000 } },
+  { label: 'The source will not say its total', env: { ...base, totalCount: null } },
+  { label: 'The source stopped updating yesterday', env: { ...base, dataAsOf: 20 * H } },
+  { label: 'A page of 500 rows out of 900', env: { ...base, returnedCount: 500 } },
+  { label: 'The source reported an error', env: { ...base, status: 'error' } },
+];
+const cases = stateCases.map((c) => ({ ...c, result: deriveState(c.env, { ...opts, ...c.o }) }));
+
+const { prior, returned, total } = COUNT_EXAMPLE;
+const cut = displayCount(prior, returned, total);
+const full = displayCount(prior, total, total);
+const naive = signedPct((returned - prior) / prior);
+
+const readers = READERS.map((r) => ({ ...r, s: interval(r.small), h: interval(r.hosted) }));
+const barMax = Math.max(...BARS.map((b) => b.value));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/work/figure-proof/',
+  datePublished: '2026-12-12',
+  dateModified: '2026-12-12',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  copyrightHolder: { '@type': 'Person', name: 'John D. Williams' },
+  copyrightYear: 2026,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage="/og/pages/figure-proof.jpg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  lcpImage={HERO}
+  lcpImageSizes="100vw"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
+    <picture>
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
+      <img
+        src={`/images/photography/hero/${HERO}.webp`}
+        width={hero.hero.w}
+        height={hero.hero.h}
+        alt="Towering cloud in a darkening sky"
+        class="fp-hero__img absolute inset-0 h-full w-full object-cover"
+        data-bleed-short
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <div class="hero-scrim-left absolute inset-0"></div>
+    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow mb-3 sm:mb-4">Case study · AI assurance</p>
+        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
+        <p class="enf-deck">A model draws a dashboard from live data. Every figure it shows is bound to its source, carries a state that code derives, and is never final.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="enf-page fp-page" data-fp-page>
+    <dl class="enf-meta">
+      <div><dt>Scope</dt><dd>Personal research</dd></div>
+      <div><dt>Data</dt><dd>Synthetic only</dd></div>
+      <div><dt>Readers tested</dt><dd>Two models</dd></div>
+      <div><dt>Code</dt><dd>Python and SQL</dd></div>
+    </dl>
+
+    <p class="enf-lede">Ask a model for a dashboard and it will draw one. The question is which of its figures you can act on, and how the page itself can tell you.</p>
+
+    <section class="enf-block" id="problem">
+      <p class="enf-step">01</p>
+      <h2>Fluent, and quietly wrong</h2>
+      <p>A model that builds dashboards on request reads a sentence, picks the data streams and the period, and draws. Its visible failures are the wrong period and a missing stream. Its quiet failures are worse: a page of results that was cut off, a source that stopped updating, a total the source will not disclose, a correction that arrives after someone took a screenshot.</p>
+      <p>Live data is never final. Late rows keep arriving and sources correct themselves. So the useful question is not whether a figure is right, but what it is entitled to claim right now, and who decides that. In this design, code decides. The model never does.</p>
+    </section>
+
+    <section class="enf-block" id="reading">
+      <p class="enf-step">02</p>
+      <h2>Code first, model second, quote always</h2>
+      <p>The two visible failures turned out to be failures of reading, not of intelligence. So the request is turned into a contract before anything is fetched: the period, the comparison, the streams. Code reads whatever it can, and wins when it can. A model answers only what code cannot, and its answer counts only if it quotes words that are really in the request.</p>
+      <p>I tested that rule on 96 synthetic requests, assembled from a specification so the answer key is the specification. A quarter of the periods were worded on purpose outside what code can read. Two models read them: a small model that runs on a laptop, and a frontier model reached over an API. A request counts as right only if every stream, the period and the comparison are all right.</p>
+
+      <figure class="fp-fig">
+        <table class="enf-table fp-readers">
+          <caption class="enf-cap fp-cap">Requests entirely right, first run, out of {READ_N}. Brackets give the 95% Wilson interval.</caption>
+          <thead>
+            <tr><th scope="col">Reader</th><th scope="col">Small model</th><th scope="col">Frontier model</th></tr>
+          </thead>
+          <tbody>
+            {readers.map((r) => (
+              <tr>
+                <th scope="row">{r.reader}<span class="fp-how">{r.how}</span></th>
+                <td><span class="fp-v">{r.s.pct}%</span> <span class="fp-ci">[{r.s.lo}, {r.s.hi}]</span></td>
+                <td><span class="fp-v">{r.h.pct}%</span> <span class="fp-ci">[{r.h.lo}, {r.h.hi}]</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figure>
+      <p>Quotes are the lever. On the frontier model the only difference between the first two rows is that the second gives its evidence. Taken at its word, the first form read periods right almost every time; the rule rejected those readings because nothing backed them, which is the rule doing its job. An unbacked reading must not reach the screen.</p>
+      <p>A quote is necessary, not sufficient. The small model offered real words of the wrong kind, a period quoted as a comparison, and dropped correct answers when a quote was not word for word. Narrow questions helped it most. A further arm, where one reader proposes, narrow questions confirm, and the person is asked one question about any disagreement, reached 94% on the small model, but its rules were tuned on these requests, so I report it as a fit, not as evidence.</p>
+    </section>
+
+    <section class="enf-block" id="states">
+      <p class="enf-step">03</p>
+      <h2>The state comes from the envelope</h2>
+      <p>Every call to a source returns an envelope beside its rows: how many rows came back, the total the source claims, how fresh its data is, and the filters it actually applied. The state of a figure is derived from that envelope by code, and a figure takes the worst state of its sources. The model is not asked.</p>
+
+      <figure class="fp-console" data-fp-console>
+        <div class="fp-console__live" data-fp-live hidden>
+          {[
+            { key: 'status', label: 'The source answered', opts: [['ok', 'Without error'], ['error', 'With an error']] },
+            { key: 'rows', label: 'Rows', opts: [['all', 'All 900 of 900'], ['cut', '500 of 900'], ['hidden', 'Total not disclosed']] },
+            { key: 'fresh', label: 'Data as of', opts: [['now', 'A minute ago'], ['old', 'Yesterday'], ['hidden', 'Not disclosed']] },
+            { key: 'filters', label: 'Filters applied', opts: [['same', 'As requested'], ['diff', 'Different'], ['hidden', 'Not disclosed']] },
+            { key: 'period', label: 'The period', opts: [['settled', 'Closed and settled'], ['open', 'Just closed'], ['unmeasured', 'Lateness never measured']] },
+          ].map((g) => (
+            <div class="fp-group" role="group" aria-label={g.label} data-fp-group={g.key}>
+              <span class="fp-label">{g.label}</span>
+              <div class="fp-row">
+                {g.opts.map(([v, t], i) => (
+                  <button type="button" class="fp-opt" data-v={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div class="fp-out" aria-live="polite">
+            <p class="fp-out__k">The figure shows as</p>
+            <p class="fp-out__v" data-fp-state>Verified</p>
+            <ul class="fp-out__list" data-fp-reasons></ul>
+          </div>
+        </div>
+        <table class="enf-table fp-cases">
+          <caption class="enf-cap fp-cap">Worked cases, computed by the same rule.</caption>
+          <thead>
+            <tr><th scope="col">The envelope says</th><th scope="col">The figure shows as</th></tr>
+          </thead>
+          <tbody>
+            {cases.map((c) => (
+              <tr>
+                <th scope="row">{c.label}</th>
+                <td class:list={['fp-cases__s', { 'is-verified': c.result.state === 'verified' }]}>{STATE_LABEL[c.result.state]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figure>
+      <p>Seven states, from best to worst: verified, still arriving, cannot be checked, out of date, incomplete, no data, failed. Each carries its reasons, in words, beside the figure. The database holds the same rule: a figure marked better than its source fails the commit, and a value bound to no source fails the commit.</p>
+    </section>
+
+    <section class="enf-block" id="counts">
+      <p class="enf-step">04</p>
+      <h2>A change is never computed from an incomplete count</h2>
+      <p>The commonest quiet error is arithmetic on a cut-off page. A source returns its first {returned.toLocaleString('en-US')} rows and discloses a total of {total.toLocaleString('en-US')}. Last period held {prior.toLocaleString('en-US')}.</p>
+      <dl class="fp-count">
+        <div class="fp-count__cell">
+          <dt>Naive figure</dt>
+          <dd><span class="fp-count__v">{returned.toLocaleString('en-US')}</span><span class="fp-count__c">{naive}</span></dd>
+        </div>
+        <div class="fp-count__cell is-kept">
+          <dt>Shown here</dt>
+          <dd><span class="fp-count__v">{cut.value}</span><span class="fp-count__c">Change {cut.change}</span><span class="fp-count__why">{cut.reason}</span></dd>
+        </div>
+        <div class="fp-count__cell">
+          <dt>Full count</dt>
+          <dd><span class="fp-count__v">{full.value}</span><span class="fp-count__c">{full.change}</span></dd>
+        </div>
+      </dl>
+      <p>The naive figure reports a fall of a fifth. The truth is a rise of nearly two thirds. Showing "at least" and refusing the change costs one honest line, and it stops a confident reversal from reaching anyone who acts on it.</p>
+    </section>
+
+    <section class="enf-block" id="revisions">
+      <p class="enf-step">05</p>
+      <h2>No figure is final</h2>
+      <p>A correction is a new source call and a new revision. Old values and old bindings stay, and no role, not even the service that writes them, can edit history. Live updates carry no values: the database announces a figure's id and revision, each viewer's rights are checked, and the page then reads the figure under those rights. A viewer without clearance is told how many figures are withheld, and nothing else.</p>
+      <p>A seal answers the screenshot. It names which revision of which figures one viewer was shown, under a keyed hash. Looked up later, it says current or superseded, and lists each earlier and current value. A page that loses its connection says its figures may be out of date, reads everything again when it reconnects, and picks up the corrections it missed.</p>
+    </section>
+
+    <section class="enf-block" id="picture">
+      <p class="enf-step">06</p>
+      <h2>The picture checks itself</h2>
+      <p>The table is the source of truth; the chart is drawn over it. After every draw, the page reads its own pixels back and compares each bar with the figure it stands for. The chart below is live. Draw one bar wrong and the check names it.</p>
+
+      <figure class="fp-pic" data-fp-picture>
+        <div class="fp-pic__live" data-fp-pic-live hidden>
+          <canvas class="fp-canvas" width="600" height="240" data-fp-canvas aria-hidden="true"></canvas>
+        </div>
+        <table class="enf-table fp-bars">
+          <caption class="enf-cap fp-cap">The record the chart is checked against. Synthetic weekly figures.</caption>
+          <thead><tr>{BARS.map((b) => <th scope="col">{b.label}</th>)}</tr></thead>
+          <tbody><tr>{BARS.map((b) => <td data-max={barMax}>{b.value}</td>)}</tr></tbody>
+        </table>
+        <div class="fp-pic__bar" data-fp-pic-live hidden>
+          <button type="button" class="fp-opt" data-fp-break aria-pressed="false">Draw week 4 wrong</button>
+          <p class="fp-pic__out" aria-live="polite" data-fp-check></p>
+        </div>
+      </figure>
+      <p>In the research build the same check runs over two renderers, a 2D canvas and the graphics processor, which take the same list of items and must land every bar's top edge on the same pixel row. If the graphics device is lost, the page redraws with the canvas, checks again, and says so. The canvas is the default, partly because on a machine without a graphics processor it is the faster of the two.</p>
+    </section>
+
+    <section class="enf-block" id="limits">
+      <p class="enf-step">07</p>
+      <h2>What it does not show</h2>
+      <p>The request set has hit its ceiling: two readers at 96 of 96 cannot be told apart, so it cannot rank strong models any further. The next set needs requests that are genuinely ambiguous, follow-ups that change one thing, wording meant to mislead, and requests the system should refuse.</p>
+      <p>Everything ran on synthetic data. Sign-in, load testing and the layer that turns public text into measures of what people decide and feel are designed but not built. The pixel check proves the chart matches the record; it says nothing about whether the record is right. That is the envelope's job, and the envelope can only report what a source discloses.</p>
+    </section>
+
+    <section class="enf-block enf-reqs" id="requirements">
+      <p class="enf-step">08</p>
+      <h2>Requirements I would set</h2>
+      <ol class="enf-req-list">
+        <li><span class="enf-req__n">1</span><p><strong>No figure without a source.</strong> A value bound to no logged call never reaches the screen, and the database enforces it.</p></li>
+        <li><span class="enf-req__n">2</span><p><strong>States from envelopes, in code.</strong> The model may read the request. It never decides how much a figure can be trusted.</p></li>
+        <li><span class="enf-req__n">3</span><p><strong>Evidence for every reading.</strong> A model's answer about a period, a comparison or a stream counts only if it quotes the request.</p></li>
+        <li><span class="enf-req__n">4</span><p><strong>History is append-only.</strong> Corrections are revisions. Old values stay, and seals can say what changed since.</p></li>
+        <li><span class="enf-req__n">5</span><p><strong>The picture is tested like the data.</strong> A chart that does not match its own record is a defect, and the page says so.</p></li>
+      </ol>
+    </section>
+
+    <section class="enf-block enf-method" id="method">
+      <p class="enf-step">09</p>
+      <h2>Method</h2>
+      <p>The research build is Python over PostgreSQL, with a browser page that draws the dashboard. It carries 105 automated tests, two of them driving a real browser against a real database; three defects were found by tests that failed for reasons nobody had predicted. All data is synthetic. The code is personal and not public; the state rule, the count rule and the pixel check on this page are tested ports of it.</p>
+      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+      <nav class="enf-next" aria-label="Next case study">
+        <a href="/work/agent-governance/" class="enf-next__link">
+          <span class="enf-next__k">Next case study</span>
+          <span class="enf-next__title">Human Oversight for a Multi-Agent System<span class="enf-next__arrow" aria-hidden="true">→</span></span>
+          <span class="enf-next__line">Approval gates, role boundaries and an evidence trail that let one person govern a group of AI agents.</span>
+        </a>
+      </nav>
+      <p class="enf-return"><a href="/work/">Back to the work</a></p>
+    </section>
+  </article>
+
+  <script src="../../scripts/figure-proof.ts"></script>
+</BaseLayout>

@@ -519,10 +519,11 @@ describe('hazard locks: phase 3 continuity rail, gallery return memory, Connect 
   const sigScript = readFileSync(join(SRC, 'scripts', 'signal-triage-console.ts'), 'utf8');
   const redirects = readFileSync(join(ROOT, 'public', '_redirects'), 'utf8');
 
-  it('all four case studies carry the Next case study continuity cycle and Header lights parent rooms on subroutes', () => {
+  it('all five case studies carry the Next case study continuity cycle and Header lights parent rooms on subroutes', () => {
     const cycle: Array<[string, string]> = [
       ['enforcement-gates.astro', 'href="/work/verification-gate/"'],
-      ['verification-gate.astro', 'href="/work/agent-governance/"'],
+      ['verification-gate.astro', 'href="/work/figure-proof/"'],
+      ['figure-proof.astro', 'href="/work/agent-governance/"'],
       ['agent-governance.astro', 'href="/work/signal-triage/"'],
       ['signal-triage.astro', 'href="/work/enforcement-gates/"'],
     ];
@@ -573,10 +574,10 @@ describe('hazard locks: phase 4 whitepaper print, RSS syndication, viewer deep l
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   const lhci = JSON.parse(readFileSync(join(ROOT, '.lighthouserc.json'), 'utf8'));
 
-  it('all four case studies import case-study-print.css and assign unique section ids', () => {
+  it('all five case studies import case-study-print.css and assign unique section ids', () => {
     expect(printCss).toContain('@media print');
     expect(printCss).toContain('break-inside: avoid');
-    for (const file of ['enforcement-gates.astro', 'verification-gate.astro', 'agent-governance.astro', 'signal-triage.astro']) {
+    for (const file of ['enforcement-gates.astro', 'verification-gate.astro', 'figure-proof.astro', 'agent-governance.astro', 'signal-triage.astro']) {
       const body = readFileSync(join(SRC, 'pages', 'work', file), 'utf8');
       expect(body, file).toContain("import '../../styles/case-study-print.css'");
       const unanchored = body.match(/<section class="enf-block(?![^>]*\bid=)/g) || [];

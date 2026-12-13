@@ -23,6 +23,7 @@ export const ROUTES = [
   '/work/',
   '/work/enforcement-gates/',
   '/work/verification-gate/',
+  '/work/figure-proof/',
   '/work/agent-governance/',
   '/work/signal-triage/',
   '/about/',

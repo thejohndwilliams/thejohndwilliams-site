@@ -146,7 +146,7 @@ describe('Astro Build', () => {
     // the same 1200×630 JPEG pipeline as photo detail pages.
     const pagesDir = path.join(distDir, 'og', 'pages');
     for (const f of ['home.jpg', 'photography.jpg', 'work.jpg', 'about.jpg',
-      'enforcement-gates.jpg', 'agent-governance.jpg', 'verification-gate.jpg', 'signal-triage.jpg']) {
+      'enforcement-gates.jpg', 'agent-governance.jpg', 'verification-gate.jpg', 'signal-triage.jpg', 'figure-proof.jpg']) {
       expect(fs.existsSync(path.join(pagesDir, f))).toBe(true);
     }
     const pairs: Array<[string, string]> = [
@@ -159,6 +159,7 @@ describe('Astro Build', () => {
       [path.join('work', 'agent-governance', 'index.html'), '/og/pages/agent-governance.jpg'],
       [path.join('work', 'verification-gate', 'index.html'), '/og/pages/verification-gate.jpg'],
       [path.join('work', 'signal-triage', 'index.html'), '/og/pages/signal-triage.jpg'],
+      [path.join('work', 'figure-proof', 'index.html'), '/og/pages/figure-proof.jpg'],
     ];
     for (const [rel, og] of pairs) {
       const html = fs.readFileSync(path.join(distDir, rel), 'utf-8');
@@ -170,7 +171,7 @@ describe('Astro Build', () => {
 
   it('each case-study preview carries that page\'s own title (2026-11-25)', () => {
     const og = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-og-images.mjs'), 'utf-8');
-    for (const slug of ['enforcement-gates', 'agent-governance', 'verification-gate', 'signal-triage']) {
+    for (const slug of ['enforcement-gates', 'agent-governance', 'verification-gate', 'signal-triage', 'figure-proof']) {
       const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'pages', 'work', `${slug}.astro`), 'utf-8');
       const title = src.match(/const pageTitle = '([^']+)'/)?.[1];
       expect(title, slug).toBeTruthy();
@@ -983,6 +984,80 @@ describe('Verification gate case study (2026-11-24)', () => {
   });
 });
 
+describe('No orphaned pages (owner ruling 2026-12-13)', () => {
+  // Every indexable page the build emits must be reachable by following
+  // links from the home page. Exempt: noindex pages (gated drafts, 404) and
+  // redirect stubs. HELD lists a page kept unlinked on purpose, with the
+  // reason; an entry here is a decision waiting on John, not a pass.
+  const HELD: Record<string, string> = {
+    '/grown/': 'placeholder copy; unlinking is locked until the copy is final',
+  };
+  it('every indexable page is reachable from /', () => {
+    const pages = new Map<string, string>();
+    const walk = (dir: string): void => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (e.name.endsWith('.html')) {
+          const rel = '/' + path.relative(distDir, full).split(path.sep).join('/');
+          pages.set(rel.endsWith('index.html') ? rel.slice(0, -'index.html'.length) : rel, full);
+        }
+      }
+    };
+    walk(distDir);
+    const linksOf = (file: string): string[] => {
+      const html = fs.readFileSync(file, 'utf8');
+      return [...html.matchAll(/href="([^"#?]*)/g)]
+        .map((m) => m[1].replace(/^https:\/\/thejohndwilliams\.com/, ''))
+        .filter((h) => h.startsWith('/') && !h.startsWith('//'))
+        .map((h) => (h.endsWith('/') || h.split('/').pop()!.includes('.') ? h : `${h}/`));
+    };
+    const seen = new Set(['/']);
+    const queue = ['/'];
+    while (queue.length) {
+      const file = pages.get(queue.pop()!);
+      if (!file) continue;
+      for (const l of linksOf(file)) if (pages.has(l) && !seen.has(l)) { seen.add(l); queue.push(l); }
+    }
+    const orphans: string[] = [];
+    for (const [url, file] of pages) {
+      if (seen.has(url) || url in HELD) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      if (/http-equiv="refresh"/.test(html) || /name="robots"[^>]*noindex/.test(html)) continue;
+      orphans.push(url);
+    }
+    expect(orphans).toEqual([]);
+    expect(seen.has('/work/figure-proof/')).toBe(true);
+    expect(seen.has('/links/')).toBe(true);
+  });
+});
+
+describe('Figure proof case study (2026-12-12)', () => {
+  const html = () => fs.readFileSync(path.join(distDir, 'work/figure-proof/index.html'), 'utf8');
+  it('rides the case-study grammar, refuses the incomplete change and states its limits', () => {
+    const page = html();
+    expect(page).toMatch(/<h1[^>]*>Figures That Carry Their Proof<\/h1>/);
+    expect(page).toContain('class="enf-meta"');
+    expect(page).toContain('at least 5,000');
+    expect(page).toContain('Change not computed');
+    expect(page).toContain('report it as a fit, not as evidence');
+    expect(page).toContain('data-fp-console');
+    expect(page).toContain('data-fp-canvas');
+    expect(page).toContain('/work/agent-governance/');
+  });
+  it('voice and OPSEC: no em dash, no employer or product names, synthetic data stated', () => {
+    const page = html();
+    expect(page).not.toContain('\u2014');
+    for (const banned of ['SpaceX', 'Starlink', 'Starshield', 'Sprinklr', 'ITAR', 'Enterprise operations']) expect(page, banned).not.toContain(banned);
+    expect(page).toContain('Synthetic only');
+  });
+  it('the Work page lists it with the wide card tier', () => {
+    const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
+    expect(work).toContain('href="/work/figure-proof/"');
+    expect(work).toContain('/images/photography/card/img-3094.avif 1280w');
+  });
+});
+
 describe('iPhone Duo (2026-11-24)', () => {
   const css = () => {
     const dir = path.join(distDir, '_assets');
@@ -1080,7 +1155,7 @@ describe('Use and credit (2026-11-26, owner ruling)', () => {
     }
   });
   it('case studies carry CC BY in the page and in their structured data', () => {
-    for (const slug of ['enforcement-gates', 'agent-governance', 'verification-gate', 'signal-triage']) {
+    for (const slug of ['enforcement-gates', 'agent-governance', 'verification-gate', 'signal-triage', 'figure-proof']) {
       const page = read(`work/${slug}/index.html`);
       expect(page, slug).toContain('class="enf-license"');
       expect(page, slug).toContain(`"license":"${CC}"`);
@@ -1177,14 +1252,14 @@ describe('Web performance pass (2026-11-25)', () => {
     expect((links.match(/type="image\/avif"/g) || []).length).toBe(8);
     expect(read('index.html')).toContain('/images/relief/card-800.avif 800w');
   });
-  it('emits valid OPSEC-clean /rss.xml covering all four case studies', () => {
+  it('emits valid OPSEC-clean /rss.xml covering all five case studies', () => {
     const rssPath = path.join(distDir, 'rss.xml');
     expect(fs.existsSync(rssPath)).toBe(true);
     const xml = fs.readFileSync(rssPath, 'utf8');
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain('CC BY 4.0');
     expect(xml).not.toContain('—');
-    for (const slug of ['enforcement-gates', 'verification-gate', 'agent-governance', 'signal-triage']) {
+    for (const slug of ['enforcement-gates', 'verification-gate', 'agent-governance', 'signal-triage', 'figure-proof']) {
       expect(xml, slug).toContain(`https://thejohndwilliams.com/work/${slug}/`);
     }
   });

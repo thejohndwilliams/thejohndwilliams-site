@@ -14,6 +14,14 @@ const SITE = 'https://thejohndwilliams.com';
 
 const ITEMS: FeedItem[] = [
   {
+    title: 'Figures That Carry Their Proof',
+    path: '/work/figure-proof/',
+    description:
+      'A dashboard drawn by a model from live data: every figure bound to its source, a state derived by code, no figure ever final, and a picture that checks its own pixels.',
+    published: '2026-12-12T00:00:00Z',
+    category: 'AI assurance',
+  },
+  {
     title: 'Public-Signal Triage and Outage Detection',
     path: '/work/signal-triage/',
     description:
@@ -56,7 +64,7 @@ const esc = (s: string) =>
     .replace(/'/g, '&apos;');
 
 export const GET: APIRoute = () => {
-  const lastBuildDate = new Date('2026-11-26T00:00:00Z').toUTCString();
+  const lastBuildDate = new Date('2026-12-12T00:00:00Z').toUTCString();
   const itemsXml = ITEMS.map((item) => {
     const url = `${SITE}${item.path}`;
     const pubDate = new Date(item.published).toUTCString();
