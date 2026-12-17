@@ -24,6 +24,7 @@ export const ROUTES = [
   '/work/enforcement-gates/',
   '/work/verification-gate/',
   '/work/figure-proof/',
+  '/measured-light/',
   '/work/agent-governance/',
   '/work/signal-triage/',
   '/about/',

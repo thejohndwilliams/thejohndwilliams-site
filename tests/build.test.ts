@@ -1032,6 +1032,30 @@ describe('No orphaned pages (owner ruling 2026-12-13)', () => {
   });
 });
 
+describe('Measured Light study (2026-12-16)', () => {
+  const html = () => fs.readFileSync(path.join(distDir, 'measured-light/index.html'), 'utf8');
+  it('carries the instrument, the band and numbers computed from zones.json', () => {
+    const page = html();
+    expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
+    expect(page).toContain('data-ml-canvas');
+    expect(page).toContain('/images/measured-light/band.webp');
+    expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
+    expect(page).toMatch(/\d+ of 86<\/dt>/);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band.avif'))).toBe(true);
+  });
+  it('voice: no em dash, no placeholder copy', () => {
+    const page = html();
+    expect(page).not.toContain('\u2014');
+    expect(page).not.toMatch(/placeholder/i);
+  });
+  it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
+    expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');
+    expect(fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8')).toContain('href="/measured-light/"');
+    const sitemap = fs.readdirSync(distDir).filter((f) => f.startsWith('sitemap') && f.endsWith('.xml')).map((f) => fs.readFileSync(path.join(distDir, f), 'utf8')).join('');
+    expect(sitemap).toContain('/measured-light/');
+  });
+});
+
 describe('Figure proof case study (2026-12-12)', () => {
   const html = () => fs.readFileSync(path.join(distDir, 'work/figure-proof/index.html'), 'utf8');
   it('rides the case-study grammar, refuses the incomplete change and states its limits', () => {
