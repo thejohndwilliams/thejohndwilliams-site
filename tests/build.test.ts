@@ -1048,6 +1048,19 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).not.toContain('\u2014');
     expect(page).not.toMatch(/placeholder/i);
   });
+  it('every print page carries its own measured light, linked to the instrument', () => {
+    const page = fs.readFileSync(path.join(distDir, 'photography/img-6552/index.html'), 'utf8');
+    expect(page).toContain('class="mlp-bar"');
+    expect(page).toContain('href="/measured-light/?p=img-6552#instrument"');
+    expect(page).toMatch(/Number \d+ of 86 in the archive/);
+  });
+  it('the light map and the spot meter ship', () => {
+    const page = html();
+    expect(page).toContain('/images/measured-light/lightmap.webp');
+    expect(page).toContain('data-ml-reticle');
+    expect(page).toContain('data-ml-archive');
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap.avif'))).toBe(true);
+  });
   it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
     expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');
     expect(fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8')).toContain('href="/measured-light/"');

@@ -1,0 +1,78 @@
+---
+// The measured light of one photograph, on its own print page. Reads
+// src/data/zones.json (scripts/build-zone-data.mjs, 2026-12-16). The bar is
+// the frame's tonal fingerprint: eleven zones, each as wide as its share of
+// the frame and coloured with the measured mean colour of that zone in this
+// photograph. Static, no script. Links to the instrument on /measured-light/
+// preloaded with this photograph.
+import zoneData from '../data/zones.json';
+import { ROMAN, ZONE_NAME, pct } from '../utils/zones';
+
+interface Props { file: string }
+const { file } = Astro.props;
+const photos = zoneData.photos;
+const index = photos.findIndex((p) => p.file === file);
+const row = index >= 0 ? photos[index] : null;
+const segments = row
+  ? row.shares.map((s, z) => ({ z, s, c: row.colours[z] })).filter((x) => x.s >= 0.002 && x.c)
+  : [];
+const top = row ? [...row.shares.keys()].sort((a, b) => row.shares[b] - row.shares[a])[0] : 0;
+const summary = row
+  ? `Tonal fingerprint. Largest zone: Zone ${ROMAN[top]}, ${ZONE_NAME[top].toLowerCase()}, ${pct(row.shares[top])} of the frame. Median pixel in Zone ${ROMAN[row.keyZone]}.`
+  : '';
+---
+
+{row && (
+  <section class="mlp py-10 sm:py-14 relative z-10" aria-labelledby="mlp-h">
+    <div class="container-narrow">
+      <div class="max-w-2xl">
+        <p class="text-sm tracking-[0.2em] uppercase text-mute mb-4 sm:mb-5" id="mlp-h">Measured light</p>
+        <div class="mlp-bar" role="img" aria-label={summary}>
+          {segments.map((x) => (
+            <span class="mlp-seg" style={`flex-grow:${x.s};background:${x.c}`} title={`Zone ${ROMAN[x.z]}: ${pct(x.s, 1)}`}></span>
+          ))}
+        </div>
+        <div class="mlp-ends" aria-hidden="true"><span>0</span><span>X</span></div>
+        <p class="mlp-line">
+          Median pixel in Zone {ROMAN[row.keyZone]}, average lightness {row.meanL} on a scale of 100. Number {index + 1} of {photos.length} in the archive, darkest to lightest.
+        </p>
+        <p class="mlp-line">
+          <a href={`/measured-light/?p=${file}#instrument`} class="link-draw text-cream">Measure this photograph</a>
+        </p>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .mlp-bar {
+    display: flex;
+    height: 28px;
+    gap: 1px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #0a0a0a;
+    /* A hairline so the frame's black zones read as black, not as absence. */
+    box-shadow: 0 0 0 1px rgba(244, 234, 222, 0.14);
+  }
+  .mlp-seg { display: block; min-width: 2px; flex-basis: 0; }
+  .mlp-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.875rem;
+    color: rgba(244, 234, 222, 0.66);
+  }
+  .mlp-line {
+    margin: 0.9rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(244, 234, 222, 0.75);
+  }
+  .mlp-line a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

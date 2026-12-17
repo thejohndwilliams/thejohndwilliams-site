@@ -2,6 +2,16 @@
  "measured": "gallery tier, 1200px sRGB",
  "sliceWidth": 16,
  "bandHeight": 240,
+ "lightMap": {
+  "highlightZone": 7,
+  "photographs": 84,
+  "upper": 0.407,
+  "middle": 0.441,
+  "lower": 0.152,
+  "left": 0.318,
+  "centre": 0.356,
+  "right": 0.326
+ },
  "photos": [
   {
    "file": "burningcold-enhanced",

@@ -2,79 +2,92 @@
 // lightness map computed once per photograph with the same L* math the
 // build uses, and one zone lifted out on request (every other pixel falls to
 // a trace of itself; the zone's edge eases over 1.5 L* so it follows the
-// photograph's gradient). The band: a range input across the archive strip names
-// the photograph under the mark. Draws only on input, no animation loop.
+// photograph's gradient). The photograph is also a spot meter: pointing reads
+// the value under the reticle, pressing lifts that zone. Any photograph in
+// the archive can be measured, from the band or from ?p=<file> (print pages
+// link here). The band: a range input across the archive strip names the
+// photograph under the mark. Draws only on input, no animation loop.
 // Without this script the photograph, the scale and the band still show.
 // Listeners bind through an AbortController aborted on re-init.
-import { ROMAN, ZONE_NAME, lightnessMap, zoneWeights, pct } from '../utils/zones';
+import { ROMAN, ZONE_NAME, lightnessMap, zoneWeights, zoneOf, pct } from '../utils/zones';
 
-type Study = { file: string; alt: string; w: number; h: number; shares: number[]; colours: (string | null)[]; meanL: number; keyZone: number };
-type BandRow = { file: string; alt: string; meanL: number; keyZone: number };
+type Photo = { file: string; alt: string; w: number; h: number; shares: number[]; colours: (string | null)[]; meanL: number; keyZone: number };
+type Instrument = { load: (p: Photo, scroll?: boolean) => void };
 
 let abort: AbortController | null = null;
 
 /** Fraction of the original kept for pixels outside the chosen zone. */
 const TRACE = 0.07;
 
-function initInstrument(signal: AbortSignal): void {
+function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | null {
   const root = document.querySelector<HTMLElement>('[data-ml-instrument]');
-  const json = document.querySelector<HTMLScriptElement>('[data-ml-studyjson]');
-  if (!root || !json) return;
-  const studies = JSON.parse(json.textContent || '[]') as Study[];
+  if (!root) return null;
   const frame = root.querySelector<HTMLElement>('[data-ml-frame]')!;
   const still = root.querySelector<HTMLElement>('[data-ml-still]')!;
   const canvas = root.querySelector<HTMLCanvasElement>('[data-ml-canvas]')!;
+  const reticle = root.querySelector<HTMLElement>('[data-ml-reticle]')!;
   const picks = root.querySelector<HTMLElement>('[data-ml-picks]')!;
   const read = root.querySelector<HTMLElement>('[data-ml-read]')!;
   const steps = Array.from(root.querySelectorAll<HTMLButtonElement>('.ml-step'));
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) return;
+  if (!ctx) return null;
 
-  let current = studies[0];
+  const byFile = new Map(archive.map((p) => [p.file, p]));
+  const firstFile = picks.querySelector<HTMLButtonElement>('.ml-pick')?.dataset.file ?? archive[0].file;
+  let current = byFile.get(firstFile) ?? archive[0];
   let source: ImageData | null = null;
-  let zones: Uint8Array | null = null;
+  let lmap: Uint8Array | null = null;
   let chosen = -1;
   let token = 0;
+  let loaded = false;
+
+  const stateLine = (): string => chosen < 0
+    ? `All eleven zones. This frame's median pixel sits in Zone ${ROMAN[current.keyZone]}; its average lightness is ${current.meanL} on a scale of 100.`
+    : `Zone ${ROMAN[chosen]}, ${ZONE_NAME[chosen].toLowerCase()}: ${pct(current.shares[chosen], 1)} of this frame.`;
 
   const paint = (): void => {
-    if (!source || !zones) return;
+    if (!source || !lmap) return;
     const out = ctx.createImageData(source.width, source.height);
     const s = source.data;
     const o = out.data;
     const w = chosen < 0 ? null : zoneWeights(chosen);
-    for (let p = 0, i = 0; p < zones.length; p += 1, i += 4) {
-      const keep = w ? TRACE + (1 - TRACE) * w[zones[p]] : 1;
+    for (let p = 0, i = 0; p < lmap.length; p += 1, i += 4) {
+      const keep = w ? TRACE + (1 - TRACE) * w[lmap[p]] : 1;
       o[i] = s[i] * keep;
       o[i + 1] = s[i + 1] * keep;
       o[i + 2] = s[i + 2] * keep;
       o[i + 3] = 255;
     }
     ctx.putImageData(out, 0, 0);
-    const label = chosen < 0
+    canvas.setAttribute('aria-label', chosen < 0
       ? `${current.alt}, all zones`
-      : `${current.alt}, Zone ${ROMAN[chosen]} only, ${pct(current.shares[chosen])} of the frame`;
-    canvas.setAttribute('aria-label', label);
-    read.textContent = chosen < 0
-      ? `All eleven zones. This frame's median pixel sits in Zone ${ROMAN[current.keyZone]}; its average lightness is ${current.meanL} on a scale of 100.`
-      : `Zone ${ROMAN[chosen]}, ${ZONE_NAME[chosen].toLowerCase()}: ${pct(current.shares[chosen], 1)} of this frame.`;
+      : `${current.alt}, Zone ${ROMAN[chosen]} only, ${pct(current.shares[chosen])} of the frame`);
+    read.textContent = stateLine();
+  };
+
+  const choose = (z: number): void => {
+    chosen = z;
+    steps.forEach((x, k) => x.setAttribute('aria-pressed', String(k === chosen)));
+    paint();
   };
 
   const syncScale = (): void => {
     steps.forEach((b, z) => {
       const share = current.shares[z];
-      const sw = b.querySelector<HTMLElement>('.ml-step__sw')!;
-      sw.style.background = current.colours[z] ?? '';
+      b.querySelector<HTMLElement>('.ml-step__sw')!.style.background = current.colours[z] ?? '';
       b.querySelector<HTMLElement>('[data-p]')!.textContent = pct(share);
       b.disabled = share === 0;
       b.setAttribute('aria-pressed', String(z === chosen));
     });
+    picks.querySelectorAll<HTMLButtonElement>('.ml-pick').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.file === current.file)));
   };
 
-  const load = async (study: Study): Promise<void> => {
+  const load = async (photo: Photo, scroll = false): Promise<void> => {
     const mine = ++token;
+    if (scroll) root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     const img = new Image();
     img.decoding = 'async';
-    img.src = `/images/photography/gallery/${study.file}.webp`;
+    img.src = `/images/photography/gallery/${photo.file}.webp`;
     try {
       await img.decode();
     } catch {
@@ -85,79 +98,122 @@ function initInstrument(signal: AbortSignal): void {
     canvas.height = img.naturalHeight;
     ctx.drawImage(img, 0, 0);
     source = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    zones = lightnessMap(source.data);
-    current = study;
+    lmap = lightnessMap(source.data);
+    current = photo;
+    loaded = true;
     if (chosen >= 0 && current.shares[chosen] === 0) chosen = -1;
-    frame.style.setProperty('--w', String(study.w));
-    frame.style.setProperty('--h', String(study.h));
+    frame.style.setProperty('--w', String(photo.w));
+    frame.style.setProperty('--h', String(photo.h));
     still.hidden = true;
     canvas.hidden = false;
+    reticle.hidden = true;
     syncScale();
     paint();
   };
 
   steps.forEach((b, z) => {
-    b.addEventListener('click', () => {
-      chosen = chosen === z ? -1 : z;
-      steps.forEach((x, k) => x.setAttribute('aria-pressed', String(k === chosen)));
-      paint();
-    }, { signal });
+    b.addEventListener('click', () => choose(chosen === z ? -1 : z), { signal });
   });
 
   picks.hidden = false;
   picks.querySelectorAll<HTMLButtonElement>('.ml-pick').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const study = studies.find((s) => s.file === btn.dataset.file);
-      if (!study || study === current) return;
-      picks.querySelectorAll('.ml-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
-      void load(study);
+      const p = byFile.get(btn.dataset.file!);
+      if (p && p !== current) void load(p);
     }, { signal });
   });
 
-  // Draw the first photograph once it is near the viewport.
+  // The spot meter. Pointer position to canvas pixel; the reading is the
+  // half-unit L* the lightness map already holds for that pixel.
+  const sample = (e: PointerEvent): { L: number; zone: number } | null => {
+    if (!lmap || !source) return null;
+    const r = canvas.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width;
+    const fy = (e.clientY - r.top) / r.height;
+    const x = Math.floor(fx * source.width);
+    const y = Math.floor(fy * source.height);
+    if (x < 0 || y < 0 || x >= source.width || y >= source.height) return null;
+    const L = lmap[y * source.width + x] / 2;
+    reticle.hidden = false;
+    reticle.style.left = `${fx * 100}%`;
+    reticle.style.top = `${fy * 100}%`;
+    return { L, zone: zoneOf(L) };
+  };
+  const spotLine = (s: { L: number; zone: number }): string =>
+    `Spot reading: lightness ${s.L.toFixed(1)}, Zone ${ROMAN[s.zone]}, ${ZONE_NAME[s.zone].toLowerCase()}.`;
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const s = sample(e);
+    if (s) read.textContent = spotLine(s);
+  }, { signal });
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    reticle.hidden = true;
+    read.textContent = stateLine();
+  }, { signal });
+  canvas.addEventListener('pointerdown', (e) => {
+    const s = sample(e);
+    if (!s) return;
+    choose(s.zone);
+    read.textContent = `${spotLine(s)} ${pct(current.shares[s.zone], 1)} of this frame sits in that zone.`;
+  }, { signal });
+
+  // Draw the requested photograph once the instrument is near the viewport.
+  const want = new URLSearchParams(location.search).get('p');
+  if (want && byFile.has(want)) current = byFile.get(want)!;
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
       io.disconnect();
-      void load(current);
+      if (!loaded) void load(current);
     }
   }, { rootMargin: '400px 0px' });
   io.observe(frame);
   signal.addEventListener('abort', () => io.disconnect());
+
+  return { load: (p, scroll) => { void load(p, scroll); } };
 }
 
-function initBand(signal: AbortSignal): void {
+function initBand(signal: AbortSignal, archive: Photo[], instrument: Instrument | null): void {
   const root = document.querySelector<HTMLElement>('[data-ml-band]');
-  const json = document.querySelector<HTMLScriptElement>('[data-ml-bandjson]');
-  if (!root || !json) return;
-  const rows = JSON.parse(json.textContent || '[]') as BandRow[];
+  if (!root) return;
   const range = root.querySelector<HTMLInputElement>('[data-ml-range]')!;
   const mark = root.querySelector<HTMLElement>('[data-ml-mark]')!;
   const link = root.querySelector<HTMLAnchorElement>('[data-ml-link]')!;
   const thumb = root.querySelector<HTMLImageElement>('[data-ml-thumb]')!;
   const title = root.querySelector<HTMLElement>('[data-ml-title]')!;
   const meta = root.querySelector<HTMLElement>('[data-ml-meta]')!;
+  const measure = root.querySelector<HTMLButtonElement>('[data-ml-measure]')!;
   range.hidden = false;
+  if (instrument) measure.hidden = false;
 
   const show = (i: number): void => {
-    const r = rows[i];
+    const r = archive[i];
     if (!r) return;
     mark.style.setProperty('--i', String(i));
     link.href = `/photography/${r.file}/`;
     thumb.src = `/images/photography/thumb/${r.file}.webp`;
     title.textContent = r.alt;
-    meta.textContent = `Number ${i + 1} of ${rows.length}. Average lightness ${r.meanL}. Median pixel in Zone ${ROMAN[r.keyZone]}.`;
-    range.setAttribute('aria-valuetext', `${r.alt}, number ${i + 1} of ${rows.length}, average lightness ${r.meanL}`);
+    meta.textContent = `Number ${i + 1} of ${archive.length}. Average lightness ${r.meanL}. Median pixel in Zone ${ROMAN[r.keyZone]}.`;
+    range.setAttribute('aria-valuetext', `${r.alt}, number ${i + 1} of ${archive.length}, average lightness ${r.meanL}`);
   };
   range.addEventListener('input', () => show(Number(range.value)), { signal });
+  measure.addEventListener('click', () => {
+    const r = archive[Number(range.value)];
+    if (r && instrument) instrument.load(r, true);
+  }, { signal });
   show(Number(range.value));
 }
 
 function init(): void {
   abort?.abort();
   if (!document.querySelector('[data-ml-page]')) return;
+  const json = document.querySelector<HTMLScriptElement>('[data-ml-archive]');
+  if (!json) return;
+  const archive = JSON.parse(json.textContent || '[]') as Photo[];
   abort = new AbortController();
-  initInstrument(abort.signal);
-  initBand(abort.signal);
+  const instrument = initInstrument(abort.signal, archive);
+  initBand(abort.signal, archive, instrument);
 }
 
 document.addEventListener('astro:page-load', init);

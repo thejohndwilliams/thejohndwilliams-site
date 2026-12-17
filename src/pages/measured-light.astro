@@ -41,7 +41,13 @@ const inN = (x: number) => Math.round(1 / x);
 const zeroLead = pooled[0] / Math.max(...pooled.slice(1));
 const medianZone = ROMAN[zoneOf(median.meanL)];
 
-const band = photos.map((p) => ({ file: p.file, alt: alt.get(p.file) ?? '', meanL: p.meanL, keyZone: p.keyZone }));
+// Everything the client needs to measure any photograph in the archive.
+const archive = photos.map((p) => {
+  const g = photoTiers(p.file).gallery;
+  return { file: p.file, alt: alt.get(p.file) ?? '', w: g.w, h: g.h, meanL: p.meanL, keyZone: p.keyZone, shares: p.shares, colours: p.colours };
+});
+const lm = zoneData.lightMap;
+const lowerFifth = lm.lower < 0.2;
 
 const pageTitle = 'Measured Light';
 const description = 'The Zone System measured in my own photographs: eleven values from black to paper white, lifted out of the frame one at a time, and the whole archive ordered by its light.';
@@ -98,6 +104,7 @@ const jsonLd = {
     <section class="ml-block" id="instrument" aria-labelledby="instrument-h">
       <h2 class="ml-h" id="instrument-h">One zone at a time</h2>
       <p class="ml-copy">Choose a value on the scale and the photograph keeps only the pixels that live there. The swatches are not grey. Each one is the average colour of that zone in this photograph, so the scale is made of the frame it measures.</p>
+      <p class="ml-copy">The photograph is also a spot meter, the instrument Adams carried. Point at any part of the frame to read its value and zone; press to lift that zone out.</p>
 
       <figure class="ml-instrument" data-ml-instrument>
         <div class="ml-picks" role="group" aria-label="Photograph to measure" data-ml-picks hidden>
@@ -114,6 +121,7 @@ const jsonLd = {
             <img src={`/images/photography/gallery/${first.file}.webp`} width={first.dims.w} height={first.dims.h} alt={first.alt} loading="lazy" decoding="async" />
           </picture>
           <canvas class="ml-canvas" role="img" aria-label={first.alt} data-ml-canvas hidden></canvas>
+          <span class="ml-reticle" aria-hidden="true" data-ml-reticle hidden></span>
         </div>
 
         <div class="ml-scale" role="group" aria-label="Zones, black to white" data-ml-scale>
@@ -158,11 +166,29 @@ const jsonLd = {
               <span class="ml-band__m" data-ml-meta>Number {medianIndex + 1} of {N}. Average lightness {median.meanL}. Median pixel in Zone {ROMAN[median.keyZone]}.</span>
             </span>
           </a>
+          <button type="button" class="ml-measure" data-ml-measure hidden>Measure this photograph</button>
         </figcaption>
       </figure>
 
-      <script type="application/json" data-ml-bandjson set:html={JSON.stringify(band)}></script>
-      <script type="application/json" data-ml-studyjson set:html={JSON.stringify(study.map((s) => ({ file: s.file, alt: s.alt, w: s.dims.w, h: s.dims.h, ...s.z })))}></script>
+      <script type="application/json" data-ml-archive set:html={JSON.stringify(archive)}></script>
+    </section>
+
+    <section class="ml-block" id="light-map" aria-labelledby="light-map-h">
+      <h2 class="ml-h" id="light-map-h">Where the light falls</h2>
+      <p class="ml-copy">Take only the brightest part of each photograph, Zone VII and above, and lay all {lm.photographs} frames over one another. Each frame is stretched to a square first, so a position means the same fraction of the frame in every photograph. What appears is not a picture anyone made. It is where this archive keeps its light.</p>
+      <figure class="ml-map">
+        <picture>
+          <source type="image/avif" srcset="/images/measured-light/lightmap.avif" />
+          <img src="/images/measured-light/lightmap.webp" width="800" height="800" alt={`The highlights of ${lm.photographs} photographs laid over one another: a pale band across the upper middle of the frame above a darker lower third.`} loading="lazy" decoding="async" />
+        </picture>
+        <figcaption class="ml-map__cap">The highlights of {lm.photographs} photographs, laid over one another.</figcaption>
+      </figure>
+      <dl class="ml-facts ml-facts--three">
+        <div><dt>{pct(lm.upper)}</dt><dd>of the archive's highlight falls in the upper third of the frame.</dd></div>
+        <div><dt>{pct(lm.middle)}</dt><dd>in the middle third.</dd></div>
+        <div><dt>{pct(lm.lower)}</dt><dd>in the lower third{lowerFifth ? ', less than one part in five' : ''}.</dd></div>
+      </dl>
+      <p class="ml-copy">Laid together, the highlights draw a horizon: light above, ground below. Side to side the light is even, {pct(lm.left)} left, {pct(lm.centre)} centre and {pct(lm.right)} right, so the archive does not lean toward either edge.</p>
     </section>
 
     <section class="ml-block" id="reading" aria-labelledby="reading-h">

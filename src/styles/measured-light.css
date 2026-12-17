@@ -244,5 +244,48 @@
 .ml-return a { color: #f4eade; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ml-pick, .ml-step__sw { transition: none; }
+  .ml-pick, .ml-step__sw, .ml-measure { transition: none; }
+}
+
+/* Spot meter (2026-12-17) */
+.ml-frame { position: relative; }
+.ml-canvas { cursor: crosshair; touch-action: manipulation; }
+.ml-reticle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 1px solid #f4eade;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.55), inset 0 0 0 1px rgba(10, 10, 10, 0.35);
+  pointer-events: none;
+}
+.ml-reticle[hidden] { display: none; }
+
+.ml-measure {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.75rem 0 0;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(244, 234, 222, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 234, 222, 0.85);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.ml-measure:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.45); }
+.ml-measure:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
+.ml-measure[hidden] { display: none; }
+.ml-band__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+/* Where the light falls */
+.ml-map { margin: 1.75rem auto 0; width: min(100%, 32rem); }
+.ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); text-align: center; }
+@media (min-width: 640px) {
+  .ml-facts--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

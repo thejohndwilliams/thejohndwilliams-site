@@ -64,6 +64,12 @@ describe('zones.json covers the archive (re-run scripts/build-zone-data.mjs when
   it('one row per photograph, no strays', () => {
     expect(new Set(photos.map((p) => p.file))).toEqual(new Set(files));
   });
+  it('the light map shares are thirds of one whole', () => {
+    const m = zoneData.lightMap;
+    expect(m.upper + m.middle + m.lower).toBeCloseTo(1, 2);
+    expect(m.left + m.centre + m.right).toBeCloseTo(1, 2);
+    expect(m.photographs).toBeLessThanOrEqual(photos.length);
+  });
   it('ordered darkest to lightest, shares sum to one', () => {
     for (let i = 1; i < photos.length; i += 1) expect(photos[i].meanL).toBeGreaterThanOrEqual(photos[i - 1].meanL);
     for (const p of photos) expect(p.shares.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 2);
