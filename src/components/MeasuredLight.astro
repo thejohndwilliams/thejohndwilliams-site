@@ -6,7 +6,7 @@
 // photograph. Static, no script. Links to the instrument on /measured-light/
 // preloaded with this photograph.
 import zoneData from '../data/zones.json';
-import { ROMAN, ZONE_NAME, pct } from '../utils/zones';
+import { ROMAN, ZONE_NAME, pct, lean } from '../utils/zones';
 
 interface Props { file: string }
 const { file } = Astro.props;
@@ -16,6 +16,15 @@ const row = index >= 0 ? photos[index] : null;
 const segments = row
   ? row.shares.map((s, z) => ({ z, s, c: row.colours[z] })).filter((x) => x.s >= 0.002 && x.c)
   : [];
+const split = row?.split ?? null;
+const signed = (x: number) => `${x > 0 ? '+' : x < 0 ? '\u2212' : ''}${Math.abs(x).toFixed(1)}`;
+const splitLine = split
+  ? (split.shift > 0.5
+    ? `Against its shadows, the light in this frame sits ${signed(split.shift)} toward yellow on the blue to yellow scale.`
+    : split.shift < -0.5
+      ? `Against its shadows, the light in this frame sits ${signed(-split.shift)} toward blue on the blue to yellow scale.`
+      : 'The light and the shadows in this frame sit at nearly the same point on the blue to yellow scale.')
+  : null;
 const top = row ? [...row.shares.keys()].sort((a, b) => row.shares[b] - row.shares[a])[0] : 0;
 const summary = row
   ? `Tonal fingerprint. Largest zone: Zone ${ROMAN[top]}, ${ZONE_NAME[top].toLowerCase()}, ${pct(row.shares[top])} of the frame. Median pixel in Zone ${ROMAN[row.keyZone]}.`
@@ -36,6 +45,13 @@ const summary = row
         <p class="mlp-line">
           Median pixel in Zone {ROMAN[row.keyZone]}, average lightness {row.meanL} on a scale of 100. Number {index + 1} of {photos.length} in the archive, darkest to lightest.
         </p>
+        {split && (
+          <div class="mlp-split">
+            <span class="mlp-chip"><span class="mlp-sw" style={`background:${split.shadow}`}></span>Shadows, Zones I to III, {lean(split.shadowB).replace('leans', 'lean').replace('is close', 'are close')}</span>
+            <span class="mlp-chip"><span class="mlp-sw" style={`background:${split.light}`}></span>Light, Zones VII to X, {lean(split.lightB)}</span>
+          </div>
+          <p class="mlp-line">{splitLine}</p>
+        )}
         <p class="mlp-line">
           <a href={`/measured-light/?p=${file}#instrument`} class="link-draw text-cream">Measure this photograph</a>
         </p>
@@ -69,6 +85,26 @@ const summary = row
     font-size: 0.9375rem;
     line-height: 1.6;
     color: rgba(244, 234, 222, 0.75);
+  }
+  .mlp-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.1rem;
+  }
+  .mlp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: rgba(244, 234, 222, 0.75);
+  }
+  .mlp-sw {
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(244, 234, 222, 0.14);
+    flex: none;
   }
   .mlp-line a {
     display: inline-flex;

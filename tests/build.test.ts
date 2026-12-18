@@ -1040,7 +1040,9 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).toContain('data-ml-canvas');
     expect(page).toContain('/images/measured-light/band.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
-    expect(page).toMatch(/\d+ of 86<\/dt>/);
+    expect(page).toMatch(/\d+ of 86<\/dd>/);
+    expect(page).toContain('class="ml-ledger"');
+    expect(page).not.toContain('ml-facts');
     expect(fs.existsSync(path.join(distDir, 'images/measured-light/band.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
@@ -1053,6 +1055,15 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).toContain('class="mlp-bar"');
     expect(page).toContain('href="/measured-light/?p=img-6552#instrument"');
     expect(page).toMatch(/Number \d+ of 86 in the archive/);
+  });
+  it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
+    const page = html();
+    expect(page).toContain('/images/measured-light/split.webp');
+    expect(page).toContain('data-kind="split"');
+    expect(page).toContain('data-zones="1,2,3"');
+    expect(page).toContain('Lineage, stated plainly');
+    const print = fs.readFileSync(path.join(distDir, 'photography/img-6552/index.html'), 'utf8');
+    expect(print).toContain('class="mlp-split"');
   });
   it('the light map and the spot meter ship', () => {
     const page = html();

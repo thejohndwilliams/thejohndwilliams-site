@@ -136,3 +136,83 @@ export function pooledShares(all: number[][]): number[] {
 }
 
 export const pct = (x: number, digits = 0): string => `${(x * 100).toFixed(digits)}%`;
+
+// ---------------------------------------------------------------- colour
+
+/** sRGB bytes to CIELAB (D65). */
+export function toLab(r: number, g: number, b: number): [number, number, number] {
+  const R = LIN[r], G = LIN[g], B = LIN[b];
+  const x = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047;
+  const y = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+  const z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
+  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+  const fx = f(x), fy = f(y), fz = f(z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+/** The shadows (Zones I to III) and the light (Zones VII to X). Zone 0 is
+ * left out of the shadows: total black carries no colour to measure. */
+export const SHADOW_ZONES = [1, 2, 3] as const;
+export const LIGHT_ZONES = [7, 8, 9, 10] as const;
+
+export interface Split {
+  /** Mean colour of the shadow pixels and the light pixels, #rrggbb. */
+  shadow: string;
+  light: string;
+  /** Mean CIELAB b* (blue to yellow) and a* (green to magenta) of each. */
+  shadowB: number;
+  lightB: number;
+  shadowA: number;
+  lightA: number;
+  /** lightB - shadowB: positive when the light is warmer than the shadows. */
+  shift: number;
+  /** Share of the frame in each set. */
+  shadowShare: number;
+  lightShare: number;
+}
+
+/** Minimum share of the frame each set needs before its colour is reported. */
+export const SPLIT_MIN_SHARE = 0.005;
+
+/**
+ * The split between the colour of a photograph's shadows and its light,
+ * measured in CIELAB. This site's own measure (2026-12-17): the difference
+ * in mean b* between the light and the shadows. Returns null when either
+ * set is under SPLIT_MIN_SHARE of the frame.
+ */
+export function splitOf(data: ArrayLike<number>): Split | null {
+  const n = data.length >> 2;
+  const acc = { s: [0, 0, 0, 0, 0, 0], l: [0, 0, 0, 0, 0, 0] };
+  let ns = 0, nl = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const [L, A, B] = toLab(r, g, b);
+    const z = zoneOf(L);
+    const t = z >= 1 && z <= 3 ? acc.s : z >= 7 ? acc.l : null;
+    if (!t) continue;
+    t[0] += r; t[1] += g; t[2] += b; t[3] += A; t[4] += B;
+    if (t === acc.s) ns += 1; else nl += 1;
+  }
+  if (!n || ns / n < SPLIT_MIN_SHARE || nl / n < SPLIT_MIN_SHARE) return null;
+  const col = (t: number[], k: number) => `#${hex(t[0] / k)}${hex(t[1] / k)}${hex(t[2] / k)}`;
+  const r2 = (v: number) => Math.round(v * 10) / 10;
+  const shadowB = acc.s[4] / ns, lightB = acc.l[4] / nl;
+  return {
+    shadow: col(acc.s, ns),
+    light: col(acc.l, nl),
+    shadowB: r2(shadowB),
+    lightB: r2(lightB),
+    shadowA: r2(acc.s[3] / ns),
+    lightA: r2(acc.l[3] / nl),
+    shift: r2(lightB - shadowB),
+    shadowShare: Math.round((ns / n) * 10000) / 10000,
+    lightShare: Math.round((nl / n) * 10000) / 10000,
+  };
+}
+
+/** Plain words for a mean b*: which way a set of pixels leans. */
+export function lean(b: number): string {
+  if (b <= -2) return 'leans blue';
+  if (b >= 2) return 'leans warm';
+  return 'is close to neutral';
+}

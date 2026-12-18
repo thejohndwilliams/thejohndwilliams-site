@@ -9,9 +9,10 @@
 // photograph under the mark. Draws only on input, no animation loop.
 // Without this script the photograph, the scale and the band still show.
 // Listeners bind through an AbortController aborted on re-init.
-import { ROMAN, ZONE_NAME, lightnessMap, zoneWeights, zoneOf, pct } from '../utils/zones';
+import { ROMAN, ZONE_NAME, lightnessMap, zoneWeights, zoneOf, pct, lean } from '../utils/zones';
 
-type Photo = { file: string; alt: string; w: number; h: number; shares: number[]; colours: (string | null)[]; meanL: number; keyZone: number };
+type Split = { shadow: string; light: string; shadowB: number; lightB: number; shift: number; shadowShare: number; lightShare: number };
+type Photo = { file: string; alt: string; w: number; h: number; shares: number[]; colours: (string | null)[]; meanL: number; keyZone: number; split: Split | null };
 type Instrument = { load: (p: Photo, scroll?: boolean) => void };
 
 let abort: AbortController | null = null;
@@ -37,20 +38,38 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   let current = byFile.get(firstFile) ?? archive[0];
   let source: ImageData | null = null;
   let lmap: Uint8Array | null = null;
-  let chosen = -1;
+  /** Zones lifted out of the frame; empty means all zones. */
+  let chosen: number[] = [];
   let token = 0;
   let loaded = false;
+  const ranges = Array.from(root.querySelectorAll<HTMLButtonElement>('.ml-range-btn'));
+  const rangesBox = root.querySelector<HTMLElement>('[data-ml-ranges]');
+  const signedB = (x: number) => `${x > 0 ? '+' : x < 0 ? '\u2212' : ''}${Math.abs(x).toFixed(1)}`;
 
-  const stateLine = (): string => chosen < 0
-    ? `All eleven zones. This frame's median pixel sits in Zone ${ROMAN[current.keyZone]}; its average lightness is ${current.meanL} on a scale of 100.`
-    : `Zone ${ROMAN[chosen]}, ${ZONE_NAME[chosen].toLowerCase()}: ${pct(current.shares[chosen], 1)} of this frame.`;
+  const shareOf = (zs: number[]): number => zs.reduce((a, z) => a + current.shares[z], 0);
+  const stateLine = (): string => {
+    if (!chosen.length) return `All eleven zones. This frame's median pixel sits in Zone ${ROMAN[current.keyZone]}; its average lightness is ${current.meanL} on a scale of 100.`;
+    if (chosen.length === 1) return `Zone ${ROMAN[chosen[0]]}, ${ZONE_NAME[chosen[0]].toLowerCase()}: ${pct(current.shares[chosen[0]], 1)} of this frame.`;
+    const shadows = chosen[0] === 1;
+    const sp = current.split;
+    const name = shadows ? 'The shadows, Zones I to III' : 'The light, Zones VII to X';
+    const colour = sp ? ` Their average colour ${lean(shadows ? sp.shadowB : sp.lightB)} (${signedB(shadows ? sp.shadowB : sp.lightB)} on the blue to yellow scale).` : '';
+    return `${name}: ${pct(shareOf(chosen), 1)} of this frame.${colour}`;
+  };
 
   const paint = (): void => {
     if (!source || !lmap) return;
     const out = ctx.createImageData(source.width, source.height);
     const s = source.data;
     const o = out.data;
-    const w = chosen < 0 ? null : zoneWeights(chosen);
+    let w: Float32Array | null = null;
+    if (chosen.length) {
+      w = new Float32Array(201);
+      for (const z of chosen) {
+        const zw = zoneWeights(z);
+        for (let k = 0; k <= 200; k += 1) w[k] = Math.max(w[k], zw[k]);
+      }
+    }
     for (let p = 0, i = 0; p < lmap.length; p += 1, i += 4) {
       const keep = w ? TRACE + (1 - TRACE) * w[lmap[p]] : 1;
       o[i] = s[i] * keep;
@@ -59,15 +78,17 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
       o[i + 3] = 255;
     }
     ctx.putImageData(out, 0, 0);
-    canvas.setAttribute('aria-label', chosen < 0
+    canvas.setAttribute('aria-label', !chosen.length
       ? `${current.alt}, all zones`
-      : `${current.alt}, Zone ${ROMAN[chosen]} only, ${pct(current.shares[chosen])} of the frame`);
+      : `${current.alt}, ${chosen.map((z) => `Zone ${ROMAN[z]}`).join(', ')} only, ${pct(shareOf(chosen))} of the frame`);
     read.textContent = stateLine();
   };
 
-  const choose = (z: number): void => {
-    chosen = z;
-    steps.forEach((x, k) => x.setAttribute('aria-pressed', String(k === chosen)));
+  const same = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+  const choose = (zs: number[]): void => {
+    chosen = zs;
+    steps.forEach((x, k) => x.setAttribute('aria-pressed', String(chosen.length === 1 && chosen[0] === k)));
+    ranges.forEach((x) => x.setAttribute('aria-pressed', String(same(chosen, x.dataset.zones!.split(',').map(Number)))));
     paint();
   };
 
@@ -77,8 +98,9 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
       b.querySelector<HTMLElement>('.ml-step__sw')!.style.background = current.colours[z] ?? '';
       b.querySelector<HTMLElement>('[data-p]')!.textContent = pct(share);
       b.disabled = share === 0;
-      b.setAttribute('aria-pressed', String(z === chosen));
+      b.setAttribute('aria-pressed', String(chosen.length === 1 && chosen[0] === z));
     });
+    ranges.forEach((x) => { x.disabled = shareOf(x.dataset.zones!.split(',').map(Number)) === 0; });
     picks.querySelectorAll<HTMLButtonElement>('.ml-pick').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.file === current.file)));
   };
 
@@ -101,7 +123,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
     lmap = lightnessMap(source.data);
     current = photo;
     loaded = true;
-    if (chosen >= 0 && current.shares[chosen] === 0) chosen = -1;
+    if (chosen.length && shareOf(chosen) === 0) chosen = [];
     frame.style.setProperty('--w', String(photo.w));
     frame.style.setProperty('--h', String(photo.h));
     still.hidden = true;
@@ -112,7 +134,12 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   };
 
   steps.forEach((b, z) => {
-    b.addEventListener('click', () => choose(chosen === z ? -1 : z), { signal });
+    b.addEventListener('click', () => choose(chosen.length === 1 && chosen[0] === z ? [] : [z]), { signal });
+  });
+  if (rangesBox) rangesBox.hidden = false;
+  ranges.forEach((b) => {
+    const zs = b.dataset.zones!.split(',').map(Number);
+    b.addEventListener('click', () => choose(same(chosen, zs) ? [] : zs), { signal });
   });
 
   picks.hidden = false;
@@ -155,7 +182,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   canvas.addEventListener('pointerdown', (e) => {
     const s = sample(e);
     if (!s) return;
-    choose(s.zone);
+    choose([s.zone]);
     read.textContent = `${spotLine(s)} ${pct(current.shares[s.zone], 1)} of this frame sits in that zone.`;
   }, { signal });
 
@@ -174,9 +201,12 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   return { load: (p, scroll) => { void load(p, scroll); } };
 }
 
-function initBand(signal: AbortSignal, archive: Photo[], instrument: Instrument | null): void {
-  const root = document.querySelector<HTMLElement>('[data-ml-band]');
-  if (!root) return;
+function initBand(root: HTMLElement, signal: AbortSignal, archive: Photo[], instrument: Instrument | null): void {
+  const byFile = new Map(archive.map((p) => [p.file, p]));
+  const order: Photo[] = root.dataset.order
+    ? (JSON.parse(root.dataset.order) as string[]).map((f) => byFile.get(f)!).filter(Boolean)
+    : archive;
+  const kind = root.dataset.kind ?? 'light';
   const range = root.querySelector<HTMLInputElement>('[data-ml-range]')!;
   const mark = root.querySelector<HTMLElement>('[data-ml-mark]')!;
   const link = root.querySelector<HTMLAnchorElement>('[data-ml-link]')!;
@@ -184,22 +214,29 @@ function initBand(signal: AbortSignal, archive: Photo[], instrument: Instrument 
   const title = root.querySelector<HTMLElement>('[data-ml-title]')!;
   const meta = root.querySelector<HTMLElement>('[data-ml-meta]')!;
   const measure = root.querySelector<HTMLButtonElement>('[data-ml-measure]')!;
+  const signedB = (x: number) => `${x > 0 ? '+' : x < 0 ? '\u2212' : ''}${Math.abs(x).toFixed(1)}`;
   range.hidden = false;
   if (instrument) measure.hidden = false;
 
+  const describe = (r: Photo, i: number): string => {
+    if (kind === 'split' && r.split) {
+      return `Light ${signedB(r.split.lightB)}, shadows ${signedB(r.split.shadowB)} on the blue to yellow scale. Shift ${signedB(r.split.shift)}.`;
+    }
+    return `Number ${i + 1} of ${order.length}. Average lightness ${r.meanL}. Median pixel in Zone ${ROMAN[r.keyZone]}.`;
+  };
   const show = (i: number): void => {
-    const r = archive[i];
+    const r = order[i];
     if (!r) return;
     mark.style.setProperty('--i', String(i));
     link.href = `/photography/${r.file}/`;
     thumb.src = `/images/photography/thumb/${r.file}.webp`;
     title.textContent = r.alt;
-    meta.textContent = `Number ${i + 1} of ${archive.length}. Average lightness ${r.meanL}. Median pixel in Zone ${ROMAN[r.keyZone]}.`;
-    range.setAttribute('aria-valuetext', `${r.alt}, number ${i + 1} of ${archive.length}, average lightness ${r.meanL}`);
+    meta.textContent = describe(r, i);
+    range.setAttribute('aria-valuetext', `${r.alt}, number ${i + 1} of ${order.length}. ${describe(r, i)}`);
   };
   range.addEventListener('input', () => show(Number(range.value)), { signal });
   measure.addEventListener('click', () => {
-    const r = archive[Number(range.value)];
+    const r = order[Number(range.value)];
     if (r && instrument) instrument.load(r, true);
   }, { signal });
   show(Number(range.value));
@@ -213,7 +250,7 @@ function init(): void {
   const archive = JSON.parse(json.textContent || '[]') as Photo[];
   abort = new AbortController();
   const instrument = initInstrument(abort.signal, archive);
-  initBand(abort.signal, archive, instrument);
+  document.querySelectorAll<HTMLElement>('[data-ml-band]').forEach((band) => initBand(band, abort!.signal, archive, instrument));
 }
 
 document.addEventListener('astro:page-load', init);

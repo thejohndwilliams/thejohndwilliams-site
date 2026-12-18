@@ -7,6 +7,10 @@
 // numbers describe what a visitor's screen receives. Writes:
 //   src/data/zones.json                      per-photograph zone summaries
 //   public/images/measured-light/band.{avif,webp}
+//   public/images/measured-light/split.{avif,webp}
+//                                            the light colour over the shadow
+//                                            colour of every photograph that
+//                                            has both, ordered by the shift
 //   public/images/measured-light/lightmap.{avif,webp}
 //                                            every photograph's Zone VII and
 //                                            brighter pixels laid over one
@@ -19,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { summarise, lightness, zoneOf } from '../src/utils/zones.ts';
+import { summarise, splitOf, lightness, zoneOf } from '../src/utils/zones.ts';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const src = fs.readFileSync(path.join(root, 'src/data/photography.ts'), 'utf8');
@@ -39,6 +43,7 @@ for (const file of files) {
     keyZone: s.keyZone,
     shares: s.shares.map((v) => Math.round(v * 10000) / 10000),
     colours: s.colours,
+    split: splitOf(data),
   });
 }
 rows.sort((a, b) => a.meanL - b.meanL || a.file.localeCompare(b.file));
@@ -111,9 +116,43 @@ const lightMap = {
   right: share((x) => x >= (2 * G) / 3),
 };
 
+// The split band: for every photograph with both shadows and light, a
+// column whose upper half is the mean colour of its light (Zones VII to X)
+// and lower half the mean colour of its shadows (Zones I to III), ordered
+// from the largest cool shift to the largest warm one.
+const splitRows = rows.filter((r) => r.split).sort((a, b) => a.split.shift - b.split.shift || a.file.localeCompare(b.file));
+const hexRgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const SPLIT_H = 360;
+const sb = Buffer.alloc(splitRows.length * SLICE_W * SPLIT_H * 3);
+splitRows.forEach((r, c) => {
+  const top = hexRgb(r.split.light), bot = hexRgb(r.split.shadow);
+  for (let y = 0; y < SPLIT_H; y += 1) {
+    const rgb = y < SPLIT_H / 2 ? top : bot;
+    for (let x = c * SLICE_W; x < (c + 1) * SLICE_W; x += 1) {
+      const i = (y * splitRows.length * SLICE_W + x) * 3;
+      sb[i] = rgb[0]; sb[i + 1] = rgb[1]; sb[i + 2] = rgb[2];
+    }
+  }
+});
+const spPng = await sharp(sb, { raw: { width: splitRows.length * SLICE_W, height: SPLIT_H, channels: 3 } }).png().toBuffer();
+await sharp(spPng).avif({ quality: 70 }).toFile(path.join(outDir, 'split.avif'));
+await sharp(spPng).webp({ quality: 86 }).toFile(path.join(outDir, 'split.webp'));
+const shifts = splitRows.map((r) => r.split.shift).sort((a, b) => a - b);
+const splitStats = {
+  measured: splitRows.length,
+  warmer: splitRows.filter((r) => r.split.shift > 0).length,
+  cooler: splitRows.filter((r) => r.split.shift < 0).length,
+  medianShift: shifts[Math.floor(shifts.length / 2)],
+  shadowsBlue: splitRows.filter((r) => r.split.shadowB <= -2).length,
+  lightWarm: splitRows.filter((r) => r.split.lightB >= 2).length,
+  order: splitRows.map((r) => r.file),
+  bandHeight: SPLIT_H / 2,
+};
+
 fs.writeFileSync(
   path.join(root, 'src/data/zones.json'),
-  JSON.stringify({ measured: 'gallery tier, 1200px sRGB', sliceWidth: SLICE_W / 2, bandHeight: BAND_H / 2, lightMap, photos: rows }, null, 1) + '\n',
+  JSON.stringify({ measured: 'gallery tier, 1200px sRGB', sliceWidth: SLICE_W / 2, bandHeight: BAND_H / 2, lightMap, splitStats, photos: rows }, null, 1) + '\n',
 );
+console.log('split', JSON.stringify({ ...splitStats, order: undefined }));
 console.log('light map', JSON.stringify(lightMap));
 console.log(`measured ${rows.length} photographs; darkest ${rows[0].file} L* ${rows[0].meanL}; lightest ${rows.at(-1).file} L* ${rows.at(-1).meanL}`);

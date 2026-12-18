@@ -22,9 +22,9 @@
 .ml-lede {
   margin: 0 0 3rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  line-height: 1.5;
-  color: rgba(244, 234, 222, 0.9);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(244, 234, 222, 0.86);
   text-wrap: pretty;
 }
 
@@ -33,8 +33,8 @@
 .ml-h {
   margin: 0 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
-  font-weight: 500;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  font-weight: 400;
   line-height: 1.2;
   color: #f4eade;
 }
@@ -213,31 +213,53 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* What the measurement says */
-.ml-facts {
-  display: grid;
-  gap: 1.5rem;
-  margin: 1.5rem 0 2rem;
-  padding: 1.5rem 0;
+/* The ledger. Figures are set at reading size, never as display type:
+   the photographs are the spectacle, the numbers are the footnote. A
+   hairline per row, label left, figure right, tabular. (Owner direction
+   2026-12-17: elegant, not loud; no number may take a lot of space.) */
+.ml-ledger {
+  margin: 1.5rem 0 1.75rem;
   border-top: 1px solid rgba(244, 234, 222, 0.1);
+}
+.ml-ledger > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.7rem 0;
   border-bottom: 1px solid rgba(244, 234, 222, 0.1);
 }
-@media (min-width: 640px) {
-  .ml-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
-}
-.ml-facts dt {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);
-  line-height: 1.05;
-  color: #f4eade;
-  font-variant-numeric: lining-nums;
-}
-.ml-facts dd {
-  margin: 0.4rem 0 0;
+.ml-ledger dt {
   font-size: 0.9375rem;
-  line-height: 1.55;
-  color: rgba(244, 234, 222, 0.78);
+  line-height: 1.5;
+  color: rgba(244, 234, 222, 0.75);
 }
+.ml-ledger dd {
+  margin: 0;
+  flex: none;
+  font-size: 0.9375rem;
+  color: #f4eade;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Zone ranges */
+.ml-ranges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.ml-ranges[hidden] { display: none; }
+.ml-range-btn {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(244, 234, 222, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 234, 222, 0.75);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.ml-range-btn:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.34); }
+.ml-range-btn[aria-pressed='true'] { color: #f4eade; border-color: #f4eade; }
+.ml-range-btn:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
 
 .ml-method .ml-copy { font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
 .ml-return { margin: 1.5rem 0 0; font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
@@ -286,6 +308,4 @@
 .ml-map { margin: 1.75rem auto 0; width: min(100%, 32rem); }
 .ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); text-align: center; }
-@media (min-width: 640px) {
-  .ml-facts--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+

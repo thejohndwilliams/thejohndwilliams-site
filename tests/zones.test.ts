@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { lightness, lightnessFromY, zoneOf, zoneMap, lightnessMap, zoneWeights, summarise, pooledShares, ROMAN, ZONE_NAME } from '../src/utils/zones';
+import { lightness, lightnessFromY, zoneOf, zoneMap, lightnessMap, zoneWeights, summarise, pooledShares, splitOf, toLab, lean, ROMAN, ZONE_NAME } from '../src/utils/zones';
 import zoneData from '../src/data/zones.json';
 import { categories } from '../src/data/photography';
 
@@ -58,11 +58,47 @@ describe('measuring a frame', () => {
   });
 });
 
+describe('the colour of the shadows and the light', () => {
+  const px = (rgb: number[][]) => Uint8ClampedArray.from(rgb.flatMap(([r, g, b]) => [r, g, b, 255]));
+  it('CIELAB: white is L* 100 and neutral; blue has negative b*, yellow positive', () => {
+    const [L, a, b] = toLab(255, 255, 255);
+    expect(L).toBeCloseTo(100, 1);
+    expect(Math.abs(a)).toBeLessThan(0.5);
+    expect(Math.abs(b)).toBeLessThan(0.5);
+    expect(toLab(0, 0, 255)[2]).toBeLessThan(-50);
+    expect(toLab(255, 255, 0)[2]).toBeGreaterThan(50);
+  });
+  it('blue shadows under warm light give a positive shift; total black is left out', () => {
+    const data = px([[20, 30, 70], [20, 30, 70], [0, 0, 0], [250, 225, 170], [250, 225, 170]]);
+    const s = splitOf(data)!;
+    expect(s.shadowB).toBeLessThan(0);
+    expect(s.lightB).toBeGreaterThan(0);
+    expect(s.shift).toBeGreaterThan(0);
+    expect(s.shadowShare).toBe(0.4);
+  });
+  it('no split is reported without both shadows and light', () => {
+    expect(splitOf(px([[250, 250, 250], [0, 0, 0]]))).toBeNull();
+  });
+  it('lean words', () => {
+    expect(lean(-5)).toBe('leans blue');
+    expect(lean(5)).toBe('leans warm');
+    expect(lean(0)).toBe('is close to neutral');
+  });
+});
+
 describe('zones.json covers the archive (re-run scripts/build-zone-data.mjs when this fails)', () => {
   const files = [...new Set(categories.flatMap((c) => c.images.map((i) => i.file)))];
   const photos = zoneData.photos;
   it('one row per photograph, no strays', () => {
     expect(new Set(photos.map((p) => p.file))).toEqual(new Set(files));
+  });
+  it('the split band holds every photograph with a split, ordered by shift', () => {
+    const s = zoneData.splitStats;
+    const withSplit = photos.filter((p) => p.split).map((p) => p.file);
+    expect(new Set(s.order)).toEqual(new Set(withSplit));
+    const shifts = s.order.map((f) => photos.find((p) => p.file === f)!.split!.shift);
+    for (let i = 1; i < shifts.length; i += 1) expect(shifts[i]).toBeGreaterThanOrEqual(shifts[i - 1]);
+    expect(s.warmer + s.cooler).toBeLessThanOrEqual(s.measured);
   });
   it('the light map shares are thirds of one whole', () => {
     const m = zoneData.lightMap;

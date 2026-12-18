@@ -12,6 +12,95 @@
   "centre": 0.356,
   "right": 0.326
  },
+ "splitStats": {
+  "measured": 78,
+  "warmer": 52,
+  "cooler": 25,
+  "medianShift": 4.6,
+  "shadowsBlue": 33,
+  "lightWarm": 35,
+  "order": [
+   "dsc-1138-enhanced",
+   "dscf1844",
+   "7r50580-enhanced-sr",
+   "dsc-1081-enhanced",
+   "img-6549",
+   "7r50993-enhanced-sr",
+   "img-7395-enhanced-sr",
+   "7r51108-enhanced-sr",
+   "dscf1792",
+   "7r51784-enhanced-sr",
+   "dscf0425",
+   "dscf0876",
+   "dscf1831",
+   "dscf0952",
+   "7r51505-enhanced-sr",
+   "dsc-0329",
+   "img-7598-enhanced-sr",
+   "7r51018-enhanced-sr",
+   "dscf0261",
+   "7r50674-enhanced-sr",
+   "dsc-1076-enhanced",
+   "dscf0783",
+   "dscf0530",
+   "img-2528",
+   "dscf0580",
+   "dscf1022",
+   "7r51848",
+   "dscf1658",
+   "dscf1419",
+   "img-1066",
+   "img-7576-enhanced",
+   "7r52322",
+   "dscf1737",
+   "dscf0331",
+   "7r52256",
+   "7r52035",
+   "img-7462",
+   "img-0161",
+   "gv-1fd48bd9",
+   "img-1142",
+   "7r52258",
+   "dscf1845",
+   "7r51911-enhanced-sr",
+   "7r52326",
+   "dsc-0131",
+   "img-0075",
+   "7r50996",
+   "7r52314",
+   "img-2972",
+   "img-7461-hdr-enhanced-hdr-enhanced",
+   "7r50680-enhanced-sr",
+   "7r52268",
+   "img-7575-enhanced",
+   "img-3058",
+   "dscf0503",
+   "img-7610-enhanced-sr",
+   "7r50804-enhanced-sr",
+   "dsc-0014",
+   "img-7055-enhanced-enhanced-sr",
+   "dscf1059",
+   "img-6662",
+   "img-3094",
+   "img-0132",
+   "img-0078",
+   "dscf0077",
+   "dscf1573",
+   "dscf1941",
+   "dscf0671",
+   "gv-3b61b429",
+   "dsc-1137-enhanced",
+   "img-6552",
+   "7r50953",
+   "7r52330",
+   "dsc-0101",
+   "dscf0074",
+   "7r50971-enhanced-sr",
+   "img-0061",
+   "dsc-0378"
+  ],
+  "bandHeight": 180
+ },
  "photos": [
   {
    "file": "burningcold-enhanced",
@@ -42,7 +131,8 @@
     "#91cccd",
     "#9ee4ec",
     null
-   ]
+   ],
+   "split": null
   },
   {
    "file": "7r51025-enhanced-sr",
@@ -73,7 +163,8 @@
     "#afc0cb",
     null,
     null
-   ]
+   ],
+   "split": null
   },
   {
    "file": "img-7610-enhanced-sr",
@@ -104,7 +195,18 @@
     "#e9bcae",
     "#fad6cb",
     "#fff4df"
-   ]
+   ],
+   "split": {
+    "shadow": "#421822",
+    "light": "#e0b19c",
+    "shadowB": 3.1,
+    "lightB": 17.4,
+    "shadowA": 20.8,
+    "lightA": 14.8,
+    "shift": 14.3,
+    "shadowShare": 0.1919,
+    "lightShare": 0.0128
+   }
   },
   {
    "file": "7r51024-enhanced-sr",
@@ -135,7 +237,8 @@
     "#c1c1be",
     "#dbdad5",
     null
-   ]
+   ],
+   "split": null
   },
   {
    "file": "dscf0423",
@@ -166,7 +269,8 @@
     "#acd191",
     "#caecc4",
     "#f9fef8"
-   ]
+   ],
+   "split": null
   },
   {
    "file": "dsc-0378",
@@ -197,7 +301,18 @@
     "#b5cb26",
     "#dcee2d",
     "#fcfe5a"
-   ]
+   ],
+   "split": {
+    "shadow": "#370c53",
+    "light": "#e1e541",
+    "shadowB": -25.4,
+    "lightB": 66.7,
+    "shadowA": 37.8,
+    "lightA": -14.6,
+    "shift": 92.2,
+    "shadowShare": 0.1732,
+    "lightShare": 0.0291
+   }
   },
   {
    "file": "7r52268",
@@ -228,7 +343,18 @@
     "#c8c1ce",
     "#e2dbe8",
     "#f7f5fe"
-   ]
+   ],
+   "split": {
+    "shadow": "#23273e",
+    "light": "#b8b2c0",
+    "shadowB": -14.8,
+    "lightB": -6.4,
+    "shadowA": 5.3,
+    "lightA": 4.5,
+    "shift": 8.5,
+    "shadowShare": 0.1788,
+    "lightShare": 0.0261
+   }
   },
   {
    "file": "7r52330",
@@ -259,7 +385,18 @@
     "#cfc2d1",
     "#e5dae6",
     "#fdf8fd"
-   ]
+   ],
+   "split": {
+    "shadow": "#051772",
+    "light": "#c8bccd",
+    "shadowB": -52.1,
+    "lightB": -6.9,
+    "shadowA": 32.1,
+    "lightA": 7.4,
+    "shift": 45.1,
+    "shadowShare": 0.1703,
+    "lightShare": 0.0419
+   }
   },
   {
    "file": "img-0161",
@@ -290,7 +427,18 @@
     "#cec7c5",
     "#ddd8da",
     "#f1f4f6"
-   ]
+   ],
+   "split": {
+    "shadow": "#292428",
+    "light": "#c8c0bc",
+    "shadowB": -1.4,
+    "lightB": 2.8,
+    "shadowA": 4.1,
+    "lightA": 2.6,
+    "shift": 4.2,
+    "shadowShare": 0.1422,
+    "lightShare": 0.0536
+   }
   },
   {
    "file": "dsc-0101",
@@ -321,7 +469,18 @@
     "#b9c9bf",
     "#dae6de",
     "#eff9f3"
-   ]
+   ],
+   "split": {
+    "shadow": "#051259",
+    "light": "#c2d1c7",
+    "shadowB": -41.8,
+    "lightB": 3.6,
+    "shadowA": 25.8,
+    "lightA": -6.2,
+    "shift": 45.4,
+    "shadowShare": 0.555,
+    "lightShare": 0.0141
+   }
   },
   {
    "file": "7r52256",
@@ -352,7 +511,18 @@
     "#bcbcc7",
     null,
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#282d3a",
+    "light": "#aaabb6",
+    "shadowB": -8.7,
+    "lightB": -6,
+    "shadowA": 1.1,
+    "lightA": 2.1,
+    "shift": 2.7,
+    "shadowShare": 0.2216,
+    "lightShare": 0.0185
+   }
   },
   {
    "file": "gv-1fd48bd9",
@@ -383,7 +553,18 @@
     "#cac6b5",
     "#e6e3d5",
     "#fcfbf4"
-   ]
+   ],
+   "split": {
+    "shadow": "#2c2a27",
+    "light": "#d8d6c9",
+    "shadowB": 2.3,
+    "lightB": 7,
+    "shadowA": 0.3,
+    "lightA": -1.1,
+    "shift": 4.6,
+    "shadowShare": 0.3199,
+    "lightShare": 0.019
+   }
   },
   {
    "file": "dscf0331",
@@ -414,7 +595,18 @@
     "#dac2b1",
     "#f1e2d4",
     "#fdf9ef"
-   ]
+   ],
+   "split": {
+    "shadow": "#2d211b",
+    "light": "#ecded0",
+    "shadowB": 6.2,
+    "lightB": 8.7,
+    "shadowA": 4.5,
+    "lightA": 2.8,
+    "shift": 2.6,
+    "shadowShare": 0.1718,
+    "lightShare": 0.0619
+   }
   },
   {
    "file": "dscf0530",
@@ -445,7 +637,18 @@
     "#98c9d4",
     "#d9e1f2",
     "#f6f7fd"
-   ]
+   ],
+   "split": {
+    "shadow": "#23272f",
+    "light": "#a6c6cf",
+    "shadowB": -4.9,
+    "lightB": -5.7,
+    "shadowA": 2.6,
+    "lightA": -3.2,
+    "shift": -0.8,
+    "shadowShare": 0.384,
+    "lightShare": 0.0154
+   }
   },
   {
    "file": "7r51848",
@@ -476,7 +679,18 @@
     "#dfbad3",
     "#f6d0ec",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#1d222d",
+    "light": "#d0adc4",
+    "shadowB": -7.4,
+    "lightB": -7,
+    "shadowA": 0.9,
+    "lightA": 16.8,
+    "shift": 0.4,
+    "shadowShare": 0.4792,
+    "lightShare": 0.0178
+   }
   },
   {
    "file": "dscf0503",
@@ -507,7 +721,18 @@
     "#ecb99f",
     "#f5dcd4",
     "#fcf8f4"
-   ]
+   ],
+   "split": {
+    "shadow": "#362526",
+    "light": "#e7bbab",
+    "shadowB": 2.9,
+    "lightB": 14.4,
+    "shadowA": 7.8,
+    "lightA": 14.6,
+    "shift": 11.6,
+    "shadowShare": 0.2539,
+    "lightShare": 0.0305
+   }
   },
   {
    "file": "img-2972",
@@ -538,7 +763,18 @@
     "#d2c589",
     "#e6deb4",
     "#fcf5e5"
-   ]
+   ],
+   "split": {
+    "shadow": "#660b11",
+    "light": "#d3b885",
+    "shadowB": 21.5,
+    "lightB": 28.9,
+    "shadowA": 37.6,
+    "lightA": 3.4,
+    "shift": 7.4,
+    "shadowShare": 0.1918,
+    "lightShare": 0.0102
+   }
   },
   {
    "file": "dsc-0131",
@@ -569,7 +805,18 @@
     "#98c8d9",
     "#e3deda",
     "#fdfcf9"
-   ]
+   ],
+   "split": {
+    "shadow": "#092b44",
+    "light": "#88bfd1",
+    "shadowB": -18.5,
+    "lightB": -12.5,
+    "shadowA": 0,
+    "lightA": -7.5,
+    "shift": 6,
+    "shadowShare": 0.4543,
+    "lightShare": 0.0233
+   }
   },
   {
    "file": "7r52035",
@@ -600,7 +847,18 @@
     "#dfc3b5",
     "#eeded5",
     "#faf7f3"
-   ]
+   ],
+   "split": {
+    "shadow": "#3b2324",
+    "light": "#e6d0c5",
+    "shadowB": 5.1,
+    "lightB": 8.8,
+    "shadowA": 13.9,
+    "lightA": 6.4,
+    "shift": 3.7,
+    "shadowShare": 0.0859,
+    "lightShare": 0.0884
+   }
   },
   {
    "file": "dscf0671",
@@ -631,7 +889,18 @@
     "#f6bc5c",
     "#fddc90",
     "#fff3b7"
-   ]
+   ],
+   "split": {
+    "shadow": "#462205",
+    "light": "#efb554",
+    "shadowB": 22.7,
+    "lightB": 55.5,
+    "shadowA": 14.5,
+    "lightA": 12.1,
+    "shift": 32.8,
+    "shadowShare": 0.1389,
+    "lightShare": 0.0495
+   }
   },
   {
    "file": "7r51018-enhanced-sr",
@@ -662,7 +931,18 @@
     "#c7c1c9",
     "#eddcf1",
     "#fdf5fc"
-   ]
+   ],
+   "split": {
+    "shadow": "#242d22",
+    "light": "#b7b4b7",
+    "shadowB": 5.2,
+    "lightB": -1,
+    "shadowA": -5.6,
+    "lightA": 1.9,
+    "shift": -6.2,
+    "shadowShare": 0.4287,
+    "lightShare": 0.0123
+   }
   },
   {
    "file": "img-7598-enhanced-sr",
@@ -693,7 +973,18 @@
     null,
     null,
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#4d1320",
+    "light": "#a9a7a8",
+    "shadowB": 7,
+    "lightB": -0.4,
+    "shadowA": 27.1,
+    "lightA": 1.1,
+    "shift": -7.4,
+    "shadowShare": 0.3356,
+    "lightShare": 0.0079
+   }
   },
   {
    "file": "img-0132",
@@ -724,7 +1015,18 @@
     "#e0c095",
     "#f6ddb3",
     "#fdfae8"
-   ]
+   ],
+   "split": {
+    "shadow": "#23292b",
+    "light": "#dbbf97",
+    "shadowB": -1.8,
+    "lightB": 24,
+    "shadowA": -1.6,
+    "lightA": 5,
+    "shift": 25.8,
+    "shadowShare": 0.3709,
+    "lightShare": 0.0516
+   }
   },
   {
    "file": "dsc-0014",
@@ -755,7 +1057,18 @@
     "#dcc496",
     "#f4e0b4",
     "#fef7d6"
-   ]
+   ],
+   "split": {
+    "shadow": "#31251b",
+    "light": "#dfc99d",
+    "shadowB": 7.7,
+    "lightB": 24.8,
+    "shadowA": 5,
+    "lightA": 1.3,
+    "shift": 17,
+    "shadowShare": 0.2118,
+    "lightShare": 0.083
+   }
   },
   {
    "file": "dscf1792",
@@ -786,7 +1099,18 @@
     "#c4c2c4",
     "#e4dddb",
     "#f7faf4"
-   ]
+   ],
+   "split": {
+    "shadow": "#2c2b24",
+    "light": "#a0abbe",
+    "shadowB": 4.3,
+    "lightB": -10.7,
+    "shadowA": 0.3,
+    "lightA": 0.5,
+    "shift": -15,
+    "shadowShare": 0.2264,
+    "lightShare": 0.0301
+   }
   },
   {
    "file": "7r51505-enhanced-sr",
@@ -817,7 +1141,18 @@
     "#c0c3c5",
     "#e5d7cc",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#20351d",
+    "light": "#b0b0aa",
+    "shadowB": 11.6,
+    "lightB": 2.9,
+    "shadowA": -13.1,
+    "lightA": -0.7,
+    "shift": -8.7,
+    "shadowShare": 0.4621,
+    "lightShare": 0.0093
+   }
   },
   {
    "file": "dscf1928",
@@ -848,7 +1183,8 @@
     "#e5c06d",
     "#f8e1a0",
     "#fff8cd"
-   ]
+   ],
+   "split": null
   },
   {
    "file": "dscf1941",
@@ -879,7 +1215,18 @@
     "#f5ba91",
     "#fee06e",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#2f272e",
+    "light": "#e6ba89",
+    "shadowB": -3,
+    "lightB": 29.3,
+    "shadowA": 5.3,
+    "lightA": 10.6,
+    "shift": 32.3,
+    "shadowShare": 0.3581,
+    "lightShare": 0.046
+   }
   },
   {
    "file": "dscf0783",
@@ -910,7 +1257,18 @@
     "#c0c8bd",
     "#dde5de",
     "#f7fbf7"
-   ]
+   ],
+   "split": {
+    "shadow": "#1e2617",
+    "light": "#cfd7cd",
+    "shadowB": 7.7,
+    "lightB": 3.8,
+    "shadowA": -6.3,
+    "lightA": -4,
+    "shift": -3.9,
+    "shadowShare": 0.4375,
+    "lightShare": 0.0576
+   }
   },
   {
    "file": "dscf0580",
@@ -941,7 +1299,18 @@
     "#cac7d0",
     "#d8d7d8",
     "#f0f5fb"
-   ]
+   ],
+   "split": {
+    "shadow": "#222526",
+    "light": "#d0ced1",
+    "shadowB": -1.3,
+    "lightB": -1.4,
+    "shadowA": -0.9,
+    "lightA": 1.3,
+    "shift": -0.1,
+    "shadowShare": 0.4326,
+    "lightShare": 0.067
+   }
   },
   {
    "file": "img-2528",
@@ -972,7 +1341,18 @@
     "#c6c6c6",
     "#d4d9d7",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#302527",
+    "light": "#c4c4c3",
+    "shadowB": 1.2,
+    "lightB": 0.4,
+    "shadowA": 6.2,
+    "lightA": -0.1,
+    "shift": -0.8,
+    "shadowShare": 0.087,
+    "lightShare": 0.158
+   }
   },
   {
    "file": "7r52314",
@@ -1003,7 +1383,18 @@
     "#c4c3c9",
     "#dfdfe1",
     "#f9f8f8"
-   ]
+   ],
+   "split": {
+    "shadow": "#222a3a",
+    "light": "#b5b5bd",
+    "shadowB": -11.5,
+    "lightB": -4.1,
+    "shadowA": 2.2,
+    "lightA": 1.6,
+    "shift": 7.4,
+    "shadowShare": 0.5742,
+    "lightShare": 0.0236
+   }
   },
   {
    "file": "img-1066",
@@ -1034,7 +1425,18 @@
     "#bcc2bf",
     "#d6d9d5",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#262e2e",
+    "light": "#aab1ae",
+    "shadowB": -0.8,
+    "lightB": 0.3,
+    "shadowA": -3.4,
+    "lightA": -2.8,
+    "shift": 1.2,
+    "shadowShare": 0.4565,
+    "lightShare": 0.0354
+   }
   },
   {
    "file": "7r52258",
@@ -1065,7 +1467,18 @@
     "#c0c4d5",
     "#d4d8eb",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#232e42",
+    "light": "#afb3c5",
+    "shadowB": -14.3,
+    "lightB": -9.4,
+    "shadowA": 2.1,
+    "lightA": 2,
+    "shift": 4.9,
+    "shadowShare": 0.1433,
+    "lightShare": 0.104
+   }
   },
   {
    "file": "dscf0261",
@@ -1096,7 +1509,18 @@
     "#bcc5d0",
     "#dae3ed",
     "#fafbfc"
-   ]
+   ],
+   "split": {
+    "shadow": "#291f17",
+    "light": "#bbbab7",
+    "shadowB": 6.7,
+    "lightB": 2,
+    "shadowA": 3.7,
+    "lightA": 0.4,
+    "shift": -4.7,
+    "shadowShare": 0.6432,
+    "lightShare": 0.0446
+   }
   },
   {
    "file": "dscf0425",
@@ -1127,7 +1551,18 @@
     "#c1c2d5",
     "#d7d8ed",
     "#f6f8fd"
-   ]
+   ],
+   "split": {
+    "shadow": "#2a2923",
+    "light": "#b7b8ca",
+    "shadowB": 4.1,
+    "lightB": -9.2,
+    "shadowA": -1,
+    "lightA": 3.4,
+    "shift": -13.4,
+    "shadowShare": 0.6061,
+    "lightShare": 0.0257
+   }
   },
   {
    "file": "img-2526",
@@ -1158,7 +1593,8 @@
     "#dec1a1",
     "#f2d3ae",
     null
-   ]
+   ],
+   "split": null
   },
   {
    "file": "7r52326",
@@ -1189,7 +1625,18 @@
     "#c3c5d2",
     "#dcdce9",
     "#f5f4fe"
-   ]
+   ],
+   "split": {
+    "shadow": "#242e41",
+    "light": "#b8bbca",
+    "shadowB": -13.4,
+    "lightB": -7.7,
+    "shadowA": 1.7,
+    "lightA": 1.9,
+    "shift": 5.6,
+    "shadowShare": 0.1101,
+    "lightShare": 0.1576
+   }
   },
   {
    "file": "dsc-0329",
@@ -1220,7 +1667,18 @@
     "#c0c5cd",
     "#dddddc",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#322b26",
+    "light": "#b3b6bc",
+    "shadowB": 4.3,
+    "lightB": -3.4,
+    "shadowA": 2.7,
+    "lightA": 0.2,
+    "shift": -7.7,
+    "shadowShare": 0.4914,
+    "lightShare": 0.0171
+   }
   },
   {
    "file": "dsc-0009-2-enhanced-sr",
@@ -1251,7 +1709,8 @@
     null,
     null,
     null
-   ]
+   ],
+   "split": null
   },
   {
    "file": "img-0075",
@@ -1282,7 +1741,18 @@
     "#c3c8b6",
     "#dee2d8",
     "#f7faf3"
-   ]
+   ],
+   "split": {
+    "shadow": "#212624",
+    "light": "#c2c7b8",
+    "shadowB": 0.7,
+    "lightB": 6.9,
+    "shadowA": -2.9,
+    "lightA": -4.3,
+    "shift": 6.2,
+    "shadowShare": 0.8182,
+    "lightShare": 0.054
+   }
   },
   {
    "file": "gv-3b61b429",
@@ -1313,7 +1783,18 @@
     "#fbb679",
     "#fdce90",
     "#fdf2e5"
-   ]
+   ],
+   "split": {
+    "shadow": "#412b25",
+    "light": "#f2a66b",
+    "shadowB": 7.7,
+    "lightB": 41.3,
+    "shadowA": 9.1,
+    "lightA": 22.4,
+    "shift": 33.6,
+    "shadowShare": 0.261,
+    "lightShare": 0.0933
+   }
   },
   {
    "file": "7r52322",
@@ -1344,7 +1825,18 @@
     "#c7c3cc",
     "#e4dfe8",
     "#fdfafd"
-   ]
+   ],
+   "split": {
+    "shadow": "#282832",
+    "light": "#c4c1ca",
+    "shadowB": -6.4,
+    "lightB": -4.2,
+    "shadowA": 2.3,
+    "lightA": 2.8,
+    "shift": 2.3,
+    "shadowShare": 0.3049,
+    "lightShare": 0.0879
+   }
   },
   {
    "file": "img-6552",
@@ -1375,7 +1867,18 @@
     "#d0c3d0",
     "#ebdacd",
     "#f6f4f4"
-   ]
+   ],
+   "split": {
+    "shadow": "#0c276b",
+    "light": "#cbbcc9",
+    "shadowB": -39.5,
+    "lightB": -4,
+    "shadowA": 21.2,
+    "lightA": 8.9,
+    "shift": 35.6,
+    "shadowShare": 0.2358,
+    "lightShare": 0.1375
+   }
   },
   {
    "file": "dscf1419",
@@ -1406,7 +1909,18 @@
     "#a2cdd2",
     "#dbe9ec",
     "#eafafb"
-   ]
+   ],
+   "split": {
+    "shadow": "#1c2d35",
+    "light": "#b1d1d7",
+    "shadowB": -7.1,
+    "lightB": -5.9,
+    "shadowA": -2.8,
+    "lightA": -8.8,
+    "shift": 1.2,
+    "shadowShare": 0.675,
+    "lightShare": 0.059
+   }
   },
   {
    "file": "dscf0585",
@@ -1437,7 +1951,8 @@
     "#d2bf91",
     null,
     "#fffbba"
-   ]
+   ],
+   "split": null
   },
   {
    "file": "img-3058",
@@ -1468,7 +1983,18 @@
     "#b2c6f1",
     "#e1e0e0",
     "#fcf9e7"
-   ]
+   ],
+   "split": {
+    "shadow": "#1c2c59",
+    "light": "#b8c8e8",
+    "shadowB": -29.1,
+    "lightB": -18,
+    "shadowA": 10.4,
+    "lightA": 3.1,
+    "shift": 11,
+    "shadowShare": 0.8046,
+    "lightShare": 0.0537
+   }
   },
   {
    "file": "img-3094",
@@ -1499,7 +2025,18 @@
     "#e6bdb9",
     "#f7d5cf",
     "#fef2e9"
-   ]
+   ],
+   "split": {
+    "shadow": "#1a314a",
+    "light": "#ddb6b3",
+    "shadowB": -17.7,
+    "lightB": 7.1,
+    "shadowA": 1.6,
+    "lightA": 13.8,
+    "shift": 24.8,
+    "shadowShare": 0.5635,
+    "lightShare": 0.0803
+   }
   },
   {
    "file": "dscf1658",
@@ -1530,7 +2067,18 @@
     "#c4cb98",
     "#dee0d9",
     "#f0f7d7"
-   ]
+   ],
+   "split": {
+    "shadow": "#2a3119",
+    "light": "#ccd0b1",
+    "shadowB": 13.5,
+    "lightB": 14.6,
+    "shadowA": -7.4,
+    "lightA": -5.4,
+    "shift": 1.1,
+    "shadowShare": 0.5228,
+    "lightShare": 0.1076
+   }
   },
   {
    "file": "7r50953",
@@ -1561,7 +2109,18 @@
     "#fab75d",
     "#fddbb8",
     "#f4f2ea"
-   ]
+   ],
+   "split": {
+    "shadow": "#4c3222",
+    "light": "#f4ab49",
+    "shadowB": 14.3,
+    "lightB": 53.8,
+    "shadowA": 9.4,
+    "lightA": 20.5,
+    "shift": 39.5,
+    "shadowShare": 0.627,
+    "lightShare": 0.0273
+   }
   },
   {
    "file": "7r51108-enhanced-sr",
@@ -1592,7 +2151,18 @@
     "#c1c9d8",
     "#d5dbe6",
     "#fcf9f1"
-   ]
+   ],
+   "split": {
+    "shadow": "#2a2c1b",
+    "light": "#bac2ce",
+    "shadowB": 9.3,
+    "lightB": -6.7,
+    "shadowA": -3.8,
+    "lightA": 0,
+    "shift": -16.1,
+    "shadowShare": 0.4776,
+    "lightShare": 0.1238
+   }
   },
   {
    "file": "dscf1059",
@@ -1623,7 +2193,18 @@
     "#f7c02b",
     "#f9d941",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#342a2d",
+    "light": "#cdaa85",
+    "shadowB": 0.1,
+    "lightB": 19.8,
+    "shadowA": 5.6,
+    "lightA": 12,
+    "shift": 19.8,
+    "shadowShare": 0.0513,
+    "lightShare": 0.0074
+   }
   },
   {
    "file": "img-0061",
@@ -1654,7 +2235,18 @@
     "#f8b5b7",
     "#fddb88",
     "#fff729"
-   ]
+   ],
+   "split": {
+    "shadow": "#340ba5",
+    "light": "#f5b0aa",
+    "shadowB": -70.8,
+    "lightB": 9.9,
+    "shadowA": 56,
+    "lightA": 27.3,
+    "shift": 80.7,
+    "shadowShare": 0.32,
+    "lightShare": 0.1326
+   }
   },
   {
    "file": "7r50804-enhanced-sr",
@@ -1685,7 +2277,18 @@
     "#e1b99f",
     "#f2d2c5",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#392f2e",
+    "light": "#d1a88f",
+    "shadowB": 2.3,
+    "lightB": 18.5,
+    "shadowA": 5.1,
+    "lightA": 11.8,
+    "shift": 16.2,
+    "shadowShare": 0.5732,
+    "lightShare": 0.0623
+   }
   },
   {
    "file": "img-7055-enhanced-enhanced-sr",
@@ -1716,7 +2319,18 @@
     "#e1bdc5",
     "#f5dcbd",
     "#fcf1d9"
-   ]
+   ],
+   "split": {
+    "shadow": "#242d4f",
+    "light": "#d9bac4",
+    "shadowB": -18.6,
+    "lightB": -1.1,
+    "shadowA": 12.7,
+    "lightA": 13.8,
+    "shift": 17.5,
+    "shadowShare": 0.2358,
+    "lightShare": 0.1733
+   }
   },
   {
    "file": "dscf1831",
@@ -1747,7 +2361,18 @@
     "#b5cbb8",
     "#e3eceb",
     "#edf6f4"
-   ]
+   ],
+   "split": {
+    "shadow": "#162f0d",
+    "light": "#d4e1d7",
+    "shadowB": 16.9,
+    "lightB": 3.7,
+    "shadowA": -16.1,
+    "lightA": -5.7,
+    "shift": -13.2,
+    "shadowShare": 0.4879,
+    "lightShare": 0.1686
+   }
   },
   {
    "file": "dsc-1076-enhanced",
@@ -1778,7 +2403,18 @@
     "#c9c4b4",
     "#e3e1d1",
     "#f9faf3"
-   ]
+   ],
+   "split": {
+    "shadow": "#1d3118",
+    "light": "#c6c2b2",
+    "shadowB": 12.5,
+    "lightB": 8.5,
+    "shadowA": -11,
+    "lightA": -0.3,
+    "shift": -3.9,
+    "shadowShare": 0.5194,
+    "lightShare": 0.0825
+   }
   },
   {
    "file": "dscf0876",
@@ -1809,7 +2445,18 @@
     "#bccdd8",
     "#d8e5f3",
     "#eaf3fb"
-   ]
+   ],
+   "split": {
+    "shadow": "#1c241a",
+    "light": "#d7e4f2",
+    "shadowB": 4.8,
+    "lightB": -8.4,
+    "shadowA": -5.8,
+    "lightA": -1.6,
+    "shift": -13.2,
+    "shadowShare": 0.235,
+    "lightShare": 0.3038
+   }
   },
   {
    "file": "7r50996",
@@ -1840,7 +2487,18 @@
     "#e1bbbe",
     "#fbdeca",
     "#fef2e5"
-   ]
+   ],
+   "split": {
+    "shadow": "#362b36",
+    "light": "#ddbbbe",
+    "shadowB": -4.1,
+    "lightB": 3.2,
+    "shadowA": 8.7,
+    "lightA": 12.9,
+    "shift": 7.3,
+    "shadowShare": 0.45,
+    "lightShare": 0.1086
+   }
   },
   {
    "file": "7r50580-enhanced-sr",
@@ -1871,7 +2529,18 @@
     "#e1b7eb",
     "#f0cffc",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#2c3823",
+    "light": "#d8a0e4",
+    "shadowB": 11.4,
+    "lightB": -25.8,
+    "shadowA": -8.9,
+    "lightA": 31.9,
+    "shift": -37.3,
+    "shadowShare": 0.4001,
+    "lightShare": 0.0109
+   }
   },
   {
    "file": "img-1142",
@@ -1902,7 +2571,18 @@
     "#bbc8be",
     "#d2e6d6",
     "#f9fefb"
-   ]
+   ],
+   "split": {
+    "shadow": "#292c2f",
+    "light": "#cbd7ce",
+    "shadowB": -1.9,
+    "lightB": 2.8,
+    "shadowA": 0.7,
+    "lightA": -5.2,
+    "shift": 4.6,
+    "shadowShare": 0.3655,
+    "lightShare": 0.2638
+   }
   },
   {
    "file": "dscf1845",
@@ -1933,7 +2613,18 @@
     "#bebdb8",
     null,
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#3b302f",
+    "light": "#b8aba0",
+    "shadowB": 2.7,
+    "lightB": 7.6,
+    "shadowA": 7,
+    "lightA": 4.4,
+    "shift": 4.9,
+    "shadowShare": 0.3875,
+    "lightShare": 0.1185
+   }
   },
   {
    "file": "img-7395-enhanced-sr",
@@ -1964,7 +2655,18 @@
     "#bbc1ce",
     "#e5dfcf",
     "#f7f8f5"
-   ]
+   ],
+   "split": {
+    "shadow": "#19291e",
+    "light": "#91b1d3",
+    "shadowB": 5.4,
+    "lightB": -20.2,
+    "shadowA": -7.6,
+    "lightA": 0.7,
+    "shift": -25.5,
+    "shadowShare": 0.2983,
+    "lightShare": 0.0484
+   }
   },
   {
    "file": "dsc-1137-enhanced",
@@ -1995,7 +2697,18 @@
     "#d6c062",
     "#ecdea4",
     "#f7f5c7"
-   ]
+   ],
+   "split": {
+    "shadow": "#2e2c15",
+    "light": "#c8a942",
+    "shadowB": 14.7,
+    "lightB": 49.6,
+    "shadowA": -2.7,
+    "lightA": 3.6,
+    "shift": 34.9,
+    "shadowShare": 0.3181,
+    "lightShare": 0.0798
+   }
   },
   {
    "file": "dscf0952",
@@ -2026,7 +2739,18 @@
     "#b6cae6",
     "#dbe2f0",
     "#f3f4f8"
-   ]
+   ],
+   "split": {
+    "shadow": "#232e30",
+    "light": "#b9cbe4",
+    "shadowB": -2.4,
+    "lightB": -14.4,
+    "shadowA": -3.2,
+    "lightA": -0.6,
+    "shift": -12,
+    "shadowShare": 0.3526,
+    "lightShare": 0.2487
+   }
   },
   {
    "file": "dscf1573",
@@ -2057,7 +2781,18 @@
     null,
     null,
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#0e3972",
+    "light": "#a2a4aa",
+    "shadowB": -35.6,
+    "lightB": -3.6,
+    "shadowA": 10.6,
+    "lightA": 0.5,
+    "shift": 32,
+    "shadowShare": 0.2749,
+    "lightShare": 0.0294
+   }
   },
   {
    "file": "7r50971-enhanced-sr",
@@ -2088,7 +2823,18 @@
     "#f2bd43",
     "#fed963",
     "#fcf6e4"
-   ]
+   ],
+   "split": {
+    "shadow": "#352f2a",
+    "light": "#dea646",
+    "shadowB": 3.9,
+    "lightB": 55.4,
+    "shadowA": 1.8,
+    "lightA": 11.5,
+    "shift": 51.4,
+    "shadowShare": 0.3156,
+    "lightShare": 0.0336
+   }
   },
   {
    "file": "dscf1737",
@@ -2119,7 +2865,18 @@
     "#cec1c0",
     "#efdcce",
     "#fdf9f5"
-   ]
+   ],
+   "split": {
+    "shadow": "#2a2d36",
+    "light": "#c2b9bf",
+    "shadowB": -4.2,
+    "lightB": -1.8,
+    "shadowA": 5.7,
+    "lightA": 4.9,
+    "shift": 2.4,
+    "shadowShare": 0.1845,
+    "lightShare": 0.2052
+   }
   },
   {
    "file": "7r50680-enhanced-sr",
@@ -2150,7 +2907,18 @@
     "#c5c0cc",
     "#dadbed",
     "#f3f7ff"
-   ]
+   ],
+   "split": {
+    "shadow": "#23364a",
+    "light": "#b1adba",
+    "shadowB": -13.6,
+    "lightB": -5.9,
+    "shadowA": 2.7,
+    "lightA": 4.2,
+    "shift": 7.7,
+    "shadowShare": 0.2895,
+    "lightShare": 0.0429
+   }
   },
   {
    "file": "dscf0077",
@@ -2181,7 +2949,18 @@
     "#d8c1ba",
     "#f2decb",
     "#fef6e8"
-   ]
+   ],
+   "split": {
+    "shadow": "#213d65",
+    "light": "#ccbbb8",
+    "shadowB": -25.8,
+    "lightB": 3.6,
+    "shadowA": 6.3,
+    "lightA": 6,
+    "shift": 29.4,
+    "shadowShare": 0.2826,
+    "lightShare": 0.2326
+   }
   },
   {
    "file": "7r50993-enhanced-sr",
@@ -2212,7 +2991,18 @@
     "#a2bff1",
     "#c6d5f4",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#2d2c3c",
+    "light": "#8cb2ef",
+    "shadowB": -9.2,
+    "lightB": -34.7,
+    "shadowA": 4.7,
+    "lightA": 3.2,
+    "shift": -25.5,
+    "shadowShare": 0.3184,
+    "lightShare": 0.2575
+   }
   },
   {
    "file": "7r51911-enhanced-sr",
@@ -2243,7 +3033,18 @@
     "#d0c3c5",
     "#ece0db",
     "#fdf6f0"
-   ]
+   ],
+   "split": {
+    "shadow": "#423d48",
+    "light": "#d1c5c8",
+    "shadowB": -5.9,
+    "lightB": -0.2,
+    "shadowA": 5.2,
+    "lightA": 5,
+    "shift": 5.6,
+    "shadowShare": 0.2148,
+    "lightShare": 0.1672
+   }
   },
   {
    "file": "img-0078",
@@ -2274,7 +3075,18 @@
     "#ccc3c9",
     "#e3ded1",
     "#f5f6dc"
-   ]
+   ],
+   "split": {
+    "shadow": "#361e6e",
+    "light": "#c7bfcd",
+    "shadowB": -34.1,
+    "lightB": -5.9,
+    "shadowA": 27.4,
+    "lightA": 7,
+    "shift": 28.2,
+    "shadowShare": 0.4491,
+    "lightShare": 0.2871
+   }
   },
   {
    "file": "img-7575-enhanced",
@@ -2305,7 +3117,18 @@
     "#97d0f4",
     "#c3ebfd",
     "#f9ffff"
-   ]
+   ],
+   "split": {
+    "shadow": "#0d2f3c",
+    "light": "#f4fcfe",
+    "shadowB": -11.2,
+    "lightB": -1.8,
+    "shadowA": -6.7,
+    "lightA": -2.3,
+    "shift": 9.4,
+    "shadowShare": 0.3732,
+    "lightShare": 0.3922
+   }
   },
   {
    "file": "dscf0074",
@@ -2336,7 +3159,18 @@
     "#d9b8a9",
     "#f6d3b0",
     null
-   ]
+   ],
+   "split": {
+    "shadow": "#0d4e94",
+    "light": "#baa2a3",
+    "shadowB": -43.5,
+    "lightB": 2.7,
+    "shadowA": 10.2,
+    "lightA": 8.9,
+    "shift": 46.2,
+    "shadowShare": 0.04,
+    "lightShare": 0.1021
+   }
   },
   {
    "file": "img-6549",
@@ -2367,7 +3201,18 @@
     "#cbbfe2",
     "#e9e4f2",
     "#f0f1fb"
-   ]
+   ],
+   "split": {
+    "shadow": "#3d2517",
+    "light": "#cbc9ed",
+    "shadowB": 13.2,
+    "lightB": -17.2,
+    "shadowA": 9.7,
+    "lightA": 9.3,
+    "shift": -30.4,
+    "shadowShare": 0.3517,
+    "lightShare": 0.3717
+   }
   },
   {
    "file": "dscf1844",
@@ -2398,7 +3243,18 @@
     "#a0c8e2",
     "#f6db9c",
     "#fef5b1"
-   ]
+   ],
+   "split": {
+    "shadow": "#613622",
+    "light": "#93b2d3",
+    "shadowB": 20.4,
+    "lightB": -19.6,
+    "shadowA": 17.8,
+    "lightA": -1.5,
+    "shift": -40,
+    "shadowShare": 0.1787,
+    "lightShare": 0.2258
+   }
   },
   {
    "file": "7r51784-enhanced-sr",
@@ -2429,7 +3285,18 @@
     "#cac3cf",
     "#e6dfe8",
     "#f2f1f4"
-   ]
+   ],
+   "split": {
+    "shadow": "#332e22",
+    "light": "#bfb9c7",
+    "shadowB": 8.3,
+    "lightB": -6.3,
+    "shadowA": 0,
+    "lightA": 4.8,
+    "shift": -14.6,
+    "shadowShare": 0.2329,
+    "lightShare": 0.416
+   }
   },
   {
    "file": "dsc-1138-enhanced",
@@ -2460,7 +3327,18 @@
     "#a9c9e9",
     "#cfdce7",
     "#eff3ee"
-   ]
+   ],
+   "split": {
+    "shadow": "#3d250e",
+    "light": "#8cbfe6",
+    "shadowB": 20.1,
+    "lightB": -24.3,
+    "shadowA": 6.8,
+    "lightA": -2.5,
+    "shift": -44.4,
+    "shadowShare": 0.2061,
+    "lightShare": 0.4539
+   }
   },
   {
    "file": "img-6662",
@@ -2491,7 +3369,18 @@
     "#cfc3b7",
     "#ede0c8",
     "#fefce8"
-   ]
+   ],
+   "split": {
+    "shadow": "#464962",
+    "light": "#c8beb5",
+    "shadowB": -14.3,
+    "lightB": 6.1,
+    "shadowA": 6.1,
+    "lightA": 2.4,
+    "shift": 20.4,
+    "shadowShare": 0.0067,
+    "lightShare": 0.2107
+   }
   },
   {
    "file": "7r50674-enhanced-sr",
@@ -2522,7 +3411,18 @@
     "#c4c3ce",
     "#e6e1e0",
     "#f9f7f5"
-   ]
+   ],
+   "split": {
+    "shadow": "#2f3437",
+    "light": "#c6c7d2",
+    "shadowB": -1.6,
+    "lightB": -5.7,
+    "shadowA": 0.9,
+    "lightA": 1.8,
+    "shift": -4.1,
+    "shadowShare": 0.2057,
+    "lightShare": 0.381
+   }
   },
   {
    "file": "img-7462",
@@ -2553,7 +3453,18 @@
     "#d4c3c1",
     "#ecdad3",
     "#fcf0e7"
-   ]
+   ],
+   "split": {
+    "shadow": "#30343e",
+    "light": "#bbb3ba",
+    "shadowB": -6.6,
+    "lightB": -2.8,
+    "shadowA": 2.2,
+    "lightA": 4.9,
+    "shift": 3.7,
+    "shadowShare": 0.0896,
+    "lightShare": 0.319
+   }
   },
   {
    "file": "img-7576-enhanced",
@@ -2584,7 +3495,18 @@
     "#c8cbcb",
     "#d4dcde",
     "#eef8f8"
-   ]
+   ],
+   "split": {
+    "shadow": "#26323a",
+    "light": "#b9c4cb",
+    "shadowB": -6,
+    "lightB": -4.8,
+    "shadowA": -2.7,
+    "lightA": -2.1,
+    "shift": 1.2,
+    "shadowShare": 0.2624,
+    "lightShare": 0.6551
+   }
   },
   {
    "file": "dsc-1081-enhanced",
@@ -2615,7 +3537,18 @@
     "#aac8a2",
     "#dedf99",
     "#faf6c9"
-   ]
+   ],
+   "split": {
+    "shadow": "#463013",
+    "light": "#8bb6c2",
+    "shadowB": 23.4,
+    "lightB": -10.7,
+    "shadowA": 4.5,
+    "lightA": -4.1,
+    "shift": -34,
+    "shadowShare": 0.0838,
+    "lightShare": 0.5497
+   }
   },
   {
    "file": "dscf1022",
@@ -2646,7 +3579,18 @@
     "#c6c6c6",
     "#e2e2e2",
     "#fafafa"
-   ]
+   ],
+   "split": {
+    "shadow": "#3a3a3a",
+    "light": "#d2d2d2",
+    "shadowB": 0,
+    "lightB": 0,
+    "shadowA": 0,
+    "lightA": 0,
+    "shift": 0,
+    "shadowShare": 0.1239,
+    "lightShare": 0.4564
+   }
   },
   {
    "file": "img-7461-hdr-enhanced-hdr-enhanced",
@@ -2677,7 +3621,18 @@
     "#fabbb4",
     "#fed1c3",
     "#ffefe5"
-   ]
+   ],
+   "split": {
+    "shadow": "#422c2c",
+    "light": "#f3b8b2",
+    "shadowB": 3.9,
+    "lightB": 11.6,
+    "shadowA": 11,
+    "lightA": 20.3,
+    "shift": 7.6,
+    "shadowShare": 0.0427,
+    "lightShare": 0.8239
+   }
   }
  ]
 }
