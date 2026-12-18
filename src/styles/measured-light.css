@@ -1,0 +1,311 @@
+/* /measured-light/. The photographs are the display. The column is a
+   reading column; the instrument frame and the archive band are the only
+   things allowed to be large. No cards, no glass, no hue but the
+   photographs' own: the scale swatches are colours measured from the frame.
+   Lit ivory marks the pressed zone and nothing else. 2026-12-16. */
+
+.ml-hero { min-height: 46vh; min-height: 46svh; }
+@media (min-width: 768px) {
+  .ml-hero { min-height: 58vh; min-height: 58svh; }
+}
+.ml-hero__img { object-position: center 55%; }
+
+.ml-col {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 6rem;
+}
+@media (min-width: 640px) {
+  .ml-col { width: min(46rem, calc(100% - 3rem)); }
+}
+
+.ml-lede {
+  margin: 0 0 3rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(244, 234, 222, 0.86);
+  text-wrap: pretty;
+}
+
+.ml-block { margin: 0 0 4rem; }
+
+.ml-h {
+  margin: 0 0 0.75rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #f4eade;
+}
+
+.ml-copy {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(244, 234, 222, 0.8);
+  text-wrap: pretty;
+}
+
+/* The instrument */
+.ml-instrument { margin: 1.75rem 0 0; }
+
+.ml-picks {
+  display: flex;
+  gap: 0.625rem;
+  margin: 0 0 1rem;
+}
+.ml-picks[hidden] { display: none; }
+
+.ml-pick {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(244, 234, 222, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+.ml-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ml-pick:hover { opacity: 0.85; }
+.ml-pick[aria-pressed='true'] { opacity: 1; border-color: #f4eade; }
+.ml-pick:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
+
+.ml-frame {
+  width: min(100%, calc(78svh * var(--w) / var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+  margin: 0 auto;
+  background: #0a0a0a;
+}
+.ml-frame picture,
+.ml-frame img,
+.ml-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ml-frame img { object-fit: contain; }
+.ml-frame [hidden] { display: none; }
+
+.ml-scale {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 2px;
+  margin: 1.25rem 0 0;
+}
+
+.ml-step {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 234, 222, 0.72);
+  cursor: pointer;
+  font: inherit;
+}
+@media (pointer: coarse) and (max-width: 560px) {
+  /* Two rows on phones so every step clears the 44px touch target. */
+  .ml-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 0.75rem; }
+}
+.ml-step:disabled { cursor: default; color: rgba(244, 234, 222, 0.4); }
+
+.ml-step__sw {
+  display: block;
+  height: 32px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(244, 234, 222, 0.08);
+  transition: box-shadow 0.25s ease;
+}
+.ml-step:disabled .ml-step__sw { background: transparent; box-shadow: inset 0 0 0 1px rgba(244, 234, 222, 0.08); }
+.ml-step:not(:disabled):hover .ml-step__sw { box-shadow: inset 0 0 0 1px rgba(244, 234, 222, 0.4); }
+.ml-step[aria-pressed='true'] .ml-step__sw { box-shadow: 0 0 0 2px #f4eade; }
+.ml-step[aria-pressed='true'] { color: #f4eade; }
+.ml-step:focus-visible { outline: 2px solid #f4eade; outline-offset: 2px; }
+
+.ml-step__n {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+.ml-step__p {
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@media (max-width: 480px) {
+  .ml-step__p { font-size: 0.625rem; letter-spacing: -0.02em; }
+}
+
+.ml-read {
+  margin: 1rem 0 0;
+  min-height: 3.2em;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(244, 234, 222, 0.8);
+}
+
+/* The archive band */
+.ml-band { margin: 1.75rem 0 0; }
+
+.ml-band__strip {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ml-band__strip img { display: block; width: 100%; height: auto; }
+.ml-band__strip:focus-within { outline: 2px solid #f4eade; outline-offset: 3px; }
+
+.ml-band__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--i) + 0.5) / var(--n) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  background: #f4eade;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.6);
+  pointer-events: none;
+}
+
+.ml-band__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.ml-band__range[hidden] { display: none; }
+
+.ml-band__cap { margin: 1rem 0 0; }
+
+.ml-band__photo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.ml-band__photo img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+}
+.ml-band__txt { display: grid; gap: 0.2rem; }
+.ml-band__t {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.125rem;
+  color: #f4eade;
+}
+.ml-band__photo:hover .ml-band__t { text-decoration: underline; text-underline-offset: 3px; }
+.ml-band__m {
+  font-size: 0.875rem;
+  color: rgba(244, 234, 222, 0.7);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The ledger. Figures are set at reading size, never as display type:
+   the photographs are the spectacle, the numbers are the footnote. A
+   hairline per row, label left, figure right, tabular. (Owner direction
+   2026-12-17: elegant, not loud; no number may take a lot of space.) */
+.ml-ledger {
+  margin: 1.5rem 0 1.75rem;
+  border-top: 1px solid rgba(244, 234, 222, 0.1);
+}
+.ml-ledger > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(244, 234, 222, 0.1);
+}
+.ml-ledger dt {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(244, 234, 222, 0.75);
+}
+.ml-ledger dd {
+  margin: 0;
+  flex: none;
+  font-size: 0.9375rem;
+  color: #f4eade;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Zone ranges */
+.ml-ranges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.ml-ranges[hidden] { display: none; }
+.ml-range-btn {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(244, 234, 222, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 234, 222, 0.75);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.ml-range-btn:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.34); }
+.ml-range-btn[aria-pressed='true'] { color: #f4eade; border-color: #f4eade; }
+.ml-range-btn:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
+
+.ml-method .ml-copy { font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
+.ml-return { margin: 1.5rem 0 0; font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
+.ml-return a { color: #f4eade; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-pick, .ml-step__sw, .ml-measure { transition: none; }
+}
+
+/* Spot meter (2026-12-17) */
+.ml-frame { position: relative; }
+.ml-canvas { cursor: crosshair; touch-action: manipulation; }
+.ml-reticle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 1px solid #f4eade;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.55), inset 0 0 0 1px rgba(10, 10, 10, 0.35);
+  pointer-events: none;
+}
+.ml-reticle[hidden] { display: none; }
+
+.ml-measure {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.75rem 0 0;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(244, 234, 222, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 234, 222, 0.85);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.ml-measure:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.45); }
+.ml-measure:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
+.ml-measure[hidden] { display: none; }
+.ml-band__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+/* Where the light falls */
+.ml-map { margin: 1.75rem auto 0; width: min(100%, 32rem); }
+.ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); text-align: center; }
+

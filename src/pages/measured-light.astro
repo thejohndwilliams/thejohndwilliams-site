@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import zoneData from '../data/zones.json';
+import { categories } from '../data/photography';
+import { ROMAN, ZONE_NAME, pooledShares, pct, zoneOf, lean } from '../utils/zones';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+import '../styles/measured-light.css';
+
+// /measured-light/. The Zone System measured in the archive itself. Every
+// number on this page comes from src/data/zones.json, written by
+// scripts/build-zone-data.mjs from the published gallery files, with the
+// zone math in src/utils/zones.ts (unit-tested). The photographs are the
+// display: the instrument lifts one zone out of a frame, and the archive
+// band is a centre slice of every photograph ordered by measured lightness.
+// No chart stands beside the work. Reached from /beyond/ and /photography/
+// (no-orphans lock, 2026-12-13). 2026-12-16.
+
+type Split = { shadow: string; light: string; shadowB: number; lightB: number; shadowA: number; lightA: number; shift: number; shadowShare: number; lightShare: number };
+type Row = { file: string; meanL: number; keyZone: number; shares: number[]; colours: (string | null)[]; split: Split | null };
+const photos = zoneData.photos as Row[];
+const byFile = new Map(photos.map((p) => [p.file, p]));
+const alt = new Map(categories.flatMap((c) => c.images.map((i) => [i.file, i.alt] as const)));
+
+const HERO = '7r50674-enhanced-sr';
+const hero = photoTiers(HERO);
+const STUDY = ['7r50674-enhanced-sr', 'dscf0952', 'img-1142', 'dscf1022'];
+const study = STUDY.map((file) => ({ file, alt: alt.get(file)!, dims: photoTiers(file).gallery, z: byFile.get(file)! }));
+const first = study[0];
+
+// The archive, pooled: every photograph weighted equally.
+const pooled = pooledShares(photos.map((p) => p.shares));
+const low = pooled.slice(0, 4).reduce((a, b) => a + b, 0);
+const top = pooled[9] + pooled[10];
+const keyLowCount = photos.filter((p) => p.keyZone <= 2).length;
+const median = photos[Math.floor(photos.length / 2)];
+const medianIndex = Math.floor(photos.length / 2);
+const darkest = photos[0];
+const lightest = photos[photos.length - 1];
+const N = photos.length;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const inN = (x: number) => Math.round(1 / x);
+const zeroLead = pooled[0] / Math.max(...pooled.slice(1));
+const medianZone = ROMAN[zoneOf(median.meanL)];
+
+// Everything the client needs to measure any photograph in the archive.
+const archive = photos.map((p) => {
+  const g = photoTiers(p.file).gallery;
+  return { file: p.file, alt: alt.get(p.file) ?? '', w: g.w, h: g.h, meanL: p.meanL, keyZone: p.keyZone, shares: p.shares, colours: p.colours, split: p.split };
+});
+const lm = zoneData.lightMap;
+const lowerFifth = lm.lower < 0.2;
+const sp = zoneData.splitStats;
+const splitIndex = Math.floor(sp.order.length / 2);
+const splitMid = byFile.get(sp.order[splitIndex])!;
+const signed = (x: number) => `${x > 0 ? '+' : x < 0 ? '\u2212' : ''}${Math.abs(x).toFixed(1)}`;
+const splitMeta = (p: Row) => p.split
+  ? `Light ${signed(p.split.lightB)}, shadows ${signed(p.split.shadowB)} on the blue to yellow scale. Shift ${signed(p.split.shift)}.`
+  : '';
+
+const pageTitle = 'Measured Light';
+const description = 'The Zone System measured in my own photographs: eleven values from black to paper white, lifted out of the frame one at a time, and the whole archive ordered by its light.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/measured-light/',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  isPartOf: { '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage={`/og/photography/${HERO}.jpg`}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  lcpImage={HERO}
+  lcpImageSizes="100vw"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <section class="ml-hero hero-bleed relative flex items-end overflow-hidden" data-hero-under>
+    <picture>
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
+      <img
+        src={`/images/photography/hero/${HERO}.webp`}
+        width={hero.hero.w}
+        height={hero.hero.h}
+        alt={alt.get(HERO)}
+        class="ml-hero__img absolute inset-0 h-full w-full object-cover"
+        data-bleed-short
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <div class="hero-scrim-left absolute inset-0"></div>
+    <div class="hero-lockup relative z-10 w-full pb-10 sm:pb-14 md:pb-16">
+      <p class="eyebrow mb-3 sm:mb-4">A study in eleven values</p>
+      <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
+    </div>
+  </section>
+
+  <article class="ml-col" data-ml-page>
+    <p class="ml-lede">
+      Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white, with middle grey at Zone V. Adams placed those zones when he exposed the negative. This study reads them from the other end, in the finished photographs: every pixel measured, every zone lifted out of the frame on its own.
+    </p>
+
+    <section class="ml-block" id="instrument" aria-labelledby="instrument-h">
+      <h2 class="ml-h" id="instrument-h">One zone at a time</h2>
+      <p class="ml-copy">Choose a value on the scale and the photograph keeps only the pixels that live there. The swatches are not grey. Each one is the average colour of that zone in this photograph, so the scale is made of the frame it measures.</p>
+      <p class="ml-copy">The photograph is also a spot meter, the instrument Adams carried. Point at any part of the frame to read its value and zone; press to lift that zone out.</p>
+
+      <figure class="ml-instrument" data-ml-instrument>
+        <div class="ml-picks" role="group" aria-label="Photograph to measure" data-ml-picks hidden>
+          {study.map((s, i) => (
+            <button type="button" class="ml-pick" aria-pressed={i === 0 ? 'true' : 'false'} data-file={s.file} data-w={s.dims.w} data-h={s.dims.h} aria-label={s.alt}>
+              <img src={`/images/photography/thumb/${s.file}.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+
+        <div class="ml-frame" style={`--w:${first.dims.w};--h:${first.dims.h}`} data-ml-frame>
+          <picture data-ml-still>
+            <source type="image/avif" srcset={`/images/photography/gallery/${first.file}.avif`} />
+            <img src={`/images/photography/gallery/${first.file}.webp`} width={first.dims.w} height={first.dims.h} alt={first.alt} loading="lazy" decoding="async" />
+          </picture>
+          <canvas class="ml-canvas" role="img" aria-label={first.alt} data-ml-canvas hidden></canvas>
+          <span class="ml-reticle" aria-hidden="true" data-ml-reticle hidden></span>
+        </div>
+
+        <div class="ml-scale" role="group" aria-label="Zones, black to white" data-ml-scale>
+          {ROMAN.map((r, z) => (
+            <button
+              type="button"
+              class="ml-step"
+              data-zone={z}
+              aria-pressed="false"
+              disabled={first.z.shares[z] === 0}
+            >
+              <span class="ml-step__sw" style={first.z.colours[z] ? `background:${first.z.colours[z]}` : undefined}></span>
+              <span class="ml-step__n"><span class="sr-only">Zone </span>{r}</span>
+              <span class="ml-step__p"><span data-p>{pct(first.z.shares[z])}</span><span class="sr-only"> of the frame, {ZONE_NAME[z].toLowerCase()}</span></span>
+            </button>
+          ))}
+        </div>
+        <div class="ml-ranges" role="group" aria-label="Zone ranges" data-ml-ranges hidden>
+          <button type="button" class="ml-range-btn" data-zones="1,2,3" aria-pressed="false">The shadows, I to III</button>
+          <button type="button" class="ml-range-btn" data-zones="7,8,9,10" aria-pressed="false">The light, VII to X</button>
+        </div>
+        <p class="ml-read" aria-live="polite" data-ml-read>
+          All eleven zones. This frame's median pixel sits in Zone {ROMAN[first.z.keyZone]}; its average lightness is {first.z.meanL} on a scale of 100.
+        </p>
+      </figure>
+    </section>
+
+    <section class="ml-block" id="archive" aria-labelledby="archive-h">
+      <h2 class="ml-h" id="archive-h">The archive, darkest to lightest</h2>
+      <p class="ml-copy">Every photograph on this site, {N} of them, measured the same way and laid side by side in order of average lightness. Each band is the centre of one frame. Move along it to see which photograph sits where.</p>
+
+      <figure class="ml-band" data-ml-band data-kind="light">
+        <div class="ml-band__strip">
+          <picture>
+            <source type="image/avif" srcset="/images/measured-light/band.avif" />
+            <img src="/images/measured-light/band.webp" width={N * zoneData.sliceWidth} height={zoneData.bandHeight} alt={`A centre slice of each of the ${N} photographs in the archive, ordered from darkest to lightest.`} loading="lazy" decoding="async" />
+          </picture>
+          <span class="ml-band__mark" aria-hidden="true" data-ml-mark style={`--i:${medianIndex};--n:${N}`}></span>
+          <input type="range" class="ml-band__range" min="0" max={N - 1} step="1" value={medianIndex} aria-label="Position in the archive, darkest to lightest" data-ml-range hidden />
+        </div>
+        <figcaption class="ml-band__cap" aria-live="polite">
+          <a class="ml-band__photo" href={`/photography/${median.file}/`} data-ml-link>
+            <img src={`/images/photography/thumb/${median.file}.webp`} alt="" width="72" height="72" loading="lazy" decoding="async" data-ml-thumb />
+            <span class="ml-band__txt">
+              <span class="ml-band__t" data-ml-title>{alt.get(median.file)}</span>
+              <span class="ml-band__m" data-ml-meta>Number {medianIndex + 1} of {N}. Average lightness {median.meanL}. Median pixel in Zone {ROMAN[median.keyZone]}.</span>
+            </span>
+          </a>
+          <button type="button" class="ml-measure" data-ml-measure hidden>Measure this photograph</button>
+        </figcaption>
+      </figure>
+
+      <script type="application/json" data-ml-archive set:html={JSON.stringify(archive)}></script>
+    </section>
+
+    <section class="ml-block" id="light-map" aria-labelledby="light-map-h">
+      <h2 class="ml-h" id="light-map-h">Where the light falls</h2>
+      <p class="ml-copy">Take only the brightest part of each photograph, Zone VII and above, and lay all {lm.photographs} frames over one another. Each frame is stretched to a square first, so a position means the same fraction of the frame in every photograph. What appears is not a picture anyone made. It is where this archive keeps its light.</p>
+      <figure class="ml-map">
+        <picture>
+          <source type="image/avif" srcset="/images/measured-light/lightmap.avif" />
+          <img src="/images/measured-light/lightmap.webp" width="800" height="800" alt={`The highlights of ${lm.photographs} photographs laid over one another: a pale band across the upper middle of the frame above a darker lower third.`} loading="lazy" decoding="async" />
+        </picture>
+        <figcaption class="ml-map__cap">The highlights of {lm.photographs} photographs, laid over one another.</figcaption>
+      </figure>
+      <dl class="ml-ledger">
+        <div><dt>Upper third of the frame</dt><dd>{pct(lm.upper)}</dd></div>
+        <div><dt>Middle third</dt><dd>{pct(lm.middle)}</dd></div>
+        <div><dt>Lower third{lowerFifth ? ', less than one part in five' : ''}</dt><dd>{pct(lm.lower)}</dd></div>
+      </dl>
+      <p class="ml-copy">Laid together, the highlights draw a horizon: light above, ground below. Side to side the light is even, {pct(lm.left)} left, {pct(lm.centre)} centre and {pct(lm.right)} right, so the archive does not lean toward either edge.</p>
+    </section>
+
+    <section class="ml-block" id="split" aria-labelledby="split-h">
+      <h2 class="ml-h" id="split-h">The colour of the dark and the light</h2>
+      <p class="ml-copy">The swatches above are measured, not chosen, so they can be compared. For every photograph with both, this band sets the average colour of its light, Zones VII to X, above the average colour of its shadows, Zones I to III, and orders the archive from the coolest light over warm shadows to the warmest light over cool ones. Total black is left out of the shadows; it has no colour to measure. Warmer, here, means further toward yellow on the CIELAB blue to yellow scale, b*.</p>
+
+      <figure class="ml-band ml-band--split" data-ml-band data-kind="split" data-order={JSON.stringify(sp.order)}>
+        <div class="ml-band__strip">
+          <picture>
+            <source type="image/avif" srcset="/images/measured-light/split.avif" />
+            <img src="/images/measured-light/split.webp" width={sp.order.length * zoneData.sliceWidth} height={sp.bandHeight} alt={`The light colour above the shadow colour of ${sp.measured} photographs, ordered from cool light over warm shadows to warm light over cool shadows.`} loading="lazy" decoding="async" />
+          </picture>
+          <span class="ml-band__mark" aria-hidden="true" data-ml-mark style={`--i:${splitIndex};--n:${sp.order.length}`}></span>
+          <input type="range" class="ml-band__range" min="0" max={sp.order.length - 1} step="1" value={splitIndex} aria-label="Position in the archive, coolest light to warmest" data-ml-range hidden />
+        </div>
+        <figcaption class="ml-band__cap" aria-live="polite">
+          <a class="ml-band__photo" href={`/photography/${splitMid.file}/`} data-ml-link>
+            <img src={`/images/photography/thumb/${splitMid.file}.webp`} alt="" width="72" height="72" loading="lazy" decoding="async" data-ml-thumb />
+            <span class="ml-band__txt">
+              <span class="ml-band__t" data-ml-title>{alt.get(splitMid.file)}</span>
+              <span class="ml-band__m" data-ml-meta>{splitMeta(splitMid)}</span>
+            </span>
+          </a>
+          <button type="button" class="ml-measure" data-ml-measure hidden>Measure this photograph</button>
+        </figcaption>
+      </figure>
+
+      <dl class="ml-ledger">
+        <div><dt>Light warmer than shadows</dt><dd>{sp.warmer} of {sp.measured}</dd></div>
+        <div><dt>Light cooler than shadows</dt><dd>{sp.cooler} of {sp.measured}</dd></div>
+        <div><dt>Median shift, blue to yellow</dt><dd>{signed(sp.medianShift)}</dd></div>
+        <div><dt>Shadows that lean blue</dt><dd>{sp.shadowsBlue} of {sp.measured}</dd></div>
+        <div><dt>Light that leans warm</dt><dd>{sp.lightWarm} of {sp.measured}</dd></div>
+      </dl>
+      <p class="ml-copy">In {sp.warmer} of {sp.measured} photographs the light is warmer than the shadows. Some of that is the world: low sun is warm and open shade is blue. Some of it is the grade. The measurement cannot separate the two, but it can say that the pairing holds across most of the archive, and it shows the exceptions at the cool end of the band, where blue light sits over warm ground.</p>
+    </section>
+
+    <section class="ml-block" id="reading" aria-labelledby="reading-h">
+      <h2 class="ml-h" id="reading-h">What the measurement says</h2>
+      <dl class="ml-ledger">
+        <div><dt>Pixels in Zones 0 to III, the shadows</dt><dd>{pct(low)}</dd></div>
+        <div><dt>Pixels at Zone 0, {zeroLead >= 2 ? 'more than twice any other zone' : 'the largest single zone'}</dt><dd>{pct(pooled[0])}</dd></div>
+        <div><dt>Pixels at Zone IX or X, about one in {inN(top)}</dt><dd>{pct(top, 1)}</dd></div>
+        <div><dt>Photographs with the median pixel at Zone II or darker</dt><dd>{keyLowCount} of {N}</dd></div>
+      </dl>
+      <p class="ml-copy">The archive lives in the lower third of the scale. Light is rationed, and most of each frame is given to the dark around it. The darkest photograph averages {darkest.meanL} on a scale of 100; the lightest, {lightest.meanL}. Half of the archive averages below {median.meanL}, which falls in Zone {medianZone}.</p>
+    </section>
+
+    <section class="ml-block ml-method" id="method" aria-labelledby="method-h">
+      <h2 class="ml-h" id="method-h">Method and limits</h2>
+      <p class="ml-copy">Each pixel's perceptual lightness is computed as CIE L* from its sRGB value, and assigned to the zone whose value it is nearest, Zone n at L* of 10n. An 18% grey card measures about 49.5, so it falls in Zone V, as the system requires. This is a reading of print values, not of exposure: Adams placed zones on the negative, and this study cannot see a negative.</p>
+      <p class="ml-copy">The measurements are taken from the photographs as published here, the 1200-pixel files a visitor's screen receives, not from the masters or from prints. Compression and export can crush the deepest shadows, which adds to Zone 0. On screen, each lifted zone's edge eases over a point and a half of lightness so the boundary follows the photograph's own gradient; every percentage uses the hard boundary. Where a zone's edge crosses smooth sky it can show the square blocks of image compression: that is the file, not the photograph. A print on paper would read differently again. Every number on the page is recomputed from the files whenever the archive changes.</p>
+      <p class="ml-copy">Lineage, stated plainly. The Zone System is Ansel Adams and Fred Archer's. Reading zones as steps of ten in CIE L* is a convention of digital Zone System practice, not this study's. Showing where a chosen zone lives in a picture was done before in open-source raw editors. Compressing many images into one band of slices follows the movie barcode, and laying many photographs over one another follows a long line of composite and averaged photographs. What is this study's own is the measurement of this archive and what it found: the shares, the order, the light map's thirds, and the split between the colour of the shadows and the light.</p>
+      <p class="ml-return"><a href="/beyond/" class="link-draw">More studies</a> · <a href="/photography/" class="link-draw">The photographs</a></p>
+    </section>
+  </article>
+
+  <script src="../scripts/measured-light.ts"></script>
+</BaseLayout>

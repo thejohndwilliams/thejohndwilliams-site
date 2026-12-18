@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MeasuredLight from '../../components/MeasuredLight.astro';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
 import { frameClass, photoSrcset, photoTiers, plateSizes, RELATED_SIZES } from '../../utils/photo-src';
@@ -204,6 +205,10 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
       </div>
     </section>
   )}
+
+  {/* MEASURED LIGHT (2026-12-17): this frame's tonal fingerprint, from
+      the archive-wide measurement on /measured-light/. */}
+  <MeasuredLight file={image.file} />
 
   {/* RELATED IMAGES */}
   {related.length > 0 && (
