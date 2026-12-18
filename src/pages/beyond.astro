@@ -110,7 +110,7 @@ const thumbDims = Object.fromEntries(
           Experiments in what a photograph can become once it leaves the
           frame. Each one starts the same way: a finished photograph, taken
           seriously enough to ask what else it holds. Depth, first. Then
-          texture. Then surface.
+          texture. Then surface. Then light, measured.
         </p>
       </div>
     </header>
@@ -238,6 +238,33 @@ const thumbDims = Object.fromEntries(
 
   <ReliefStudies />
 
+  <!-- ACT IV · LIGHT (2026-12-17). The Measured Light study had only a
+       sentence in Open questions; the owner could not find it. It is now an
+       act of its own, entered through the archive band (every photograph,
+       darkest to lightest), so the way in is the work itself. -->
+  <section id="light" class="beyond-section beyond-anchor">
+    <div class="beyond-col">
+      <div class="beyond-text beyond-head">
+        <p class="eyebrow">Light</p>
+        <h2 class="t-sub font-serif">Measured in every photograph</h2>
+        <p class="beyond-copy">
+          Eleven values from black to paper white, read in every pixel of the
+          archive. Lift one zone out of a frame, meter any point in it, and
+          see where the whole archive keeps its light.
+        </p>
+      </div>
+      <a href="/measured-light/" class="beyond-light-band" aria-label="Measured Light, the study">
+        <picture>
+          <source type="image/avif" srcset="/images/measured-light/band.avif" />
+          <img src="/images/measured-light/band.webp" width="2752" height="480" alt="A centre slice of every photograph in the archive, ordered from darkest to lightest" loading="lazy" decoding="async" />
+        </picture>
+      </a>
+      <p class="beyond-copy">
+        <a href="/measured-light/" class="link-draw text-cream">Open the study</a>
+      </p>
+    </div>
+  </section>
+
   <!-- CLOSE. One open question. 2026-11-24 cohesion pass (owner): the
        calibration paragraph (blur, saturation and contrast bounds) was the
        builder talking to himself; the bounds live in the CSS and its tests,
@@ -250,10 +277,6 @@ const thumbDims = Object.fromEntries(
         <p class="beyond-copy">
           Which relief depth survives ordinary room light? That one gets
           answered by a printed sample, not by a render.
-        </p>
-        <p class="beyond-copy">
-          How the archive spends its light, measured zone by zone across every
-          photograph: <a href="/measured-light/" class="link-draw">Measured Light</a>.
         </p>
         <p class="beyond-return">
           <a href="/photography/">Back to the photographs</a>

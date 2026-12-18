@@ -1072,6 +1072,12 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).toContain('data-ml-archive');
     expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap.avif'))).toBe(true);
   });
+  it('is findable: one line on the home page and an act of its own on Beyond', () => {
+    expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
+    const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
+    expect(beyond).toContain('id="light"');
+    expect(beyond).toContain('class="beyond-light-band"');
+  });
   it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
     expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');
     expect(fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8')).toContain('href="/measured-light/"');

@@ -700,3 +700,23 @@ main > .beyond-section:last-child {
     }
   }
 }
+
+/* Act IV, Light: the archive band is the way into Measured Light. */
+.beyond-light-band {
+  display: block;
+  margin: 1.75rem 0 1rem;
+  border-radius: 2px;
+  overflow: hidden;
+  outline-offset: 4px;
+}
+.beyond-light-band img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.4s ease;
+}
+.beyond-light-band:hover img { opacity: 0.9; }
+.beyond-light-band:focus-visible { outline: 2px solid #f4eade; }
+@media (prefers-reduced-motion: reduce) {
+  .beyond-light-band img { transition: none; }
+}
