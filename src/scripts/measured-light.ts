@@ -53,7 +53,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
     const shadows = chosen[0] === 1;
     const sp = current.split;
     const name = shadows ? 'The shadows, Zones I to III' : 'The light, Zones VII to X';
-    const colour = sp ? ` Their average colour ${lean(shadows ? sp.shadowB : sp.lightB)} (${signedB(shadows ? sp.shadowB : sp.lightB)} on the blue to yellow scale).` : '';
+    const colour = sp ? ` ${shadows ? 'Their' : 'Its'} average colour ${lean(shadows ? sp.shadowB : sp.lightB)} (${signedB(shadows ? sp.shadowB : sp.lightB)} on the blue to yellow scale).` : '';
     return `${name}: ${pct(shareOf(chosen), 1)} of this frame.${colour}`;
   };
 
