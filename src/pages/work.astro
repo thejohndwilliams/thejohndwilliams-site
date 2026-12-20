@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceRecord from '../components/ExperienceRecord.astro';
 import GlassPillGL from '../components/GlassPillGL.astro';
 import '../styles/work-print.css';
+import '../styles/public-ledger.css';
 import { bleedSizes, heroCapClass, photoSrcset, photoTiers, PROJECT_NARROW_SIZES, PROJECT_WIDE_SIZES } from '../utils/photo-src';
 
 
@@ -202,6 +203,22 @@ function projectPicture(file: string, wideCase: boolean) {
             <p class="text-sm tracking-[0.18em] uppercase text-stone-light mb-2">{group.label}</p>
             <p class="text-base text-mute">{group.line}</p>
           </div>
+          {group.id === 'case-studies' && (
+            <div class="reveal work-flagship" id="public-ledger">
+              <p class="text-sm tracking-[0.18em] uppercase text-stone-light mb-2">Flagship</p>
+              <h2>The Public Ledger</h2>
+              <p class="text-base leading-relaxed mb-3">A clean-room ledger of public vulnerability signals, joined from NVD, CISA KEV and FIRST EPSS, with every figure bound to a static snapshot.</p>
+              <a href="/work/public-ledger/" class="text-sm text-cream/80 hover:text-cream transition-[color,outline,outline-offset] duration-300 ease-smooth min-h-[44px] min-w-[44px] flex items-center self-start">
+                Open the ledger →<span class="sr-only"> : The Public Ledger</span>
+              </a>
+            </div>
+          )}
+          {group.id === 'case-studies' && (
+            <div class="reveal work-parts-label max-w-2xl mb-8">
+              <p class="text-sm tracking-[0.18em] uppercase text-stone-light mb-2">The parts</p>
+              <p class="text-base text-mute">Five studies the ledger uses: thresholds, evidence, figures, recorded states, and change detection.</p>
+            </div>
+          )}
           <div class="stagger-children grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-5">
             {group.cards.map((project) => {
               const full = project.span === 12;

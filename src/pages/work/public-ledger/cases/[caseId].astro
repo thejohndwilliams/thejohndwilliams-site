@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LedgerCaption from '../../../../components/LedgerCaption.astro';
+import {
+  ledgerSnapshot as snap,
+  snapshotDateLabel,
+  formatEpss,
+  formatPercentile,
+  formatScore,
+  allowedSourceHref,
+  ruleDefinition,
+  type LedgerCase,
+} from '../../../../utils/public-ledger';
+import '../../../../styles/enforcement-gates.css';
+import '../../../../styles/public-ledger.css';
+import '../../../../styles/case-study-print.css';
+
+export function getStaticPaths() {
+  return snap.cases.map((row) => ({
+    params: { caseId: row.id },
+    props: { row },
+  }));
+}
+
+interface Props {
+  row: LedgerCase;
+}
+
+const { row } = Astro.props;
+const pageTitle = row.cveId;
+const description = `${row.cveId}: ${row.description}`;
+const dateLabel = snapshotDateLabel(snap.snapshotAt);
+const nvdHref = allowedSourceHref(row.evidence.nvd?.url);
+const kevHref = allowedSourceHref(row.evidence.kev?.url);
+const epssHref = allowedSourceHref(row.evidence.epss?.url);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: `${row.cveId} · The Public Ledger`,
+  description,
+  url: `https://thejohndwilliams.com/work/public-ledger/cases/${row.id}/`,
+  datePublished: '2026-12-20',
+  dateModified: '2026-12-20',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="pl-page">
+    <header class="pl-hero reveal">
+      <p class="eyebrow mb-3">Case study · Public data</p>
+      <h1>{row.cveId}</h1>
+      <p class="pl-lede">{row.description}</p>
+      <p class="pl-note">{snap.label}, {dateLabel}. Run {snap.runId}.</p>
+      <nav class="pl-nav" aria-label="Ledger">
+        <a href="/work/public-ledger/" class="link-draw">Overview</a>
+        <a href="/work/public-ledger/cases/" class="link-draw">Case queue</a>
+        <a href="/work/public-ledger/method/" class="link-draw">Method and provenance</a>
+      </nav>
+    </header>
+
+    <section class="pl-plate" id="signal" data-run-id={snap.runId}>
+      <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />
+      <h2>Signal</h2>
+      <dl class="pl-dl">
+        <div><dt>CVE</dt><dd>{row.cveId}</dd></div>
+        <div><dt>Severity</dt><dd>{row.severity || 'n/a'} {formatScore(row.cvss)} {row.cvssVersion ? `(CVSS ${row.cvssVersion})` : ''}</dd></div>
+        <div><dt>KEV</dt><dd>{row.kev ? 'Listed' : 'Not listed'}</dd></div>
+        <div><dt>EPSS</dt><dd>{formatEpss(row.epss)}</dd></div>
+        <div><dt>Percentile</dt><dd>{formatPercentile(row.epssPercentile)}</dd></div>
+        <div><dt>Change</dt><dd>{row.changeKind}{row.flags.includes('new') ? ', new' : ''}</dd></div>
+        <div><dt>Band</dt><dd class={`pl-band pl-band--${row.band.toLowerCase()}`}>{row.band}</dd></div>
+      </dl>
+      <p class="pl-plate__caption">Derived from NVD data, joined to CISA KEV and FIRST EPSS. Bound to {snap.runId}.</p>
+    </section>
+
+    <section class="pl-block" id="evidence" data-run-id={snap.runId}>
+      <h2>Evidence</h2>
+      <p>Each field is tagged with its source and that source snapshot SHA-256. Evidence-cited claims follow <a href="/work/verification-gate/" class="link-draw">Adversarial Verification for AI Claims</a>.</p>
+
+      {row.evidence.nvd && (
+        <div class="pl-block">
+          <h2>NVD</h2>
+          <p class="pl-note">Derived from NVD data.</p>
+          <dl class="pl-dl">
+            <div><dt>Source URL</dt><dd>{nvdHref ? <a href={nvdHref} class="link-draw" rel="noopener noreferrer">{row.evidence.nvd.url}</a> : row.evidence.nvd.url}</dd></div>
+            <div><dt>Fetch time</dt><dd class="pl-hash">{row.evidence.nvd.fetchedAt}</dd></div>
+            <div><dt>SHA-256</dt><dd class="pl-hash">{row.evidence.nvd.sha256}</dd></div>
+            <div><dt>Published</dt><dd>{row.evidence.nvd.fields.published || 'n/a'}</dd></div>
+            <div><dt>Last modified</dt><dd>{row.evidence.nvd.fields.lastModified || 'n/a'}</dd></div>
+            <div><dt>Status</dt><dd>{row.evidence.nvd.fields.vulnStatus || 'n/a'}</dd></div>
+            <div><dt>CVSS base</dt><dd>{formatScore(row.evidence.nvd.fields.cvssBase)}</dd></div>
+            <div><dt>CVSS vector</dt><dd class="pl-hash">{row.evidence.nvd.fields.cvssVector || 'n/a'}</dd></div>
+            <div><dt>Description</dt><dd>{row.evidence.nvd.fields.description}</dd></div>
+          </dl>
+        </div>
+      )}
+
+      {row.evidence.kev && (
+        <div class="pl-block">
+          <h2>CISA KEV</h2>
+          <dl class="pl-dl">
+            <div><dt>Source URL</dt><dd>{kevHref ? <a href={kevHref} class="link-draw" rel="noopener noreferrer">{row.evidence.kev.url}</a> : row.evidence.kev.url}</dd></div>
+            <div><dt>Fetch time</dt><dd class="pl-hash">{row.evidence.kev.fetchedAt}</dd></div>
+            <div><dt>SHA-256</dt><dd class="pl-hash">{row.evidence.kev.sha256}</dd></div>
+            <div><dt>Date added</dt><dd>{row.evidence.kev.fields.dateAdded}</dd></div>
+            <div><dt>Due date</dt><dd>{row.evidence.kev.fields.dueDate}</dd></div>
+            <div><dt>Vendor</dt><dd>{row.evidence.kev.fields.vendorProject}</dd></div>
+            <div><dt>Product</dt><dd>{row.evidence.kev.fields.product}</dd></div>
+            <div><dt>Name</dt><dd>{row.evidence.kev.fields.vulnerabilityName}</dd></div>
+            <div><dt>Short description</dt><dd>{row.evidence.kev.fields.shortDescription}</dd></div>
+            <div><dt>Required action</dt><dd>{row.evidence.kev.fields.requiredAction}</dd></div>
+          </dl>
+        </div>
+      )}
+
+      {row.evidence.epss && (
+        <div class="pl-block">
+          <h2>FIRST EPSS</h2>
+          <dl class="pl-dl">
+            <div><dt>Source URL</dt><dd>{epssHref ? <a href={epssHref} class="link-draw" rel="noopener noreferrer">{row.evidence.epss.url}</a> : row.evidence.epss.url}</dd></div>
+            <div><dt>Fetch time</dt><dd class="pl-hash">{row.evidence.epss.fetchedAt}</dd></div>
+            <div><dt>SHA-256</dt><dd class="pl-hash">{row.evidence.epss.sha256}</dd></div>
+            <div><dt>EPSS</dt><dd>{formatEpss(row.evidence.epss.fields.epss)}</dd></div>
+            <div><dt>Percentile</dt><dd>{formatPercentile(row.evidence.epss.fields.percentile)}</dd></div>
+          </dl>
+        </div>
+      )}
+
+      <h2>Rules that fired</h2>
+      {row.rulesFired.length === 0 ? (
+        <p>No rule fired. The band remains Watch.</p>
+      ) : (
+        <ul class="pl-parts">
+          {row.rulesFired.map((id) => (
+            <li><span class="pl-hash">{id}</span>: {ruleDefinition(id)}</li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section class="pl-block" id="history" data-run-id={snap.runId}>
+      <h2>Change history</h2>
+      <ol class="pl-rail">
+        {row.changeHistory.map((item) => (
+          <li>
+            <span class="pl-rail__date">{item.at.slice(0, 10)}</span>
+            <span class="pl-rail__run">{item.kind}</span>
+            <p class="pl-rail__line">{item.line}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="pl-block" id="triage" data-run-id={snap.runId}>
+      <h2>Triage</h2>
+      <dl class="pl-dl">
+        <div><dt>Band</dt><dd class={`pl-band pl-band--${row.band.toLowerCase()}`}>{row.band}</dd></div>
+        <div><dt>Recorded state</dt><dd>{row.recordedState}</dd></div>
+      </dl>
+      <p>Recorded state history. These entries are written into the snapshot. They are not live operator actions.</p>
+      <ol class="pl-rail">
+        {row.stateHistory.map((item) => (
+          <li>
+            <span class="pl-rail__date">{item.at.slice(0, 10)}</span>
+            <span class="pl-rail__run">{item.state}</span>
+            <p class="pl-rail__line">{item.note}</p>
+          </li>
+        ))}
+      </ol>
+      <p>Priority bands follow <a href="/work/enforcement-gates/" class="link-draw">Precision-Gated Enforcement</a>. Method and provenance: <a href="/work/public-ledger/method/" class="link-draw">open the panel</a>.</p>
+    </section>
+
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-return"><a href="/work/public-ledger/cases/">Back to the case queue</a></p>
+  </article>
+  <script src="../../../../scripts/public-ledger.ts"></script>
+</BaseLayout>

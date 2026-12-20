@@ -278,6 +278,7 @@ const PAGES = [
   { slug: 'verification-gate', hero: 'dscf0331', eyebrow: 'Case study', title: 'Adversarial Verification for AI Claims' },
   { slug: 'signal-triage', hero: 'dscf0331', eyebrow: 'Case study', title: 'Public-Signal Triage and Outage Detection' },
   { slug: 'figure-proof', hero: 'dscf0331', eyebrow: 'Case study', title: 'Figures That Carry Their Proof' },
+  { slug: 'public-ledger', hero: 'dscf0331', eyebrow: 'Case study', title: 'The Public Ledger' },
 ];
 
 async function renderPageOg({ slug, hero, eyebrow, title }) {

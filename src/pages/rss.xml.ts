@@ -14,6 +14,14 @@ const SITE = 'https://thejohndwilliams.com';
 
 const ITEMS: FeedItem[] = [
   {
+    title: 'The Public Ledger',
+    path: '/work/public-ledger/',
+    description:
+      'A clean-room ledger of public vulnerability signals, joined from NVD, CISA KEV and FIRST EPSS, with every figure bound to a static snapshot.',
+    published: '2026-12-20T00:00:00Z',
+    category: 'Public data',
+  },
+  {
     title: 'Figures That Carry Their Proof',
     path: '/work/figure-proof/',
     description:
@@ -64,7 +72,7 @@ const esc = (s: string) =>
     .replace(/'/g, '&apos;');
 
 export const GET: APIRoute = () => {
-  const lastBuildDate = new Date('2026-12-12T00:00:00Z').toUTCString();
+  const lastBuildDate = new Date('2026-12-20T00:00:00Z').toUTCString();
   const itemsXml = ITEMS.map((item) => {
     const url = `${SITE}${item.path}`;
     const pubDate = new Date(item.published).toUTCString();

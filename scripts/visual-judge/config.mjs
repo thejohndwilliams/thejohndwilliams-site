@@ -21,6 +21,7 @@ export const DEFAULT_VIEWPORTS = ['wide', 'laptop', 'duo-open', 'phone'];
 export const ROUTES = [
   '/',
   '/work/',
+  '/work/public-ledger/',
   '/work/enforcement-gates/',
   '/work/verification-gate/',
   '/work/figure-proof/',

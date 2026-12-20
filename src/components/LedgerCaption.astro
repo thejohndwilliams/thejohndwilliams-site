@@ -1,0 +1,11 @@
+---
+interface Props {
+  index: string;
+  date: string;
+}
+const { index, date } = Astro.props;
+---
+<header class="pl-caption">
+  <p class="pl-caption__idx">{index}</p>
+  <p class="pl-caption__date">{date}</p>
+</header>
