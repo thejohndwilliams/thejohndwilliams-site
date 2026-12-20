@@ -119,6 +119,8 @@ describe('Public Ledger routes', () => {
       'work/public-ledger/index.html',
       'work/public-ledger/cases/index.html',
       'work/public-ledger/method/index.html',
+      'work/public-ledger/evals/index.html',
+      'work/public-ledger/evals/method/index.html',
     ];
     for (const rel of routes) {
       expect(fs.existsSync(path.join(DIST, rel)), rel).toBe(true);
@@ -131,6 +133,8 @@ describe('Public Ledger routes', () => {
     expect(sitemap).toContain('/work/public-ledger/');
     expect(sitemap).toContain('/work/public-ledger/cases/');
     expect(sitemap).toContain('/work/public-ledger/method/');
+    expect(sitemap).toContain('/work/public-ledger/evals/');
+    expect(sitemap).toContain('/work/public-ledger/evals/method/');
     expect(sitemap).toContain(`/work/public-ledger/cases/${snapshot.cases[0].id}/`);
     const work = readDist('work/index.html');
     expect(work).toContain('href="/work/public-ledger/"');

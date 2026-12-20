@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "lib": ["ES2022", "DOM"],
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../src/lib/public-ledger/evals/**/*.ts",
+    "../../src/utils/wilson.ts",
+    "../../src/data/public-ledger/evals/*.json",
+    "../../public/data/public-ledger/evals/*.json"
+  ]
+}

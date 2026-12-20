@@ -22,6 +22,22 @@ const ITEMS: FeedItem[] = [
     category: 'Public data',
   },
   {
+    title: 'Public Ledger evals',
+    path: '/work/public-ledger/evals/',
+    description:
+      'Nightly evals of live models against a fixed public task set drawn from the Public Ledger snapshot. Code grades every item.',
+    published: '2026-12-20T00:00:00Z',
+    category: 'Public data',
+  },
+  {
+    title: 'Grading live models every night',
+    path: '/work/public-ledger/evals/method/',
+    description:
+      'Teardown of the Public Ledger nightly evals: a fixed task set, deterministic graders, Wilson intervals, published misses, caps and a kill switch.',
+    published: '2026-12-20T00:00:00Z',
+    category: 'Public data',
+  },
+  {
     title: 'Figures That Carry Their Proof',
     path: '/work/figure-proof/',
     description:

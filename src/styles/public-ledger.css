@@ -311,3 +311,63 @@
 .work-parts-label {
   margin: 0 0 1.25rem;
 }
+
+.pl-surface {
+  background: #0d0d0d;
+}
+
+.pl-table tbody tr:nth-child(even) {
+  background: #111111;
+}
+
+.pl-mark {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.05rem;
+}
+
+.pl-mark--pass {
+  background: #f4eade;
+}
+
+.pl-mark--miss {
+  background: transparent;
+  border: 1px solid #a89f8c;
+}
+
+.pl-chart {
+  margin: 1rem 0 1.5rem;
+}
+
+.pl-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pl-chart__axis {
+  stroke: #1a1a1a;
+  stroke-width: 1;
+}
+
+.pl-chart__tick {
+  stroke: #f4eade;
+  stroke-width: 2;
+}
+
+.pl-chart__interval {
+  stroke: #a89f8c;
+  stroke-width: 1;
+}
+
+.pl-evals-live {
+  transition: opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-evals-live {
+    transition: none;
+  }
+}

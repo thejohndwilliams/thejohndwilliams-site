@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LedgerCaption from '../../../../components/LedgerCaption.astro';
+import { snapshotDateLabel } from '../../../../utils/public-ledger';
+import {
+  evalHistory,
+  evalLatest as latest,
+  evalTaskSet as taskSet,
+  familyCounts,
+  formatPct,
+  formatWilson,
+  shortHash,
+} from '../../../../utils/public-ledger-evals';
+import '../../../../styles/enforcement-gates.css';
+import '../../../../styles/public-ledger.css';
+import '../../../../styles/case-study-print.css';
+
+const pageTitle = 'Public Ledger evals';
+const description =
+  'Nightly evals of live models against a fixed public task set drawn from the Public Ledger snapshot. Code grades every item. No live eval run yet.';
+const dateLabel = snapshotDateLabel('2026-12-20T18:03:37.831Z');
+const counts = familyCounts();
+const providers = ['xai', 'openai', 'google-gemini', 'anthropic'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/work/public-ledger/evals/',
+  datePublished: '2026-12-20',
+  dateModified: '2026-12-20',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="pl-page" data-evals-root data-eval-source={latest.source} data-run-id={latest.snapshotRunId}>
+    <header class="pl-hero reveal">
+      <p class="eyebrow mb-3">Case study · Public data</p>
+      <h1>Public Ledger evals</h1>
+      <p class="pl-lede">A fixed public task set, graded by code, held against snapshot {latest.snapshotRunId}.</p>
+      <p class="pl-note" data-eval-label>{latest.label}</p>
+      <nav class="pl-nav" aria-label="Ledger">
+        <a href="/work/public-ledger/" class="link-draw">Overview</a>
+        <a href="/work/public-ledger/evals/method/" class="link-draw">Grading live models every night</a>
+        <a href="/work/public-ledger/method/" class="link-draw">Ledger method</a>
+      </nav>
+    </header>
+
+    <section class="pl-plate pl-surface" id="readout" data-run-id={latest.snapshotRunId}>
+      <LedgerCaption index="LEDGER / EVALS" date={dateLabel} />
+      <h2>Readout</h2>
+      <dl class="pl-run">
+        <div class="pl-run__cell">
+          <dt class="pl-label">Task set</dt>
+          <dd>{latest.taskSetVersion}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Snapshot</dt>
+          <dd data-run-id={latest.snapshotRunId}>{latest.snapshotRunId}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Eval run</dt>
+          <dd data-eval-run>{latest.evalRunId || 'none'}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Status</dt>
+          <dd data-eval-status>{latest.status}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Night</dt>
+          <dd data-eval-night>{latest.night || 'none'}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Finished</dt>
+          <dd data-eval-finished>{latest.finishedAt || 'none'}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Tasks</dt>
+          <dd>{taskSet.tasks.length}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Source</dt>
+          <dd>{latest.source}</dd>
+        </div>
+      </dl>
+      <p class="pl-plate__caption">The task set is fixed against {latest.snapshotRunId} so nights stay comparable. Phase 2 does not refresh the snapshot. Bound to task set {shortHash(latest.taskSetSha256)}.</p>
+    </section>
+
+    <section class="pl-block" id="models">
+      <h2>Models</h2>
+      <p>Pass rates carry a Wilson 95 percent interval. A small task count cannot certify a tight bound.</p>
+      <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways.</p>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <caption class="sr-only">Model comparison for the current eval view</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">Requested</th>
+              <th scope="col">Resolved</th>
+              <th scope="col" class="pl-num">Run</th>
+              <th scope="col" class="pl-num">Passed</th>
+              <th scope="col" class="pl-num">Accuracy</th>
+              <th scope="col">Wilson 95</th>
+              <th scope="col" class="pl-num">Latency</th>
+              <th scope="col">Tokens</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {latest.models.length === 0
+              ? providers.map((provider) => (
+                  <tr data-eval-model={provider}>
+                    <td>{provider}</td>
+                    <td data-eval-requested>n/a</td>
+                    <td data-eval-resolved>n/a</td>
+                    <td class="pl-num" data-eval-run-count>0</td>
+                    <td class="pl-num" data-eval-passed>0</td>
+                    <td class="pl-num" data-eval-accuracy>n/a</td>
+                    <td data-eval-wilson>n/a</td>
+                    <td class="pl-num" data-eval-latency>n/a</td>
+                    <td data-eval-tokens>n/a</td>
+                    <td data-eval-model-status>no live eval run yet</td>
+                  </tr>
+                ))
+              : latest.models.map((model) => (
+                  <tr data-eval-model={model.provider}>
+                    <td>{model.provider}</td>
+                    <td data-eval-requested>{model.modelIdRequested}</td>
+                    <td data-eval-resolved>{model.modelIdResolved || 'n/a'}</td>
+                    <td class="pl-num" data-eval-run-count>{model.itemsRun}</td>
+                    <td class="pl-num" data-eval-passed>{model.itemsPassed}</td>
+                    <td class="pl-num" data-eval-accuracy>{formatPct(model.accuracy)}</td>
+                    <td data-eval-wilson>{formatWilson(model.wilsonLow, model.wilsonHigh)}</td>
+                    <td class="pl-num" data-eval-latency>{model.latencyMsMedian ?? 'n/a'}</td>
+                    <td data-eval-tokens>{model.tokensIn} / {model.tokensOut}</td>
+                    <td data-eval-model-status>{model.status}</td>
+                  </tr>
+                ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pl-block" id="chart">
+      <h2>Accuracy and interval</h2>
+      <p>Each mark is a cream tick at the pass rate, with a thin stone bar for the Wilson 95 percent interval. The table under the figure is the same data.</p>
+      <figure class="pl-chart" data-run-id={latest.snapshotRunId}>
+        <svg viewBox="0 0 640 120" role="img" aria-labelledby="eval-chart-title eval-chart-desc">
+          <title id="eval-chart-title">Accuracy by model</title>
+          <desc id="eval-chart-desc">No live eval run yet. No accuracy marks are drawn.</desc>
+          <line x1="40" y1="90" x2="600" y2="90" class="pl-chart__axis"></line>
+          <line x1="40" y1="20" x2="40" y2="90" class="pl-chart__axis"></line>
+        </svg>
+        <figcaption class="pl-plate__caption">Run {latest.evalRunId || 'none'}. Snapshot {latest.snapshotRunId}.</figcaption>
+      </figure>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <caption>Text equivalent of the accuracy figure</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Wilson 95</th>
+            </tr>
+          </thead>
+          <tbody>
+            {providers.map((provider) => (
+              <tr>
+                <td>{provider}</td>
+                <td>n/a</td>
+                <td>n/a</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pl-block" id="families">
+      <h2>Families</h2>
+      <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways.</p>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <caption class="sr-only">Task counts and scores by family</caption>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col" class="pl-num">Tasks</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Wilson 95</th>
+            </tr>
+          </thead>
+          <tbody>
+            {taskSet.families.map((family) => (
+              <tr>
+                <td>{family}</td>
+                <td class="pl-num">{counts[family]}</td>
+                <td>n/a</td>
+                <td>n/a</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pl-block" id="misses">
+      <h2>Published misses</h2>
+      <p>Misses are listed as openly as passes. A miss names the task, the model answer, the key, and the reason.</p>
+      {latest.misses.length === 0 ? (
+        <p class="pl-note">No published misses. No live eval run yet.</p>
+      ) : (
+        <div class="pl-table-wrap">
+          <table class="pl-table">
+            <caption class="sr-only">Published misses</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Family</th>
+                <th scope="col">Model</th>
+                <th scope="col">Question</th>
+                <th scope="col">Answer</th>
+                <th scope="col">Key</th>
+                <th scope="col">Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {latest.misses.map((row) => (
+                <tr>
+                  <td>{row.taskId}</td>
+                  <td>{row.family}</td>
+                  <td>{row.provider}</td>
+                  <td>{row.question}</td>
+                  <td>
+                    <span class="pl-mark pl-mark--miss" aria-hidden="true"></span> miss. {row.modelAnswer}
+                  </td>
+                  <td>{row.key}</td>
+                  <td>{row.missReason}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+
+    <section class="pl-block" id="history">
+      <h2>Run history</h2>
+      {evalHistory.runs.length === 0 ? (
+        <p class="pl-note">No nightly eval run is recorded. The history rail fills after the first finished run.</p>
+      ) : (
+        <ol class="pl-rail">
+          {evalHistory.runs.map((run) => (
+            <li>
+              <span class="pl-rail__date">{run.night}</span>
+              <span class="pl-rail__run">{run.evalRunId}</span>
+              <p class="pl-rail__line">{run.status}. Task set {shortHash(run.taskSetSha256)}. Snapshot {shortHash(run.snapshotSha256)}.</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+
+    <section class="pl-block" id="provenance">
+      <h2>Provenance</h2>
+      <dl class="pl-dl">
+        <div><dt>Eval run</dt><dd>{latest.evalRunId || 'none'}</dd></div>
+        <div><dt>Night</dt><dd>{latest.night || 'none'}</dd></div>
+        <div><dt>Status</dt><dd>{latest.status}</dd></div>
+        <div><dt>Task set</dt><dd>{latest.taskSetVersion}</dd></div>
+        <div><dt>Task set SHA-256</dt><dd class="pl-hash">{latest.taskSetSha256}</dd></div>
+        <div><dt>Snapshot run</dt><dd>{latest.snapshotRunId}</dd></div>
+        <div><dt>Snapshot SHA-256</dt><dd class="pl-hash">{latest.snapshotSha256}</dd></div>
+        <div><dt>Prompt SHA-256</dt><dd class="pl-hash">{latest.promptSha256}</dd></div>
+        <div><dt>Graders</dt><dd>{latest.graderIds.join(', ')}</dd></div>
+      </dl>
+      <p>JSON exports: <a href="/api/ledger/evals/latest.json" class="link-draw">latest</a>, <a href="/api/ledger/evals/history.json" class="link-draw">history</a>, <a href="/data/public-ledger/evals/latest.json" class="link-draw">static latest</a>, <a href="/data/public-ledger/evals/history.json" class="link-draw">static history</a>.</p>
+      <p>Keys for task set v1 are public, so a reader can regrade a run. The method is on <a href="/work/public-ledger/evals/method/" class="link-draw">Grading live models every night</a>.</p>
+    </section>
+
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-return"><a href="/work/public-ledger/">Back to the ledger</a></p>
+  </article>
+  <script src="../../../../scripts/public-ledger.ts"></script>
+  <script src="../../../../scripts/public-ledger-evals.ts"></script>
+</BaseLayout>

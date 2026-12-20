@@ -33,6 +33,10 @@ A Cron trigger would run the same ingest logic as `scripts/public-ledger/ingest.
 
 Until those exist, the site continues to serve the committed static snapshot.
 
+## Phase 2 evals (written, not deployed)
+
+Phase 2 adds a standalone Worker under `workers/public-ledger-evals/` for nightly model evals and read-only JSON at `/api/ledger/evals/`. Static fallbacks live under `/data/public-ledger/evals/`. Nothing in that tree is deployed by the Draft PR. The manual steps are in `workers/public-ledger-evals/RUNBOOK.md`. Live nightly ingest of NVD, KEV and EPSS remains a later phase.
+
 ## What Phase 1 already locks
 
 - Rule set v1 is deterministic code, never a model.

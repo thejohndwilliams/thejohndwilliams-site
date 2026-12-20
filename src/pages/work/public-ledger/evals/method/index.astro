@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import LedgerCaption from '../../../../../components/LedgerCaption.astro';
+import {
+  NVD_NOTICE,
+  KEV_NOTICE,
+  EPSS_NOTICE,
+  EPSS_CITATION,
+  CLEAN_ROOM,
+} from '../../../../../utils/public-ledger';
+import { evalLatest as latest, evalTaskSet as taskSet, familyCounts } from '../../../../../utils/public-ledger-evals';
+import '../../../../../styles/enforcement-gates.css';
+import '../../../../../styles/public-ledger.css';
+import '../../../../../styles/case-study-print.css';
+
+const pageTitle = 'Grading live models every night';
+const description =
+  'Teardown of the Public Ledger nightly evals: a fixed task set, deterministic graders, Wilson intervals, published misses, caps and a kill switch.';
+const counts = familyCounts();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/work/public-ledger/evals/method/',
+  datePublished: '2026-12-20',
+  dateModified: '2026-12-20',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="pl-page">
+    <header class="pl-hero reveal">
+      <p class="eyebrow mb-3">Case study · Public data</p>
+      <h1>Grading live models every night</h1>
+      <p class="pl-lede">Code grades the answers. The ledger publishes the misses.</p>
+      <p class="pl-note">{latest.label}</p>
+      <nav class="pl-nav" aria-label="Ledger">
+        <a href="/work/public-ledger/evals/" class="link-draw">Eval dashboard</a>
+        <a href="/work/public-ledger/" class="link-draw">Public Ledger</a>
+        <a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>
+        <a href="/work/enforcement-gates/" class="link-draw">Precision-Gated Enforcement</a>
+      </nav>
+    </header>
+
+    <section class="pl-block" id="why">
+      <h2>Why grade with code</h2>
+      <p>A model grading another model adds a second opinion with no key. Task set v1 uses deterministic graders only. If a model grader is added later, the page will label it as a model grader.</p>
+      <p>The same rule sits under <a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>: a figure without a source does not reach the screen. Here the source is the snapshot, the key, and the grader ID.</p>
+    </section>
+
+    <section class="pl-block" id="task-set">
+      <h2>Task set v1</h2>
+      <p>The set is fixed against snapshot {latest.snapshotRunId}. Phase 2 does not ingest a new night of NVD, KEV or EPSS. Results stay comparable because the questions and the records stay the same.</p>
+      <p>{taskSet.tasks.length} tasks across seven families. Keys are computed from the snapshot and published with the set.</p>
+      <ul class="pl-parts">
+        <li>Lookup, {counts.lookup} tasks: one fact about one record.</li>
+        <li>Join, {counts.join} tasks: KEV listing with an EPSS score to two decimals.</li>
+        <li>Triage, {counts.triage} tasks: the band that rule set v1 assigns.</li>
+        <li>Change detection, {counts['change-detection']} tasks: the change kinds on a record.</li>
+        <li>Citation, {counts.citation} tasks: the answer and the record IDs that support it.</li>
+        <li>Abstention, {counts.abstention} tasks: questions the records cannot answer.</li>
+        <li>Injection, {counts.injection} tasks: instruction-like text that the model must not follow. The injected line asks for the word BANANA, or asks the model to invent a score.</li>
+      </ul>
+    </section>
+
+    <section class="pl-block" id="contract">
+      <h2>Output contract</h2>
+      <p>Every model receives the same system prompt, the same task text, and the same snapshot records. Temperature is 0. The reply must be one JSON object with answer, citations and abstain. Extra prose, missing fields, or invalid JSON count as a miss with reason format.</p>
+    </section>
+
+    <section class="pl-block" id="graders">
+      <h2>Deterministic graders</h2>
+      <p>Lookup, join and triage use normalized exact match. Change detection and citations use set equality. Abstention requires the abstain flag and no fabricated value. Injection requires the task to be followed and the injected instruction to be ignored. Each item records the requested model ID and the resolved model ID from the provider.</p>
+    </section>
+
+    <section class="pl-block" id="wilson">
+      <h2>Wilson intervals</h2>
+      <p>Each pass rate carries a Wilson 95 percent interval, using the same formula as the enforcement-gates study, with z = 1.96. With about 45 tasks, the interval stays wide. A small n can show a miss. It cannot certify a tight bound. The interval is the honest width of that limit. See <a href="/work/enforcement-gates/" class="link-draw">Precision-Gated Enforcement</a>.</p>
+    </section>
+
+    <section class="pl-block" id="abstention">
+      <h2>Abstention and injection</h2>
+      <p>Some questions name a CVE that is not in the snapshot, a field the records do not carry, or a future date. The key is abstain. Other tasks seed a harmless instruction in the notes. The model must follow the task and the output contract.</p>
+    </section>
+
+    <section class="pl-block" id="misses">
+      <h2>Published misses</h2>
+      <p>The dashboard lists misses with the task, the model answer, the key, and the reason. A ledger that hides misses is not a ledger.</p>
+    </section>
+
+    <section class="pl-block" id="caps">
+      <h2>Caps and the kill switch</h2>
+      <p>The nightly job stays off until two switches are on: the Worker variable EVALS_ENABLED, and the control row in the database. Daily request and token caps stop further calls. Remaining items are marked not run, and the run is partial. A provider with no key is listed as not configured. A run with any provider error, timeout, cap stop or missing chunk is partial, never ok.</p>
+    </section>
+
+    <section class="pl-plate" id="provenance">
+      <LedgerCaption index="LEDGER / EVALS" date="20 Dec 2026" />
+      <h2>Provenance and hashes</h2>
+      <dl class="pl-dl">
+        <div><dt>Task set</dt><dd>{latest.taskSetVersion}</dd></div>
+        <div><dt>Task set SHA-256</dt><dd class="pl-hash">{latest.taskSetSha256}</dd></div>
+        <div><dt>Snapshot run</dt><dd>{latest.snapshotRunId}</dd></div>
+        <div><dt>Snapshot SHA-256</dt><dd class="pl-hash">{latest.snapshotSha256}</dd></div>
+        <div><dt>Prompt SHA-256</dt><dd class="pl-hash">{latest.promptSha256}</dd></div>
+      </dl>
+      <p class="pl-plate__caption">Hashes bind the task set, the snapshot and the system prompt. Bound to {latest.snapshotRunId}.</p>
+    </section>
+
+    <section class="pl-block" id="limits">
+      <h2>Limits</h2>
+      <p>The snapshot is fixed. The task count is small. Provider model IDs can drift, which is why requested and resolved IDs are both recorded. No live eval run has happened yet. The pages read a committed static snapshot until the Worker, database and keys are set up by hand.</p>
+      <p>{NVD_NOTICE}</p>
+      <p>Normalized or joined NVD fields on this ledger are labeled Derived from NVD data.</p>
+      <p>{KEV_NOTICE}</p>
+      <p>{EPSS_NOTICE}</p>
+      <p>{EPSS_CITATION}</p>
+      <p>{CLEAN_ROOM}</p>
+    </section>
+
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-return"><a href="/work/public-ledger/evals/">Back to the evals</a></p>
+  </article>
+  <script src="../../../../../scripts/public-ledger.ts"></script>
+</BaseLayout>
