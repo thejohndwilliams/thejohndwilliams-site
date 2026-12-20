@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "v1",
+  "runId": "RUN-001",
+  "runStatus": "ok",
+  "snapshotAt": "2026-12-20T18:03:37.831Z",
+  "snapshotSha256": "d1325d6e45637a34c24954d52b08bd4c3bf713bbc30c6406c9eb406bcc308ccb",
+  "window": {
+    "start": "2026-12-13T18:03:37.831Z",
+    "end": "2026-12-20T18:03:37.831Z",
+    "days": 7
+  },
+  "selectionRule": "Seven-day UTC window. Include every CISA KEV entry whose dateAdded falls in the window. Reserve up to six slots for window CVEs with CVSS 7.0 to 8.9 so the Watch band can appear. Fill remaining slots with window CVEs whose CVSS base score is 9.0 or higher, ranked by CVSS, then EPSS, then CVE ID. Cap 48.",
+  "epssModelVersion": "v2026.06.15",
+  "epssScoreDate": "2026-12-20T12:00:21Z",
+  "rawSubset": true,
+  "rawNote": "Full feeds exceeded the size target. Committed raw files are subsets covering every CVE shown. SHA-256 values in sources[].sha256 match those committed files. fullFeedSha256 is the hash of the original download.",
+  "sources": [
+    {
+      "id": "nvd",
+      "name": "NVD CVE API 2.0",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "fetchedAt": "2026-12-20T18:03:38.662Z",
+      "status": "ok",
+      "sha256": "59757d8a6dda878b721b3963fc17f3c0523ade6987c8fb6d46e10225d475fbe7",
+      "fullFeedSha256": "a7b25783957153e01e22323cdf38a534990e7b886aec66188eb558bd02f420cd",
+      "recordCount": 8961,
+      "subsetCount": 48,
+      "rawFile": "src/data/public-ledger/raw/nvd-subset.json"
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "fetchedAt": "2026-12-20T18:03:37.994Z",
+      "status": "ok",
+      "sha256": "3e7afb53a96049fccee9aa500da71ee1daaf5cceba6d872d079a3c42fd3a069c",
+      "fullFeedSha256": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1",
+      "recordCount": 1861,
+      "subsetCount": 37,
+      "rawFile": "src/data/public-ledger/raw/kev-subset.json"
+    },
+    {
+      "id": "epss",
+      "name": "FIRST EPSS daily scores",
+      "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+      "fetchedAt": "2026-12-20T18:03:38.127Z",
+      "status": "ok",
+      "sha256": "ef722ad1c981cddebe219a4c5aec94c40f981483915d8ad69e1f33994ccd793b",
+      "fullFeedSha256": "5c39b45ab7297224da824746b923154ad782541f2ba4316daaf6e8e9c9034e97",
+      "recordCount": 431160,
+      "subsetCount": 48,
+      "rawFile": "src/data/public-ledger/raw/epss-subset.csv",
+      "modelVersion": "v2026.06.15"
+    }
+  ],
+  "counts": {
+    "records": 48,
+    "kevMatches": 37,
+    "byBand": {
+      "High": 37,
+      "Elevated": 5,
+      "Watch": 6
+    },
+    "byState": {
+      "open": 37,
+      "reviewed": 5,
+      "closed": 6
+    }
+  },
+  "fullCounts": {
+    "kev": 1861,
+    "epss": 431160,
+    "nvdPublished": 4428,
+    "nvdModified": 8961
+  },
+  "nvdPages": [
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=0&pubStartDate=2026-12-13T18%3A03%3A37.831&pubEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "b06e5d4f4cfd74741da5a46fdbba44372bf01f5954bd5f45f9d3910b71ba58c6",
+      "count": 2000,
+      "startIndex": 0
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=2000&pubStartDate=2026-12-13T18%3A03%3A37.831&pubEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "aa890315380a775764ed09ad9c4daebcdc0d9033860b4ddae2b5ec76de9dde60",
+      "count": 2000,
+      "startIndex": 2000
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=4000&pubStartDate=2026-12-13T18%3A03%3A37.831&pubEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "850d4b9a4ee1824cb8948d35a3c60ff461b346b63c1e0658446c4383e1315b1a",
+      "count": 428,
+      "startIndex": 4000
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=0&lastModStartDate=2026-12-13T18%3A03%3A37.831&lastModEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "852fb4eff0f93ddb4d26afdadf222b3444a1d9236f979695f94c940bca637c00",
+      "count": 2000,
+      "startIndex": 0
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=2000&lastModStartDate=2026-12-13T18%3A03%3A37.831&lastModEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "ce7962e256cad0e03ccfce4836f8509e4abfb22764cfc43c44ba38e8b1a71bb4",
+      "count": 2000,
+      "startIndex": 2000
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=4000&lastModStartDate=2026-12-13T18%3A03%3A37.831&lastModEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "cb98834562c3f1284b05c80533923c287005f71180966c8ea550d385a664817b",
+      "count": 2000,
+      "startIndex": 4000
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=6000&lastModStartDate=2026-12-13T18%3A03%3A37.831&lastModEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "b9ac2677838b04761cc2fa02a11cd17fb95d1fd710d08e8cbf537755f4379c92",
+      "count": 2000,
+      "startIndex": 6000
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&startIndex=8000&lastModStartDate=2026-12-13T18%3A03%3A37.831&lastModEndDate=2026-12-20T18%3A03%3A37.831",
+      "sha256": "36eb68f52a85b96e17a4fdea950e343e0b194254ca4d3a135560a2e1dc302894",
+      "count": 961,
+      "startIndex": 8000
+    }
+  ],
+  "errors": [],
+  "attribution": {
+    "nvd": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+    "kev": "Known Exploited Vulnerabilities catalog, CISA, distributed under CC0 1.0. Not endorsed by CISA or DHS.",
+    "epss": "EPSS scores: see EPSS at https://www.first.org/epss"
+  }
+}

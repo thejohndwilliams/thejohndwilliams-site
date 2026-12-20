@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LedgerCaption from '../../../components/LedgerCaption.astro';
+import {
+  ledgerSnapshot as snap,
+  snapshotDateLabel,
+  formatEpss,
+  formatPercentile,
+  formatScore,
+  caseHref,
+} from '../../../utils/public-ledger';
+import '../../../styles/enforcement-gates.css';
+import '../../../styles/public-ledger.css';
+import '../../../styles/case-study-print.css';
+
+const pageTitle = 'The Public Ledger';
+const description =
+  'A clean-room ledger of public vulnerability signals, joined from NVD, CISA KEV and FIRST EPSS, with every figure bound to a static snapshot.';
+const dateLabel = snapshotDateLabel(snap.snapshotAt);
+const firstCase = snap.cases[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/work/public-ledger/',
+  datePublished: '2026-12-20',
+  dateModified: '2026-12-20',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  copyrightHolder: { '@type': 'Person', name: 'John D. Williams' },
+  copyrightYear: 2026,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage="/og/pages/public-ledger.jpg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="pl-page">
+    <header class="pl-hero reveal">
+      <p class="eyebrow mb-3">Case study · Public data</p>
+      <h1>{pageTitle}</h1>
+      <p class="pl-lede">Public vulnerability records, joined and banded by rule, held as a static snapshot.</p>
+      <p class="pl-note">{snap.label}, {dateLabel}. Figures on this page come from run {snap.runId}.</p>
+      <nav class="pl-nav" aria-label="Ledger">
+        <a href="/work/public-ledger/cases/" class="link-draw">Case queue</a>
+        <a href="/work/public-ledger/method/" class="link-draw">Method and provenance</a>
+        {firstCase && <a href={caseHref(firstCase.id)} class="link-draw">Open {firstCase.cveId}</a>}
+      </nav>
+    </header>
+
+    <section class="pl-plate" id="run" data-run-id={snap.runId}>
+      <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />
+      <h2>Run plate</h2>
+      <dl class="pl-run">
+        <div class="pl-run__cell">
+          <dt class="pl-label">Run</dt>
+          <dd data-run-id={snap.runId}>{snap.runId}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Snapshot</dt>
+          <dd data-run-id={snap.runId}>{dateLabel}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Records</dt>
+          <dd data-run-id={snap.runId}>{snap.counts.records}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">KEV matches</dt>
+          <dd data-run-id={snap.runId}>{snap.counts.kevMatches}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">High</dt>
+          <dd data-run-id={snap.runId}>{snap.counts.byBand.High}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Elevated</dt>
+          <dd data-run-id={snap.runId}>{snap.counts.byBand.Elevated}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Watch</dt>
+          <dd data-run-id={snap.runId}>{snap.counts.byBand.Watch}</dd>
+        </div>
+        <div class="pl-run__cell">
+          <dt class="pl-label">Status</dt>
+          <dd data-run-id={snap.runId}>{snap.runStatus}</dd>
+        </div>
+      </dl>
+      <p class="pl-plate__caption">Static snapshot from NVD, CISA KEV and FIRST EPSS, written {snap.snapshotAt}. Source hashes sit on the method page. Bound to {snap.runId}.</p>
+    </section>
+
+    <section class="pl-block" id="signals">
+      <h2>Signals</h2>
+      <p>Each row is one CVE in this snapshot. Open a signal to read its case, evidence and recorded triage.</p>
+      <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways for scores and band.</p>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <caption class="sr-only">Ledger signals in run {snap.runId}</caption>
+          <thead>
+            <tr>
+              <th scope="col">CVE</th>
+              <th scope="col">Signal</th>
+              <th scope="col">Severity</th>
+              <th scope="col">KEV</th>
+              <th scope="col" class="pl-num">EPSS</th>
+              <th scope="col" class="pl-num">Percentile</th>
+              <th scope="col">Change</th>
+              <th scope="col">Band</th>
+            </tr>
+          </thead>
+          <tbody>
+            {snap.cases.map((row) => (
+              <tr data-run-id={snap.runId}>
+                <td><a href={caseHref(row.id)} class="link-draw">{row.cveId}</a></td>
+                <td>{row.description}</td>
+                <td>{row.severity || 'n/a'} {formatScore(row.cvss)}</td>
+                <td>{row.kev ? 'Listed' : 'Not listed'}</td>
+                <td class="pl-num">{formatEpss(row.epss)}</td>
+                <td class="pl-num">{formatPercentile(row.epssPercentile)}</td>
+                <td>{row.changeKind}{row.flags.includes('new') ? ', new' : ''}</td>
+                <td class={`pl-band pl-band--${row.band.toLowerCase()}`}>{row.band}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pl-block" id="history">
+      <h2>Change history</h2>
+      <ol class="pl-rail">
+        {snap.history.map((row) => (
+          <li data-run-id={snap.runId}>
+            <span class="pl-rail__date">{row.date}</span>
+            <span class="pl-rail__run">{row.runId}</span>
+            <p class="pl-rail__line">{row.line}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="pl-block" id="triage">
+      <h2>Triage</h2>
+      <p>Bands come from rule set {snap.ruleSetVersion}. Recorded states are written into the snapshot. The public view cannot change a case.</p>
+      <p>Priority bands follow the threshold discipline in <a href="/work/enforcement-gates/" class="link-draw">Precision-Gated Enforcement</a>. Recorded states follow <a href="/work/agent-governance/" class="link-draw">Human Oversight for a Multi-Agent System</a>.</p>
+      <p><a href="/work/public-ledger/cases/" class="link-draw">Open the case queue</a></p>
+    </section>
+
+    <section class="pl-block" id="parts">
+      <h2>The parts</h2>
+      <ul class="pl-parts">
+        <li><a href="/work/enforcement-gates/" class="link-draw">Precision-Gated Enforcement</a>: priority bands in triage.</li>
+        <li><a href="/work/signal-triage/" class="link-draw">Public-Signal Triage and Outage Detection</a>: change detection and release-gated rules.</li>
+        <li><a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>: figures bound to a run and stamped with its ID.</li>
+        <li><a href="/work/verification-gate/" class="link-draw">Adversarial Verification for AI Claims</a>: evidence-cited claims.</li>
+        <li><a href="/work/agent-governance/" class="link-draw">Human Oversight for a Multi-Agent System</a>: recorded case states.</li>
+      </ul>
+    </section>
+
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-return"><a href="/work/">Back to the work</a></p>
+  </article>
+  <script src="../../../scripts/public-ledger.ts"></script>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LedgerCaption from '../../../../components/LedgerCaption.astro';
+import {
+  ledgerSnapshot as snap,
+  ledgerManifest as manifest,
+  snapshotDateLabel,
+  NVD_NOTICE,
+  KEV_NOTICE,
+  EPSS_NOTICE,
+  EPSS_CITATION,
+  CLEAN_ROOM,
+  allowedSourceHref,
+} from '../../../../utils/public-ledger';
+import '../../../../styles/enforcement-gates.css';
+import '../../../../styles/public-ledger.css';
+import '../../../../styles/case-study-print.css';
+
+const pageTitle = 'Public Ledger method';
+const description = 'Method, rule set and provenance for The Public Ledger static snapshot.';
+const dateLabel = snapshotDateLabel(snap.snapshotAt);
+const ingestHref = 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/public-ledger/ingest.mjs';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/work/public-ledger/method/',
+  datePublished: '2026-12-20',
+  dateModified: '2026-12-20',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="pl-page">
+    <header class="pl-hero reveal">
+      <p class="eyebrow mb-3">Case study · Public data</p>
+      <h1>Method and provenance</h1>
+      <p class="pl-lede">The pipeline, the rule set, and the hashes for this static snapshot.</p>
+      <p class="pl-note">{snap.label}, {dateLabel}. Run {snap.runId}, status {snap.runStatus}.</p>
+      <nav class="pl-nav" aria-label="Ledger">
+        <a href="/work/public-ledger/" class="link-draw">Overview</a>
+        <a href="/work/public-ledger/cases/" class="link-draw">Case queue</a>
+      </nav>
+    </header>
+
+    <section class="pl-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <p>The ingest script fetches the NVD CVE API 2.0 for a seven-day window, the CISA Known Exploited Vulnerabilities JSON feed, and the daily FIRST EPSS CSV. Each raw response is saved, hashed with SHA-256, and recorded with its source URL and fetch time in UTC. Records join on CVE ID. Rule set {snap.ruleSetVersion} then writes the snapshot. Offline mode rebuilds the snapshot from the committed raw subsets with no network.</p>
+      <p>Change detection and release-gated rules follow <a href="/work/signal-triage/" class="link-draw">Public-Signal Triage and Outage Detection</a>. Figures on the ledger stay bound to the run, as in <a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>.</p>
+      <p>{snap.selectionRule}</p>
+      <p>Source descriptions are stored as plain text. If a source description contains an em-dash, normalization replaces it with a comma. KEV notes and third-party linked content are omitted.</p>
+    </section>
+
+    <section class="pl-block" id="rules">
+      <h2>Rule set {snap.ruleSetVersion}</h2>
+      <p>Triage is deterministic code. Starting band is Watch. If no rule fires, the band remains Watch. R1 sets High when the CVE is listed in KEV. R2 and R3 each raise one band, capped at High. R4 marks a KEV addition inside the snapshot window as new. Recorded states in this snapshot: window KEV additions are open, remaining High and Elevated cases are reviewed, Watch cases are closed.</p>
+      <ul class="pl-parts">
+        {snap.rules.map((rule) => (
+          <li><span class="pl-hash">{rule.id}</span>: {rule.definition}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="pl-plate" id="provenance" data-run-id={snap.runId}>
+      <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />
+      <h2>Provenance</h2>
+      <dl class="pl-dl">
+        <div><dt>Run ID</dt><dd data-run-id={snap.runId}>{manifest.runId}</dd></div>
+        <div><dt>Run status</dt><dd>{manifest.runStatus}</dd></div>
+        <div><dt>Schema</dt><dd>{manifest.schemaVersion}</dd></div>
+        <div><dt>Rule set</dt><dd>{manifest.ruleSetVersion}</dd></div>
+        <div><dt>EPSS model</dt><dd>{manifest.epssModelVersion}</dd></div>
+        <div><dt>EPSS score date</dt><dd>{manifest.epssScoreDate}</dd></div>
+      </dl>
+
+      {manifest.sources.map((source) => {
+        const href = allowedSourceHref(source.url);
+        return (
+          <div class="pl-block">
+            <h2>{source.name}</h2>
+            <dl class="pl-dl">
+              <div><dt>URL</dt><dd>{href ? <a href={href} class="link-draw" rel="noopener noreferrer">{source.url}</a> : source.url}</dd></div>
+              <div><dt>Fetch time</dt><dd class="pl-hash">{source.fetchedAt}</dd></div>
+              <div><dt>SHA-256</dt><dd class="pl-hash">{source.sha256}</dd></div>
+              <div><dt>Full feed SHA-256</dt><dd class="pl-hash">{source.fullFeedSha256}</dd></div>
+              <div><dt>Records</dt><dd>{source.recordCount}</dd></div>
+              <div><dt>Subset</dt><dd>{source.subsetCount}</dd></div>
+            </dl>
+          </div>
+        );
+      })}
+
+      <p class="pl-plate__caption">Committed raw files are subsets covering every CVE shown. SHA-256 values above match those files. Full feed hashes record the original downloads.</p>
+      <p>{NVD_NOTICE}</p>
+      <p>Normalized or joined NVD fields on this ledger are labeled Derived from NVD data.</p>
+      <p>{KEV_NOTICE}</p>
+      <p>{EPSS_NOTICE}</p>
+      <p>{EPSS_CITATION}</p>
+      <p>{CLEAN_ROOM}</p>
+      <p><a href={ingestHref} class="link-draw" rel="noopener noreferrer">Ingestion script</a> · scripts/public-ledger/ingest.mjs</p>
+    </section>
+
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-return"><a href="/work/public-ledger/">Back to the ledger</a></p>
+  </article>
+  <script src="../../../../scripts/public-ledger.ts"></script>
+</BaseLayout>
