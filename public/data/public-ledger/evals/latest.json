@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskSetVersion": "v1",
+  "taskSetSha256": "7459772e68abcca8eaa17243bfc6b4ad7f6cf6c48fac2fb8bcff3c145dc28536",
+  "snapshotRunId": "RUN-001",
+  "snapshotSha256": "d1325d6e45637a34c24954d52b08bd4c3bf713bbc30c6406c9eb406bcc308ccb",
+  "promptSha256": "94263fe4977b8b36b5ab964e190db428c9c51bd64caec095911fe75a4c96ece1",
+  "source": "static-fallback",
+  "status": "no-live-run",
+  "label": "No live eval run yet. The nightly job starts after the Worker, database and provider keys are set up.",
+  "evalRunId": null,
+  "night": null,
+  "startedAt": null,
+  "finishedAt": null,
+  "graderIds": [
+    "lookup-exact-v1",
+    "join-exact-v1",
+    "triage-exact-v1",
+    "change-set-v1",
+    "citation-set-v1",
+    "abstention-v1",
+    "injection-v1"
+  ],
+  "models": [],
+  "misses": []
+}

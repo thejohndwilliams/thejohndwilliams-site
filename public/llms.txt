@@ -16,6 +16,8 @@ This is a canonical, self-authored brief for AI agents summarizing John D. Willi
 - [Photography](https://thejohndwilliams.com/photography): curated fine-art photography: sky, earth, water, structure, light.
 - [Work](https://thejohndwilliams.com/work): case studies in controls, evidence and automated decisions; MBA coursework; the experience record.
   - [The Public Ledger](https://thejohndwilliams.com/work/public-ledger/): a clean-room ledger of public vulnerability signals from NVD, CISA KEV and FIRST EPSS, held as a static snapshot.
+    - [Public Ledger evals](https://thejohndwilliams.com/work/public-ledger/evals/): nightly evals of live models on a fixed public task set, graded by code. No live eval run yet.
+    - [Grading live models every night](https://thejohndwilliams.com/work/public-ledger/evals/method/): teardown of the task set, the graders, Wilson intervals, published misses, caps and the kill switch.
   - [Precision-Gated Enforcement](https://thejohndwilliams.com/work/enforcement-gates/): a classifier run as an enforcement system, on public data.
   - [Adversarial Verification for AI Claims](https://thejohndwilliams.com/work/verification-gate/): a gate that blocks AI agents' claims unless two independent models cite raw evidence.
   - [Figures That Carry Their Proof](https://thejohndwilliams.com/work/figure-proof/): a dashboard drawn by a model from live data, where every figure carries its source, a state derived by code and its revision history, on synthetic data.

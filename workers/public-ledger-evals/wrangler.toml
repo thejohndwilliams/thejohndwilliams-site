@@ -1,0 +1,33 @@
+# Committed for review. This PR does not deploy, bind, or create anything on Cloudflare.
+name = "public-ledger-evals"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "thejohndwilliams.com/api/ledger/evals/*", zone_name = "thejohndwilliams.com" },
+  { pattern = "www.thejohndwilliams.com/api/ledger/evals/*", zone_name = "thejohndwilliams.com" }
+]
+
+[triggers]
+# 02:17 CT in winter, 03:17 CT in summer. Continuation crons finish the night's chunks.
+crons = ["17 8 * * *", "27 8 * * *", "37 8 * * *", "47 8 * * *", "57 8 * * *"]
+
+[[d1_databases]]
+binding = "LEDGER_DB"
+database_name = "public-ledger-evals"
+database_id = "REPLACE_WITH_D1_ID"
+
+[vars]
+EVALS_ENABLED = "false"
+DAILY_REQUEST_CAP = "200"
+DAILY_TOKEN_CAP = "200000"
+MAX_OUTPUT_TOKENS = "256"
+PER_CALL_TIMEOUT_MS = "20000"
+MODEL_XAI = "grok-4"
+MODEL_OPENAI = "gpt-4.1"
+MODEL_GEMINI = "gemini-2.5-flash"
+MODEL_ANTHROPIC = "claude-sonnet-4-5"
+
+# Secrets, set by John only, never committed:
+# XAI_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY

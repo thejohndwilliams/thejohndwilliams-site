@@ -59,6 +59,9 @@ dist-a11y-test/
 # Public Ledger test scratch build
 dist-ledger-test/
 
+# Public Ledger evals test scratch build
+dist-evals-test/
+
 # Public Ledger full raw feeds (subsets covering shown CVEs are committed)
 src/data/public-ledger/raw/full/
 
