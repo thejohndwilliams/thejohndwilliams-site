@@ -77,7 +77,7 @@ function audit(html: string): string[] {
   return issues;
 }
 
-const PAGES = ['index.html', 'about/index.html', 'work/index.html', 'work/signal-triage/index.html', 'work/enforcement-gates/index.html', 'work/agent-governance/index.html', 'work/verification-gate/index.html', 'work/figure-proof/index.html', 'work/public-ledger/index.html', 'work/public-ledger/cases/index.html', 'work/public-ledger/method/index.html', 'work/public-ledger/evals/index.html', 'work/public-ledger/evals/method/index.html', 'work/public-ledger/cases/cve-2022-0342/index.html', 'measured-light/index.html', 'photography/index.html', 'beyond/index.html', 'depth/index.html', 'grown/index.html'];
+const PAGES = ['index.html', 'about/index.html', 'work/index.html', 'work/signal-triage/index.html', 'work/enforcement-gates/index.html', 'work/agent-governance/index.html', 'work/verification-gate/index.html', 'work/figure-proof/index.html', 'work/public-ledger/index.html', 'work/public-ledger/cases/index.html', 'work/public-ledger/method/index.html', 'work/public-ledger/evals/index.html', 'work/public-ledger/evals/method/index.html', 'work/public-ledger/cases/cve-2022-0342/index.html', 'measured-light/index.html', 'photography/index.html', 'beyond/index.html', 'depth/index.html', 'grown/index.html', 'privacy/index.html', 'security/index.html'];
 
 describe('Accessibility — DOM/ARIA smoke test (dom-accessibility-api)', () => {
   beforeAll(async () => {

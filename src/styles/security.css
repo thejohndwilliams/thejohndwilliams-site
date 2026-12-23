@@ -1,0 +1,100 @@
+/* /security/. Fine-print engineering page. Tables stay compact and wrap.
+   Status uses cream brightness, never a hue accent. */
+
+.sec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+}
+
+.sec-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.sec-table th,
+.sec-table td {
+  padding: 0.75rem 0.65rem;
+  border-bottom: 1px solid #1a1a1a;
+  text-align: left;
+  vertical-align: top;
+  font-size: max(16px, 0.9375rem);
+  line-height: 1.45;
+  color: rgba(244, 234, 222, 0.7);
+}
+
+.sec-table thead th {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a89f8c;
+}
+
+.sec-table td:first-child,
+.sec-status {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: #f4eade;
+}
+
+.sec-table th:nth-child(1),
+.sec-table td:nth-child(1) {
+  width: 34%;
+}
+
+.sec-table th:nth-child(2),
+.sec-table td:nth-child(2) {
+  width: 18%;
+}
+
+.sec-table code,
+.prose .sec-table code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.prose pre,
+.prose pre code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .sec-table,
+  .sec-table tbody,
+  .sec-table tr,
+  .sec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sec-table thead {
+    display: none;
+  }
+
+  .sec-table tr {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .sec-table td {
+    border-bottom: 0;
+    padding: 0.15rem 0;
+  }
+
+  .sec-table th:nth-child(1),
+  .sec-table td:nth-child(1),
+  .sec-table th:nth-child(2),
+  .sec-table td:nth-child(2) {
+    width: 100%;
+  }
+}
+
+.prose .sec-table-wrap + p,
+.prose p + .sec-table-wrap {
+  margin-top: 0;
+}

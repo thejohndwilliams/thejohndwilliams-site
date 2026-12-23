@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../utils/date';
+import '../styles/security.css';
+
+const lastUpdated = '2026-12-23';
+---
+
+<BaseLayout
+  title="Security"
+  description="Verifiable security architecture for thejohndwilliams.com: static hosting, headers, DNS mail policy, DNSSEC status, and commands to check each claim."
+>
+  <section class="py-12 sm:py-16 md:py-24">
+    <div class="container-narrow max-w-2xl">
+      <p class="eyebrow mb-3 sm:mb-4">Fine Print</p>
+      <h1 class="mb-6 sm:mb-8">Security</h1>
+      <p class="text-sm text-mute mb-8 sm:mb-12">Last updated: {formatDate(lastUpdated)}</p>
+
+      <div class="prose max-w-none space-y-6 text-base sm:text-lg opacity-90 leading-relaxed">
+        <p>
+          This page records the live security posture of thejohndwilliams.com.
+          Each claim is written so an engineer can check it with the commands
+          at the end. Status is marked Live or Pending.
+        </p>
+
+        <h2 class="t-section font-serif pt-4" id="architecture">Static architecture</h2>
+        <p>
+          The site is a static Astro build served by Cloudflare Pages. Public
+          DNS answers for the apex with Cloudflare anycast addresses. The
+          application has no login, no session store, and no database.
+          Request floods meet the Cloudflare edge before they reach a page.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Status</th>
+                <th>What is true</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Static hosting</td>
+                <td class="sec-status">Live</td>
+                <td>Cloudflare Pages serves prebuilt HTML, CSS, JS, and images.</td>
+              </tr>
+              <tr>
+                <td>No origin IP in public DNS</td>
+                <td class="sec-status">Live</td>
+                <td>A and AAAA records resolve to Cloudflare anycast addresses.</td>
+              </tr>
+              <tr>
+                <td>No account surface</td>
+                <td class="sec-status">Live</td>
+                <td>No login, session cookie from the application, or application database.</td>
+              </tr>
+              <tr>
+                <td>Edge absorption</td>
+                <td class="sec-status">Live</td>
+                <td>TLS terminates on Cloudflare. The origin of the static files is not published.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="t-section font-serif pt-4" id="transport">Transport and browser isolation</h2>
+        <p>
+          HTTP redirects to HTTPS. TLS 1.2 and TLS 1.3 complete a handshake.
+          TLS 1.1 does not. The certificate chain verifies. HSTS is set for
+          two years, includes subdomains, and carries the preload directive.
+          The Content-Security-Policy keeps scripts, styles, fonts, and
+          connections on this origin, with Cloudflare Insights allowed for
+          the analytics beacon named on the{' '}
+          <a href="/privacy/">Privacy</a> page.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Header or record</th>
+                <th>Status</th>
+                <th>Live value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TLS</td>
+                <td class="sec-status">Live</td>
+                <td>TLS 1.3 and TLS 1.2. HTTP 301 to HTTPS.</td>
+              </tr>
+              <tr>
+                <td>Strict-Transport-Security</td>
+                <td class="sec-status">Live</td>
+                <td><code>max-age=63072000; includeSubDomains; preload</code></td>
+              </tr>
+              <tr>
+                <td>Content-Security-Policy</td>
+                <td class="sec-status">Live</td>
+                <td><code>default-src 'self'</code>, <code>frame-ancestors 'none'</code>, <code>object-src 'none'</code>, <code>upgrade-insecure-requests</code>. <code>script-src</code> has no <code>unsafe-inline</code>. <code>style-src 'self'</code> with <code>style-src-attr 'unsafe-inline'</code> for CSSOM specular values.</td>
+              </tr>
+              <tr>
+                <td>Cross-Origin-Opener-Policy</td>
+                <td class="sec-status">Live</td>
+                <td><code>same-origin</code></td>
+              </tr>
+              <tr>
+                <td>Cross-Origin-Resource-Policy</td>
+                <td class="sec-status">Live</td>
+                <td><code>same-origin</code></td>
+              </tr>
+              <tr>
+                <td>X-Frame-Options</td>
+                <td class="sec-status">Live</td>
+                <td><code>DENY</code></td>
+              </tr>
+              <tr>
+                <td>X-Content-Type-Options</td>
+                <td class="sec-status">Live</td>
+                <td><code>nosniff</code></td>
+              </tr>
+              <tr>
+                <td>Referrer-Policy</td>
+                <td class="sec-status">Live</td>
+                <td><code>strict-origin-when-cross-origin</code></td>
+              </tr>
+              <tr>
+                <td>Permissions-Policy</td>
+                <td class="sec-status">Live</td>
+                <td>Camera, microphone, geolocation, and interest cohort are denied.</td>
+              </tr>
+              <tr>
+                <td>CAA</td>
+                <td class="sec-status">Live</td>
+                <td>Public CAA records name the certificate authorities Cloudflare uses for this zone, including Let's Encrypt and Google Trust Services.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="t-section font-serif pt-4" id="dns">Domain and email anti-spoofing</h2>
+        <p>
+          The domain does not send mail. There is no MX record. SPF rejects
+          every sender. DMARC rejects failures for the apex and for
+          subdomains, with strict alignment. A wildcard DKIM record publishes
+          a null key, so a verifier finds no signing key under
+          <code>_domainkey</code>.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Record</th>
+                <th>Status</th>
+                <th>Live value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SPF</td>
+                <td class="sec-status">Live</td>
+                <td><code>v=spf1 -all</code></td>
+              </tr>
+              <tr>
+                <td>DMARC</td>
+                <td class="sec-status">Live</td>
+                <td><code>v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100</code></td>
+              </tr>
+              <tr>
+                <td>DKIM wildcard</td>
+                <td class="sec-status">Live</td>
+                <td><code>*._domainkey</code> publishes <code>v=DKIM1; p=</code></td>
+              </tr>
+              <tr>
+                <td>MX</td>
+                <td class="sec-status">Live</td>
+                <td>No MX record is published. The domain does not accept mail.</td>
+              </tr>
+              <tr>
+                <td>DNSSEC on Cloudflare</td>
+                <td class="sec-status">Live</td>
+                <td>DNSKEY records are published for the zone.</td>
+              </tr>
+              <tr>
+                <td>DS at the registrar</td>
+                <td class="sec-status">Pending</td>
+                <td>The parent zone currently returns no DS record, so resolvers do not set the AD flag.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="t-section font-serif pt-4" id="supply-chain">Supply chain and disclosure</h2>
+        <p>
+          Vulnerability reports go to the contact in{' '}
+          <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
+          GitHub Actions in this repository are pinned to full commit SHAs.
+          Each workflow declares least-privilege <code>permissions</code>.
+          Header, disclosure, and workflow pins are locked by automated tests.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Status</th>
+                <th>What is true</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RFC 9116 security.txt</td>
+                <td class="sec-status">Live</td>
+                <td>Contact, Expires, and Canonical are published. Policy points at Privacy and at this page.</td>
+              </tr>
+              <tr>
+                <td>SHA-pinned Actions</td>
+                <td class="sec-status">Live</td>
+                <td>Every third-party <code>uses:</code> entry is a 40-character commit SHA with a version comment.</td>
+              </tr>
+              <tr>
+                <td>Workflow permissions</td>
+                <td class="sec-status">Live</td>
+                <td>Each workflow sets explicit <code>permissions</code>. CI, Lighthouse, and visual judge read contents only.</td>
+              </tr>
+              <tr>
+                <td>Regression tests</td>
+                <td class="sec-status">Live</td>
+                <td><code>tests/security.test.ts</code> parses headers, security.txt, and workflow files.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="t-section font-serif pt-4" id="pending">Live and pending</h2>
+        <p>
+          Live means a public check succeeds today. Pending means a manual
+          step remains.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HSTS header with preload directive</td>
+                <td class="sec-status">Live</td>
+                <td>Browsers that have seen the site honor the two-year policy.</td>
+              </tr>
+              <tr>
+                <td>HSTS preload list submission</td>
+                <td class="sec-status">Pending</td>
+                <td>hstspreload.org currently reports status unknown for this domain. The header directive is present. Inclusion on the preload list is a separate submission.</td>
+              </tr>
+              <tr>
+                <td>DNSSEC DS at registrar</td>
+                <td class="sec-status">Pending</td>
+                <td>Cloudflare publishes DNSKEY. The registrar still needs to publish the DS record at the parent.</td>
+              </tr>
+              <tr>
+                <td>GitHub branch protection</td>
+                <td class="sec-status">Pending</td>
+                <td>Treat protection of <code>main</code> as a manual repository setting until it is confirmed in GitHub.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="t-section font-serif pt-4" id="evals">Optional nightly evals Worker</h2>
+        <p>
+          The Public Ledger eval pages currently read a committed static
+          snapshot. The optional Worker under
+          <code>workers/public-ledger-evals/</code> is not deployed:
+          <code>/api/ledger/evals/latest.json</code> returns 404 from Pages.
+          When that Worker is deployed later, it exposes only read-only JSON.
+          Compute runs on a Cron schedule behind a kill switch. Both
+          <code>EVALS_ENABLED</code> and the database control row must be on
+          before a run makes provider calls.
+        </p>
+
+        <h2 class="t-section font-serif pt-4" id="verify">Verify</h2>
+        <p>
+          These commands check the live site. The first <code>curl</code>
+          should show <code>cross-origin-resource-policy: same-origin</code>
+          together with the other headers named above.
+        </p>
+
+        <h3 class="font-serif">Headers and disclosure</h3>
+        <pre><code>curl -sI https://thejohndwilliams.com/
+curl -sI https://thejohndwilliams.com/security/
+curl -s https://thejohndwilliams.com/.well-known/security.txt
+curl -sI http://thejohndwilliams.com/</code></pre>
+
+        <h3 class="font-serif">TLS</h3>
+        <pre><code>echo | openssl s_client -connect thejohndwilliams.com:443 -servername thejohndwilliams.com -tls1_3
+echo | openssl s_client -connect thejohndwilliams.com:443 -servername thejohndwilliams.com -tls1_2
+echo | openssl s_client -connect thejohndwilliams.com:443 -servername thejohndwilliams.com -tls1_1</code></pre>
+
+        <h3 class="font-serif">DNS</h3>
+        <pre><code>dig +short A thejohndwilliams.com
+dig +short AAAA thejohndwilliams.com
+dig +short CAA thejohndwilliams.com
+dig +short TXT thejohndwilliams.com
+dig +short TXT _dmarc.thejohndwilliams.com
+dig +short TXT '*._domainkey.thejohndwilliams.com'
+dig +short MX thejohndwilliams.com
+dig +short DNSKEY thejohndwilliams.com
+dig +short DS thejohndwilliams.com
+curl -s "https://hstspreload.org/api/v2/status?domain=thejohndwilliams.com"</code></pre>
+
+        <h3 class="font-serif">Optional Worker</h3>
+        <pre><code>curl -sI https://thejohndwilliams.com/api/ledger/evals/latest.json</code></pre>
+
+        <h2 class="t-section font-serif pt-4">Contact</h2>
+        <p>
+          Security reports:{' '}
+          <a href="mailto:jndwcreative@gmail.com">jndwcreative@gmail.com</a>.
+          Privacy questions stay on the{' '}
+          <a href="/privacy/">Privacy</a> page.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
