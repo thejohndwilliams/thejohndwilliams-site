@@ -5,6 +5,7 @@
 # img-src is same-origin only until an R2 custom domain actually exists.
 # style-src 'self' blocks injected <style> tags. style-src-attr keeps CSSOM
 # (--mx/--my specular). Do not restore style-src 'unsafe-inline'.
+# Cross-Origin-Resource-Policy: same-origin completes the COOP + CORP pair.
 
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
@@ -14,6 +15,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
   Access-Control-Allow-Origin: https://thejohndwilliams.com
 
 /_assets/*

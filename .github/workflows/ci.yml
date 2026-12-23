@@ -45,6 +45,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Production audit is recorded here. High advisories currently sit in
+      # the lockfile (see the Draft PR body), so this step reports and does
+      # not fail the gate. Tighten to a hard fail once those advisories clear.
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build (kinetic frames + site + OG images)
         run: npm run build
 

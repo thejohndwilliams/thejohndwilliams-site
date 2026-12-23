@@ -6,7 +6,7 @@
 // viewport on every core page, at every engine and viewport CI runs.
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/photography/', '/work/', '/work/signal-triage/', '/work/agent-governance/', '/work/enforcement-gates/', '/work/verification-gate/', '/work/figure-proof/', '/work/public-ledger/', '/work/public-ledger/cases/', '/work/public-ledger/method/', '/work/public-ledger/evals/', '/work/public-ledger/evals/method/', '/about/', '/beyond/', '/links/', '/plane-of-focus/', '/measured-light/'];
+const PAGES = ['/', '/photography/', '/work/', '/work/signal-triage/', '/work/agent-governance/', '/work/enforcement-gates/', '/work/verification-gate/', '/work/figure-proof/', '/work/public-ledger/', '/work/public-ledger/cases/', '/work/public-ledger/method/', '/work/public-ledger/evals/', '/work/public-ledger/evals/method/', '/about/', '/beyond/', '/links/', '/plane-of-focus/', '/measured-light/', '/security/'];
 
 for (const path of PAGES) {
   test(`no horizontal overflow on ${path}`, async ({ page }) => {
