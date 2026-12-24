@@ -546,7 +546,7 @@ describe('hazard locks: phase 3 continuity rail, gallery return memory, Connect 
 
   it('photo rooms record return slug and gallery restores tile position on return', () => {
     expect(slugPage).toContain('data-photo-return={image.file}');
-    expect(slugPage).toContain("sessionStorage.setItem('jw-return-photo'");
+    expect(readFileSync(join(SRC, 'scripts/photo-detail.ts'), 'utf8')).toContain("sessionStorage.setItem('jw-return-photo'");
     expect(galleryScript).toContain("sessionStorage.getItem('jw-return-photo')");
   });
 

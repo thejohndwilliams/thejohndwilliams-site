@@ -19,10 +19,10 @@ const tiers = photoTiers(file);
 const rawMeta = formatMetaLine(getPhotoMeta(file));
 const meta = rawMeta === 'Camera' ? '' : rawMeta;
 const nativeW = tiers.hero.w;
-const slotSizes = sizes ?? `(max-width: 767px) min(100vw, ${nativeW}px), min(50vw, ${nativeW}px)`;
+const slotSizes = sizes ?? `(max-width: 767px) min(100vw, ${nativeW}px), min(72rem, ${nativeW}px)`;
 ---
 
-<figure class="specimen-plate" style={`max-width: min(100%, ${nativeW}px)`}>
+<figure class={`specimen-plate pf-${file}`}>
   <a href={`/photography/${file}/`} class="specimen-plate__link">
     <picture>
       <source type="image/avif" srcset={photoSrcset(file, 'avif')} sizes={slotSizes} />

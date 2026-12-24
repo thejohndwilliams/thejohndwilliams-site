@@ -1,0 +1,47 @@
+---
+import { getPhotoMeta } from '../utils/photo-meta';
+
+interface Props {
+  file: string;
+  plate?: string;
+  extra?: Array<{ label: string; value: string }>;
+}
+
+const { file, plate = '01', extra = [] } = Astro.props;
+const meta = getPhotoMeta(file);
+const rows: Array<{ label: string; value: string }> = [];
+if (meta.camera) rows.push({ label: 'Camera', value: meta.camera });
+if (meta.lens) rows.push({ label: 'Lens', value: meta.lens });
+if (meta.focalLength) rows.push({ label: 'Focal', value: meta.focalLength });
+if (meta.aperture) rows.push({ label: 'Aperture', value: meta.aperture });
+if (meta.shutter) rows.push({ label: 'Shutter', value: meta.shutter });
+if (meta.iso) rows.push({ label: 'ISO', value: String(meta.iso) });
+if (meta.captureDate) {
+  const d = new Date(meta.captureDate);
+  if (!Number.isNaN(d.getTime())) {
+    rows.push({
+      label: 'Date',
+      value: d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+    });
+  }
+}
+if (meta.location) rows.push({ label: 'Place', value: meta.location });
+for (const row of extra) rows.push(row);
+---
+
+{rows.length > 0 && (
+  <figure class="exif-plate" data-exif-plate={file}>
+    <figcaption class="exif-plate__cap">
+      <span class="exif-plate__num tabular-nums">{plate}</span>
+      <span class="exif-plate__k">Optical plate</span>
+    </figcaption>
+    <dl class="exif-plate__grid">
+      {rows.map((row) => (
+        <div class="exif-row">
+          <dt>{row.label}</dt>
+          <dd class="tabular-nums">{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </figure>
+)}

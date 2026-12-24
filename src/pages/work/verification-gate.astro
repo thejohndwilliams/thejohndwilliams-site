@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
+import CaseGateStrip from '../../components/CaseGateStrip.astro';
+import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import { decide, CASES, type ReviewerInput } from '../../utils/verification-gate';
 import { photoSrcset, photoTiers } from '../../utils/photo-src';
 import '../../styles/enforcement-gates.css';
@@ -81,12 +84,25 @@ const jsonLd = {
   </section>
 
   <article class="enf-page vg-page" data-vg-page>
-    <dl class="enf-meta">
-      <div><dt>Scope</dt><dd>Personal project</dd></div>
-      <div><dt>Reviewers</dt><dd>Two models, two vendors</dd></div>
-      <div><dt>Verdict</dt><dd>Pass or blocked</dd></div>
-      <div><dt>Code</dt><dd>Python</dd></div>
-    </dl>
+    <CaseStudyMeta
+      index="Study 03"
+      items={[
+        { label: 'Scope', value: 'Personal project' },
+        { label: 'Reviewers', value: 'Two models, two vendors' },
+        { label: 'Verdict', value: 'Pass or blocked' },
+        { label: 'Code', value: 'Python' },
+      ]}
+    />
+    <CaseGateStrip
+      label="Gate states"
+      gates={[
+        { k: 'Pass', v: 'Cited evidence, schema held' },
+        { k: 'Blocked', v: 'Missing proof, prose, or dissent' },
+      ]}
+    />
+    <div class="case-specimen">
+      <SpecimenPlate file={HERO} plate="03" title="structure" />
+    </div>
 
     <p class="enf-lede">An agent that says <span class="enf-num">done</span> has made a claim. This gate treats every such claim as wrong until two independent reviewers can point to the proof.</p>
 
