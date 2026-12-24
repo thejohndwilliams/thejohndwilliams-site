@@ -176,6 +176,19 @@ motion runtime.
 - `/photography/` and `/measured-light/` hang optical plates, keep tiles
   clean, and walk with ArrowLeft, ArrowRight and Escape.
 
+## Phase 4 systems atlas and design loop
+
+Draft PR. Track 4A and 4B sit on the OLED ladder and the Phase 2 motion
+runtime.
+
+- `/beyond/systems-atlas/` is a Canvas 2D routing study of four policy
+  gates. The script loads only on that route. Reduced motion holds a
+  stepped field. Telemetry uses tabular figures.
+- `docs/design-manifest.json` is the machine-readable subset of this
+  file. Agents read DESIGN.md and the manifest before editing UI.
+- Visual judge measured checks now cover theme toggles, the Contact CTA,
+  hero washes, banned phrases, and the OLED canvas.
+
 ## What this phase does not do
 
 - Does not add a `/writing` surface.

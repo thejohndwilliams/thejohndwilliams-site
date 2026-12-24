@@ -32,6 +32,7 @@ export const ROUTES = [
   '/photography/',
   '/photography/7r50580-enhanced-sr/',
   '/beyond/',
+  '/beyond/systems-atlas/',
   '/links/',
   '/privacy/',
 ];
@@ -59,4 +60,11 @@ export const CHECK_SEVERITY = {
   pageErrors: 'major',
   csp: 'major',
   consoleErrors: 'minor',
+  themeToggles: 'blocker',
+  contactCta: 'major',
+  resumeInHeader: 'major',
+  heroWashes: 'major',
+  heroMissingDims: 'major',
+  bannedPhrases: 'major',
+  oledCanvas: 'major',
 };

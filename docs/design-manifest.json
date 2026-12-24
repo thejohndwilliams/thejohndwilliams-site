@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "source": "docs/DESIGN.md",
+  "adopted": "2026-12-23",
+  "canvas": {
+    "default": "#000000",
+    "token": "--surface-0",
+    "alias": "--bg-base",
+    "oledSoleDefault": true,
+    "themeColor": "#000000"
+  },
+  "chrome": {
+    "zeroDisplayThemeModeToggles": true,
+    "bannedToggleSelectors": [
+      ".theme-toggle",
+      "[data-theme-toggle]",
+      "[data-display-toggle]",
+      "[data-oled-toggle]",
+      "button.theme-toggle",
+      "#theme-toggle"
+    ],
+    "localStorageThemeKey": false,
+    "navSlots": ["Photography", "Work", "Beyond", "About"],
+    "contactCta": {
+      "label": "Contact",
+      "count": 1,
+      "tone": "ivory",
+      "resumePill": false
+    }
+  },
+  "ink": {
+    "primary": "#F4EADE",
+    "secondary": "#C6B498",
+    "mute": "#868686",
+    "stone": "#A89F8C"
+  },
+  "photography": {
+    "noOpacityWashOnHero": true,
+    "explicitWidthHeight": true,
+    "displayWidthLteNative": true,
+    "imageTilesStayClean": true,
+    "heroOpacityClassBanned": "opacity-"
+  },
+  "typography": {
+    "display": "EB Garamond",
+    "ui": "IBM Plex Sans",
+    "figures": "JetBrains Mono",
+    "tabularNums": true,
+    "fontLightBanned": true
+  },
+  "motion": {
+    "module": "src/lib/motion.ts",
+    "easeReveal": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+    "staggerMs": 70,
+    "reducedMotionStatic": true,
+    "teardownOnBeforeSwap": true
+  },
+  "glass": {
+    "blurMaxPx": 44,
+    "saturateMax": 1.85,
+    "neverBackdropFilterUrl": true,
+    "neverMaskImageUrl": true
+  },
+  "copy": {
+    "emDash": false,
+    "emDashCodepoint": "U+2014",
+    "bannedPhrases": [
+      "satellite communications",
+      "incident command",
+      "enterprise operations"
+    ],
+    "opsecBanned": [
+      "Starlink",
+      "Starshield",
+      "ITAR"
+    ]
+  },
+  "csp": {
+    "scriptSrc": "'self'",
+    "inlineScripts": false,
+    "externalCdn": false
+  }
+}
