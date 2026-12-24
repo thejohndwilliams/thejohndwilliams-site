@@ -115,7 +115,7 @@ const hero = tier('hero', 'webp');
   .liquid-plate.is-warping .liquid-plate__img { will-change: filter; }
   .liquid-plate__sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
     background: radial-gradient(40% 55% at var(--lx,50%) var(--ly,28%), rgba(253,252,250,0.22), rgba(253,252,250,0) 62%);
-    opacity: 0; transition: opacity 0.35s ease; }
+    opacity: 0; transition: opacity 0.42s cubic-bezier(0.22, 0.61, 0.36, 1); }
   .liquid-plate__rim { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1px rgba(255,255,255,0.05); }
   .liquid-plate__scan { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
@@ -390,15 +390,28 @@ const hero = tier('hero', 'webp');
           entries.forEach((entry) => { if (!entry.isIntersecting) resetWarp(); });
         });
         motionIo.observe(fig);
-        const onMove = (e: PointerEvent) => { const r = fig.getBoundingClientRect();
-          sheen.style.setProperty('--lx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-          sheen.style.setProperty('--ly', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+        let sheenRaf = 0;
+        let sheenX = 0;
+        let sheenY = 0;
+        const paintSheen = () => {
+          sheenRaf = 0;
+          const r = fig.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) return;
+          sheen.style.setProperty('--lx', (((sheenX - r.left) / r.width) * 100).toFixed(1) + '%');
+          sheen.style.setProperty('--ly', (((sheenY - r.top) / r.height) * 100).toFixed(1) + '%');
+        };
+        const onMove = (e: PointerEvent) => {
+          sheenX = e.clientX;
+          sheenY = e.clientY;
           hover = true;
-          startLoop(); };
+          startLoop();
+          if (!sheenRaf) sheenRaf = requestAnimationFrame(paintSheen);
+        };
         const onLeave = () => { hover = false; };
         fig.addEventListener('pointermove', onMove, { passive: true });
         fig.addEventListener('pointerleave', onLeave, { passive: true });
         cleanups.push(() => { resetWarp(); motionIo.disconnect();
+          if (sheenRaf) cancelAnimationFrame(sheenRaf);
           fig.removeEventListener('pointermove', onMove);
           fig.removeEventListener('pointerleave', onLeave); fig.classList.remove('is-fine'); });
       }

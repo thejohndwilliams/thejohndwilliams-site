@@ -191,11 +191,8 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
         <div class="max-w-md">
           <p class="text-sm tracking-[0.2em] uppercase text-mute mb-4 sm:mb-6">Technical Details</p>
           <dl class="space-y-3" id="exif-list">
-            {exifDetails.map(({ label, value }, i) => (
-              <div
-                class="exif-row flex items-baseline justify-between gap-4"
-                style={`transition: opacity 0.4s ease ${i * 60}ms, transform 0.4s ease ${i * 60}ms;`}
-              >
+            {exifDetails.map(({ label, value }) => (
+              <div class="exif-row flex items-baseline justify-between gap-4">
                 <dt class="text-sm text-mute uppercase tracking-[0.1em] flex-shrink-0">{label}</dt>
                 <dd class="text-sm opacity-80 text-right">{value}</dd>
               </div>
@@ -266,33 +263,6 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
       </a>
     </div>
   </section>
-
-  {/* EXIF reveal on scroll - IntersectionObserver, no libraries */}
-  <script>
-    // P3 fix, 2026-07-19: arrow-key browsing creates one page per photo; an
-    // undisconnected observer per visit pinned each old page's detached rows.
-    let exifObserver = null;
-    function initExifReveal() {
-      exifObserver?.disconnect();
-      const rows = document.querySelectorAll('.exif-row');
-      if (!rows.length) return;
-
-      const observer = (exifObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).style.opacity = '1';
-            (entry.target as HTMLElement).style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.3, rootMargin: '0px 0px -40px 0px' }));
-
-      rows.forEach(row => observer.observe(row));
-    }
-
-    initExifReveal();
-    document.addEventListener('astro:after-swap', initExifReveal);
-  </script>
 
   {/* Keyboard navigation - arrow keys between photo pages */}
   <script>

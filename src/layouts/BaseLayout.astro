@@ -215,120 +215,15 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
       </svg>
     </button>
 
-    {/* Scroll reveal observer - IntersectionObserver, no scroll hijacking */}
+    {/* Shared motion runtime: reveals, back-to-top, pointer specular.
+        Teardown lives in src/lib/motion.ts so ClientRouter swaps cannot leak. */}
     <script>
-      // P1 lock, 2026-07-19: initBottomNav re-runs on every astro:after-swap
-      // while window persists. Without teardown, each navigation stacked one
-      // more scroll listener whose closure retained that page's detached DOM
-      // (the 2026-06-09 failure class). All listeners ride one controller,
-      // aborted at the top of every re-init.
-      let bottomNavAbort = null;
-      function initBottomNav() {
-        bottomNavAbort?.abort();
-        const btn = document.getElementById('back-to-top');
-        if (!btn) return;
-        bottomNavAbort = new AbortController();
-        const signal = bottomNavAbort.signal;
-        const setBackToTop = (visible) => {
-          btn.classList.toggle('is-visible', visible);
-          if (visible) {
-            btn.tabIndex = 0;
-            btn.setAttribute('aria-hidden', 'false');
-          } else {
-            if (document.activeElement === btn) btn.blur();
-            btn.tabIndex = -1;
-            btn.setAttribute('aria-hidden', 'true');
-          }
-        };
-        let ticking = false;
-        const syncBackToTop = () => {
-          setBackToTop(window.innerWidth >= 768 && window.scrollY > 600);
-        };
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            window.requestAnimationFrame(() => {
-              syncBackToTop();
-              ticking = false;
-            });
-            ticking = true;
-          }
-        }, { passive: true, signal });
-        syncBackToTop();
-        btn.addEventListener('click', () => {
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const lenis = (window as any).__lenis;
-          if (!reduce && lenis?.scrollTo) {
-            lenis.scrollTo(0);
-            return;
-          }
-          window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-        }, { signal });
-      }
+      import { bindMotionRuntime } from '../lib/motion';
+      bindMotionRuntime();
+    </script>
 
-      // P3 fix, 2026-07-19: unrevealed elements below the fold kept each old
-      // page tree alive via the never-disconnected observer. Module handle,
-      // disconnected on re-init.
-      let revealObserver = null;
-      function initReveal() {
-        revealObserver?.disconnect();
-        // Tell the inline failsafe the bundle executed.
-        window.__revealReady = true;
-        const els = document.querySelectorAll('.reveal, .stagger-children');
-        // Reduced-motion or no IntersectionObserver: reveal immediately.
-        // Content must never be stuck at opacity:0.
-        if (!('IntersectionObserver' in window) ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          els.forEach((el) => el.classList.add('visible'));
-          return;
-        }
-        const observer = (revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
-        ));
-        els.forEach((el) => observer.observe(el));
-      }
-
-
-      // Liquid Glass Tier 1: pointer-tracked specular on glass-card/panel.
-      // rAF-throttled, delegated, passive. No-op under prefers-reduced-motion.
-      function initGlassSpecular() {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) return;
-        // Pointer tracking is wasted CPU on touch-only devices -- they can't
-        // hover, so the specular highlight has nothing to anchor to.
-        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (!canHover) return;
-        const selector = '.glass-card, .glass-panel, .glass-chip-rail, .glass-disc, #site-header, footer.glass-footer';
-        let pending = false;
-        let lastX = 0, lastY = 0;
-        const handler = (e) => {
-          lastX = e.clientX;
-          lastY = e.clientY;
-          if (pending) return;
-          pending = true;
-          requestAnimationFrame(() => {
-            pending = false;
-            const el = document.elementFromPoint(lastX, lastY)?.closest(selector);
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            const mx = ((lastX - rect.left) / rect.width) * 100;
-            const my = ((lastY - rect.top) / rect.height) * 100;
-            el.style.setProperty('--mx', mx + '%');
-            el.style.setProperty('--my', my + '%');
-          });
-        };
-        window.addEventListener('pointermove', handler, { passive: true });
-      }
-
-
-      // Photo-theft friction - block native context menu on protected
+    <script>
+      // Photo-theft friction: block native context menu on protected
       // photos and drag. Honest: this does not prevent screenshots
       // (browsers cannot intercept OS-level screen capture). It only
       // raises the floor against casual save-as and drag-to-desktop.
@@ -346,19 +241,7 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
           }
         });
       }
-
-      // Run on initial load
-      initReveal();
-      initBottomNav();
       initPhotoProtect();
-      initGlassSpecular();
-
-      // Re-run after View Transitions navigate
-      document.addEventListener('astro:after-swap', () => {
-        initReveal();
-        initBottomNav();
-        // Specular listener is attached to window once; no re-init needed.
-      });
     </script>
 
     {/* Reveal failsafe - classic /js/reveal-failsafe.js (NOT bundled), so it

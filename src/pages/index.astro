@@ -102,7 +102,7 @@ const charities = [
   </section>
 
   {/* Specimen plates: real gallery photographs hung on OLED black. */}
-  <section class="specimen-band">
+  <section class="specimen-band section-seam">
     <div class="container-wide">
       <h2 class="text-subhead mb-6 sm:mb-8 reveal">The plates</h2>
       <div class="specimen-grid reveal">
@@ -114,7 +114,7 @@ const charities = [
   </section>
 
   {/* NAVIGATION CARDS - bento grid with visual hierarchy */}
-  <section class="section-light py-12 sm:py-16 md:py-24">
+  <section class="section-light section-seam py-12 sm:py-16 md:py-24">
     <div class="container-wide">
       <h2 class="text-subhead mb-6 sm:mb-8 reveal">Inside</h2>
       <div class="stagger-children grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5">
@@ -204,7 +204,7 @@ const charities = [
   {/* IN SERVICE: four organizations, four photographs, hung as plates.
       2026-12-23: museum grammar on OLED black. No logos, no badges,
       no donation chrome. The work of each house stays in view. */}
-  <section class="service-band">
+  <section class="service-band section-seam">
     <div class="container-wide">
       <h2 class="text-subhead mb-6 sm:mb-10 reveal">In Service</h2>
       <div class="service-grid reveal">
@@ -250,7 +250,7 @@ const charities = [
   </section>
 
   {/* SOCIAL TILES - bento grid with alternating spans */}
-  <section class="section-light py-12 sm:py-16 md:py-24">
+  <section class="section-light section-seam py-12 sm:py-16 md:py-24">
     <div class="container-wide">
       <h2 class="text-subhead mb-6 sm:mb-8 reveal">Connect</h2>
       <div class="stagger-children grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
@@ -306,6 +306,7 @@ const charities = [
 
   <script>
     import photoDims from '../data/photo-dimensions.json';
+    import { prefersReducedMotion } from '../lib/motion';
 
     // Time-aware hero. The static midday photograph (7r52326) is the LCP
     // image and stays in the markup. After load, a wide viewport may dissolve
@@ -384,7 +385,7 @@ const charities = [
     function skipMotion(): boolean {
       if (window.matchMedia('(max-width: 640px)').matches) return true;
       if (document.hidden) return true;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      if (prefersReducedMotion()) return true;
       return false;
     }
 

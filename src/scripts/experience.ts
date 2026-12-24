@@ -10,6 +10,7 @@
  * Rows are native <details>; they open without this file.
  */
 import { ease, runScenes, span } from './scrub';
+import { EASE_DISCLOSE, prefersReducedMotion } from '../lib/motion';
 
 let abort: AbortController | null = null;
 
@@ -41,7 +42,7 @@ export function initExperience(): void {
     typeof CSS !== 'undefined' &&
     typeof CSS.supports === 'function' &&
     CSS.supports('interpolate-size', 'allow-keywords');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = { get matches() { return prefersReducedMotion(); } };
 
   for (const item of items) {
     item.addEventListener('pointerenter', () => light(item, true), { signal });
@@ -75,7 +76,7 @@ export function initExperience(): void {
               { height: `${startH}px`, opacity: 1 },
               { height: '0px', opacity: 0 },
             ],
-            { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+            { duration: 280, easing: EASE_DISCLOSE }
           );
           anim.onfinish = () => {
             anim = null;
@@ -97,7 +98,7 @@ export function initExperience(): void {
               { height: '0px', opacity: 0 },
               { height: `${endH}px`, opacity: 1 },
             ],
-            { duration: 340, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+            { duration: 360, easing: EASE_DISCLOSE }
           );
           anim.onfinish = () => {
             anim = null;

@@ -158,9 +158,11 @@ describe('hazard locks: p1 review fixes (2026-07-19)', () => {
   const galleryRuntime = readFileSync(join(SRC, 'scripts/photography-gallery.ts'), 'utf8');
   const lab = readFileSync(join(SRC, 'pages/about-lab.astro'), 'utf8');
 
-  it('initBottomNav tears down via AbortController — per-swap window listeners retained detached page trees (2026-06-09 class)', () => {
-    expect(base).toMatch(/bottomNavAbort\?\.abort\(\)/);
-    expect(base).toMatch(/\{ passive: true, signal \}/);
+  it('initBottomNav tears down via AbortController: per-swap window listeners retained detached page trees (2026-06-09 class)', () => {
+    const motion = readFileSync(join(SRC, 'lib/motion.ts'), 'utf8');
+    expect(motion).toMatch(/bottomNavAbort\?\.abort\(\)/);
+    expect(motion).toMatch(/passive: true, signal/);
+    expect(base).toContain("from '../lib/motion'");
   });
 
   it('after-swap owner restarts Lenis and clears lb-open — history-back with the viewer open left scroll dead site-wide', () => {
@@ -247,9 +249,13 @@ describe('hazard locks: p2 review fixes (2026-07-19)', () => {
   });
 
   it('page observers disconnect on re-init — undisconnected IntersectionObservers pinned detached page trees', () => {
+    const motion = readFileSync(join(SRC, 'lib/motion.ts'), 'utf8');
     expect(galleryAtmos).toMatch(/atmosObserver\?\.disconnect\(\)/);
-    expect(baseL).toMatch(/revealObserver\?\.disconnect\(\)/);
-    expect(slug).toMatch(/exifObserver\?\.disconnect\(\)/);
+    expect(motion).toMatch(/revealObserver\?\.disconnect\(\)/);
+    expect(motion).toMatch(/exifObserver\?\.disconnect\(\)/);
+    expect(motion).toContain("astro:before-swap");
+    expect(baseL).toContain('bindMotionRuntime');
+    expect(slug).not.toMatch(/exifObserver/);
   });
 });
 
@@ -473,7 +479,9 @@ describe('hazard locks: wave 1 fluidity and zero-waste viewer (2026-11-26)', () 
   });
 
   it('back-to-top routes through Lenis when active and case studies sit between /work and /beyond on the spatial strip', () => {
-    expect(base).toContain('lenis.scrollTo(0)');
+    const motion = readFileSync(join(SRC, 'lib/motion.ts'), 'utf8');
+    expect(motion).toContain('lenis.scrollTo(0)');
+    expect(base).toContain('bindMotionRuntime');
     expect(base).toContain("clean.startsWith('/work/')");
     expect(base).toContain("from 'astro/virtual-modules/prefetch.js'");
   });
