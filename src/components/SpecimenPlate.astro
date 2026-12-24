@@ -1,0 +1,46 @@
+---
+import { getPhotoBySlug } from '../data/photography';
+import { getPhotoMeta, formatMetaLine } from '../utils/photo-meta';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+
+interface Props {
+  file: string;
+  plate: string;
+  title: string;
+  sizes?: string;
+}
+
+const { file, plate, title, sizes } = Astro.props;
+const entry = getPhotoBySlug(file);
+if (!entry) {
+  throw new Error(`Specimen plate is missing from photography.ts: ${file}`);
+}
+const tiers = photoTiers(file);
+const rawMeta = formatMetaLine(getPhotoMeta(file));
+const meta = rawMeta === 'Camera' ? '' : rawMeta;
+const nativeW = tiers.hero.w;
+const slotSizes = sizes ?? `(max-width: 767px) min(100vw, ${nativeW}px), min(50vw, ${nativeW}px)`;
+---
+
+<figure class="specimen-plate" style={`max-width: min(100%, ${nativeW}px)`}>
+  <a href={`/photography/${file}/`} class="specimen-plate__link">
+    <picture>
+      <source type="image/avif" srcset={photoSrcset(file, 'avif')} sizes={slotSizes} />
+      <source type="image/webp" srcset={photoSrcset(file, 'webp')} sizes={slotSizes} />
+      <img
+        src={`/images/photography/gallery/${file}.webp`}
+        alt={entry.image.alt}
+        width={tiers.gallery.w}
+        height={tiers.gallery.h}
+        class="specimen-plate__img"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <figcaption class="specimen-plate__caption">
+      <span class="specimen-plate__num tabular-nums">{plate}</span>
+      <span class="specimen-plate__title">{title}</span>
+      {meta && <span class="specimen-plate__meta tabular-nums">{meta}</span>}
+    </figcaption>
+  </a>
+</figure>

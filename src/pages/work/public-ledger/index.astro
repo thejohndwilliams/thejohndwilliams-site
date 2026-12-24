@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../../components/CaseStudyRail.astro';
 import LedgerCaption from '../../../components/LedgerCaption.astro';
 import {
   ledgerSnapshot as snap,
@@ -166,6 +167,7 @@ const jsonLd = {
     </section>
 
     <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <CaseStudyRail current="public-ledger" />
     <p class="enf-return"><a href="/work/">Back to the work</a></p>
   </article>
   <script src="../../../scripts/public-ledger.ts"></script>

@@ -77,12 +77,11 @@ test.describe('Accessibility', () => {
   });
 
   test.describe('Buttons', () => {
-    // 2026-06-11: was #menu-toggle (hamburger), retired 2026-05-30.
-    test('theme toggle has aria-label and aria-pressed', async ({ page }) => {
+    // 2026-12-23: display toggles left primary chrome. OLED is the default.
+    test('primary chrome has no theme or display toggle', async ({ page }) => {
       await page.goto('/');
-      const toggle = page.locator('button.theme-toggle').first();
-      await expect(toggle).toHaveAttribute('aria-label', /.+/);
-      await expect(toggle).toHaveAttribute('aria-pressed', /true|false/);
+      await expect(page.locator('button.theme-toggle')).toHaveCount(0);
+      await expect(page.locator('header button[aria-pressed]')).toHaveCount(0);
     });
   });
 

@@ -1,10 +1,20 @@
 ---
 import SocialIcon from '../components/SocialIcon.astro';
+import SpecimenPlate from '../components/SpecimenPlate.astro';
 import { socialLinks } from '../utils/date';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassPillGL from '../components/GlassPillGL.astro';
-import { bleedSizes, CHARITY_NARROW_SIZES, CHARITY_WIDE_SIZES, heroCapClass, photoSrcset, portraitSizes, portraitSrcset, WORK_TILE_NARROW_SIZES, WORK_TILE_WIDE_SIZES } from '../utils/photo-src';
+import { getPhotoMeta, formatMetaLine } from '../utils/photo-meta';
+import { bleedSizes, CHARITY_NARROW_SIZES, CHARITY_WIDE_SIZES, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset, WORK_TILE_NARROW_SIZES, WORK_TILE_WIDE_SIZES } from '../utils/photo-src';
 
+const plates = [
+  { file: '7r51025-enhanced-sr', plate: '01', title: 'earth' },
+  { file: 'img-0078', plate: '02', title: 'sky' },
+  { file: 'dscf0671', plate: '03', title: 'structure' },
+  { file: 'dsc-0014', plate: '04', title: 'light' },
+];
+
+// Four houses, four photographs. Swap a tile by changing `image` and `alt`.
 const charities = [
   {
     name: 'Global Christian Relief',
@@ -15,7 +25,7 @@ const charities = [
   },
   {
     name: 'Restoring Faith',
-    mission: 'Faith-based recovery and renewal.',
+    mission: 'Emergency aid for persecuted and refugee families.',
     url: 'https://www.restoringfaithinc.org/',
     image: '7r51108-enhanced-sr',
     alt: 'Sunlight filtering through a tree canopy'
@@ -91,6 +101,17 @@ const charities = [
     </div>
   </section>
 
+  {/* Specimen plates: real gallery photographs hung on OLED black. */}
+  <section class="specimen-band">
+    <div class="container-wide">
+      <h2 class="text-subhead mb-6 sm:mb-8 reveal">The plates</h2>
+      <div class="specimen-grid reveal">
+        {plates.map((plate) => (
+          <SpecimenPlate file={plate.file} plate={plate.plate} title={plate.title} />
+        ))}
+      </div>
+    </div>
+  </section>
 
   {/* NAVIGATION CARDS - bento grid with visual hierarchy */}
   <section class="section-light py-12 sm:py-16 md:py-24">
@@ -180,48 +201,48 @@ const charities = [
     </div>
   </section>
 
-  {/* IN SERVICE - charitable organizations, staggered bento.
-      2026-11-24 cohesion pass (owner): follows the site's own rooms, so the
-      page reads identity, then the work, then service, then connect.
-      Section backgrounds re-alternate around the move. */}
-  <section class="py-12 sm:py-16 md:py-24">
+  {/* IN SERVICE: four organizations, four photographs, hung as plates.
+      2026-12-23: museum grammar on OLED black. No logos, no badges,
+      no donation chrome. The work of each house stays in view. */}
+  <section class="service-band">
     <div class="container-wide">
-      <h2 class="text-subhead mb-6 sm:mb-8 reveal">In Service</h2>
-      <div class="stagger-children grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
+      <h2 class="text-subhead mb-6 sm:mb-10 reveal">In Service</h2>
+      <div class="service-grid reveal">
         {charities.map((org, i) => {
-          const isWide = i === 0 || i === 3;
-          const mdSpan = isWide ? 'md:col-span-7' : 'md:col-span-5';
-          const mdAspect = isWide ? 'md:aspect-[16/9]' : 'md:aspect-[4/3]';
-          const sizes = isWide ? CHARITY_WIDE_SIZES : CHARITY_NARROW_SIZES;
+          const tiers = photoTiers(org.image);
+          const sizes = `(max-width: 767px) min(100vw, ${tiers.hero.w}px), min(50vw, ${tiers.hero.w}px)`;
+          const rawMeta = formatMetaLine(getPhotoMeta(org.image));
+          const meta = rawMeta === 'Camera' ? '' : rawMeta;
+          const plate = String(i + 1).padStart(2, '0');
           return (
-            <a
-              href={org.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={`press-feedback glass-luminous group relative block rounded-card overflow-hidden aspect-square sm:aspect-[16/10] ${mdAspect} ${mdSpan} ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth`}
-            >
-              <picture>
-                <source type="image/avif" srcset={photoSrcset(org.image, 'avif')} sizes={sizes} />
-                <source type="image/webp" srcset={photoSrcset(org.image, 'webp')} sizes={sizes} />
-                <img
-                  src={`/images/photography/hero/${org.image}.webp`}
-                  alt={org.alt}
-                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10"></div>
-              <div class="absolute bottom-0 left-0 right-0 z-10 p-3 sm:p-5 md:p-6">
-                <h3 class="t-sub font-serif mb-0.5 sm:mb-1 text-cream">{org.name}</h3>
-                <p class="text-sm md:text-base hidden sm:block">{org.mission}</p>
-              </div>
-              <div class="absolute top-3 right-3 z-10 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-60 group-focus-visible:opacity-60 transition-opacity duration-300">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 17L17 7M17 7H7M17 7v10" />
-                </svg>
-              </div>
-            </a>
+            <figure class="service-plate" style={`max-width: min(100%, ${tiers.hero.w}px)`}>
+              <a
+                href={org.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="service-plate__link"
+              >
+                <picture>
+                  <source type="image/avif" srcset={photoSrcset(org.image, 'avif')} sizes={sizes} />
+                  <source type="image/webp" srcset={photoSrcset(org.image, 'webp')} sizes={sizes} />
+                  <img
+                    src={`/images/photography/gallery/${org.image}.webp`}
+                    alt={org.alt}
+                    width={tiers.gallery.w}
+                    height={tiers.gallery.h}
+                    class="service-plate__img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption class="service-plate__caption">
+                  <span class="service-plate__num tabular-nums">{plate}</span>
+                  <span class="service-plate__name">{org.name}</span>
+                  <span class="service-plate__mission">{org.mission}</span>
+                  {meta && <span class="service-plate__meta tabular-nums">{meta}</span>}
+                </figcaption>
+              </a>
+            </figure>
           );
         })}
       </div>

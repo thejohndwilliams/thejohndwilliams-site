@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import GateFlow from '../../components/GateFlow.astro';
 import AuditTrail from '../../components/AuditTrail.astro';
 import ControlsMap from '../../components/ControlsMap.astro';
@@ -259,6 +260,7 @@ const roles = [
         <span class="enf-next__line">Boolean query gates and a two-region burst rule turn noisy public posts into an early outage warning.</span>
       </a>
     </nav>
+    <CaseStudyRail current="agent-governance" />
     <p class="enf-return"><a href="/work/">Back to the work</a></p>
   </article>
   <script src="../../scripts/agent-governance.ts"></script>

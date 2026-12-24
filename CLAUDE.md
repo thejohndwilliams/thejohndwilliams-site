@@ -44,12 +44,15 @@ npm run test:e2e             # Playwright
 
 ## Palette (current since 2026-05-31)
 
-- `midnight` #0a0a0a background: untouchable. `cream` #F4EADE is the ivory
+- OLED `#000000` is the sole canvas (John, 2026-12-23). `#0a0a0a` remains
+  as `--surface-2` on the midnight ladder. `cream` #F4EADE is the ivory
   foreground family (steps 100-700); there is no separate `ivory` token, and
   #FDFCFA survives only as raw literals in the kinetic dot color. The cream
   family replaced gold everywhere, including the JW mark.
-- `stone` #A89F8C secondary. `mute` #868686 muted prose (AA on midnight and on #141414).
+- `stone` #A89F8C secondary. `mute` #868686 muted prose (AA on OLED and on #141414).
   `charcoal` #1A1A1A separators.
+- Zero toggles. It just works. No display, theme, OLED, or density switch
+  in primary chrome. See docs/DESIGN.md.
 - GOLD IS RETIRED. #B8973F and its light/dark variants must not return.
 - NAVY-HOUR IS RETIRED (2026-07-28; figures re-keyed in ivory 2026-11-24).
   #7E9CB8 followed gold out; there is no hue accent. Hierarchy is brightness

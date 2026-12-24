@@ -8,14 +8,28 @@ interface Props {
 
 const { inquire = true } = Astro.props;
 const currentYear = getCurrentYear();
+
+const wings = [
+  { href: '/photography/', label: 'Photography' },
+  { href: '/work/', label: 'Work' },
+  { href: '/beyond/', label: 'Beyond' },
+  { href: '/about/', label: 'About' },
+];
+
+const finePrint = [
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/security/', label: 'Security' },
+  { href: '/use-and-credit/', label: 'Use and credit' },
+  { href: '/links/', label: 'Links' },
+  { href: '/llms.txt', label: 'For AI agents' },
+];
 ---
 
-{/* Spruced 2026-08-01 (owner order): the inquiry moves home to the foot of
-    every page, in the material. The verse keeps the last word's weight;
-    the small print stays small. */}
-<footer class="glass-footer border-t border-white/5" transition:persist>
+{/* Print colophon, 2026-12-23. Core wings, fine print, and the verse.
+    Zero display toggles. The inquiry stays beside the verse. */}
+<footer class="glass-footer colophon border-t border-white/5" transition:persist>
   <div class="container-narrow py-12 sm:py-16">
-    <div class="flex flex-col items-center text-center gap-8 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+    <div class="colophon__top">
       <p class="font-serif italic text-base sm:text-lg text-cream/70">
         <a
           href="https://www.biblegateway.com/passage/?search=John%2015%3A13&amp;version=KJV"
@@ -26,20 +40,30 @@ const currentYear = getCurrentYear();
       </p>
       {inquire && <GlassPillGL label="Contact" href="mailto:jndwcreative@gmail.com" variant="c" class="shrink-0" />}
     </div>
-    <div class="mt-10 pt-6 border-t border-white/5 flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left">
-      <p class="text-xs text-mute flex flex-wrap items-center justify-center sm:justify-start">
-        <span>&copy; {currentYear} John D. Williams &middot;</span>
-        <a href="/privacy/" class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2">Privacy</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="/security/" class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2">Security</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="/use-and-credit/" class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2">Use and credit</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="/links/" class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2">Links</a>
-      </p>
-      <a href="/llms.txt" class="text-xs text-mute link-draw tap-44 hover:text-cream transition-colors duration-300 min-h-[44px] min-w-[44px] px-2 flex items-center justify-center">
-        For AI agents
-      </a>
+
+    <div class="colophon__grid">
+      <nav class="colophon__group" aria-label="Core wings">
+        <p class="colophon__k">Core wings</p>
+        <ul>
+          {wings.map((item) => (
+            <li>
+              <a href={item.href} class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center min-h-[44px] min-w-[44px]">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav class="colophon__group" aria-label="Fine print">
+        <p class="colophon__k">Fine print</p>
+        <ul>
+          {finePrint.map((item) => (
+            <li>
+              <a href={item.href} class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center min-h-[44px] min-w-[44px]">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
+
+    <p class="colophon__copy text-xs text-mute">&copy; {currentYear} John D. Williams</p>
   </div>
 </footer>

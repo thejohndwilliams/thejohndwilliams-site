@@ -247,7 +247,7 @@ function projectPicture(file: string, wideCase: boolean) {
                   </picture>
                   <div class="overlay-scrim-work absolute inset-0"></div>
                   <div class="relative z-10 w-full flex flex-col justify-end p-4 sm:p-6 md:p-7">
-                    <p class="text-sm tracking-[0.12em] uppercase text-stone-light mb-2">{project.meta}</p>
+                    <p class="text-sm tracking-[0.12em] uppercase text-stone-light mb-2"><span class="tabular-nums">{String(group.cards.indexOf(project) + 1).padStart(2, '0')}</span> · {project.meta}</p>
                     <h2 class="t-sub font-serif mb-2 text-cream">{project.title}</h2>
                     <div class="flex flex-wrap gap-1.5 mb-3">
                       {project.tags.slice(0, 3).map((tag: string) => (

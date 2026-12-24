@@ -497,7 +497,7 @@ describe('Liquid Glass CSS', () => {
   it('extends the crystal control material to buttons site-wide', () => {
     // minifiers may collapse ::before to :before; accept either
     expect(cssBundle).toMatch(/\.glass-control::?before/);
-    expect(cssBundle).toContain('.theme-toggle:active');
+    expect(cssBundle).not.toContain('.theme-toggle');
   });
 
   it('ships the chip lens markup on the photography rail', () => {
@@ -942,6 +942,24 @@ describe('Cohesion pass (owner order 2026-11-24)', () => {
     expect(service).toBeGreaterThan(inside);
     expect(connect).toBeGreaterThan(service);
     expect(home).not.toContain('>The Work<');
+    expect(home).toContain('>The plates<');
+    expect(home).toContain('Global Christian Relief');
+    expect(home).toContain('Restoring Faith');
+    expect(home).toContain('STCH Ministries');
+    expect(home).toContain('St. Jude');
+    expect(home).not.toContain('theme-toggle');
+    expect(home).not.toContain('Donate');
+  });
+  it('OLED black is the sole canvas and primary chrome has no display toggle', () => {
+    const home = read('index.html');
+    const css = fs.readFileSync(path.join(process.cwd(), 'src/styles/global.css'), 'utf8');
+    expect(css).toContain('--surface-0: #000000');
+    expect(css).toContain('--bg-base: var(--surface-0)');
+    expect(css).not.toContain('html[data-theme="black"]');
+    expect(home).toContain('content="#000000"');
+    expect(home).not.toContain('theme-toggle');
+    expect(home).not.toContain('/js/theme.js');
+    expect(fs.existsSync(path.join(process.cwd(), 'public/js/theme.js'))).toBe(false);
   });
   it('sky: the midday-blue frames left the gallery and their URLs 301', () => {
     const gallery = read('photography/index.html');

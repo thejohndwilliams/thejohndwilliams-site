@@ -2,13 +2,26 @@
 @import url('/fonts/fonts.css');
 @import './photo-frames.css';
 
-/* Background tone tokens - dim (brand default) vs true-black (OLED).
-   Only the solid background LEVELS shift between modes; palette hues and the
-   glass system are unchanged. data-theme is set pre-paint by an inline script
-   in BaseLayout so there is no flash. */
+/* OLED-first canvas (John, 2026-12-23). True black is the sole default.
+   The midnight ladder lives on :root. No theme attribute, no visitor switch. */
 :root {
-  --bg-base: #0a0a0a;
-  --bg-elevated: #141414;
+  --surface-0: #000000;
+  --surface-1: #050505;
+  --surface-2: #0a0a0a;
+  --surface-3: #0f0f0f;
+  --surface-4: #111111;
+  --surface-5: #141414;
+  --surface-6: #1a1a1a;
+  --surface-7: #242424;
+  --surface-8: #2e2e2e;
+  --surface-9: #3d3d3d;
+  --ink-1: #F4EADE;
+  --ink-2: #C6B498;
+  --ink-3: #868686;
+  --hairline: rgba(244, 234, 222, 0.12);
+  --hairline-strong: rgba(244, 234, 222, 0.22);
+  --bg-base: var(--surface-0);
+  --bg-elevated: var(--surface-2);
   /* MATERIAL TOKENS (Glass Build A2, 2026-07-31). The rest/lit grammar as
      single-source values: every glass surface rests near-silent and earns
      light on attention. Owner ruling from the quiet-rim hero review
@@ -35,10 +48,6 @@
      Defeats 8-bit banding on the onyx base; the strongest anti-clone
      lever. White fractal noise at 5% alpha, tiled. */
   --glass-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); /* shared crystal ring resting opacity */
-}
-html[data-theme="black"] {
-  --bg-base: #000000;
-  --bg-elevated: #0a0a0a;
 }
 
 @tailwind base;
@@ -131,7 +140,7 @@ html[data-theme="black"] {
   /* One keyboard ring, cream on midnight. :where() keeps the type list
      at zero specificity so Tailwind focus-visible:outline-none on tiles,
      and any skip-link rule, keep winning. :focus-visible only: no :focus,
-     so nav items and the theme toggle stay bare until the keyboard lands. */
+     so nav items stay bare until the keyboard lands. */
   :where(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 1.5px solid rgba(244, 234, 222, 0.7);
     outline-offset: 3px;
@@ -856,12 +865,7 @@ html[data-theme="black"] {
 }
 
 
-/* Dim <-> true-black: smooth the solid-surface swap. The global
-   prefers-reduced-motion rule neutralizes this transition. */
-body,
-.section-light {
-  transition: background-color 0.4s var(--ease-smooth);
-}
+/* OLED canvas is permanent. No solid-surface swap remains. */
 
 /* ============================================================
    LENIS SMOOTH SCROLL - patient scroll ("slowness is the brand").
@@ -1168,12 +1172,6 @@ html.lenis body { height: auto; }
   }
 }
 
-/* Theme toggle (header complication): contrast-circle icon brightens to cream
-   when true black is engaged, so the control reads on/off at a glance. Future
-   home for the Dark-Solitude to Summer theme switch. */
-.theme-toggle[aria-pressed="true"] {
-  color: #FDFCFA;
-}
 
 /* ---------------------------------------------------------------------------
    iOS safe areas. viewport-fit=cover + apple-mobile-web-app-capable are set in
@@ -1667,16 +1665,8 @@ footer.glass-footer:hover::after { opacity: 1; }
 /* Key-sink: every control compresses under the finger and springs back. */
 .btn:active,
 .glass-control:active,
-.glass-disc:active,
-.theme-toggle:active {
+.glass-disc:active {
   transform: scale(1.03, 0.94) translateY(0.5px);
-}
-.theme-toggle {
-  transition: color 0.3s ease, transform 0.25s cubic-bezier(0.3, 0.6, 0.3, 1.2), filter 0.3s ease;
-}
-/* Lit state: the toggle's core ignites when true black is engaged. */
-.theme-toggle[aria-pressed="true"] svg {
-  filter: drop-shadow(0 0 6px rgba(244, 234, 222, 0.33));
 }
 
 
@@ -1927,4 +1917,235 @@ footer.glass-footer:hover::after { opacity: 1; }
       padding-right: max(8.889rem, calc(env(safe-area-inset-right) + 0.889rem));
     }
   }
+}
+
+/* Tabular figures for plate numbers, EXIF, and case-study indices. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* HDR displays lift cream a step. No visitor switch. */
+@media (dynamic-range: high) {
+  :root {
+    --ink-1: #F7F0E6;
+  }
+}
+
+/* Specimen plates: real gallery photographs hung on OLED black. */
+.specimen-band {
+  padding: clamp(3rem, 6vw, 6.5rem) 0;
+}
+.specimen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  .specimen-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.specimen-plate {
+  margin: 0 auto;
+  width: 100%;
+}
+.specimen-plate__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.specimen-plate__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-0);
+}
+.specimen-plate__caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+.specimen-plate__num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+.specimen-plate__title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--ink-1);
+  text-transform: lowercase;
+}
+.specimen-plate__meta {
+  grid-column: 1 / -1;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* Case-study editorial rail. Horizontal scroll stays inside the rail. */
+.case-rail {
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+.case-rail__k {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A89F8C;
+  margin-bottom: 0.85rem;
+}
+.case-rail__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.case-rail__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.case-rail__link.is-current,
+.case-rail__link:hover {
+  color: var(--ink-1);
+}
+.case-rail__n {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+}
+.case-rail__title {
+  font-size: 0.875rem;
+}
+
+/* Print colophon footer. Wraps. Never overflows. */
+.colophon__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .colophon__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+.colophon__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+@media (min-width: 640px) {
+  .colophon__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.colophon__k {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A89F8C;
+  margin-bottom: 0.5rem;
+}
+.colophon__group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.colophon__group a {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.colophon__copy {
+  margin-top: 1.75rem;
+}
+
+/* In Service plates: clean photographs, captions below, OLED ground. */
+.service-band {
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
+  background: var(--surface-0);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+@media (min-width: 768px) {
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 3vw, 3.5rem);
+  }
+}
+.service-plate {
+  margin: 0 auto;
+  width: 100%;
+}
+.service-plate__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.service-plate__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-0);
+}
+.service-plate__caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.9rem;
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+.service-plate__num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+.service-plate__name {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--ink-1);
+}
+.service-plate__mission,
+.service-plate__meta {
+  grid-column: 1 / -1;
+}
+.service-plate__mission {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.service-plate__meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--ink-3);
 }

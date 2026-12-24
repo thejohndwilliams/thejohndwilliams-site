@@ -75,13 +75,9 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="John D. Williams · Selected Work" href={new URL('/rss.xml', siteOrigin)} />
 
-    {/* Theme color - brand midnight for mobile status bars */}
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="msapplication-TileColor" content="#0a0a0a" />
-
-    {/* Apply saved dim/true-black background preference before first paint
-         (no flash). Swaps only the solid background tone, never the palette. */}
-    <script is:inline src="/js/theme.js"></script>
+    {/* Theme color: OLED black, the sole canvas. No visitor switch. */}
+    <meta name="theme-color" content="#000000" />
+    <meta name="msapplication-TileColor" content="#000000" />
 
     {/* iOS standalone-mode (Add to Home Screen) - matches theme-color
          so the status bar blends with the page; black-translucent
@@ -370,15 +366,6 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
         or a flaky chunk. If the bundle never set __revealReady, force all
         reveal content visible so images can never be stuck invisible. */}
     <script is:inline src="/js/reveal-failsafe.js"></script>
-
-    {/* Copy the live theme onto the incoming document before ClientRouter
-        replaces every attribute on html. theme.js does not re-run on swap. */}
-    <script>
-      document.addEventListener('astro:before-swap', (ev: any) => {
-        const t = document.documentElement.getAttribute('data-theme');
-        if (t) ev.newDocument.documentElement.setAttribute('data-theme', t);
-      });
-    </script>
 
     {/* Transition direction detector. Pages sit on a spatial strip.
          The swap copies html attributes from the incoming document, so a
