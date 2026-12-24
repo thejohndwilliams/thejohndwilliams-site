@@ -56,6 +56,8 @@ describe('phase 3 platform cohesion', () => {
     const gallery = readFileSync(join(SRC, 'pages/photography/index.astro'), 'utf8');
     expect(gallery).toContain("'@type': 'ImageGallery'");
     expect(gallery).not.toContain('from-black/50');
+    expect(gallery).toContain('width={hero.hero.w}');
+    expect(gallery).toContain('height={hero.hero.h}');
     expect(gallery).not.toContain('glass-luminous group relative overflow-hidden block w-full break-inside-avoid');
     if (existsSync(join(DIST, 'photography/index.html'))) {
       const html = readFileSync(join(DIST, 'photography/index.html'), 'utf8');

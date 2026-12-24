@@ -6,6 +6,8 @@ import PhotographyGalleryStyles from '../../components/PhotographyGalleryStyles.
 import { bleedSizes, GRID_SIZES, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../../utils/photo-src';
 
 const SITE = 'https://thejohndwilliams.com';
+const HERO = 'img-1066';
+const hero = photoTiers(HERO);
 
 // JSON-LD ImageGallery schema - dedup by file so showcase re-listings
 // (e.g. `light` re-displaying images from `earth`/`water`) don't emit duplicate
@@ -84,6 +86,8 @@ const jsonLd = {
         data-bleed-short
         alt="A shelf cloud rolling over an open field"
         class="block w-full h-auto"
+        width={hero.hero.w}
+        height={hero.hero.h}
         fetchpriority="high"
       />
     </picture>
