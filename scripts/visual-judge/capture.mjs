@@ -23,6 +23,7 @@ import { chromium, webkit } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { VIEWPORTS, DEFAULT_VIEWPORTS, ROUTES, MAX_FRAMES, RETIRED_COLORS } from './config.mjs';
+import { collectInvariantFacts } from './invariants.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n, d) => {
@@ -228,6 +229,7 @@ async function walk(browser, route, vpName) {
   }
 
   Object.assign(entry.facts, await page.evaluate(pageFacts).catch(() => ({})));
+  Object.assign(entry.facts, await page.evaluate(collectInvariantFacts).catch(() => ({})));
   entry.facts.hiddenReveals = [...hidden];
   entry.facts.retiredColors = colors;
   entry.facts.consoleErrors = [...new Set(consoleErrors)].slice(0, 10);

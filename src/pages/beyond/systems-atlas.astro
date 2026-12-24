@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/systems-atlas.css';
+
+// /beyond/systems-atlas/. A Canvas 2D routing study of four policy gates.
+// The script loads only on this route. Primary wings pay no extra JS.
+const pageTitle = 'Systems atlas';
+const description =
+  'A quiet routing study: four policy gates on an OLED field. Packets pass, hold, or drop. Drag a probe, step the clock, read the count.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description,
+  url: 'https://thejohndwilliams.com/beyond/systems-atlas/',
+  author: { '@type': 'Person', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+  isPartOf: { '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com' },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogImage="/og/photography/gv-3b61b429.jpg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  bodyClass="page-systems-atlas"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <article class="atlas-col" data-systems-atlas>
+    <p class="eyebrow mb-3 sm:mb-4">A routing study</p>
+    <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
+    <p class="atlas-lede">
+      Four policy gates sit on a dark field. A packet that clears a gate
+      continues. A packet that misses is held, then dropped if the hold fills.
+      Drag the source, scrub a gate, step the clock.
+    </p>
+
+    <figure class="atlas-stage">
+      <canvas
+        data-atlas-canvas
+        width="960"
+        height="540"
+        tabindex="0"
+        role="img"
+        aria-label="A field of four policy gates. Packets travel left to right and pass, hold, or drop."
+        aria-describedby="atlas-howto"
+      ></canvas>
+    </figure>
+
+    <p class="atlas-probe" data-atlas-probe>Probe 0.50 0.50. No packet under the mark.</p>
+
+    <dl class="atlas-read">
+      <div>
+        <dt>Tick</dt>
+        <dd class="tabular-nums" data-atlas-tick>00</dd>
+      </div>
+      <div>
+        <dt>In flight</dt>
+        <dd class="tabular-nums" data-atlas-flight>00</dd>
+      </div>
+      <div>
+        <dt>Held</dt>
+        <dd class="tabular-nums" data-atlas-held>00</dd>
+      </div>
+      <div>
+        <dt>Passed</dt>
+        <dd class="tabular-nums" data-atlas-passed>00</dd>
+      </div>
+      <div>
+        <dt>Dropped</dt>
+        <dd class="tabular-nums" data-atlas-dropped>00</dd>
+      </div>
+      <div>
+        <dt>Mean hops</dt>
+        <dd class="tabular-nums" data-atlas-hops>0.00</dd>
+      </div>
+      <div>
+        <dt>Gate</dt>
+        <dd class="tabular-nums" data-atlas-gate>01</dd>
+      </div>
+      <div>
+        <dt>Threshold</dt>
+        <dd class="tabular-nums" data-atlas-threshold>0.35</dd>
+      </div>
+    </dl>
+
+    <div class="atlas-controls" data-atlas-controls hidden>
+      <button type="button" class="atlas-btn" data-atlas-step>Step</button>
+      <button type="button" class="atlas-btn" data-atlas-run aria-pressed="true">Hold</button>
+      <button type="button" class="atlas-btn" data-atlas-reset>Reset</button>
+      <div class="atlas-gates" role="group" aria-label="Policy gates">
+        <button type="button" class="atlas-btn" data-atlas-gate-btn="1" aria-pressed="true">Gate 01</button>
+        <button type="button" class="atlas-btn" data-atlas-gate-btn="2" aria-pressed="false">Gate 02</button>
+        <button type="button" class="atlas-btn" data-atlas-gate-btn="3" aria-pressed="false">Gate 03</button>
+        <button type="button" class="atlas-btn" data-atlas-gate-btn="4" aria-pressed="false">Gate 04</button>
+      </div>
+    </div>
+
+    <div class="atlas-range" data-atlas-range-wrap hidden>
+      <label for="atlas-threshold">Gate threshold</label>
+      <input
+        id="atlas-threshold"
+        data-atlas-range
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="35"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="35"
+      />
+    </div>
+
+    <p class="atlas-copy" id="atlas-howto">
+      Focus the field. Arrow keys move the probe. Space steps the clock.
+      Keys 1 to 4 select a gate. Brackets change its threshold. R resets.
+    </p>
+    <p class="atlas-copy">
+      The study is synthetic. Scores are drawn, not measured from a live
+      system. Reduced motion holds a stepped field. A lean device drops
+      trails and lowers the packet cap.
+    </p>
+
+    <noscript>
+      <div class="atlas-noscript">
+        <p>This study needs JavaScript to move packets. The four gates rest at thresholds 0.35, 0.48, 0.55 and 0.42.</p>
+      </div>
+    </noscript>
+
+    <p class="atlas-return">
+      <a href="/beyond/" class="link-draw">Back to Beyond</a>
+    </p>
+  </article>
+
+  <script src="../../scripts/systems-atlas.ts"></script>
+</BaseLayout>

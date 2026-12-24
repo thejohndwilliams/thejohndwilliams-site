@@ -1,0 +1,242 @@
+/* /beyond/systems-atlas/. OLED field, ivory marks, tabular telemetry.
+   Instrument controls only. No display-mode chrome. */
+
+.atlas-col {
+  width: min(68rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: calc(var(--header-h, 4.5rem) + 2.5rem) 0 6rem;
+}
+
+@media (min-width: 640px) {
+  .atlas-col {
+    width: min(68rem, calc(100% - 3rem));
+  }
+}
+
+.atlas-lede {
+  margin: 0 0 2.5rem;
+  max-width: 40rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(244, 234, 222, 0.86);
+  text-wrap: pretty;
+}
+
+.atlas-stage {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--hairline);
+  background: #000000;
+}
+
+.atlas-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.atlas-stage canvas:focus {
+  outline: none;
+}
+
+.atlas-stage canvas:focus-visible {
+  outline: 1px solid #f4eade;
+  outline-offset: 3px;
+}
+
+.atlas-read {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1.75rem;
+}
+
+@media (min-width: 720px) {
+  .atlas-read {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.atlas-read div {
+  margin: 0;
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.atlas-read dt {
+  margin: 0 0 0.2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.atlas-read dd {
+  margin: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  color: var(--ink-1);
+}
+
+.atlas-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+}
+
+.atlas-controls[hidden] {
+  display: none;
+}
+
+.atlas-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-1);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.atlas-btn:hover,
+.atlas-btn[aria-pressed='true'] {
+  border-color: #f4eade;
+}
+
+.atlas-btn:focus {
+  outline: none;
+}
+
+.atlas-btn:focus-visible {
+  outline: 1px solid #f4eade;
+  outline-offset: 3px;
+}
+
+.atlas-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.atlas-range {
+  display: block;
+  width: min(18rem, 100%);
+  margin: 0 0 1.25rem;
+}
+
+.atlas-range label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.atlas-range input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.atlas-range input:focus {
+  outline: none;
+}
+
+.atlas-range input:focus-visible {
+  outline: 1px solid #f4eade;
+  outline-offset: 3px;
+}
+
+.atlas-range input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(244, 234, 222, 0.55);
+}
+
+.atlas-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6.5px;
+  border: 1px solid #f4eade;
+  border-radius: 50%;
+  background: #000000;
+}
+
+.atlas-range input::-moz-range-track {
+  height: 1px;
+  background: rgba(244, 234, 222, 0.55);
+  border: 0;
+}
+
+.atlas-range input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #f4eade;
+  border-radius: 50%;
+  background: #000000;
+}
+
+@media (pointer: coarse) {
+  .atlas-range input {
+    height: 44px;
+  }
+  .atlas-range input::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -10.5px;
+  }
+  .atlas-range input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.atlas-copy {
+  margin: 0 0 1rem;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(244, 234, 222, 0.8);
+  text-wrap: pretty;
+}
+
+.atlas-return {
+  margin: 2rem 0 0;
+}
+
+.atlas-return a {
+  color: var(--ink-1);
+}
+
+.atlas-noscript {
+  margin: 0 0 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-2);
+}
+
+.atlas-probe {
+  margin: 0 0 1.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-stage canvas {
+    cursor: default;
+  }
+}

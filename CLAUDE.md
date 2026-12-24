@@ -14,6 +14,18 @@ design/VOICE.md (adopted 2026-07-11) and its mechanical subset is enforced
 by tests/hazards.test.ts; where this file and VOICE.md disagree, VOICE.md wins. robots.txt blocks AI scrapers; /llms.txt
 addresses agents directly.
 
+## Design system (read before editing UI)
+
+Before any UI, layout, chrome, or public-copy edit, read `docs/DESIGN.md`
+and `docs/design-manifest.json`. Honor those invariants. Where this file
+and DESIGN.md disagree on canvas tone, DESIGN.md wins: OLED `#000000` is
+the sole default. The machine-readable manifest is the checklist for
+agents: zero display, theme, or mode toggles in site chrome; Contact is
+the single ivory nav CTA; hero photographs stay unwashed and keep
+explicit width and height; public copy carries zero em-dashes and zero
+banned phrases. Automated checks live in `scripts/visual-judge/` and
+`tests/design-manifest.test.ts`.
+
 ## Stack
 
 - Astro 7.4, static output. Tailwind 3.4. vitest, incl. `tests/hazards.test.ts`

@@ -16,7 +16,7 @@ const ROOT = join(__dirname, '..');
 
 const page = (facts: Record<string, unknown>, status = 200) => ({
   route: '/x/', viewport: 'phone', size: '390x844', status, frames: [],
-  facts: { hiddenReveals: [], retiredColors: {}, emDash: [], csp: [], pageErrors: [], consoleErrors: [], brokenImages: [], overflowX: 0, ...facts },
+  facts: { hiddenReveals: [], retiredColors: {}, emDash: [], csp: [], pageErrors: [], consoleErrors: [], brokenImages: [], overflowX: 0, themeToggles: [], contactCtaCount: 1, resumeInHeader: 0, heroWashes: [], heroMissingDims: [], bannedPhrases: [], oledCanvas: true, ...facts },
 });
 
 describe('visual judge: measured checks', () => {
@@ -42,6 +42,25 @@ describe('visual judge: measured checks', () => {
     expect(f.map((x: { check: string; severity: string }) => `${x.check}:${x.severity}`).sort()).toEqual(
       ['csp:major', 'emDash:major', 'retiredColors:major'],
     );
+  });
+
+  it('design-system invariants fail closed: toggles, Contact CTA, washes, banned phrases, OLED canvas', () => {
+    const f = measuredFindings(page({
+      themeToggles: ['button.theme-toggle'],
+      contactCtaCount: 2,
+      resumeInHeader: 1,
+      heroWashes: ['/images/photography/hero/img-1066.webp'],
+      bannedPhrases: ['incident command'],
+      oledCanvas: false,
+    }));
+    expect(f.map((x: { check: string; severity: string }) => `${x.check}:${x.severity}`).sort()).toEqual(
+      ['bannedPhrases:major', 'contactCta:major', 'heroWashes:major', 'oledCanvas:major', 'resumeInHeader:major', 'themeToggles:blocker'],
+    );
+    const photo = measuredFindings({
+      ...page({ heroMissingDims: ['/images/photography/hero/img-1066.webp'] }),
+      route: '/photography/',
+    });
+    expect(photo.map((x: { check: string }) => x.check)).toEqual(['heroMissingDims']);
   });
 
   it('every check has a declared severity', () => {

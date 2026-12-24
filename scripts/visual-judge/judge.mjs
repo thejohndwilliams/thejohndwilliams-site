@@ -59,6 +59,14 @@ export function measuredFindings(p) {
   if (f.csp?.length) add('csp', `CSP violations: ${f.csp.join('; ')}`, 'Audit CSP against the BUILT output (inline modules, inline styles).');
   if (f.pageErrors?.length) add('pageErrors', `uncaught errors: ${f.pageErrors.join(' | ')}`, 'Reproduce in the browser console.');
   if (f.consoleErrors?.length) add('consoleErrors', `console errors: ${f.consoleErrors.join(' | ')}`, 'Review; some may be third-party noise.');
+  if (f.themeToggles?.length) add('themeToggles', `display or theme toggle in chrome: ${f.themeToggles.join(', ')}`, 'Primary chrome carries zero display, theme, or mode toggles.');
+  if (typeof f.contactCtaCount === 'number' && f.contactCtaCount !== 1) add('contactCta', `visible Contact CTA count is ${f.contactCtaCount}`, 'Keep Contact as the single ivory nav CTA.');
+  if (f.resumeInHeader) add('resumeInHeader', 'Resume pill or PDF is present in the header', 'Keep the header locked to Contact. No Resume pill.');
+  if (f.heroWashes?.length) add('heroWashes', `hero image carries an opacity wash: ${f.heroWashes.join(', ')}`, 'Hero photographs stay clean. No opacity wash.');
+  const photoRoute = typeof p.route === 'string' && (p.route.startsWith('/photography') || p.route.startsWith('/measured-light'));
+  if (photoRoute && f.heroMissingDims?.length) add('heroMissingDims', `hero image missing width or height: ${f.heroMissingDims.join(', ')}`, 'Photography and Measured Light heroes need explicit width and height.');
+  if (f.bannedPhrases?.length) add('bannedPhrases', `banned phrase in visible copy: ${f.bannedPhrases.join(', ')}`, 'Remove the banned phrase.');
+  if (f.oledCanvas === false) add('oledCanvas', 'body canvas is not OLED black', 'OLED #000000 is the sole default canvas.');
   return out;
 }
 
