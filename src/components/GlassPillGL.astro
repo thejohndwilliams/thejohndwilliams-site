@@ -63,9 +63,11 @@ const { label, variant, href = 'mailto:jndwcreative@gmail.com', class: cls = '',
     border: 1px solid var(--m-rest-border);
     box-shadow: inset 0 1px 0 var(--m-rest-inset), 0 0 24px var(--m-rest-glow);
     background: rgba(255, 255, 255, 0.04);
-    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .gpill:hover { border-color: var(--m-lit-border); box-shadow: inset 0 1px 0 var(--m-lit-inset), 0 0 28px var(--m-lit-glow); }
+  .gpill:focus-visible { outline: 2px solid rgba(244, 234, 222, 0.82); outline-offset: 3px; }
+  .gpill:active { transform: scale(1.02, 0.96); }
   /* T2a rim lens on the FALLBACK tier (glass research 2026-08-15): where
      the shader never mounts (touch, low tier, no WebGL2), the pill still
      gets a genuine 2.5px band of real optical bend - the .cl-ring recipe,
@@ -118,8 +120,15 @@ const { label, variant, href = 'mailto:jndwcreative@gmail.com', class: cls = '',
       0 0 10px rgba(7, 8, 10, 0.65),
       0 0 22px rgba(7, 8, 10, 0.45);
   }
-  .gpill-arrow { width: 1rem; height: 1rem; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-  .gpill:hover .gpill-arrow { transform: translateX(4px); }
+  .gpill-arrow { width: 1rem; height: 1rem; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .gpill:hover .gpill-arrow,
+  .gpill:focus-visible .gpill-arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .gpill, .gpill-arrow { transition: none; }
+    .gpill:hover .gpill-arrow,
+    .gpill:focus-visible .gpill-arrow,
+    .gpill:active { transform: none; }
+  }
 </style>
 
 <script>

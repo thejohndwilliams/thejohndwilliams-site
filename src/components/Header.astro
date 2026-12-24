@@ -16,7 +16,7 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
       {/* The monogram stays the mark. Keep "JW" at the front of aria-label so
           WCAG 2.5.3 label-in-name (axe 4.10) matches the visible letters for
           voice-control users while screen readers still announce full name + home. */}
-      <a href="/" class="text-xl font-serif tracking-tight hover:opacity-70 transition-opacity duration-300 text-cream min-h-[44px] min-w-[44px] flex items-center" aria-label="JW, John D. Williams, home">
+      <a href="/" class="text-xl font-serif tracking-tight hover:opacity-80 transition-opacity duration-300 ease-smooth text-cream min-h-[44px] min-w-[44px] flex items-center" aria-label="JW, John D. Williams, home">
         <span aria-hidden="true">JW</span>
       </a>
 
@@ -33,7 +33,7 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
               <li>
                 <a
                   href={withSlash(item.href)}
-                  class={`text-sm transition-opacity duration-300 py-2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${isActive ? 'opacity-100 text-cream' : 'text-mute hover:opacity-100 hover:text-cream'}`}
+                  class={`text-sm transition-[opacity,color] duration-300 ease-smooth py-2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${isActive ? 'opacity-100 text-cream' : 'text-mute hover:opacity-100 hover:text-cream'}`}
                   aria-current={isExact ? 'page' : undefined}
                 >
                   {item.name}
@@ -45,7 +45,7 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
         {inquire && (
           <a
             href="mailto:jndwcreative@gmail.com"
-            class="inline-flex items-center justify-center gap-1.5 text-xs tracking-[0.15em] uppercase font-medium px-4 py-2 min-h-[44px] min-w-[44px] rounded-full border border-cream/25 text-cream hover:border-cream/50 hover:bg-cream/5 transition-[background-color,border-color,outline,outline-offset] duration-300 ease-smooth"
+            class="inline-flex items-center justify-center gap-1.5 text-xs tracking-[0.15em] uppercase font-medium px-4 py-2 min-h-[44px] min-w-[44px] rounded-full border border-cream/25 text-cream hover:border-cream/55 hover:bg-cream/10 active:bg-cream/15 transition-[background-color,border-color,outline,outline-offset,transform] duration-300 ease-smooth"
           >
             Contact
             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -87,7 +87,7 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
       const href = new URL(link.getAttribute('href') || '', window.location.origin).pathname.replace(/\/$/, '');
       const isExact = href === currentPath;
       const isActive = isExact || (href !== '' && currentPath.startsWith(`${href}/`));
-      link.className = `text-sm transition-opacity duration-300 py-2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${isActive ? 'opacity-100 text-cream' : 'text-mute hover:opacity-100 hover:text-cream'}`;
+      link.className = `text-sm transition-[opacity,color] duration-300 ease-smooth py-2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${isActive ? 'opacity-100 text-cream' : 'text-mute hover:opacity-100 hover:text-cream'}`;
       if (isExact) {
         link.setAttribute('aria-current', 'page');
       } else {

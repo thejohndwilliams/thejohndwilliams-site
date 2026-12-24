@@ -150,9 +150,9 @@ const plateSrc = `/data/kinetic/${category}.json`;
   // tearing apart on a hard side-orbit.
   const DEPTH_SPREAD = 1.15;
   const REST_RX = -0.16;      // gentle downward "examine the relief" rest pose
-  const FRICTION = 0.86;      // velocity retained per frame -> the momentum
-  const K_ENGAGED = 0.18;     // spring toward the pointer while hovering
-  const K_HOME = 0.012;       // weak pull back to rest after release (lazy settle)
+  const FRICTION = 0.88;      // velocity retained per frame: a heavier settle
+  const K_ENGAGED = 0.15;     // spring toward the pointer while hovering
+  const K_HOME = 0.011;       // weak pull back to rest after release (lazy settle)
 
   // Live far-fade control: each mounted plate registers a setter so the lab
   // slider (window.kineticSetFade) can dial all plates at once before the

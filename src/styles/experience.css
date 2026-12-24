@@ -243,9 +243,9 @@
   opacity: 0;
   overflow: clip;
   transition:
-    height 360ms cubic-bezier(0.2, 0, 0, 1),
-    opacity 260ms linear,
-    content-visibility 360ms allow-discrete;
+    height 380ms var(--ease-disclose, cubic-bezier(0.2, 0, 0, 1)),
+    opacity 280ms var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
+    content-visibility 380ms allow-discrete;
 }
 
 .xp-entry[open]::details-content {
@@ -269,7 +269,7 @@
 }
 
 .xp-entry__head:focus-visible {
-  outline: 1px solid #f4eade;
+  outline: 2px solid #f4eade;
   outline-offset: 4px;
 }
 

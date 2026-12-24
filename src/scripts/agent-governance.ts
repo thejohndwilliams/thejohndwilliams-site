@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '../lib/motion';
+
 // Progressive enhancement for the agent-governance figures.
 // No-JS and reduced motion keep the static SVG. Listeners ride one
 // AbortController so astro:after-swap cannot stack them.
@@ -143,7 +145,7 @@ function initAgentGovernance(): void {
   const { signal } = abort;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   motion.addEventListener('change', initAgentGovernance, { signal });
-  if (motion.matches) {
+  if (prefersReducedMotion()) {
     restoreFallback(root);
     return;
   }

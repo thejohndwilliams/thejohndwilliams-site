@@ -144,11 +144,29 @@ the organization's own line. No logos, no donation buttons, no badges,
 and no claims about personal giving. The register is Matthew 6:1-4:
 the houses and the artwork, quietly.
 
+## Motion grammar
+
+Phase 2, Draft PR. Shared choreography lives in `src/lib/motion.ts`.
+
+- Reveals travel a short distance on `--ease-reveal`. Stagger steps are 70ms.
+- `astro:before-swap` disconnects observers and aborts listeners.
+- `prefers-reduced-motion: reduce` is a static path: content is shown, travel
+  and decorative motion stop, Lenis stays off.
+- The home time-of-day hero still crossfades once after decode. Reduced motion
+  keeps the midday frame. The banner is never removed.
+- Pointer specular writes `--mx` and `--my` through CSSOM. Hover effects stay
+  gated to `(hover: hover)`.
+
+## Atmospheric dither
+
+`/beyond/` and `/measured-light/` carry an ultra-low-opacity monochrome dither
+on dark section seams. Hero photographs and gallery tiles stay clean. The layer
+stands down under reduced motion, reduced transparency, and slow refresh.
+
 ## What this phase does not do
 
-- Does not alter `/beyond/` or `/measured-light/` beyond removing leftover
-  theme-toggle CSS.
 - Does not add a `/writing` surface.
 - Does not add a `/service/` page or a philanthropy section on `/about/`.
+- Does not add display, theme, or motion toggles.
 - Does not ship visual experiments that need a second owner review cycle
   beyond this Draft PR.
