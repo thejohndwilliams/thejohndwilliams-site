@@ -20,15 +20,11 @@ test.describe('Mobile navigation (top glass header)', () => {
     await expect(page).toHaveURL(/\/about\/?$/);
   });
 
-  test('theme toggle flips aria-pressed', async ({ page }) => {
+  test('mobile header has no theme toggle', async ({ page }) => {
     await page.goto('/');
-    const toggle = page.locator('button.theme-toggle:visible').first();
-    const before = await toggle.getAttribute('aria-pressed');
-    await toggle.click();
-    await expect(toggle).toHaveAttribute(
-      'aria-pressed',
-      before === 'true' ? 'false' : 'true',
-    );
+    await expect(page.locator('button.theme-toggle')).toHaveCount(0);
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bg).toBe('rgb(0, 0, 0)');
   });
 });
 

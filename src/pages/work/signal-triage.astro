@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import benchmark from '../../data/signal-triage.json';
 import {
   evaluateStream,
@@ -467,6 +468,7 @@ const jsonLd = {
           <span class="enf-next__line">A classifier run as an enforcement system: an auto-action gate, a review band, appeals and audit sampling.</span>
         </a>
       </nav>
+      <CaseStudyRail current="signal-triage" />
       <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>

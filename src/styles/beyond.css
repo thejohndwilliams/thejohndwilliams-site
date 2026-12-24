@@ -394,16 +394,6 @@ main > .beyond-section:last-child {
   }
 }
 
-/* Header complication, this page only. The desktop toggle is an 18px
-   glyph; on a touch pointer it has to be a 44px target. Other pages
-   keep the compact control. */
-@media (pointer: coarse) {
-  body.page-beyond .theme-toggle {
-    min-width: 44px;
-    min-height: 44px;
-  }
-}
-
 /* ============================================================
    FIGURE GRAMMAR (2026-10-28, owner order: one grammar for the page).
    Every figure reads the same way: the media, then one block of

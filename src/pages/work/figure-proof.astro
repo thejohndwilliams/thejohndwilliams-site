@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import {
   deriveState, displayCount, signedPct, COUNT_EXAMPLE, READERS, READ_N, interval,
   BARS, STATE_LABEL, type Envelope, type DeriveOptions,
@@ -272,6 +273,7 @@ const jsonLd = {
           <span class="enf-next__line">Approval gates, role boundaries and an evidence trail that let one person govern a group of AI agents.</span>
         </a>
       </nav>
+      <CaseStudyRail current="figure-proof" />
       <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>

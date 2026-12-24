@@ -101,7 +101,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
         <aside class="reveal about-figure lg:order-2">
           <KineticPlate3D category="earth" />
           <KineticPlate category="earth" class="plate-fallback" />
-          <p class="about-caption">Earth · rain-wet leaf</p>
+          <p class="about-caption"><span class="tabular-nums">01</span> · Earth · rain-wet leaf</p>
         </aside>
       </div>
     </div>
@@ -130,7 +130,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
             class="block w-full h-auto"
             fallbackTier="gallery"
           />
-          <p class="about-caption">{caption('Light', lightStill.image.alt)}</p>
+          <p class="about-caption"><span class="tabular-nums">02</span> · {caption('Light', lightStill.image.alt)}</p>
         </aside>
       </div>
     </div>
@@ -158,7 +158,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
             class="block w-full h-auto"
             fallbackTier="gallery"
           />
-          <p class="about-caption">{caption('Water', waterStill.image.alt)}</p>
+          <p class="about-caption"><span class="tabular-nums">03</span> · {caption('Water', waterStill.image.alt)}</p>
         </aside>
       </div>
     </div>

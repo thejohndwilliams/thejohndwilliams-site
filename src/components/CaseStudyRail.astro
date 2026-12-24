@@ -1,0 +1,37 @@
+---
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+
+const studies = [
+  { href: '/work/public-ledger/', id: 'public-ledger', n: '01', title: 'The Public Ledger' },
+  { href: '/work/enforcement-gates/', id: 'enforcement-gates', n: '02', title: 'Precision-Gated Enforcement' },
+  { href: '/work/verification-gate/', id: 'verification-gate', n: '03', title: 'Adversarial Verification' },
+  { href: '/work/figure-proof/', id: 'figure-proof', n: '04', title: 'Figures That Carry Their Proof' },
+  { href: '/work/agent-governance/', id: 'agent-governance', n: '05', title: 'Human Oversight' },
+  { href: '/work/signal-triage/', id: 'signal-triage', n: '06', title: 'Public-Signal Triage' },
+] as const;
+---
+
+<nav class="case-rail" aria-label="Case studies">
+  <p class="eyebrow case-rail__k">The body of work</p>
+  <ol class="case-rail__list">
+    {studies.map((study) => {
+      const isCurrent = study.id === current;
+      return (
+        <li>
+          <a
+            href={study.href}
+            class:list={['case-rail__link', { 'is-current': isCurrent }]}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            <span class="case-rail__n tabular-nums">{study.n}</span>
+            <span class="case-rail__title">{study.title}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</nav>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import data from '../../data/enforcement-sample.json';
 import { wilson, runToCertify } from '../../utils/wilson';
 import { countsFromPoints, indexAtLeast, sliderText } from '../../utils/enforcement-counts';
@@ -363,6 +364,7 @@ const jsonLd = {
           <span class="enf-next__line">Two independent models pass a claim only when raw evidence supports it, and the gate blocks the rest.</span>
         </a>
       </nav>
+      <CaseStudyRail current="enforcement-gates" />
       <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>

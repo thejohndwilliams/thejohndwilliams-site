@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import { decide, CASES, type ReviewerInput } from '../../utils/verification-gate';
 import { photoSrcset, photoTiers } from '../../utils/photo-src';
 import '../../styles/enforcement-gates.css';
@@ -209,6 +210,7 @@ const jsonLd = {
           <span class="enf-next__line">A dashboard drawn by a model from live data, where every figure carries its source, its state and its history.</span>
         </a>
       </nav>
+      <CaseStudyRail current="verification-gate" />
       <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>

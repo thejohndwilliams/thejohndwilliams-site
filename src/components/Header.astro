@@ -42,9 +42,6 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
             );
           })}
         </ul>
-        <button type="button" class="theme-toggle inline-flex items-center justify-center text-mute hover:text-cream transition-colors duration-300 py-2 min-h-[44px] min-w-[44px]" aria-pressed="false" aria-label="True black background">
-          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none" /></svg>
-        </button>
         {inquire && (
           <a
             href="mailto:jndwcreative@gmail.com"
@@ -75,9 +72,6 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
             <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" stroke-width="1.4" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m4.5 7.2 7.5 5.4 7.5-5.4" /></svg>
           </a>
         )}
-        <button type="button" class="theme-toggle flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full text-mute hover:text-cream transition-colors duration-300" aria-pressed="false" aria-label="True black background">
-          <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none" /></svg>
-        </button>
       </div>
     </nav>
   </div>
@@ -152,46 +146,10 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
     }
   }
 
-  // Dim / true-black toggle. Pre-paint script in BaseLayout applied the saved
-  // preference; this wires every .theme-toggle control (header has more than
-  // one across breakpoints) and keeps aria-pressed + theme-color meta in sync.
-  // The accessible name stays fixed. aria-pressed carries the state.
-  // The header persists across View Transitions, so guard against double-binding.
-  function initThemeToggle() {
-    const btns = document.querySelectorAll('.theme-toggle');
-    if (!btns.length) return;
-    // P3 fix, 2026-07-19: query the meta per sync, not once. The bound-once
-    // click closure outlives head swaps; a captured meta goes detached after
-    // the first navigation and status-bar color writes went nowhere.
-    const sync = () => {
-      const meta = document.querySelector('meta[name="theme-color"]');
-      const black = document.documentElement.getAttribute('data-theme') === 'black';
-      btns.forEach((b) => {
-        b.setAttribute('aria-pressed', String(black));
-      });
-      if (meta) meta.setAttribute('content', black ? '#000000' : '#0a0a0a');
-    };
-    sync();
-    btns.forEach((b) => {
-      const el = b as HTMLElement;
-      if (el.dataset.bound) return;
-      el.dataset.bound = '1';
-      el.addEventListener('click', () => {
-        const black = document.documentElement.getAttribute('data-theme') === 'black';
-        if (black) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', 'black');
-        try { localStorage.setItem('jw-theme', black ? 'dim' : 'black'); } catch (e) {}
-        sync();
-      });
-    });
-  }
-
   updateActiveNav();
   initGlassHeader();
-  initThemeToggle();
   document.addEventListener('astro:after-swap', () => {
     updateActiveNav();
     initGlassHeader();
-    initThemeToggle();
   });
 </script>
