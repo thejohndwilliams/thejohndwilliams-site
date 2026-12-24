@@ -166,6 +166,51 @@ export function initGlassSpecular(): void {
   );
 }
 
+let discloseAbort: AbortController | null = null;
+
+export function bindDisclose(root: ParentNode = document): void {
+  discloseAbort?.abort();
+  discloseAbort = null;
+  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-disclose]');
+  if (!buttons.length) return;
+  discloseAbort = new AbortController();
+  const { signal } = discloseAbort;
+  buttons.forEach((btn) => {
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    const sync = (open: boolean) => {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      panel.classList.toggle('is-open', open);
+      if (!prefersReducedMotion()) {
+        panel.style.transition = `opacity 220ms ${EASE_DISCLOSE}`;
+      } else {
+        panel.style.transition = 'none';
+      }
+    };
+    sync(btn.getAttribute('aria-expanded') === 'true');
+    btn.addEventListener(
+      'click',
+      () => {
+        sync(btn.getAttribute('aria-expanded') !== 'true');
+      },
+      { signal },
+    );
+    btn.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          event.preventDefault();
+          sync(false);
+          btn.focus();
+        }
+      },
+      { signal },
+    );
+  });
+}
+
 export function teardownMotion(): void {
   revealObserver?.disconnect();
   revealObserver = null;
@@ -175,6 +220,8 @@ export function teardownMotion(): void {
   bottomNavAbort = null;
   specularAbort?.abort();
   specularAbort = null;
+  discloseAbort?.abort();
+  discloseAbort = null;
 }
 
 export function bootMotion(): void {
@@ -183,6 +230,7 @@ export function bootMotion(): void {
   initExifReveal();
   initBottomNav();
   initGlassSpecular();
+  bindDisclose();
 }
 
 export function bindMotionRuntime(): void {

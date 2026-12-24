@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
+import CaseGateStrip from '../../components/CaseGateStrip.astro';
+import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import data from '../../data/enforcement-sample.json';
 import { wilson, runToCertify } from '../../utils/wilson';
 import { countsFromPoints, indexAtLeast, sliderText } from '../../utils/enforcement-counts';
@@ -113,12 +116,26 @@ const jsonLd = {
   </section>
 
   <article class="enf-page" data-enf-page>
-    <dl class="enf-meta">
-      <div><dt>Data</dt><dd>{meta.dataset}</dd></div>
-      <div><dt>Messages</dt><dd>{fmt(meta.messages_unique)} unique</dd></div>
-      <div><dt>Model</dt><dd>Logistic regression</dd></div>
-      <div><dt>Scope</dt><dd>Personal project, public data</dd></div>
-    </dl>
+    <CaseStudyMeta
+      index="Study 02"
+      items={[
+        { label: 'Data', value: meta.dataset },
+        { label: 'Messages', value: `${fmt(meta.messages_unique)} unique` },
+        { label: 'Model', value: 'Logistic regression' },
+        { label: 'Scope', value: 'Personal project, public data' },
+      ]}
+    />
+    <CaseGateStrip
+      label="Published gates"
+      gates={[
+        { k: 'Allow', v: 'Below the review floor' },
+        { k: 'Review', v: 'A person decides' },
+        { k: 'Auto-action', v: 'The model may act alone' },
+      ]}
+    />
+    <div class="case-specimen">
+      <SpecimenPlate file={HERO} plate="02" title="sky" />
+    </div>
 
     <p class="enf-lede" data-enf-lede>
       At the published gates, the model removes{' '}<span class="enf-num" data-bind="auto">{test.auto_tp}</span>{' '}of {spam} spam messages on its own, sends{' '}<span class="enf-num" data-bind="review">{test.review_spam + test.review_ham}</span>{' '}to a person, and lets{' '}<span class="enf-num" data-bind="missed">{test.allow_spam}</span>{' '}through.

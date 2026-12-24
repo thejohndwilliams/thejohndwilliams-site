@@ -163,10 +163,24 @@ Phase 2, Draft PR. Shared choreography lives in `src/lib/motion.ts`.
 on dark section seams. Hero photographs and gallery tiles stay clean. The layer
 stands down under reduced motion, reduced transparency, and slow refresh.
 
+## Phase 3 cohesion
+
+Draft PR. Tracks 3A, 3B and 3C sit on the OLED ladder and the Phase 2
+motion runtime.
+
+- `/work/public-ledger/evals/` opens with pass rate, regressions and last
+  run, then a monochrome family matrix and a dithered trend. Empty cells
+  stay empty until a live run exists. The Worker stays parked.
+- The six `/work/*` studies share metadata plates, gate strips, and the
+  body-of-work rail. Cleared copy stays.
+- `/photography/` and `/measured-light/` hang optical plates, keep tiles
+  clean, and walk with ArrowLeft, ArrowRight and Escape.
+
 ## What this phase does not do
 
 - Does not add a `/writing` surface.
 - Does not add a `/service/` page or a philanthropy section on `/about/`.
 - Does not add display, theme, or motion toggles.
+- Does not deploy the eval Worker.
 - Does not ship visual experiments that need a second owner review cycle
   beyond this Draft PR.

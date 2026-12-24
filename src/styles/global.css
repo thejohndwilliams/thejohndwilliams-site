@@ -1,6 +1,7 @@
 /* Self-hosted fonts - no Google CDN dependency */
 @import url('/fonts/fonts.css');
 @import './photo-frames.css';
+@import './phase3.css';
 
 /* OLED-first canvas (John, 2026-12-23). True black is the sole default.
    The midnight ladder lives on :root. No theme attribute, no visitor switch. */

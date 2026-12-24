@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExifPlate from '../components/ExifPlate.astro';
 import zoneData from '../data/zones.json';
 import { categories } from '../data/photography';
 import { ROMAN, ZONE_NAME, pooledShares, pct, zoneOf, lean } from '../utils/zones';
@@ -83,7 +84,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <section class="ml-hero hero-bleed relative flex items-end overflow-hidden" data-hero-under>
+  <section class="ml-hero hero-bleed relative overflow-hidden" data-hero-under>
     <picture>
       <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
       <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
@@ -92,20 +93,27 @@ const jsonLd = {
         width={hero.hero.w}
         height={hero.hero.h}
         alt={alt.get(HERO)}
-        class="ml-hero__img absolute inset-0 h-full w-full object-cover"
+        class="ml-hero__img block w-full h-auto"
         data-bleed-short
         fetchpriority="high"
         decoding="async"
       />
     </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="hero-lockup relative z-10 w-full pb-10 sm:pb-14 md:pb-16">
-      <p class="eyebrow mb-3 sm:mb-4">A study in eleven values</p>
-      <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
-    </div>
   </section>
+  <div class="photo-hero-lockup">
+    <p class="eyebrow mb-3 sm:mb-4">A study in eleven values</p>
+    <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
+  </div>
 
   <article class="ml-col" data-ml-page>
+    <ExifPlate
+      file={HERO}
+      plate="01"
+      extra={[
+        { label: 'Mean L', value: String(first.z.meanL) },
+        { label: 'Key zone', value: ROMAN[first.z.keyZone] },
+      ]}
+    />
     <p class="ml-lede">
       Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white, with middle grey at Zone V. Adams placed those zones when he exposed the negative. This study reads them from the other end, in the finished photographs: every pixel measured, every zone lifted out of the frame on its own.
     </p>

@@ -11,6 +11,7 @@ import {
   formatWilson,
   shortHash,
 } from '../../../../utils/public-ledger-evals';
+import { EVAL_PROVIDERS, familyAccuracy, heatLevel, kpiFromLatest } from '../../../../utils/eval-dashboard';
 import '../../../../styles/enforcement-gates.css';
 import '../../../../styles/public-ledger.css';
 import '../../../../styles/case-study-print.css';
@@ -20,7 +21,8 @@ const description =
   'Nightly evals of live models against a fixed public task set drawn from the Public Ledger snapshot. Code grades every item. No live eval run yet.';
 const dateLabel = snapshotDateLabel('2026-12-20T18:03:37.831Z');
 const counts = familyCounts();
-const providers = ['xai', 'openai', 'google-gemini', 'anthropic'];
+const providers = [...EVAL_PROVIDERS];
+const kpi = kpiFromLatest(latest, evalHistory);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -50,6 +52,25 @@ const jsonLd = {
         <a href="/work/public-ledger/method/" class="link-draw">Ledger method</a>
       </nav>
     </header>
+
+    <section class="pl-block" id="answer" aria-labelledby="answer-h">
+      <h2 id="answer-h">Answer</h2>
+      <p>Pass rate, regressions and the last finished night. Empty until a live run exists. No live eval run yet.</p>
+      <div class="eval-kpi" data-eval-kpi>
+        <div class="eval-kpi__cell">
+          <p class="eval-kpi__k">Pass rate</p>
+          <p class="eval-kpi__v tabular-nums" data-kpi-pass>{formatPct(kpi.passRate)}</p>
+        </div>
+        <div class="eval-kpi__cell">
+          <p class="eval-kpi__k">Regressions</p>
+          <p class="eval-kpi__v tabular-nums" data-kpi-reg>{kpi.regressions == null ? 'n/a' : String(kpi.regressions)}</p>
+        </div>
+        <div class="eval-kpi__cell">
+          <p class="eval-kpi__k">Last run</p>
+          <p class="eval-kpi__v tabular-nums" data-kpi-run>{kpi.lastRun || 'none'}</p>
+        </div>
+      </div>
+    </section>
 
     <section class="pl-plate pl-surface" id="readout" data-run-id={latest.snapshotRunId}>
       <LedgerCaption index="LEDGER / EVALS" date={dateLabel} />
@@ -89,6 +110,55 @@ const jsonLd = {
         </div>
       </dl>
       <p class="pl-plate__caption">The task set is fixed against {latest.snapshotRunId} so nights stay comparable. Phase 2 does not refresh the snapshot. Bound to task set {shortHash(latest.taskSetSha256)}.</p>
+    </section>
+
+    <section class="pl-block" id="heatmap">
+      <h2>Family matrix</h2>
+      <p>Each cell is one provider against one family. Empty cells mean no live eval run yet. Arrow keys move. Enter reads the cell.</p>
+      <div class="eval-heat" data-eval-heat>
+        <table>
+          <caption class="sr-only">Pass rate by provider and family</caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              {taskSet.families.map((family) => (
+                <th scope="col">{family}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {providers.map((provider, row) => {
+              const model = latest.models.find((item) => item.provider === provider);
+              return (
+                <tr>
+                  <th scope="row">{provider}</th>
+                  {taskSet.families.map((family, col) => {
+                    const accuracy = familyAccuracy(model, family);
+                    return (
+                      <td>
+                        <button
+                          type="button"
+                          class="eval-heat__cell"
+                          data-heat-cell
+                          data-row={row}
+                          data-col={col}
+                          data-provider={provider}
+                          data-family={family}
+                          data-level={heatLevel(accuracy)}
+                          aria-label={`${provider} ${family} ${formatPct(accuracy)}`}
+                        >
+                          {formatPct(accuracy)}
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p class="eval-heat__read" data-heat-read aria-live="polite">No live eval run yet. Cells stay empty.</p>
+      </div>
     </section>
 
     <section class="pl-block" id="models">
@@ -182,6 +252,24 @@ const jsonLd = {
       </div>
     </section>
 
+    <section class="pl-block" id="trend">
+      <h2>Nightly trend</h2>
+      <p>Pass rate across finished nights. Zoom changes the window. The dither is atmosphere, not a score.</p>
+      <figure class="eval-trend" data-eval-trend data-zoom="1">
+        <svg viewBox="0 0 640 160" role="img" aria-labelledby="eval-trend-title eval-trend-desc">
+          <title id="eval-trend-title">Pass rate by night</title>
+          <desc id="eval-trend-desc">No nightly eval run is recorded. The trend stays empty.</desc>
+          <line x1="40" y1="130" x2="600" y2="130" class="pl-chart__axis"></line>
+          <line x1="40" y1="20" x2="40" y2="130" class="pl-chart__axis"></line>
+        </svg>
+        <div class="eval-trend__tools">
+          <button type="button" data-trend-zoom="in">Zoom in</button>
+          <button type="button" data-trend-zoom="out">Zoom out</button>
+        </div>
+        <figcaption class="pl-plate__caption">No nightly eval run is recorded. The history rail fills after the first finished run.</figcaption>
+      </figure>
+    </section>
+
     <section class="pl-block" id="families">
       <h2>Families</h2>
       <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways.</p>
@@ -265,6 +353,47 @@ const jsonLd = {
           ))}
         </ol>
       )}
+    </section>
+
+    <section class="pl-block" id="trace">
+      <h2>Agent trace and approval gates</h2>
+      <p>The nightly job stays parked until the Worker, database and keys are set up. This log is the standing gate list, not a live run.</p>
+      <div class="eval-trace">
+        <button
+          type="button"
+          class="eval-trace__btn"
+          data-disclose
+          aria-expanded="false"
+          aria-controls="eval-trace-panel"
+        >
+          <span class="eval-trace__closed">Open the gate log</span>
+          <span class="eval-trace__open">Close the gate log</span>
+        </button>
+        <div class="eval-trace__panel" id="eval-trace-panel" hidden>
+          <ol class="eval-trace__list">
+            <li>
+              <span class="eval-trace__k tabular-nums">01 · Kill switch</span>
+              <span>EVALS_ENABLED and the database control row must both be on. Default is off. No live eval run yet.</span>
+            </li>
+            <li>
+              <span class="eval-trace__k tabular-nums">02 · Request cap</span>
+              <span>Daily request cap stops further calls. Remaining items are marked not run, and the run is partial.</span>
+            </li>
+            <li>
+              <span class="eval-trace__k tabular-nums">03 · Token cap</span>
+              <span>Daily token cap stops further calls. Caps are counts, never money. The page never calls a model.</span>
+            </li>
+            <li>
+              <span class="eval-trace__k tabular-nums">04 · Graders</span>
+              <span>Code grades every item. Lookup, join, triage, change detection, citation, abstention, injection.</span>
+            </li>
+            <li>
+              <span class="eval-trace__k tabular-nums">05 · Publish</span>
+              <span>Misses are listed as openly as passes. A partial run is never labeled ok.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <section class="pl-block" id="provenance">

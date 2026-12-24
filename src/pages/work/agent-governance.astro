@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
+import CaseGateStrip from '../../components/CaseGateStrip.astro';
+import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import GateFlow from '../../components/GateFlow.astro';
 import AuditTrail from '../../components/AuditTrail.astro';
 import ControlsMap from '../../components/ControlsMap.astro';
@@ -106,12 +109,22 @@ const roles = [
   </section>
 
   <article class="enf-page gov-page" data-agent-governance>
-    <dl class="enf-meta">
-      <div><dt>Scope</dt><dd>Personal project</dd></div>
-      <div><dt>Agents</dt><dd>Research, drafting, scheduling, software</dd></div>
-      <div><dt>Mapped to</dt><dd>NIST AI RMF, ISO/IEC 42001</dd></div>
-      <div><dt>Claims</dt><dd>The design, not results</dd></div>
-    </dl>
+    <CaseStudyMeta
+      index="Study 05"
+      items={[
+        { label: 'Scope', value: 'Personal project' },
+        { label: 'Agents', value: 'Research, drafting, scheduling, software' },
+        { label: 'Mapped to', value: 'NIST AI RMF, ISO/IEC 42001' },
+        { label: 'Claims', value: 'The design, not results' },
+      ]}
+    />
+    <CaseGateStrip
+      label="Approval gates"
+      gates={acts.map((act) => ({ k: act.verb, v: act.needs }))}
+    />
+    <div class="case-specimen">
+      <SpecimenPlate file={HERO} plate="05" title="structure" />
+    </div>
 
     <p class="enf-lede">An agent may prepare anything. Only the <span class="enf-num">Operator</span> acts on what cannot be undone, and an agent saying the Operator approved is never approval.</p>
 

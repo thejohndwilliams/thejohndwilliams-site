@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../../components/CaseStudyRail.astro';
+import CaseStudyMeta from '../../../components/CaseStudyMeta.astro';
+import CaseGateStrip from '../../../components/CaseGateStrip.astro';
 import LedgerCaption from '../../../components/LedgerCaption.astro';
 import {
   ledgerSnapshot as snap,
@@ -57,6 +59,24 @@ const jsonLd = {
         {firstCase && <a href={caseHref(firstCase.id)} class="link-draw">Open {firstCase.cveId}</a>}
       </nav>
     </header>
+
+    <CaseStudyMeta
+      index="Study 01"
+      items={[
+        { label: 'Run', value: snap.runId },
+        { label: 'Snapshot', value: dateLabel },
+        { label: 'Records', value: String(snap.counts.records) },
+        { label: 'Status', value: snap.runStatus },
+      ]}
+    />
+    <CaseGateStrip
+      label="Priority bands"
+      gates={[
+        { k: 'High', v: `${snap.counts.byBand.High} records` },
+        { k: 'Elevated', v: `${snap.counts.byBand.Elevated} records` },
+        { k: 'Watch', v: `${snap.counts.byBand.Watch} records` },
+      ]}
+    />
 
     <section class="pl-plate" id="run" data-run-id={snap.runId}>
       <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />

@@ -143,12 +143,31 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   });
 
   picks.hidden = false;
-  picks.querySelectorAll<HTMLButtonElement>('.ml-pick').forEach((btn) => {
+  const pickButtons = Array.from(picks.querySelectorAll<HTMLButtonElement>('.ml-pick'));
+  pickButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const p = byFile.get(btn.dataset.file!);
       if (p && p !== current) void load(p);
     }, { signal });
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === 'Escape') {
+      choose([]);
+      return;
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const index = pickButtons.findIndex((btn) => btn.dataset.file === current.file);
+    if (index < 0) return;
+    const nextIndex = event.key === 'ArrowRight'
+      ? Math.min(pickButtons.length - 1, index + 1)
+      : Math.max(0, index - 1);
+    const next = byFile.get(pickButtons[nextIndex]?.dataset.file || '');
+    if (!next || next === current) return;
+    event.preventDefault();
+    void load(next);
+  }, { signal });
 
   // The spot meter. Pointer position to canvas pixel; the reading is the
   // half-unit L* the lightness map already holds for that pixel.

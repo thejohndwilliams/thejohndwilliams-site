@@ -23,6 +23,8 @@ describe('phase 2 motion runtime', () => {
     expect(motion).toMatch(/exifObserver\?\.disconnect\(\)/);
     expect(motion).toMatch(/bottomNavAbort\?\.abort\(\)/);
     expect(motion).toMatch(/specularAbort\?\.abort\(\)/);
+    expect(motion).toMatch(/discloseAbort\?\.abort\(\)/);
+    expect(motion).toContain('bindDisclose');
   });
 
   it('keeps a static reduced-motion path and Lenis-aware back-to-top', () => {

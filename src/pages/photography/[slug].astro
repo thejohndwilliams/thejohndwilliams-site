@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeasuredLight from '../../components/MeasuredLight.astro';
+import ExifPlate from '../../components/ExifPlate.astro';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
 import { frameClass, photoSrcset, photoTiers, plateSizes, RELATED_SIZES } from '../../utils/photo-src';
@@ -188,17 +189,7 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
   {exifDetails.length > 0 && (
     <section class="section-light py-10 sm:py-16 md:py-20 relative z-10">
       <div class="container-narrow">
-        <div class="max-w-md">
-          <p class="text-sm tracking-[0.2em] uppercase text-mute mb-4 sm:mb-6">Technical Details</p>
-          <dl class="space-y-3" id="exif-list">
-            {exifDetails.map(({ label, value }) => (
-              <div class="exif-row flex items-baseline justify-between gap-4">
-                <dt class="text-sm text-mute uppercase tracking-[0.1em] flex-shrink-0">{label}</dt>
-                <dd class="text-sm opacity-80 text-right">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <ExifPlate file={image.file} plate={String(currentIdx + 1).padStart(2, '0')} />
       </div>
     </section>
   )}
@@ -239,10 +230,6 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
                   decoding="async"
                 />
               </picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"></div>
-              <div class="absolute bottom-0 left-0 right-0 z-10 p-3 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 transition-[opacity,transform] duration-300 ease-smooth">
-                <p class="text-sm text-cream/90">{rel.alt}</p>
-              </div>
             </a>
           ))}
         </div>
@@ -264,71 +251,6 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
     </div>
   </section>
 
-  {/* Keyboard navigation - arrow keys between photo pages */}
-  <script>
-    // AbortController hygiene: this module runs once per session, but
-    // initKeyboardNav re-runs on every astro:after-swap (site-wide). The
-    // document-level keydown previously accumulated one handler per page
-    // visit, each closure retaining the detached page DOM. Same failure
-    // class as the gallery lightbox crash (fixed 2026-06-09).
-    let kbAbort: AbortController | null = null;
-
-    function initKeyboardNav() {
-      kbAbort?.abort();
-      kbAbort = null;
-      const prev = document.getElementById('nav-prev') as HTMLAnchorElement | null;
-      const next = document.getElementById('nav-next') as HTMLAnchorElement | null;
-      const returnLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-photo-return]');
-      if (!prev && !next && !returnLinks.length) return;
-      kbAbort = new AbortController();
-      const { signal } = kbAbort;
-
-      returnLinks.forEach((a) => {
-        a.addEventListener('click', () => {
-          const file = a.dataset.photoReturn || '';
-          if (!file) return;
-          try { sessionStorage.setItem('jw-return-photo', file); } catch {}
-        }, { signal });
-      });
-
-      if (!prev && !next) return;
-
-      function handleKey(e: KeyboardEvent) {
-        // Don't intercept if user is in an input or modifier keys held
-        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-
-        if (e.key === 'ArrowLeft' && prev) {
-          e.preventDefault();
-          prev.click();
-        } else if (e.key === 'ArrowRight' && next) {
-          e.preventDefault();
-          next.click();
-        }
-      }
-
-      document.addEventListener('keydown', handleKey, { signal });
-
-      // Show arrows on any mouse movement in hero area (desktop affordance)
-      const hero = document.querySelector('section:first-of-type');
-      if (hero) {
-        hero.addEventListener('mouseenter', () => {
-          if (prev) prev.style.opacity = '0.6';
-          if (next) next.style.opacity = '0.6';
-        }, { signal });
-        hero.addEventListener('mouseleave', () => {
-          // P2 fix, 2026-07-19: clear the inline value instead of writing 0.
-          // An inline "opacity: 0" outranked hover:/focus-visible: utilities,
-          // so after any mouse pass over the hero, keyboard focus landed on
-          // an invisible arrow. Empty string hands control back to the CSS.
-          if (prev) prev.style.opacity = '';
-          if (next) next.style.opacity = '';
-        }, { signal });
-      }
-    }
-
-    initKeyboardNav();
-    document.addEventListener('astro:after-swap', initKeyboardNav);
-  </script>
+  <script src="../../scripts/photo-detail.ts"></script>
 
 </BaseLayout>

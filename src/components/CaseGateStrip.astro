@@ -1,0 +1,26 @@
+---
+interface Gate {
+  k: string;
+  v: string;
+}
+
+interface Props {
+  label: string;
+  gates: Gate[];
+}
+
+const { label, gates } = Astro.props;
+---
+
+<figure class="case-gates" aria-label={label}>
+  <figcaption class="case-gates__k">{label}</figcaption>
+  <ol class="case-gates__list">
+    {gates.map((gate, i) => (
+      <li class="case-gates__item">
+        <span class="case-gates__n tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+        <span class="case-gates__name">{gate.k}</span>
+        <span class="case-gates__v">{gate.v}</span>
+      </li>
+    ))}
+  </ol>
+</figure>

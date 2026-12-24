@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
+import CaseGateStrip from '../../components/CaseGateStrip.astro';
+import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import benchmark from '../../data/signal-triage.json';
 import {
   evaluateStream,
@@ -121,12 +124,26 @@ const jsonLd = {
   </section>
 
   <article class="enf-page sig-page" data-sig-page>
-    <dl class="enf-meta">
-      <div><dt>Scope</dt><dd>Personal project, synthetic benchmark</dd></div>
-      <div><dt>Stream</dt><dd>{fmt(meta.posts_total)} posts, {meta.windows} windows</dd></div>
-      <div><dt>Method</dt><dd>Release gates, Wilson 95% CI</dd></div>
-      <div><dt>Published</dt><dd>November 2026</dd></div>
-    </dl>
+    <CaseStudyMeta
+      index="Study 06"
+      items={[
+        { label: 'Scope', value: 'Personal project, synthetic benchmark' },
+        { label: 'Stream', value: `${fmt(meta.posts_total)} posts, ${meta.windows} windows` },
+        { label: 'Method', value: 'Release gates, Wilson 95% CI' },
+        { label: 'Published', value: 'November 2026' },
+      ]}
+    />
+    <CaseGateStrip
+      label="Release gates"
+      gates={[
+        { k: 'Precision', v: `${pct(meta.precision_gate, 0)} floor` },
+        { k: 'Recall', v: `${pct(meta.recall_gate, 0)} floor` },
+        { k: 'Approval', v: 'A person approves each change' },
+      ]}
+    />
+    <div class="case-specimen">
+      <SpecimenPlate file={HERO} plate="06" title="structure" />
+    </div>
 
     <p class="enf-lede">
       On the benchmark stream, the gated query holds{' '}<span class="enf-num" data-sig-bind="precision">{pct(gated.precision)}</span>{' '}precision, cuts false alarms from{' '}<span class="enf-num">{ungated.fp}</span>{' '}to{' '}<span class="enf-num" data-sig-bind="fp">{gated.fp}</span>, and raises an early warning{' '}<span class="enf-num" data-sig-bind="lead">{gated.leadMinutes} min</span>{' '}before a status page updates.
