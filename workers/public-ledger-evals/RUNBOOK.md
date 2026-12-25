@@ -5,7 +5,7 @@ This file is for John after the Draft PR is reviewed and merged. Do not execute 
 ## 1. Database
 
 1. Create the D1 database `public-ledger-evals`.
-2. Apply `workers/public-ledger-evals/migrations/0001_init.sql`.
+2. Apply `workers/public-ledger-evals/migrations/0001_init.sql`, then `workers/public-ledger-evals/migrations/0002_loop_depth.sql`.
 3. Put the database ID into `wrangler.toml` in a follow-up Draft PR, replacing `REPLACE_WITH_D1_ID`.
 
 ## 2. Deploy

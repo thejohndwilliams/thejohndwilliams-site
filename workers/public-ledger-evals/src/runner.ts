@@ -1,7 +1,9 @@
 import { canCall, applyCall, type CapState } from '../../../src/lib/public-ledger/evals/caps';
 import { CHUNK_COUNT, EXTERNAL_SUBREQUEST_BUDGET, MAX_CALLS_PER_CHUNK } from '../../../src/lib/public-ledger/evals/chunk';
+import { parseLoopDepth } from '../../../src/lib/public-ledger/evals/effort';
 import { gradeTask, renderTaskPrompt } from '../../../src/lib/public-ledger/evals/grade';
 import { sha256Hex } from '../../../src/lib/public-ledger/evals/hash';
+import { runLoopRounds } from '../../../src/lib/public-ledger/evals/loop';
 import { deriveRunStatus, killSwitchOn } from '../../../src/lib/public-ledger/evals/status';
 import type { EvalTask, TaskSet } from '../../../src/lib/public-ledger/evals/types';
 import { wilson95 } from '../../../src/lib/public-ledger/evals/wilson';
@@ -260,6 +262,7 @@ export async function runNightly(
   });
 
   const work = chunkSlice(workList(taskSet, providers), chunkIndex);
+  const loopsRequested = parseLoopDepth(env.LOOP_DEPTH, 1);
   const usage = await store.getUsage(night);
   let caps: CapState = {
     requests: usage.requests,
@@ -293,15 +296,22 @@ export async function runNightly(
         response_sha256: null,
         model_id_requested: item.provider.model,
         model_id_resolved: null,
+        loops_requested: loopsRequested,
+        loops_executed: 0,
+        converged_at_round: null,
+        wall_clock_s: null,
+        critical_path_s: null,
       });
       continue;
     }
     const prompt = renderTaskPrompt(item.task);
-    const result = await item.provider.call(prompt);
-    providerCalls += 1;
-    subrequests += 1;
-    const tokens = result.tokensIn + result.tokensOut;
-    caps = applyCall(caps, tokens);
+    const result = await runLoopRounds(loopsRequested, prompt, async (roundPrompt) => {
+      const round = await item.provider.call(roundPrompt);
+      providerCalls += 1;
+      subrequests += 1;
+      caps = applyCall(caps, round.tokensIn + round.tokensOut);
+      return round;
+    });
     if (!result.ok) {
       rows.push({
         eval_run_id: evalRunId,
@@ -320,6 +330,11 @@ export async function runNightly(
         response_sha256: result.raw ? await sha256Hex(result.raw) : null,
         model_id_requested: item.provider.model,
         model_id_resolved: result.resolvedModel,
+        loops_requested: result.loopsRequested,
+        loops_executed: result.loopsExecuted,
+        converged_at_round: result.convergedAtRound,
+        wall_clock_s: result.wallClockS,
+        critical_path_s: result.criticalPathS,
       });
       continue;
     }
@@ -341,6 +356,11 @@ export async function runNightly(
       response_sha256: await sha256Hex(result.raw),
       model_id_requested: item.provider.model,
       model_id_resolved: result.resolvedModel,
+      loops_requested: result.loopsRequested,
+      loops_executed: result.loopsExecuted,
+      converged_at_round: result.convergedAtRound,
+      wall_clock_s: result.wallClockS,
+      critical_path_s: result.criticalPathS,
     });
   }
 
@@ -366,6 +386,11 @@ export async function runNightly(
         response_sha256: null,
         model_id_requested: item.provider.model,
         model_id_resolved: null,
+        loops_requested: loopsRequested,
+        loops_executed: 0,
+        converged_at_round: null,
+        wall_clock_s: null,
+        critical_path_s: null,
       });
     }
   }

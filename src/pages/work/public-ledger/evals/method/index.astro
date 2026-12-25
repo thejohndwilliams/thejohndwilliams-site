@@ -115,6 +115,8 @@ const jsonLd = {
     <section class="pl-block" id="limits">
       <h2>Limits</h2>
       <p>The snapshot is fixed. The task count is small. Provider model IDs can drift, which is why requested and resolved IDs are both recorded. No live eval run has happened yet. The pages read a committed static snapshot until the Worker, database and keys are set up by hand.</p>
+      <p>Loop depth k is 1, 2 or 3. Each extra round re-reads the records. The loop stops early when two consecutive replies match. Effort curves on the dashboard that are marked illustrative seed are not production telemetry.</p>
+      <p>The engineering corpus is a separate set: pull request diff review, design-invariant checks, policy gates and verification-gate edge cases. Each item publishes corpus id, source kind, dedupe hash and contaminationChecked true.</p>
       <p>{NVD_NOTICE}</p>
       <p>Normalized or joined NVD fields on this ledger are labeled Derived from NVD data.</p>
       <p>{KEV_NOTICE}</p>

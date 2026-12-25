@@ -1,11 +1,15 @@
 import latest from '../../public/data/public-ledger/evals/latest.json';
 import history from '../../public/data/public-ledger/evals/history.json';
+import effortCurves from '../../public/data/public-ledger/evals/effort-curves.json';
 import taskSet from '../data/public-ledger/evals/task-set-v1.json';
-import type { HistoryExport, LatestExport, TaskSet } from '../lib/public-ledger/evals/types';
+import engineeringCorpus from '../data/public-ledger/evals/corpus-engineering-v1.json';
+import type { EngineeringCorpus, HistoryExport, LatestExport, TaskSet } from '../lib/public-ledger/evals/types';
 
 export const evalLatest = latest as LatestExport;
 export const evalHistory = history as HistoryExport;
 export const evalTaskSet = taskSet as TaskSet;
+export const evalEffortCurves = effortCurves;
+export const evalEngineeringCorpus = engineeringCorpus as EngineeringCorpus;
 
 export function familyCounts(set: TaskSet = evalTaskSet): Record<string, number> {
   const counts: Record<string, number> = {};

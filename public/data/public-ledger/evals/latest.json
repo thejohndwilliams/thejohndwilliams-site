@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "taskSetVersion": "v1",
   "taskSetSha256": "7459772e68abcca8eaa17243bfc6b4ad7f6cf6c48fac2fb8bcff3c145dc28536",
   "snapshotRunId": "RUN-001",
@@ -22,5 +22,53 @@
     "injection-v1"
   ],
   "models": [],
-  "misses": []
+  "misses": [],
+  "effortCurveSource": "illustrative-seed",
+  "effortCurveLabel": "Illustrative seed figures. No live eval run yet. These curves are not production telemetry.",
+  "effortCurves": [
+    {
+      "loopsRequested": 1,
+      "loopsExecuted": 1,
+      "convergedAtRound": 1,
+      "earlyExitRate": 0,
+      "wallClockS": 1.35,
+      "criticalPathS": 1.35,
+      "speedupFactor": 1,
+      "qualityScore": 0.5,
+      "passRate": 0.5,
+      "qualityGain": 0,
+      "items": 6,
+      "illustrative": true
+    },
+    {
+      "loopsRequested": 2,
+      "loopsExecuted": 1.5,
+      "convergedAtRound": 1.5,
+      "earlyExitRate": 0.5,
+      "wallClockS": 1.967,
+      "criticalPathS": 1.967,
+      "speedupFactor": 1.5,
+      "qualityScore": 0.833,
+      "passRate": 0.833,
+      "qualityGain": 0.333,
+      "items": 6,
+      "illustrative": true
+    },
+    {
+      "loopsRequested": 3,
+      "loopsExecuted": 1.833,
+      "convergedAtRound": 1.833,
+      "earlyExitRate": 0.833,
+      "wallClockS": 2.417,
+      "criticalPathS": 2.417,
+      "speedupFactor": 1.917,
+      "qualityScore": 0.833,
+      "passRate": 0.833,
+      "qualityGain": 0.333,
+      "items": 6,
+      "illustrative": true
+    }
+  ],
+  "engineeringCorpusId": "engineering-v1",
+  "engineeringCorpusSha256": "8c9c90139518ef33a20dd112c178f3b08d7db391f543994d8479b845a88412bc"
 }

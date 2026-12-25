@@ -3,6 +3,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import LedgerCaption from '../../../../components/LedgerCaption.astro';
 import { snapshotDateLabel } from '../../../../utils/public-ledger';
 import {
+  evalEngineeringCorpus as corpus,
   evalHistory,
   evalLatest as latest,
   evalTaskSet as taskSet,
@@ -11,7 +12,7 @@ import {
   formatWilson,
   shortHash,
 } from '../../../../utils/public-ledger-evals';
-import { EVAL_PROVIDERS, familyAccuracy, heatLevel, kpiFromLatest } from '../../../../utils/eval-dashboard';
+import { EVAL_PROVIDERS, effortPlotMarks, familyAccuracy, heatLevel, kpiFromLatest, polyline } from '../../../../utils/eval-dashboard';
 import '../../../../styles/enforcement-gates.css';
 import '../../../../styles/public-ledger.css';
 import '../../../../styles/case-study-print.css';
@@ -23,6 +24,8 @@ const dateLabel = snapshotDateLabel('2026-12-20T18:03:37.831Z');
 const counts = familyCounts();
 const providers = [...EVAL_PROVIDERS];
 const kpi = kpiFromLatest(latest, evalHistory);
+const effortMarks = effortPlotMarks(latest.effortCurves);
+const corpusCounts = Object.fromEntries(corpus.families.map((family) => [family, corpus.tasks.filter((task) => task.family === family).length]));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -252,6 +255,113 @@ const jsonLd = {
       </div>
     </section>
 
+    <section class="pl-block" id="effort">
+      <h2>Effort Curve (k = 1 / 2 / 3)</h2>
+      <p>Wall-clock latency against quality gain and early-exit rate across loop depths. A loop may stop when two consecutive replies match. The table under the figure is the same data.</p>
+      <p class="pl-note" data-effort-label>{latest.effortCurveLabel}</p>
+      <figure class="eval-effort" data-eval-effort data-effort-source={latest.effortCurveSource}>
+        <svg viewBox="0 0 640 180" role="img" aria-labelledby="eval-effort-title eval-effort-desc">
+          <title id="eval-effort-title">Effort curve by loop depth</title>
+          <desc id="eval-effort-desc">{latest.effortCurveLabel}</desc>
+          <line x1="40" y1="150" x2="600" y2="150" class="pl-chart__axis"></line>
+          <line x1="40" y1="30" x2="40" y2="150" class="pl-chart__axis"></line>
+          {effortMarks.length > 1 && (
+            <>
+              <polyline points={polyline(effortMarks, 'wallY')} class="eval-effort__wall" fill="none"></polyline>
+              <polyline points={polyline(effortMarks, 'qualityY')} class="eval-effort__quality" fill="none"></polyline>
+              <polyline points={polyline(effortMarks, 'earlyY')} class="eval-effort__early" fill="none"></polyline>
+            </>
+          )}
+          {effortMarks.map((mark) => (
+            <g>
+              <circle cx={mark.x} cy={mark.wallY} r="4" class="eval-effort__wall-mark"></circle>
+              <circle cx={mark.x} cy={mark.qualityY} r="3.5" class="eval-effort__quality-mark"></circle>
+            </g>
+          ))}
+        </svg>
+        <ol class="eval-effort__ks" aria-hidden="true">
+          {effortMarks.map((mark) => (
+            <li>k = {mark.k}</li>
+          ))}
+        </ol>
+        <ul class="eval-effort__legend">
+          <li><span class="eval-effort__swatch eval-effort__swatch--wall"></span> Wall clock</li>
+          <li><span class="eval-effort__swatch eval-effort__swatch--quality"></span> Quality</li>
+          <li><span class="eval-effort__swatch eval-effort__swatch--early"></span> Early exit</li>
+        </ul>
+        <figcaption class="pl-plate__caption">Seed traces, not a live run. Snapshot {latest.snapshotRunId}.</figcaption>
+      </figure>
+      <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways.</p>
+      <div class="pl-table-wrap">
+        <table class="pl-table" data-effort-table>
+          <caption>Text equivalent of the effort curve</caption>
+          <thead>
+            <tr>
+              <th scope="col">k</th>
+              <th scope="col" class="pl-num">Loops executed</th>
+              <th scope="col" class="pl-num">Converged at</th>
+              <th scope="col" class="pl-num">Early exit</th>
+              <th scope="col" class="pl-num">Wall clock s</th>
+              <th scope="col" class="pl-num">Critical path s</th>
+              <th scope="col" class="pl-num">Speedup</th>
+              <th scope="col" class="pl-num">Quality</th>
+              <th scope="col" class="pl-num">Pass rate</th>
+              <th scope="col" class="pl-num">Quality gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            {latest.effortCurves.map((curve) => (
+              <tr data-effort-k={curve.loopsRequested}>
+                <td>{curve.loopsRequested}</td>
+                <td class="pl-num">{curve.loopsExecuted.toFixed(3)}</td>
+                <td class="pl-num">{curve.convergedAtRound == null ? 'n/a' : curve.convergedAtRound.toFixed(3)}</td>
+                <td class="pl-num">{formatPct(curve.earlyExitRate)}</td>
+                <td class="pl-num">{curve.wallClockS.toFixed(3)}</td>
+                <td class="pl-num">{curve.criticalPathS.toFixed(3)}</td>
+                <td class="pl-num">{curve.speedupFactor.toFixed(3)}</td>
+                <td class="pl-num">{formatPct(curve.qualityScore)}</td>
+                <td class="pl-num">{formatPct(curve.passRate)}</td>
+                <td class="pl-num">{formatPct(curve.qualityGain)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pl-block" id="corpus">
+      <h2>Engineering corpus</h2>
+      <p>Sixteen unique tasks drawn from this site's published design, governance and verification rules. Each item carries a corpus id, source kind, dedupe hash and a contamination check. Public Ledger task set v1 stays fixed for nightly CVE grading.</p>
+      <p class="pl-note">Corpus {corpus.corpusId}. Contamination checked: {corpus.contaminationChecked ? 'yes' : 'no'}. Bound to {shortHash(latest.engineeringCorpusSha256)}.</p>
+      <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways.</p>
+      <div class="pl-table-wrap">
+        <table class="pl-table">
+          <caption class="sr-only">Engineering corpus tasks and provenance</caption>
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Family</th>
+              <th scope="col">Source kind</th>
+              <th scope="col">Dedupe hash</th>
+              <th scope="col">Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            {corpus.tasks.map((task) => (
+              <tr>
+                <td>{task.id}</td>
+                <td>{task.family}</td>
+                <td>{task.sourceKind}</td>
+                <td class="pl-hash">{shortHash(task.dedupeHash)}</td>
+                <td>{task.question}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="pl-scroll-hint">Family counts: {corpus.families.map((family) => `${family} ${corpusCounts[family]}`).join(', ')}.</p>
+    </section>
+
     <section class="pl-block" id="trend">
       <h2>Nightly trend</h2>
       <p>Pass rate across finished nights. Zoom changes the window. The dither is atmosphere, not a score.</p>
@@ -408,8 +518,11 @@ const jsonLd = {
         <div><dt>Snapshot SHA-256</dt><dd class="pl-hash">{latest.snapshotSha256}</dd></div>
         <div><dt>Prompt SHA-256</dt><dd class="pl-hash">{latest.promptSha256}</dd></div>
         <div><dt>Graders</dt><dd>{latest.graderIds.join(', ')}</dd></div>
+        <div><dt>Engineering corpus</dt><dd>{latest.engineeringCorpusId}</dd></div>
+        <div><dt>Engineering corpus SHA-256</dt><dd class="pl-hash">{latest.engineeringCorpusSha256}</dd></div>
+        <div><dt>Effort curve source</dt><dd>{latest.effortCurveSource}</dd></div>
       </dl>
-      <p>JSON exports: <a href="/api/ledger/evals/latest.json" class="link-draw">latest</a>, <a href="/api/ledger/evals/history.json" class="link-draw">history</a>, <a href="/data/public-ledger/evals/latest.json" class="link-draw">static latest</a>, <a href="/data/public-ledger/evals/history.json" class="link-draw">static history</a>.</p>
+      <p>JSON exports: <a href="/api/ledger/evals/latest.json" class="link-draw">latest</a>, <a href="/api/ledger/evals/history.json" class="link-draw">history</a>, <a href="/api/ledger/evals/effort-curves.json" class="link-draw">effort curves</a>, <a href="/api/ledger/evals/corpus.json" class="link-draw">engineering corpus</a>, <a href="/data/public-ledger/evals/latest.json" class="link-draw">static latest</a>, <a href="/data/public-ledger/evals/history.json" class="link-draw">static history</a>, <a href="/data/public-ledger/evals/effort-curves.json" class="link-draw">static effort curves</a>.</p>
       <p>Keys for task set v1 are public, so a reader can regrade a run. The method is on <a href="/work/public-ledger/evals/method/" class="link-draw">Grading live models every night</a>.</p>
     </section>
 

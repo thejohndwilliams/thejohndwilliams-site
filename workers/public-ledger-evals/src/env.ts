@@ -21,6 +21,7 @@ export interface Env {
   MODEL_OPENAI?: string;
   MODEL_GEMINI?: string;
   MODEL_ANTHROPIC?: string;
+  LOOP_DEPTH?: string;
   XAI_API_KEY?: string;
   OPENAI_API_KEY?: string;
   GEMINI_API_KEY?: string;

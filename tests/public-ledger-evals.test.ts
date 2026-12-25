@@ -264,6 +264,7 @@ describe('Public Ledger eval export and Worker fetch', () => {
     expect(latest.status).toBe('no-live-run');
     expect(latest.label).toContain('No live eval run yet');
     expect(latest.models).toEqual([]);
+    expect(latest.effortCurveSource).toBe('illustrative-seed');
     expect(hasScoreLeak(latest)).toBe(false);
     expect(history.runs).toEqual([]);
   });
@@ -288,6 +289,11 @@ describe('Public Ledger eval export and Worker fetch', () => {
     expect(published.keysPublic).toBe(true);
     expect(published.tasks.length).toBe(taskSet.tasks.length);
 
+    const curvesRes = await handleFetch(new Request('https://thejohndwilliams.com/api/ledger/evals/effort-curves.json'), env);
+    expect(curvesRes.status).toBe(200);
+    const corpusRes = await handleFetch(new Request('https://thejohndwilliams.com/api/ledger/evals/corpus.json'), env);
+    expect(corpusRes.status).toBe(200);
+
     const post = await handleFetch(
       new Request('https://thejohndwilliams.com/api/ledger/evals/latest.json', { method: 'POST' }),
       env,
@@ -308,6 +314,8 @@ describe('Public Ledger eval routes', () => {
     const dashboard = readDist('work/public-ledger/evals/index.html');
     expect(dashboard).toContain('href="/work/public-ledger/evals/method/"');
     expect(dashboard).toContain('No live eval run yet');
+    expect(dashboard).toContain('Effort Curve (k = 1 / 2 / 3)');
+    expect(dashboard).toContain('Illustrative seed figures');
     expect(dashboard).not.toContain('Live snapshot');
     const method = readDist('work/public-ledger/evals/method/index.html');
     expect(method).toContain('href="/work/public-ledger/evals/"');

@@ -42,6 +42,19 @@ type Latest = {
   label?: string;
   models?: Model[];
   misses?: Miss[];
+  effortCurveLabel?: string;
+  effortCurves?: Array<{
+    loopsRequested: number;
+    loopsExecuted: number;
+    convergedAtRound: number | null;
+    earlyExitRate: number;
+    wallClockS: number;
+    criticalPathS: number;
+    speedupFactor: number;
+    qualityScore: number;
+    passRate: number;
+    qualityGain: number;
+  }>;
 };
 
 type History = {
@@ -112,6 +125,26 @@ function renderMisses(root: Element, misses: Miss[]) {
   wrap.appendChild(table);
   if (note) note.replaceWith(wrap);
   else section.appendChild(wrap);
+}
+
+function paintEffort(root: Element, data: Latest) {
+  const curves = data.effortCurves || [];
+  if (!curves.length) return;
+  text(root.querySelector('[data-effort-label]'), data.effortCurveLabel || '');
+  for (const curve of curves) {
+    const row = root.querySelector(`[data-effort-k="${curve.loopsRequested}"]`);
+    if (!row) continue;
+    const cells = row.querySelectorAll('td');
+    if (cells[1]) cells[1].textContent = curve.loopsExecuted.toFixed(3);
+    if (cells[2]) cells[2].textContent = curve.convergedAtRound == null ? 'n/a' : curve.convergedAtRound.toFixed(3);
+    if (cells[3]) cells[3].textContent = pct(curve.earlyExitRate);
+    if (cells[4]) cells[4].textContent = curve.wallClockS.toFixed(3);
+    if (cells[5]) cells[5].textContent = curve.criticalPathS.toFixed(3);
+    if (cells[6]) cells[6].textContent = curve.speedupFactor.toFixed(3);
+    if (cells[7]) cells[7].textContent = pct(curve.qualityScore);
+    if (cells[8]) cells[8].textContent = pct(curve.passRate);
+    if (cells[9]) cells[9].textContent = pct(curve.qualityGain);
+  }
 }
 
 function paintKpis(root: Element, data: Latest, history: History | null) {
@@ -219,6 +252,7 @@ async function hydrate() {
   text(root.querySelector('[data-eval-finished]'), data.finishedAt);
   paintKpis(root, data, history);
   paintHeat(root, data.models);
+  paintEffort(root, data);
 
   for (const model of data.models) {
     const row = root.querySelector(`[data-eval-model="${model.provider}"]`);

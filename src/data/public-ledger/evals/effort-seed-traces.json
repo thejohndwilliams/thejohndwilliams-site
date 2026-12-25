@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": "illustrative-seed",
+  "label": "Illustrative seed figures. No live eval run yet. These curves are not production telemetry.",
+  "note": "Hand-built traces used only to exercise the k = 1 / 2 / 3 effort-curve math. They are not a Worker run.",
+  "traces": [
+    { "taskId": "SEED-01", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.2, "criticalPathS": 1.2, "passed": true },
+    { "taskId": "SEED-02", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.4, "criticalPathS": 1.4, "passed": false },
+    { "taskId": "SEED-03", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.1, "criticalPathS": 1.1, "passed": true },
+    { "taskId": "SEED-04", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.5, "criticalPathS": 1.5, "passed": false },
+    { "taskId": "SEED-05", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.3, "criticalPathS": 1.3, "passed": true },
+    { "taskId": "SEED-06", "loopsRequested": 1, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.6, "criticalPathS": 1.6, "passed": false },
+    { "taskId": "SEED-01", "loopsRequested": 2, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.2, "criticalPathS": 1.2, "passed": true },
+    { "taskId": "SEED-02", "loopsRequested": 2, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 2.6, "criticalPathS": 2.6, "passed": true },
+    { "taskId": "SEED-03", "loopsRequested": 2, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.1, "criticalPathS": 1.1, "passed": true },
+    { "taskId": "SEED-04", "loopsRequested": 2, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 2.8, "criticalPathS": 2.8, "passed": false },
+    { "taskId": "SEED-05", "loopsRequested": 2, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 2.5, "criticalPathS": 2.5, "passed": true },
+    { "taskId": "SEED-06", "loopsRequested": 2, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.6, "criticalPathS": 1.6, "passed": true },
+    { "taskId": "SEED-01", "loopsRequested": 3, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.2, "criticalPathS": 1.2, "passed": true },
+    { "taskId": "SEED-02", "loopsRequested": 3, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 2.6, "criticalPathS": 2.6, "passed": true },
+    { "taskId": "SEED-03", "loopsRequested": 3, "loopsExecuted": 1, "convergedAtRound": 1, "wallClockS": 1.1, "criticalPathS": 1.1, "passed": true },
+    { "taskId": "SEED-04", "loopsRequested": 3, "loopsExecuted": 3, "convergedAtRound": 3, "wallClockS": 4.1, "criticalPathS": 4.1, "passed": true },
+    { "taskId": "SEED-05", "loopsRequested": 3, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 2.5, "criticalPathS": 2.5, "passed": true },
+    { "taskId": "SEED-06", "loopsRequested": 3, "loopsExecuted": 2, "convergedAtRound": 2, "wallClockS": 3.0, "criticalPathS": 3.0, "passed": false }
+  ]
+}

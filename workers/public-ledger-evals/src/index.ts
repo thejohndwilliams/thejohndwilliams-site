@@ -1,15 +1,19 @@
 import latestFallback from '../../../public/data/public-ledger/evals/latest.json';
 import historyFallback from '../../../public/data/public-ledger/evals/history.json';
+import effortFallback from '../../../public/data/public-ledger/evals/effort-curves.json';
 import taskSetJson from '../../../src/data/public-ledger/evals/task-set-v1.json';
-import type { HistoryExport, LatestExport, TaskSet } from '../../../src/lib/public-ledger/evals/types';
+import corpusJson from '../../../src/data/public-ledger/evals/corpus-engineering-v1.json';
+import type { EngineeringCorpus, HistoryExport, LatestExport, TaskSet } from '../../../src/lib/public-ledger/evals/types';
 import type { Env } from './env';
 import { buildHistory, buildLatest } from './export';
 import { runNightly } from './runner';
 import { D1Store, type LedgerStore } from './store';
 
 const TASK_SET = taskSetJson as TaskSet;
+const CORPUS = corpusJson as EngineeringCorpus;
 const FALLBACK_LATEST = latestFallback as LatestExport;
 const FALLBACK_HISTORY = historyFallback as HistoryExport;
+const FALLBACK_CURVES = effortFallback;
 
 const QUESTIONS = Object.fromEntries(TASK_SET.tasks.map((task) => [task.id, task.question]));
 const KEYS = Object.fromEntries(TASK_SET.tasks.map((task) => [task.id, task.key.answer]));
@@ -58,6 +62,26 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
       200,
       head,
     );
+  }
+  if (path === '/api/ledger/evals/effort-curves.json') {
+    const latest = await buildLatest(store, FALLBACK_LATEST, QUESTIONS, KEYS);
+    if (latest.source === 'live' && latest.effortCurves.length) {
+      return json(
+        {
+          schemaVersion: latest.schemaVersion,
+          source: latest.effortCurveSource,
+          status: latest.status,
+          label: latest.effortCurveLabel,
+          curves: latest.effortCurves,
+        },
+        200,
+        head,
+      );
+    }
+    return json(FALLBACK_CURVES, 200, head);
+  }
+  if (path === '/api/ledger/evals/corpus.json') {
+    return json(CORPUS, 200, head);
   }
   const runMatch = path.match(/^\/api\/ledger\/evals\/runs\/([A-Za-z0-9._-]+)\.json$/);
   if (runMatch) {

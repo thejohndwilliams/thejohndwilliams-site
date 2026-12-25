@@ -6,6 +6,10 @@ test.describe('Phase 3 surfaces', () => {
     await expect(page.locator('[data-kpi-pass]')).toHaveText('n/a');
     await expect(page.locator('[data-kpi-reg]')).toHaveText('n/a');
     await expect(page.locator('[data-kpi-run]')).toHaveText('none');
+    await expect(page.locator('#effort')).toContainText('Effort Curve (k = 1 / 2 / 3)');
+    await expect(page.locator('[data-effort-label]')).toContainText('Illustrative seed figures');
+    await expect(page.locator('[data-effort-k="1"]')).toBeVisible();
+    await expect(page.locator('[data-effort-k="3"]')).toBeVisible();
     const cell = page.locator('[data-heat-cell]').first();
     await cell.focus();
     await page.keyboard.press('ArrowRight');
