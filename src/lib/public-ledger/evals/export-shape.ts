@@ -1,8 +1,11 @@
+import { ILLUSTRATIVE_SEED_LABEL } from './effort';
 import {
+  ENGINEERING_CORPUS_ID,
   EVAL_SCHEMA_VERSION,
   GRADER_IDS,
   NO_LIVE_RUN_LABEL,
   TASK_SET_VERSION,
+  type EffortCurvePoint,
   type HistoryExport,
   type LatestExport,
 } from './types';
@@ -24,6 +27,11 @@ export const LATEST_KEYS = [
   'graderIds',
   'models',
   'misses',
+  'effortCurveSource',
+  'effortCurveLabel',
+  'effortCurves',
+  'engineeringCorpusId',
+  'engineeringCorpusSha256',
 ] as const;
 
 export const HISTORY_KEYS = [
@@ -43,6 +51,8 @@ export function emptyLatest(meta: {
   snapshotRunId: string;
   snapshotSha256: string;
   promptSha256: string;
+  effortCurves?: EffortCurvePoint[];
+  engineeringCorpusSha256?: string;
 }): LatestExport {
   return {
     schemaVersion: EVAL_SCHEMA_VERSION,
@@ -61,6 +71,11 @@ export function emptyLatest(meta: {
     graderIds: [...GRADER_IDS],
     models: [],
     misses: [],
+    effortCurveSource: meta.effortCurves?.length ? 'illustrative-seed' : 'none',
+    effortCurveLabel: meta.effortCurves?.length ? ILLUSTRATIVE_SEED_LABEL : NO_LIVE_RUN_LABEL,
+    effortCurves: meta.effortCurves ?? [],
+    engineeringCorpusId: ENGINEERING_CORPUS_ID,
+    engineeringCorpusSha256: meta.engineeringCorpusSha256 ?? '',
   };
 }
 
@@ -89,6 +104,12 @@ export function sameKeys(actual: object, expected: readonly string[]): boolean {
 export function hasScoreLeak(latest: LatestExport): boolean {
   if (latest.status === 'no-live-run' && latest.models.length > 0) return true;
   if (latest.status === 'no-live-run' && latest.misses.length > 0) return true;
+  if (
+    latest.status === 'no-live-run' &&
+    latest.effortCurves.some((curve) => curve.illustrative !== true)
+  ) {
+    return true;
+  }
   return latest.models.some(
     (model) =>
       model.itemsRun > 0 ||

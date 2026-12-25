@@ -1,5 +1,8 @@
 export const TASK_SET_VERSION = 'v1';
-export const EVAL_SCHEMA_VERSION = '1.0.0';
+export const EVAL_SCHEMA_VERSION = '1.1.0';
+export const ENGINEERING_CORPUS_ID = 'engineering-v1';
+export type LoopDepth = 1 | 2 | 3;
+export type EffortCurveSource = 'illustrative-seed' | 'live' | 'none';
 export const FAMILIES = [
   'lookup',
   'join',
@@ -150,6 +153,48 @@ export interface HistoryRun {
   providers: string[];
 }
 
+export interface EffortCurvePoint {
+  loopsRequested: LoopDepth;
+  loopsExecuted: number;
+  convergedAtRound: number | null;
+  earlyExitRate: number;
+  wallClockS: number;
+  criticalPathS: number;
+  speedupFactor: number;
+  qualityScore: number;
+  passRate: number;
+  qualityGain: number;
+  items: number;
+  illustrative: boolean;
+}
+
+export interface EngineeringTask {
+  id: string;
+  family: string;
+  question: string;
+  corpusId: string;
+  sourceKind: string;
+  sourceRef: string;
+  dedupeHash: string;
+  contaminationChecked: true;
+  key: {
+    graderId: string;
+    answer: string;
+    match: 'exact';
+  };
+}
+
+export interface EngineeringCorpus {
+  schemaVersion: string;
+  corpusId: string;
+  sourceKind: string;
+  contaminationChecked: true;
+  contaminationNote: string;
+  keysPublic: boolean;
+  families: string[];
+  tasks: EngineeringTask[];
+}
+
 export interface LatestExport {
   schemaVersion: string;
   taskSetVersion: string;
@@ -167,6 +212,11 @@ export interface LatestExport {
   graderIds: string[];
   models: ModelScore[];
   misses: MissRow[];
+  effortCurveSource: EffortCurveSource;
+  effortCurveLabel: string;
+  effortCurves: EffortCurvePoint[];
+  engineeringCorpusId: string;
+  engineeringCorpusSha256: string;
 }
 
 export interface HistoryExport {

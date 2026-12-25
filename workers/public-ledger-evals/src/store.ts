@@ -31,6 +31,11 @@ export interface ItemRow {
   response_sha256: string | null;
   model_id_requested: string | null;
   model_id_resolved: string | null;
+  loops_requested?: number;
+  loops_executed?: number;
+  converged_at_round?: number | null;
+  wall_clock_s?: number | null;
+  critical_path_s?: number | null;
 }
 
 export interface ModelRow {
@@ -202,9 +207,9 @@ export class D1Store implements LedgerStore {
     const stmts = rows.map((row) =>
       this.db
         .prepare(
-          `INSERT INTO eval_items (eval_run_id, task_id, family, provider, answer_raw, parsed_answer, citations, grade, miss_reason, grader_id, latency_ms, tokens_in, tokens_out, response_sha256, model_id_requested, model_id_resolved)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-           ON CONFLICT(eval_run_id, task_id, provider) DO UPDATE SET answer_raw = excluded.answer_raw, parsed_answer = excluded.parsed_answer, citations = excluded.citations, grade = excluded.grade, miss_reason = excluded.miss_reason, grader_id = excluded.grader_id, latency_ms = excluded.latency_ms, tokens_in = excluded.tokens_in, tokens_out = excluded.tokens_out, response_sha256 = excluded.response_sha256, model_id_requested = excluded.model_id_requested, model_id_resolved = excluded.model_id_resolved`,
+          `INSERT INTO eval_items (eval_run_id, task_id, family, provider, answer_raw, parsed_answer, citations, grade, miss_reason, grader_id, latency_ms, tokens_in, tokens_out, response_sha256, model_id_requested, model_id_resolved, loops_requested, loops_executed, converged_at_round, wall_clock_s, critical_path_s)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(eval_run_id, task_id, provider) DO UPDATE SET answer_raw = excluded.answer_raw, parsed_answer = excluded.parsed_answer, citations = excluded.citations, grade = excluded.grade, miss_reason = excluded.miss_reason, grader_id = excluded.grader_id, latency_ms = excluded.latency_ms, tokens_in = excluded.tokens_in, tokens_out = excluded.tokens_out, response_sha256 = excluded.response_sha256, model_id_requested = excluded.model_id_requested, model_id_resolved = excluded.model_id_resolved, loops_requested = excluded.loops_requested, loops_executed = excluded.loops_executed, converged_at_round = excluded.converged_at_round, wall_clock_s = excluded.wall_clock_s, critical_path_s = excluded.critical_path_s`,
         )
         .bind(
           row.eval_run_id,
@@ -223,6 +228,11 @@ export class D1Store implements LedgerStore {
           row.response_sha256,
           row.model_id_requested,
           row.model_id_resolved,
+          row.loops_requested ?? 1,
+          row.loops_executed ?? 1,
+          row.converged_at_round ?? null,
+          row.wall_clock_s ?? null,
+          row.critical_path_s ?? null,
         ),
     );
     await this.db.batch(stmts);

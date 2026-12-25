@@ -171,6 +171,9 @@ motion runtime.
 - `/work/public-ledger/evals/` opens with pass rate, regressions and last
   run, then a monochrome family matrix and a dithered trend. Empty cells
   stay empty until a live run exists. The Worker stays parked.
+- Effort Curve (k = 1 / 2 / 3) on that page plots wall-clock, quality and
+  early-exit rate. Until a live run exists the figures are labeled
+  illustrative seed, never live telemetry.
 - The six `/work/*` studies share metadata plates, gate strips, and the
   body-of-work rail. Cleared copy stays.
 - `/photography/` and `/measured-light/` hang optical plates, keep tiles

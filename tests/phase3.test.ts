@@ -25,6 +25,7 @@ describe('phase 3 platform cohesion', () => {
     expect(page).toContain('data-heat-cell');
     expect(page).toContain('data-eval-trend');
     expect(page).toContain('data-disclose');
+    expect(page).toContain('data-eval-effort');
     expect(page).toContain('No live eval run yet');
     const script = readFileSync(join(SRC, 'scripts/public-ledger-evals.ts'), 'utf8');
     expect(script).toContain("/api/ledger/evals/latest.json");

@@ -1,4 +1,4 @@
-import type { HistoryExport, LatestExport, ModelScore } from '../lib/public-ledger/evals/types';
+import type { EffortCurvePoint, HistoryExport, LatestExport, ModelScore } from '../lib/public-ledger/evals/types';
 
 export const EVAL_PROVIDERS = ['xai', 'openai', 'google-gemini', 'anthropic'] as const;
 
@@ -32,4 +32,37 @@ export function heatLevel(accuracy: number | null): 'empty' | 'low' | 'mid' | 'h
   if (accuracy < 0.5) return 'low';
   if (accuracy < 0.85) return 'mid';
   return 'high';
+}
+
+export interface EffortPlotMark {
+  k: number;
+  x: number;
+  wallY: number;
+  qualityY: number;
+  earlyY: number;
+  wallClockS: number;
+  qualityScore: number;
+  earlyExitRate: number;
+}
+
+export function effortPlotMarks(curves: EffortCurvePoint[]): EffortPlotMark[] {
+  const maxWall = Math.max(0.1, ...curves.map((curve) => curve.wallClockS));
+  const xs = [140, 320, 500];
+  return curves.map((curve, index) => {
+    const x = xs[index] ?? 140 + index * 180;
+    return {
+      k: curve.loopsRequested,
+      x,
+      wallY: 150 - (curve.wallClockS / maxWall) * 110,
+      qualityY: 150 - curve.qualityScore * 110,
+      earlyY: 150 - curve.earlyExitRate * 110,
+      wallClockS: curve.wallClockS,
+      qualityScore: curve.qualityScore,
+      earlyExitRate: curve.earlyExitRate,
+    };
+  });
+}
+
+export function polyline(marks: EffortPlotMark[], key: 'wallY' | 'qualityY' | 'earlyY'): string {
+  return marks.map((mark) => `${mark.x},${mark[key]}`).join(' ');
 }

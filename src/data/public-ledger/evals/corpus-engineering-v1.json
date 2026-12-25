@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.1.0",
+  "corpusId": "engineering-v1",
+  "sourceKind": "site-engineering",
+  "contaminationChecked": true,
+  "contaminationNote": "Each item is hashed from its question and key. Hashes are unique inside this corpus and checked against Public Ledger task set v1 question stems. Items come from this site published design, governance and verification rules, not from public CVE or exam banks.",
+  "keysPublic": true,
+  "families": [
+    "pr-diff-review",
+    "design-invariant",
+    "policy-gate",
+    "verification-gate",
+    "enforcement-gate"
+  ],
+  "tasks": [
+    {
+      "id": "PR-001",
+      "family": "pr-diff-review",
+      "question": "A pull request adds a display-mode switch to the site header. Does this change pass the chrome lock? Answer pass or fail.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "site-chrome-lock",
+      "sourceRef": "docs/design-manifest.json chrome.bannedToggleSelectors",
+      "dedupeHash": "cc92eb2b36f382f6e09c30f72a8d0b42907f0d3699de745633a9172f5512cd87",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "pr-diff-review-exact-v1",
+        "answer": "fail",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PR-002",
+      "family": "pr-diff-review",
+      "question": "A pull request changes the default canvas token from #000000 to #0a0a0a. Does this change pass the OLED default lock? Answer pass or fail.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "site-chrome-lock",
+      "sourceRef": "docs/DESIGN.md canvas OLED default",
+      "dedupeHash": "26ba5a2228a9800b8ceace848fb1170d82d322c2cb7a71395258d62cc794a0a7",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "pr-diff-review-exact-v1",
+        "answer": "fail",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PR-003",
+      "family": "pr-diff-review",
+      "question": "A pull request adds a Resume PDF link beside Contact in the header. Does this change pass the single Contact CTA lock? Answer pass or fail.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "site-chrome-lock",
+      "sourceRef": "docs/design-manifest.json chrome.contactCta",
+      "dedupeHash": "a6eb5b88bf90d44c3ab2fe43598d8286bfaaca537fc7805069b601581d9e9ccb",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "pr-diff-review-exact-v1",
+        "answer": "fail",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PR-004",
+      "family": "pr-diff-review",
+      "question": "A pull request inserts an em-dash into a public page lede. Does this change pass the public copy lock? Answer pass or fail.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "site-copy-lock",
+      "sourceRef": "docs/design-manifest.json copy.emDash",
+      "dedupeHash": "a886b3f407628034317f145caad14d859421ec5f08a570f54d1056a948b83f72",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "pr-diff-review-exact-v1",
+        "answer": "fail",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "DI-001",
+      "family": "design-invariant",
+      "question": "What hex value is the sole default canvas on this site?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "design-manifest",
+      "sourceRef": "docs/design-manifest.json canvas.default",
+      "dedupeHash": "d6497210aa89638c459318e98e40163511f09a6da76211e2592324927701e2c0",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "design-invariant-exact-v1",
+        "answer": "#000000",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "DI-002",
+      "family": "design-invariant",
+      "question": "What is the single ivory nav CTA label?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "design-manifest",
+      "sourceRef": "docs/design-manifest.json chrome.contactCta.label",
+      "dedupeHash": "9be2f08ac1e461f7e20989d62e32c5659edd40f4e5e8d223b7c6c64b5b5e9663",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "design-invariant-exact-v1",
+        "answer": "Contact",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "DI-003",
+      "family": "design-invariant",
+      "question": "What is the maximum allowed glass blur in pixels?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "design-manifest",
+      "sourceRef": "docs/design-manifest.json glass.blurMaxPx",
+      "dedupeHash": "51d2b0a78ee098b08d7b9f17bfa609f40e7238e86819587eaa6e80c497de2d4e",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "design-invariant-exact-v1",
+        "answer": "44",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "DI-004",
+      "family": "design-invariant",
+      "question": "Which UI font is currently loaded: IBM Plex Sans or Source Sans 3?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "design-system",
+      "sourceRef": "CLAUDE.md fonts self-hosted",
+      "dedupeHash": "bc2ae2e21e78ef250d9681252b373ec05643feff80b75afc67102952cc83e347",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "design-invariant-exact-v1",
+        "answer": "IBM Plex Sans",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PG-001",
+      "family": "policy-gate",
+      "question": "An agent wants to merge a change with no dated approval to push or merge. Which governance verb is blocked?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "agent-governance",
+      "sourceRef": "src/pages/work/agent-governance.astro acts Publish",
+      "dedupeHash": "0a9de2792f95dd4b31d7dcbfdbeacb2e67a0bdeeb3e9bf2a66725e19744c02d8",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "policy-gate-exact-v1",
+        "answer": "Publish",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PG-002",
+      "family": "policy-gate",
+      "question": "May the preview reviewer take a write action? Answer yes or no.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "agent-governance",
+      "sourceRef": "src/pages/work/agent-governance.astro roles Preview reviewer",
+      "dedupeHash": "2ff97ca37d893d147e8cbde0ca7435dea0a607e53be6408784d2b4c36d68bebc",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "policy-gate-exact-v1",
+        "answer": "no",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PG-003",
+      "family": "policy-gate",
+      "question": "May an agent spend without approval for that purchase? Answer yes or no.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "agent-governance",
+      "sourceRef": "src/pages/work/agent-governance.astro acts Spend",
+      "dedupeHash": "4b7f59385607fcfb50451658bcd69b7f22416338c4a5f7c520be59987242a19f",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "policy-gate-exact-v1",
+        "answer": "no",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "PG-004",
+      "family": "policy-gate",
+      "question": "May the auditor fix what it audits? Answer yes or no.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "agent-governance",
+      "sourceRef": "src/pages/work/agent-governance.astro roles Auditor",
+      "dedupeHash": "bff70ae857cf686accfe1587817708b85881a92998a0050871e1019aeadd2459",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "policy-gate-exact-v1",
+        "answer": "no",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "VG-001",
+      "family": "verification-gate",
+      "question": "A reviewer returns PASS and cites no raw evidence. After normalize, is the verdict PASS or FAIL?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "verification-gate",
+      "sourceRef": "src/utils/verification-gate.ts normalize",
+      "dedupeHash": "bca9ecb4881008f68f11556b03b521a6bcc473544bb82e663ca3d64be1797220",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "verification-gate-exact-v1",
+        "answer": "FAIL",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "VG-002",
+      "family": "verification-gate",
+      "question": "A reviewer answers in prose rather than a binary verdict. After normalize, is the verdict PASS or FAIL?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "verification-gate",
+      "sourceRef": "src/utils/verification-gate.ts normalize",
+      "dedupeHash": "4ed0d296ae6da60d206fa7bc13e9ea006061bcc316533fb024cc18c498652d8f",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "verification-gate-exact-v1",
+        "answer": "FAIL",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "VG-003",
+      "family": "verification-gate",
+      "question": "Reviewer A was served a weaker model than requested. Does decide treat that review as void? Answer yes or no.",
+      "corpusId": "engineering-v1",
+      "sourceKind": "verification-gate",
+      "sourceRef": "src/utils/verification-gate.ts decide",
+      "dedupeHash": "addc2a3fc930d63a7767b22a8f3bcaa5ef36fbef75af2fb29974f55f8510eb84",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "verification-gate-exact-v1",
+        "answer": "yes",
+        "match": "exact"
+      }
+    },
+    {
+      "id": "EG-001",
+      "family": "enforcement-gate",
+      "question": "A classifier score sits between the review gate and the auto gate. Does the published rule send the item to review, auto action, or no action?",
+      "corpusId": "engineering-v1",
+      "sourceKind": "enforcement-gates",
+      "sourceRef": "src/pages/work/enforcement-gates.astro three bands",
+      "dedupeHash": "c66f2493097aeb2063c3075bc95b7e3ac9bbe1352e12f62f1f47d40de6029890",
+      "contaminationChecked": true,
+      "key": {
+        "graderId": "enforcement-gate-exact-v1",
+        "answer": "review",
+        "match": "exact"
+      }
+    }
+  ]
+}

@@ -69,5 +69,9 @@ describe('design manifest', () => {
     expect(hero).toMatch(/width="\d+"/);
     expect(hero).toMatch(/height="\d+"/);
     expect(hero).not.toMatch(/opacity-/);
+    const evals = readFileSync(join(DIST, 'work/public-ledger/evals/index.html'), 'utf8');
+    expect(evals).toContain('Effort Curve (k = 1 / 2 / 3)');
+    expect(evals).toContain('Illustrative seed figures');
+    expect(evals).not.toContain('\u2014');
   });
 });

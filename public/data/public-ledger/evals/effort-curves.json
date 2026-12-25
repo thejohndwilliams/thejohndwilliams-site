@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": "illustrative-seed",
+  "status": "no-live-run",
+  "label": "Illustrative seed figures. No live eval run yet. These curves are not production telemetry.",
+  "tracesSha256": "a937831bcad0117b01e97f3867dd22fa1cdf54533db746961ba8143eab105473",
+  "curves": [
+    {
+      "loopsRequested": 1,
+      "loopsExecuted": 1,
+      "convergedAtRound": 1,
+      "earlyExitRate": 0,
+      "wallClockS": 1.35,
+      "criticalPathS": 1.35,
+      "speedupFactor": 1,
+      "qualityScore": 0.5,
+      "passRate": 0.5,
+      "qualityGain": 0,
+      "items": 6,
+      "illustrative": true
+    },
+    {
+      "loopsRequested": 2,
+      "loopsExecuted": 1.5,
+      "convergedAtRound": 1.5,
+      "earlyExitRate": 0.5,
+      "wallClockS": 1.967,
+      "criticalPathS": 1.967,
+      "speedupFactor": 1.5,
+      "qualityScore": 0.833,
+      "passRate": 0.833,
+      "qualityGain": 0.333,
+      "items": 6,
+      "illustrative": true
+    },
+    {
+      "loopsRequested": 3,
+      "loopsExecuted": 1.833,
+      "convergedAtRound": 1.833,
+      "earlyExitRate": 0.833,
+      "wallClockS": 2.417,
+      "criticalPathS": 2.417,
+      "speedupFactor": 1.917,
+      "qualityScore": 0.833,
+      "passRate": 0.833,
+      "qualityGain": 0.333,
+      "items": 6,
+      "illustrative": true
+    }
+  ]
+}

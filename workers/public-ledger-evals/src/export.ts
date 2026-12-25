@@ -1,4 +1,5 @@
-import { FAMILIES, type FamilyScore, type HistoryExport, type LatestExport, type MissRow, type ModelScore } from '../../../src/lib/public-ledger/evals/types';
+import { effortCurvesFromTraces, isLoopDepth, type LoopTrace } from '../../../src/lib/public-ledger/evals/effort';
+import { FAMILIES, type FamilyScore, type HistoryExport, type LatestExport, type LoopDepth, type MissRow, type ModelScore } from '../../../src/lib/public-ledger/evals/types';
 import { emptyHistory, emptyLatest } from '../../../src/lib/public-ledger/evals/export-shape';
 import { accuracy, wilson95 } from '../../../src/lib/public-ledger/evals/wilson';
 import type { ItemRow, LedgerStore, ModelRow, RunRow } from './store';
@@ -24,6 +25,24 @@ function familyScores(items: ItemRow[], provider: string): FamilyScore[] {
       wilsonHigh: rows.length ? high : null,
     };
   });
+}
+
+function tracesFromItems(items: ItemRow[]): LoopTrace[] {
+  return items
+    .filter((item) => item.grade !== 'not_run')
+    .map((item) => {
+      const requested = item.loops_requested ?? 1;
+      const depth: LoopDepth = isLoopDepth(requested) ? requested : 1;
+      return {
+        taskId: item.task_id,
+        loopsRequested: depth,
+        loopsExecuted: item.loops_executed ?? 1,
+        convergedAtRound: item.converged_at_round ?? null,
+        wallClockS: item.wall_clock_s ?? (item.latency_ms ?? 0) / 1000,
+        criticalPathS: item.critical_path_s ?? (item.latency_ms ?? 0) / 1000,
+        passed: item.grade === 'pass',
+      };
+    });
 }
 
 function modelScore(model: ModelRow, items: ItemRow[]): ModelScore {
@@ -66,8 +85,10 @@ export function latestFromRun(
       key: keys[item.task_id] || '',
       missReason: item.miss_reason || 'answer',
     }));
+  const traces = tracesFromItems(items);
+  const curves = traces.length ? effortCurvesFromTraces(traces, false).filter((curve) => curve.items > 0) : [];
   return {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     taskSetVersion: run.task_set_version,
     taskSetSha256: run.task_set_sha256,
     snapshotRunId: run.snapshot_run_id,
@@ -91,6 +112,11 @@ export function latestFromRun(
     ],
     models: models.map((model) => modelScore(model, items)),
     misses,
+    effortCurveSource: curves.length ? 'live' : 'none',
+    effortCurveLabel: curves.length ? `Effort curves from eval run ${run.eval_run_id}.` : 'No loop-depth traces in this run.',
+    effortCurves: curves,
+    engineeringCorpusId: 'engineering-v1',
+    engineeringCorpusSha256: '',
   };
 }
 
@@ -120,6 +146,7 @@ export async function buildHistory(store: LedgerStore | null, fallback: HistoryE
     if (runs.length === 0) return fallback;
     return {
       ...fallback,
+      schemaVersion: '1.1.0',
       source: 'live',
       status: runs[runs.length - 1].status as HistoryExport['status'],
       label: 'Eval run history.',
