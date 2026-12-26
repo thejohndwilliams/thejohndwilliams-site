@@ -130,6 +130,38 @@ light, the work as findings, In Service. Say it with the picture first.
   code, one sentence, and its source. No tags, no description.
 - `tests/home-one-light.test.ts` holds every number to its data.
 
+## Showing before saying
+
+Adopted 2026-12-26 for every page. A claim is drawn from the data that proves
+it, and the words beside it say what the drawing says.
+
+- **Findings** (`src/utils/findings.ts`, `FindingFigure.astro`): one sentence
+  and one figure per study, computed at build. Small on Home, large with the
+  names in the drawing on `/work/`, and at the head of a study. No image cards.
+- **Study covers** (`StudyCover.astro`): a serif masthead over one photograph,
+  small words low in the frame, nothing between them. All six studies. The body
+  keeps its heading in the left column and its words in the right; a wide
+  figure takes both (`study-layout.css`).
+- **Series** (`src/data/series.ts`, `SeriesWall.astro`): a series is a claim
+  about light that can be measured in every frame it hangs, and the caption
+  shows the proof. One light: only the light. Two lights: the two colors the
+  frame is made of. A new series needs a rule, a plate and a test.
+- **By color** (`ToneWall.astro`, `scripts/build-tone-wall.mjs`): every
+  photograph once, three high, whole frames, in the order of its measured hue.
+- **Print pages** (`print-page.css`): the photograph on the shared left edge,
+  then one foot of words and measurements. A tall print stands beside its
+  words. Camera facts are three plain lines.
+
+## The pane
+
+`/beyond/` opens on frosted glass over a photograph the visitor chooses. It
+clears under the hand and frosts over again. The frost is the photograph's own
+light, never a tint. One slow stroke shows what it does; nothing explains it.
+Live glass needs a fine pointer and a real graphics card. Everywhere else two
+stills under 4 KB and a moving mask do the same. It draws only while something
+changes. Reduced motion: a clear circle that stands where the hand puts it.
+Reduced transparency: the photograph.
+
 ## Zero toggles. It just works.
 
 Primary site chrome (header, footer, layout) carries zero display, theme,
