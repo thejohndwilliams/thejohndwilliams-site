@@ -20,6 +20,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import zones from '../src/data/zones.json' with { type: 'json' };
 import { lightness } from '../src/utils/zones.ts';
+import { BEHIND_GLASS } from '../src/data/frost-window.ts';
 import { ONE_LIGHT, TWO_LIGHTS } from '../src/data/series.ts';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -88,6 +89,11 @@ const crops = [
   { key: 'wide', src: img('photography/hero', '7r52326.webp'), out: '7r52326', aspect: 16 / 9 },
   { key: 'phone', src: img('photography/portrait', '7r52326.webp'), out: '7r52326-portrait', aspect: 390 / 776 },
 ];
+// The photographs that stand behind the glass on /beyond/.
+for (const { file } of BEHIND_GLASS) {
+  await frost(img('photography/gallery', `${file}.webp`), img('frost', `${file}.webp`));
+  await frost(img('photography/gallery', `${file}.webp`), img('frost', `${file}-near.webp`), 220, 0.014);
+}
 const centres = {};
 for (const c of crops) {
   await frost(c.src, img('frost', `${c.out}.webp`));

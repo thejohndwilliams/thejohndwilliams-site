@@ -1034,10 +1034,11 @@ html.lenis body { height: auto; }
 .about-caption {
   margin-top: 0.75rem;
   font-size: max(14px, 0.778rem); /* the touch-targets type floor; the root is fluid on phones */
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
   color: #868686;
 }
+/* One room, not three bands: the sections breathe by one measure. */
+.about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
+.about-act .prose .home-h { margin: 0 0 1.25rem; font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem); font-weight: 400; line-height: 1.08; }
 /* Short screens (the Duo open is 669 points tall): less wall above the name. */
 @media (max-height: 720px) {
   .about-hero[data-hero-under] { padding-top: calc(4.444rem + var(--header-h)); }

@@ -5,6 +5,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { ONE_LIGHT, ONE_LIGHT_CEILING, TWO_LIGHTS, TWO_LIGHTS_SHADOW, TWO_LIGHTS_SHIFT, lightShare } from '../src/data/series';
+import { BEHIND_GLASS } from '../src/data/frost-window';
 import { hang } from '../src/utils/hang';
 import zones from '../src/data/zones.json';
 import enforcement from '../src/data/enforcement-sample.json';
@@ -113,6 +114,25 @@ describe('The opening', () => {
     for (const f of ['7r52326', '7r52326-near', '7r52326-portrait', '7r52326-portrait-near']) {
       expect(statSync(join(ROOT, 'public/images/frost', `${f}.webp`)).size, f).toBeLessThan(4096);
     }
+  });
+});
+
+describe('The pane on /beyond/', () => {
+  const script = read('src/scripts/frost-window.ts');
+  it('has a still for every photograph, so phones and software graphics get the same frost', () => {
+    expect(BEHIND_GLASS).toHaveLength(4);
+    for (const { file } of BEHIND_GLASS) {
+      for (const f of [file, `${file}-near`]) {
+        expect(statSync(join(ROOT, 'public/images/frost', `${f}.webp`)).size, f).toBeLessThan(4096);
+      }
+    }
+  });
+  it('draws only while something changes, waits until it is near, and lets go on navigation', () => {
+    expect(script).toContain('if (busy) raf = window.requestAnimationFrame(step)');
+    expect(script).toContain("rootMargin: '500px 0px'");
+    expect(script).toContain("addEventListener('astro:before-swap', () => end?.())");
+    expect(script).toContain('prefersReducedMotion()');
+    expect(script).toContain('prefers-reduced-transparency: reduce');
   });
 });
 

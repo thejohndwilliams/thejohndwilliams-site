@@ -1,6 +1,6 @@
 /* /measured-light/. The photographs are the display. The column is a
-   reading column; the instrument frame and the archive band are the only
-   things allowed to be large. No cards, no glass, no hue but the
+   shell; words hold a reading measure inside it, and the instrument frame
+   and the bands take its full width. No cards, no glass, no hue but the
    photographs' own: the scale swatches are colours measured from the frame.
    Lit ivory marks the pressed zone and nothing else. 2026-12-16. */
 
@@ -11,36 +11,36 @@
 .ml-hero__img { object-position: center 55%; }
 
 .ml-col {
-  width: min(46rem, calc(100% - 2rem));
+  width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter)));
   margin: 0 0 0 var(--edge);
-  padding: 2.5rem 0 6rem;
-}
-@media (min-width: 640px) {
-  .ml-col { width: min(46rem, calc(100% - 3rem)); }
+  padding: 0.5rem 0 6rem;
 }
 
 .ml-lede {
-  margin: 0 0 3rem;
+  margin: 0 0 3.5rem;
+  max-width: 40rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
-  line-height: 1.6;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  line-height: 1.4;
   color: rgba(244, 234, 222, 0.86);
   text-wrap: pretty;
 }
 
-.ml-block { margin: 0 0 4rem; }
+.ml-block { margin: 0 0 clamp(4.5rem, 12vh, 8rem); }
 
 .ml-h {
   margin: 0 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: #f4eade;
 }
 
 .ml-copy {
   margin: 0 0 1rem;
+  max-width: 40rem;
   font-size: 1rem;
   line-height: 1.7;
   color: rgba(244, 234, 222, 0.8);
@@ -48,7 +48,7 @@
 }
 
 /* The instrument */
-.ml-instrument { margin: 1.75rem 0 0; }
+.ml-instrument { margin: 1.75rem 0 0; max-width: calc(78svh * 1.5); }
 
 .ml-picks {
   display: flex;
@@ -77,7 +77,7 @@
 .ml-frame {
   width: min(100%, calc(78svh * var(--w) / var(--h)));
   aspect-ratio: var(--w) / var(--h);
-  margin: 0 auto;
+  margin: 0;
   background: #0a0a0a;
 }
 .ml-frame picture,
@@ -305,7 +305,9 @@
 .ml-band__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
 
 /* Where the light falls */
-.ml-map { margin: 1.75rem auto 0; width: min(100%, 32rem); }
+.ml-map { margin: 0; }
+.ml-pair { display: grid; gap: 2rem clamp(2rem, 6vw, 6.5rem); margin-top: 1.75rem; }
+@media (min-width: 900px) { .ml-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
 .ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); text-align: center; }
+.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); }
 

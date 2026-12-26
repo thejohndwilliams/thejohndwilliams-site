@@ -1,5 +1,5 @@
-/* /beyond column. One measure: the figure column is 1080px, centered.
-   Text sits inside it at 680px, so both share the left edge. Mobile
+/* /beyond column. One measure: the figure column is the site's shell, on the
+   site's left edge. Text sits inside it at 680px, so both share that edge. Mobile
    inset is 16px. Section rhythm is padding-top only, so two sections
    never add their padding together. */
 
@@ -158,6 +158,9 @@
    the first figure 2rem (.beyond-col .beyond-text + * below). */
 .beyond-text h2 {
   margin: 0.5rem 0 1.5rem;
+  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
 /* The heading carries the Work hero's own type and spacing (t-title,
@@ -358,7 +361,7 @@
   }
 
   .beyond-col {
-    width: min(1080px, calc(100% - var(--edge) - var(--gutter-r)));
+    width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - var(--edge) - var(--gutter-r)));
     margin-inline: var(--edge) auto;
   }
 
@@ -387,6 +390,12 @@ main > .beyond-section:last-child {
   main > .beyond-section:last-child {
     padding-bottom: 96px;
   }
+}
+
+/* Three photographs to a row once each keeps a usable control bar. */
+@media (min-width: 1100px) {
+  .beyond-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.6vw, 2.6rem); }
+  .beyond-plates > * + * { margin-top: 0; }
 }
 
 /* ============================================================

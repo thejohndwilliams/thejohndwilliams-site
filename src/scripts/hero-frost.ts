@@ -20,8 +20,8 @@
  */
 import { prefersReducedMotion } from '../lib/motion';
 
-const GW = 96;
-const GH = 54;
+export const GW = 96;
+export const GH = 54;
 const BW = 480;
 const HOLD = 350;
 const SPREAD = 1550;
@@ -63,7 +63,7 @@ let stop: (() => void) | null = null;
 
 type Prog = { p: WebGLProgram; u: (n: string) => WebGLUniformLocation | null };
 
-function makeGlass(canvas: HTMLCanvasElement, host: HTMLElement) {
+export function makeGlass(canvas: HTMLCanvasElement, host: HTMLElement) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
