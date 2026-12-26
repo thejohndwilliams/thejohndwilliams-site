@@ -177,9 +177,9 @@ function projectPicture(file: string, wideCase: boolean) {
       />
     </picture>
     <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="hero-lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
+    <div class="hero-lockup relative z-10 w-full pb-6 sm:pb-8">
       <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Proving</p>
+        <p class="eyebrow verb">Proving</p>
         <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Selected Work</h1>
         <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">
           Case studies in controls, evidence and automated decisions.
@@ -187,7 +187,7 @@ function projectPicture(file: string, wideCase: boolean) {
         <!-- Résumé restored 2026-11-24 (owner ruling 2026-10-25: back only
              with a new PDF in the cleared framing; owner approved the draft). -->
         <div class="reveal reveal-delay-2 work-print-hide flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none">
-          <GlassPillGL label="Résumé (PDF)" href="/files/John-D-Williams-Resume.pdf" variant="c" class="w-full sm:w-auto justify-center" />
+          <GlassPillGL label="Résumé (PDF)" href="/files/John-D-Williams-Resume.pdf" variant="c" class="justify-center" />
         </div>
       </div>
     </div>
@@ -241,6 +241,9 @@ function projectPicture(file: string, wideCase: boolean) {
               return (
                 <div class={`glass-luminous group relative rounded-card overflow-hidden ring-1 ring-white/5 hover:ring-cream/20 focus-within:ring-cream/20 transition-[box-shadow] duration-500 ease-smooth min-h-[300px] sm:min-h-[360px] flex ${span}`}>
                   <picture>
+                    {/* Past 1560px the shell is wider than the 1280 card file. */}
+                    {full && project.page && <source media="(min-width: 1560px)" type="image/avif" srcset={photoSrcset(project.image, 'avif', ['hero'])} sizes="88rem" />}
+                    {full && project.page && <source media="(min-width: 1560px)" type="image/webp" srcset={photoSrcset(project.image, 'webp', ['hero'])} sizes="88rem" />}
                     <source type="image/avif" srcset={picture.avif} sizes={sizes} />
                     <source type="image/webp" srcset={picture.webp} sizes={sizes} />
                     <img src={picture.src} width={picture.w} height={picture.h} alt={project.alt} class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-within:scale-105" loading="lazy" decoding="async" fetchpriority="low" />

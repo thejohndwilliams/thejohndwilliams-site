@@ -12,7 +12,7 @@
 
 .ml-col {
   width: min(46rem, calc(100% - 2rem));
-  margin: 0 auto;
+  margin: 0 0 0 var(--edge);
   padding: 2.5rem 0 6rem;
 }
 @media (min-width: 640px) {

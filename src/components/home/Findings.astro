@@ -1,0 +1,136 @@
+---
+// Six studies, six findings. Each figure is drawn at build time from the same
+// data or code its study publishes, so the picture cannot drift from the proof.
+import enforcement from '../../data/enforcement-sample.json';
+import ledger from '../../data/public-ledger/snapshot.json';
+import triage from '../../data/signal-triage.json';
+import { decide, type ReviewerInput } from '../../utils/verification-gate';
+import { READERS, READ_N } from '../../utils/figure-proof';
+
+const W = 480;
+const H = 150;
+
+// 1. The ledger: one line per record, as tall as its exploit score percentile.
+const cases = [...ledger.cases].sort((a, b) => Number(b.kev) - Number(a.kev) || (b.epssPercentile ?? 0) - (a.epssPercentile ?? 0));
+const kev = cases.filter((c) => c.kev).length;
+const ticks = cases.map((c, i) => ({
+  x: 4 + (i * (W - 8)) / (cases.length - 1),
+  h: 6 + (c.epssPercentile ?? 0) * (H - 22),
+  kev: c.kev,
+}));
+
+// 2. Enforcement: every spam message in the test set, sorted by what happened.
+const t = enforcement.test;
+const spam = t.auto_tp + t.review_spam + t.allow_spam;
+const dots = Array.from({ length: spam }, (_, i) => {
+  const kind = i < t.auto_tp ? 'taken' : i < t.auto_tp + t.review_spam ? 'asked' : 'missed';
+  const rows = 6;
+  const cols = Math.ceil(spam / rows);
+  return { kind, x: 10 + Math.floor(i / rows) * ((W - 20) / (cols - 1)), y: 20 + (i % rows) * 22, i };
+});
+
+// 3. Verification: the published rule run on every pair of answers.
+const answers: ReviewerInput[] = [
+  { returned: 'pass', cited: true, downgraded: false },
+  { returned: 'pass', cited: false, downgraded: false },
+  { returned: 'fail', cited: false, downgraded: false },
+  { returned: 'prose', cited: false, downgraded: false },
+  { returned: 'none', cited: false, downgraded: false },
+];
+const pairs = answers.flatMap((a, y) => answers.map((b, x) => ({ x, y, pass: decide([a, b], 'strict').decision === 'PASS' })));
+const passing = pairs.filter((p) => p.pass).length;
+
+// 4. Figures: requests read entirely right, before and after quotes were required.
+const plain = READERS.find((r) => r.reader === 'One form');
+const quoted = READERS.find((r) => r.reader === 'Form with quotes');
+if (!plain || !quoted) throw new Error('Findings: the reading test rows moved');
+const reads = Array.from({ length: READ_N }, (_, i) => ({ x: 10 + (i % 24) * 20, y: 30 + Math.floor(i / 24) * 30, before: i < plain.hosted, i }));
+
+// 5. Oversight: the five acts that wait at a gate.
+const acts = ['Send', 'Spend', 'Publish', 'Delete', 'Sign'];
+
+// 6. Triage: what the anchor words catch, and what clears every gate.
+const last = triage.stages[triage.stages.length - 1];
+const top = Math.max(...triage.ungated_series);
+const px = (i: number) => 4 + (i * (W - 8)) / (triage.meta.windows - 1);
+const line = (s: number[]) => s.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${(H - 10 - (v / top) * (H - 40)).toFixed(1)}`).join('');
+const windowOf = (utc: string) => {
+  const min = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
+  return (min(utc) - min(triage.meta.start_utc)) / triage.meta.window_minutes;
+};
+const warned = px(windowOf(last.detect_time));
+const posted = px(triage.meta.status_ack_window);
+---
+
+<section class="shell findings" aria-labelledby="work-h">
+  <div class="reveal">
+    <h2 class="home-h" id="work-h">Work</h2>
+  </div>
+  <div class="findings__grid">
+    <a class="finding" data-finding href="/work/public-ledger/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {ticks.map((k, i) => <line class:list={['fg-tick', k.kev && 'is-lit']} x1={k.x} x2={k.x} y1={H - 8} y2={H - 8 - k.h} pathLength="1" style={`--d:${i}`} />)}
+      </svg>
+      <h3>The Public Ledger</h3>
+      <p>{cases.length} vulnerabilities. {kev} already exploited.</p>
+      <small>NVD, CISA and FIRST records</small>
+    </a>
+
+    <a class="finding" data-finding href="/work/enforcement-gates/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {dots.map((d) => <circle class={`fg-dot is-${d.kind}`} cx={d.x} cy={d.y} r="5" style={`--d:${Math.floor(d.i / 6)}`} />)}
+      </svg>
+      <h3>Precision-Gated Enforcement</h3>
+      <p>{t.auto_tp} of {spam} spam messages caught without a person.</p>
+      <small>Public data. {t.auto_fp} good messages caught with them</small>
+    </a>
+
+    <a class="finding" data-finding href="/work/verification-gate/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {pairs.map((p) => <rect class:list={['fg-cell', p.pass && 'is-lit']} x={W / 2 - 71 + p.x * 29} y={4 + p.y * 29} width="26" height="26" style={`--d:${p.x + p.y}`} />)}
+      </svg>
+      <h3>Adversarial Verification for AI Claims</h3>
+      <p>{pairs.length} ways two reviews can end. {passing === 1 ? 'One passes' : `${passing} pass`}.</p>
+      <small>Drawn by the rule itself</small>
+    </a>
+
+    <a class="finding" data-finding href="/work/figure-proof/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {reads.map((r) => <circle class:list={['fg-read', r.before ? 'is-before' : 'is-after']} cx={r.x} cy={r.y} r="5" style={`--d:${r.i % 24}`} />)}
+      </svg>
+      <h3>Figures That Carry Their Proof</h3>
+      <p>Right {plain.hosted} times in {READ_N}. Made to quote its source, {quoted.hosted}.</p>
+      <small>Synthetic requests</small>
+    </a>
+
+    <a class="finding" data-finding href="/work/agent-governance/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {acts.map((a, i) => (
+          <g style={`--d:${i}`}>
+            <text class="fg-act" x="4" y={24 + i * 27}>{a}</text>
+            <line class="fg-run" x1="92" x2="330" y1={19 + i * 27} y2={19 + i * 27} pathLength="1" />
+          </g>
+        ))}
+        <line class="fg-gate" x1="336" x2="336" y1="6" y2={H - 14} pathLength="1" />
+        <circle class="fg-person" cx="404" cy="73" r="9" />
+      </svg>
+      <h3>Human Oversight for a Multi-Agent System</h3>
+      <p>Five acts wait for a person.</p>
+      <small>Personal project</small>
+    </a>
+
+    <a class="finding" data-finding href="/work/signal-triage/">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <path class="fg-noise" d={line(triage.ungated_series)} pathLength="1" />
+        <path class="fg-signal" d={line(triage.gated_series)} pathLength="1" />
+        <rect class="fg-lead" x={warned} y="8" width={posted - warned} height="1.5" />
+        <line class="fg-mark" x1={warned} x2={warned} y1="8" y2={H - 10} />
+        <line class="fg-mark is-late" x1={posted} x2={posted} y1="8" y2={H - 10} />
+      </svg>
+      <h3>Public-Signal Triage</h3>
+      <p>The warning came {last.lead_minutes} minutes before the status page.</p>
+      <small>Synthetic data</small>
+    </a>
+  </div>
+  <p class="home-next reveal"><a class="link-draw" href="/work/">All of the work</a></p>
+</section>

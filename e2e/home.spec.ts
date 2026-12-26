@@ -1,0 +1,64 @@
+// Home, 2026-12-26: the opening lifts once, a print opens in place, its share
+// of light proves itself, and the archive reads from the keyboard.
+import { test, expect } from '@playwright/test';
+
+test('the frost opens and is gone, and does not return on a later visit', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-frost')).toHaveCount(0, { timeout: 15000 });
+  await expect(page.locator('#hero-img')).toBeVisible();
+  await page.goto('/about/');
+  await page.locator('header a[aria-label^="JW"]').click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('reduced motion: no frost, every figure finished', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('.hero-frost')).toHaveCount(0);
+  await expect(page.locator('.finding.is-in')).toHaveCount(6);
+  await expect(page.locator('.piece__light').first()).toHaveCSS('opacity', '0');
+  await context.close();
+});
+
+test('no script: the photograph is uncovered and the page reads', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  // Both stills are worn away by CSS alone.
+  await expect.poll(() => page.locator('.hero-frost__still.is-near').evaluate((el) => el.getAnimations().every((a) => a.playState === 'finished')), { timeout: 9000 }).toBe(true);
+  expect(await page.locator('.hero-frost__still.is-near').evaluate((el) => getComputedStyle(el).getPropertyValue('--clear').trim())).toBe('156%');
+  await expect(page.locator('.piece__light').first()).toHaveCSS('opacity', '0');
+  await context.close();
+});
+
+test('a print opens in place and its light can be asked for', async ({ page }) => {
+  await page.goto('/');
+  const piece = page.locator('.piece').nth(1);
+  await piece.scrollIntoViewIfNeeded();
+  const hang = piece.locator('.piece__hang');
+  await hang.focus();
+  await page.keyboard.press('Enter');
+  await expect(hang).toHaveAttribute('aria-expanded', 'true');
+  await expect(piece.locator('.piece__note')).not.toHaveAttribute('inert', '');
+  await page.keyboard.press('Enter');
+  await expect(hang).toHaveAttribute('aria-expanded', 'false');
+  const share = piece.locator('.piece__share');
+  await share.focus();
+  await page.keyboard.press('Enter');
+  await expect(share).toHaveAttribute('aria-pressed', 'true');
+  await expect(piece).toHaveClass(/is-lit/);
+});
+
+test('the archive reads from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const hand = page.locator('[data-hand]');
+  await hand.focus();
+  await page.keyboard.press('Home');
+  await expect(hand).toHaveAttribute('aria-valuenow', '1');
+  await page.keyboard.press('ArrowRight');
+  await expect(hand).toHaveAttribute('aria-valuenow', '2');
+  await expect(page.locator('[data-plate]')).toHaveAttribute('href', '/photography/7r51025-enhanced-sr/');
+  await page.keyboard.press('End');
+  await expect(hand).toHaveAttribute('aria-valuenow', '86');
+});

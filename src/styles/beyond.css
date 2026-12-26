@@ -78,25 +78,20 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 0 2.667rem 5.333rem;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: 0 var(--gutter-r) 5.333rem var(--gutter);
 }
 
 @media (min-width: 640px) {
   .beyond-banner > .beyond-title {
-    padding: 0 4.444rem 7.111rem;
+    padding-bottom: 7.111rem;
   }
 }
 
 @media (min-width: 768px) {
   .beyond-banner > .beyond-title {
     padding-bottom: 10.667rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .beyond-banner > .beyond-title {
-    padding-left: 8.889rem;
-    padding-right: 8.889rem;
   }
 }
 
@@ -363,8 +358,8 @@
   }
 
   .beyond-col {
-    width: min(1080px, calc(100% - 32px));
-    margin-inline: auto;
+    width: min(1080px, calc(100% - var(--edge) - var(--gutter-r)));
+    margin-inline: var(--edge) auto;
   }
 
   .beyond-anchor {
@@ -667,22 +662,6 @@ main > .beyond-section:last-child {
 /* iPhone Duo (2026-11-24): the status island sits on a side edge in every
    pose, so the lockup and the columns take the side inset as a floor. */
 @supports (padding: max(0px)) {
-  .beyond-banner > .beyond-title {
-    padding-left: max(2.667rem, calc(env(safe-area-inset-left) + 0.889rem));
-    padding-right: max(2.667rem, calc(env(safe-area-inset-right) + 0.889rem));
-  }
-  @media (min-width: 640px) {
-    .beyond-banner > .beyond-title {
-      padding-left: max(4.444rem, calc(env(safe-area-inset-left) + 0.889rem));
-      padding-right: max(4.444rem, calc(env(safe-area-inset-right) + 0.889rem));
-    }
-  }
-  @media (min-width: 1024px) {
-    .beyond-banner > .beyond-title {
-      padding-left: max(8.889rem, calc(env(safe-area-inset-left) + 0.889rem));
-      padding-right: max(8.889rem, calc(env(safe-area-inset-right) + 0.889rem));
-    }
-  }
   @media (max-width: 767px) {
     .beyond-col {
       margin-left: max(16px, env(safe-area-inset-left));

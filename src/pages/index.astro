@@ -1,18 +1,12 @@
 ---
-import SocialIcon from '../components/SocialIcon.astro';
-import SpecimenPlate from '../components/SpecimenPlate.astro';
-import { socialLinks } from '../utils/date';
+import frostLight from '../data/frost-light.json';
+import '../styles/home.css';
+import ArchiveTones from '../components/home/ArchiveTones.astro';
+import Findings from '../components/home/Findings.astro';
+import OneLight from '../components/home/OneLight.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassPillGL from '../components/GlassPillGL.astro';
-import { getPhotoMeta, formatMetaLine } from '../utils/photo-meta';
-import { bleedSizes, CHARITY_NARROW_SIZES, CHARITY_WIDE_SIZES, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset, WORK_TILE_NARROW_SIZES, WORK_TILE_WIDE_SIZES } from '../utils/photo-src';
-
-const plates = [
-  { file: '7r51025-enhanced-sr', plate: '01', title: 'earth' },
-  { file: 'img-0078', plate: '02', title: 'sky' },
-  { file: 'dscf0671', plate: '03', title: 'structure' },
-  { file: 'dsc-0014', plate: '04', title: 'light' },
-];
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 
 // Four houses, four photographs. Swap a tile by changing `image` and `alt`.
 const charities = [
@@ -50,9 +44,12 @@ const charities = [
 
 <BaseLayout title="Home" description="John D. Williams. Operations, risk and controls; fine-art photography. Case studies, photographs and experiments in making things visible." ogImage="/og/pages/home.jpg" ogImageWidth={1200} ogImageHeight={630} lcpImage="7r52326" lcpImagePortrait="7r52326" lcpImageSizes={bleedSizes('7r52326')}>
 
-  {/* HERO - Full-bleed cloudscape with left-aligned identity.
-      The section stops at the bitmap width. Phone art direction keeps its own crop. */}
-  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'relative min-h-[65vh] sm:min-h-[75vh] md:min-h-[80vh] flex items-end overflow-hidden']} data-glass-bench data-hero-under>
+  {/* THE OPENING. The photograph arrives behind frosted glass and clears once,
+      from its brightest point outward (owner ruling 2026-12-26: the one
+      exception to the unwashed-hero rule, on Home only). The frost is a still
+      of the photograph's own light until src/scripts/hero-frost.ts takes over.
+      Phone art direction keeps its own crop. */}
+  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero relative flex items-end overflow-hidden']} data-glass-bench data-hero-under data-frost data-home>
     <picture>
       <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('7r52326', 'avif')} sizes={portraitSizes('7r52326')} />
       <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('7r52326', 'webp')} sizes={portraitSizes('7r52326')} />
@@ -79,11 +76,19 @@ const charities = [
         data-night="/images/photography/hero/7r52268.webp"
       />
     </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="hero-lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
+    <div class="hero-frost" aria-hidden="true" style={`--wx:${frostLight.wide.x}%;--wy:${frostLight.wide.y}%;--px:${frostLight.phone.x}%;--py:${frostLight.phone.y}%`}>
+      {['-near', ''].map((depth) => (
+        <picture>
+          <source media="(max-width: 640px)" srcset={`/images/frost/7r52326-portrait${depth}.webp`} />
+          <img class:list={['hero-frost__still', depth ? 'is-near' : 'is-far']} src={`/images/frost/7r52326${depth}.webp`} alt="" width="120" height="72" />
+        </picture>
+      ))}
+    </div>
+    <div class="home-hero__scrim"></div>
+    <div class="hero-lockup relative z-10 w-full pb-10 sm:pb-12">
       <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">making visible</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">John D. Williams</h1>
+        <p class="eyebrow verb">making visible</p>
+        <h1 class="t-display mb-3 font-serif tracking-tight">John D. Williams</h1>
         <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">
           Operations, risk and controls. Fine-art photographer.
         </p>
@@ -94,219 +99,45 @@ const charities = [
           bend the hero photograph behind them, per the June ruling. Both are
           secondaries; the nav's ivory key keeps the single flame. On touch
           or low tiers the component leaves the token CSS pill. */}
-      <div class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none">
-        <GlassPillGL label="About me" variant="c" href="/about/" class="w-full sm:w-auto justify-center" />
-        <GlassPillGL label="Photography" variant="c" href="/photography/" class="w-full sm:w-auto justify-center" />
+      <div class="reveal reveal-delay-2 flex flex-wrap gap-2 sm:gap-3">
+        <GlassPillGL label="Photography" variant="c" href="/photography/" class="justify-center" />
+        <GlassPillGL label="Work" variant="c" href="/work/" class="justify-center" />
       </div>
     </div>
   </section>
 
-  {/* Specimen plates: real gallery photographs hung on OLED black. */}
-  <section class="specimen-band section-seam">
-    <div class="container-wide">
-      <h2 class="text-subhead mb-6 sm:mb-8 reveal">The plates</h2>
-      <div class="specimen-grid reveal">
-        {plates.map((plate) => (
-          <SpecimenPlate file={plate.file} plate={plate.plate} title={plate.title} />
-        ))}
-      </div>
-    </div>
-  </section>
+  <OneLight />
+  <ArchiveTones />
+  <Findings />
 
-  {/* NAVIGATION CARDS - bento grid with visual hierarchy */}
-  <section class="section-light section-seam py-12 sm:py-16 md:py-24">
-    <div class="container-wide">
-      <h2 class="text-subhead mb-6 sm:mb-8 reveal">Inside</h2>
-      <div class="stagger-children grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5">
-        {/* Photography - the flagship. Spans all three rows of the right-hand
-            stack; the image is absolutely positioned so the three 16:10 cards
-            alone define the grid's row heights. */}
-        <a href="/photography/" class="press-feedback glass-luminous group relative block rounded-card overflow-hidden aspect-[4/5] md:aspect-auto md:row-span-3 md:col-span-7 ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-          <picture>
-            <source type="image/avif" srcset={photoSrcset('7r51848', 'avif')} sizes={WORK_TILE_WIDE_SIZES} />
-            <source type="image/webp" srcset={photoSrcset('7r51848', 'webp')} sizes={WORK_TILE_WIDE_SIZES} />
-            <img
-              src="/images/photography/hero/7r51848.webp"
-              alt="A storm shelf at dusk, one ember of sunset at the horizon"
-              class="absolute inset-0 w-full h-full object-cover object-[center_62%] transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <div class="overlay-scrim-card absolute inset-0"></div>
-          <div class="absolute bottom-0 left-0 right-0 z-10 p-5 sm:p-6 md:p-8">
-            <h3 class="t-sub font-serif mb-1.5 group-hover:text-cream group-focus-visible:text-cream transition-colors duration-300">Photography</h3>
-            <p class="text-sm sm:text-base">Sky, earth, water, structure, light.</p>
-          </div>
-        </a>
-        {/* About */}
-        <a href="/about/" class="press-feedback glass-luminous group relative block rounded-card overflow-hidden aspect-[16/9] md:aspect-[16/10] md:col-span-5 ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-          <picture>
-            <source type="image/avif" srcset={photoSrcset('img-0132', 'avif')} sizes={WORK_TILE_NARROW_SIZES} />
-            <source type="image/webp" srcset={photoSrcset('img-0132', 'webp')} sizes={WORK_TILE_NARROW_SIZES} />
-            <img
-              src="/images/photography/hero/img-0132.webp"
-              alt="A crystal chandelier lit low in a dark hall"
-              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <div class="overlay-scrim-card absolute inset-0"></div>
-          <div class="absolute bottom-0 left-0 right-0 z-10 p-5 sm:p-6">
-            <h3 class="t-sub font-serif mb-1 group-hover:text-cream group-focus-visible:text-cream transition-colors duration-300">About</h3>
-            <p class="text-base">Film, then business, then operations.</p>
-          </div>
-        </a>
-        {/* Work */}
-        <a href="/work/" class="press-feedback glass-luminous group relative block rounded-card overflow-hidden aspect-[16/9] md:aspect-[16/10] md:col-span-5 ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-          <picture>
-            <source type="image/avif" srcset={photoSrcset('dscf1928', 'avif')} sizes={WORK_TILE_NARROW_SIZES} />
-            <source type="image/webp" srcset={photoSrcset('dscf1928', 'webp')} sizes={WORK_TILE_NARROW_SIZES} />
-            <img
-              src="/images/photography/hero/dscf1928.webp"
-              alt="Windows lit at dusk across the water"
-              class="absolute inset-0 w-full h-full object-cover object-[center_32%] transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <div class="overlay-scrim-card absolute inset-0"></div>
-          <div class="absolute bottom-0 left-0 right-0 z-10 p-5 sm:p-6">
-            <h3 class="t-sub font-serif mb-1 group-hover:text-cream group-focus-visible:text-cream transition-colors duration-300">Work</h3>
-            <p class="text-sm sm:text-base">Case studies in controls and evidence.</p>
-          </div>
-        </a>
-        {/* Relief - the object axis. The asset is a purpose-rendered 16:10
-            detail of the carved hull (native 1280x800). max-w keeps the tile
-            inside that bitmap. */}
-        <a href="/beyond/" class="press-feedback glass-luminous group relative block rounded-card overflow-hidden aspect-[16/9] md:aspect-[16/10] md:col-span-5 max-w-[1280px] ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-          <picture>
-            <source type="image/avif" srcset="/images/relief/card-800.avif 800w, /images/relief/card.avif 1280w" sizes={WORK_TILE_NARROW_SIZES} />
-            <source type="image/webp" srcset="/images/relief/card-800.webp 800w, /images/relief/card.webp 1280w" sizes={WORK_TILE_NARROW_SIZES} />
-            <img src="/images/relief/card.webp" alt="A tower carved as plaster relief, raked by one low light" width="1280" height="800" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105" loading="lazy" decoding="async" />
-          </picture>
-          <div class="overlay-scrim-card absolute inset-0"></div>
-          <div class="absolute bottom-0 left-0 right-0 z-10 p-5 sm:p-6">
-            <h3 class="t-sub font-serif mb-1 group-hover:text-cream group-focus-visible:text-cream transition-colors duration-300">Beyond</h3>
-            <p class="text-base">Depth, holograms, and a photograph cut as a surface.</p>
-          </div>
-        </a>
-      </div>
-      {/* Newest study, one quiet line under the rooms (2026-12-17: the
-          owner could not find Measured Light from this page). */}
-      <p class="mt-6 sm:mt-8 text-base text-mute reveal">
-        Newest study: <a href="/measured-light/" class="link-draw text-cream">Measured Light</a>, the Zone System measured in every photograph here.
-      </p>
-    </div>
-  </section>
-
-  {/* IN SERVICE: four organizations, four photographs, hung as plates.
-      2026-12-23: museum grammar on OLED black. No logos, no badges,
-      no donation chrome. The work of each house stays in view. */}
-  <section class="service-band section-seam">
-    <div class="container-wide">
-      <h2 class="text-subhead mb-6 sm:mb-10 reveal">In Service</h2>
-      <div class="service-grid reveal">
-        {charities.map((org, i) => {
-          const tiers = photoTiers(org.image);
-          const sizes = `(max-width: 767px) min(100vw, ${tiers.hero.w}px), min(50vw, ${tiers.hero.w}px)`;
-          const rawMeta = formatMetaLine(getPhotoMeta(org.image));
-          const meta = rawMeta === 'Camera' ? '' : rawMeta;
-          const plate = String(i + 1).padStart(2, '0');
-          return (
-            <figure class="service-plate" style={`max-width: min(100%, ${tiers.hero.w}px)`}>
-              <a
-                href={org.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="service-plate__link"
-              >
-                <picture>
-                  <source type="image/avif" srcset={photoSrcset(org.image, 'avif')} sizes={sizes} />
-                  <source type="image/webp" srcset={photoSrcset(org.image, 'webp')} sizes={sizes} />
-                  <img
-                    src={`/images/photography/gallery/${org.image}.webp`}
-                    alt={org.alt}
-                    width={tiers.gallery.w}
-                    height={tiers.gallery.h}
-                    class="service-plate__img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <figcaption class="service-plate__caption">
-                  <span class="service-plate__num tabular-nums">{plate}</span>
-                  <span class="service-plate__name">{org.name}</span>
-                  <span class="service-plate__mission">{org.mission}</span>
-                  {meta && <span class="service-plate__meta tabular-nums">{meta}</span>}
-                </figcaption>
-              </a>
-            </figure>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  {/* SOCIAL TILES - bento grid with alternating spans */}
-  <section class="section-light section-seam py-12 sm:py-16 md:py-24">
-    <div class="container-wide">
-      <h2 class="text-subhead mb-6 sm:mb-8 reveal">Connect</h2>
-      <div class="stagger-children grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
-        {socialLinks.map((link, i) => {
-          const isWide = i === 0 || i === 3;
-          const mdSpan = isWide ? 'md:col-span-7' : 'md:col-span-5';
-          const mdAspect = isWide ? 'md:aspect-[16/9]' : 'md:aspect-[4/3]';
-          const sizes = isWide ? CHARITY_WIDE_SIZES : CHARITY_NARROW_SIZES;
-          return (
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={`glass-luminous group relative block rounded-card overflow-hidden aspect-square sm:aspect-[16/10] ${mdAspect} ${mdSpan} ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth`}
-            >
-              <picture>
-                <source srcset={link.connectAvif} sizes={sizes} type="image/avif" />
-                <source srcset={link.connectWebp} sizes={sizes} type="image/webp" />
-                <img
-                  src={link.heroFallback}
-                  alt={link.heroAlt}
-                  width={link.w}
-                  height={link.h}
-                  class="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-              <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6">
-                <div class="flex items-center gap-2 sm:gap-3">
-                  <SocialIcon
-                    name={link.name.toLowerCase()}
-                    class="w-5 h-5 sm:w-7 sm:h-7 flex-shrink-0 text-cream group-hover:text-cream transition-colors duration-300"
-                  />
-                  <div>
-                    <span class="font-medium text-sm sm:text-base text-cream">{link.name}</span>
-                    <p class="text-sm md:text-base text-mute hidden sm:block">{link.description}</p>
-                  </div>
-                </div>
-              </div>
-              <div class="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-60 transition-opacity duration-300">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 17L17 7M17 7H7M17 7v10" />
-                </svg>
-              </div>
-            </a>
-          );
-        })}
-      </div>
+  {/* IN SERVICE: four organizations, four photographs, one row (owner ruling
+      2026-12-26). No logos, no badges, no donation chrome. */}
+  <section class="shell service-row" aria-labelledby="service-h">
+    <h2 class="home-h reveal" id="service-h">In Service</h2>
+    <div class="service-row__grid reveal">
+      {charities.map((org) => {
+        const { gallery } = photoTiers(org.image);
+        const sizes = '(max-width: 767px) 50vw, 24vw';
+        return (
+          <a class="service-row__item" href={org.url} target="_blank" rel="noopener noreferrer">
+            <picture>
+              <source type="image/avif" srcset={photoSrcset(org.image, 'avif')} sizes={sizes} />
+              <source type="image/webp" srcset={photoSrcset(org.image, 'webp')} sizes={sizes} />
+              <img src={`/images/photography/gallery/${org.image}.webp`} alt={org.alt} width={gallery.w} height={gallery.h} loading="lazy" decoding="async" />
+            </picture>
+            <h3>{org.name}</h3>
+            <p>{org.mission}</p>
+          </a>
+        );
+      })}
     </div>
   </section>
 
   <script>
     import photoDims from '../data/photo-dimensions.json';
     import { prefersReducedMotion } from '../lib/motion';
+    import { closeHeroFrost, initHeroFrost } from '../scripts/hero-frost';
+    import { closeHomeFigures, initHomeFigures } from '../scripts/home-figures';
 
     // Time-aware hero. The static midday photograph (7r52326) is the LCP
     // image and stays in the markup. After load, a wide viewport may dissolve
@@ -426,6 +257,8 @@ const charities = [
         return;
       }
 
+      // The frost waits for this: the hour changes behind the glass.
+      img.dataset.hour = 'pending';
       const start = () => {
         if (signal.aborted || gen !== heroGen) return;
         void runFade(img, src, gen, signal);
@@ -488,6 +321,7 @@ const charities = [
       function publish() {
         if (published || gen !== heroGen || !img.isConnected) return;
         published = true;
+        img.dataset.hour = 'set';
         img.dispatchEvent(new Event('hero-slot-commit'));
         drop();
       }
@@ -527,9 +361,14 @@ const charities = [
     if (!bound.__timeHeroBound) {
       bound.__timeHeroBound = true;
       document.addEventListener('astro:before-swap', onBeforeSwap as EventListener);
-      document.addEventListener('astro:after-swap', initTimeHero);
-      if (document.readyState === 'complete') initTimeHero();
-      else window.addEventListener('load', initTimeHero, { once: true });
+      document.addEventListener('astro:before-swap', () => { closeHeroFrost(); closeHomeFigures(); });
+      document.addEventListener('astro:after-swap', () => { initTimeHero(); initHeroFrost(); initHomeFigures(); });
+      if (document.readyState === 'complete') { initTimeHero(); initHeroFrost(); }
+      else {
+        initHeroFrost();
+        window.addEventListener('load', initTimeHero, { once: true });
+      }
+      initHomeFigures();
     }
   </script>
 

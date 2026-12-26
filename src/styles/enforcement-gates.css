@@ -33,8 +33,8 @@
 .enf-page {
   --measure: 38rem;
   --figure: 64rem;
-  width: min(var(--figure), calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)));
-  margin: 0 auto;
+  width: min(var(--figure), calc(100% - var(--edge) - var(--gutter-r)));
+  margin: 0 0 0 var(--edge);
   padding: 3rem 0 6.5rem;
 }
 

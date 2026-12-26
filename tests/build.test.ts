@@ -294,10 +294,14 @@ describe('Generated HTML Content', () => {
       // Gradient starts semi-transparent (0.92, not solid black) and fades
       // to fully transparent so the photograph breathes.
       const notFoundHtml = fs.readFileSync(path.join(distDir, '404.html'), 'utf-8');
-      for (const html of [aboutHtml, indexHtml, workHtml, notFoundHtml]) {
+      // 2026-12-26: Home reads from the bottom of its photograph instead
+      // (home-hero__scrim, src/styles/home.css), so the frame stays open.
+      for (const html of [aboutHtml, workHtml, notFoundHtml]) {
         expect(html).toContain('hero-scrim-left');
         expect(html).not.toContain('linear-gradient(to right');
       }
+      expect(indexHtml).toContain('home-hero__scrim');
+      expect(indexHtml).not.toContain('linear-gradient(to right');
       expect(aboutHtml).not.toContain('about-print');
       const assetsDir = path.join(distDir, '_assets');
       const css = fs.readdirSync(assetsDir)
@@ -724,7 +728,8 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(html).toContain('fetchpriority="high"');
     expect(html).not.toContain('data-autoplay="0"');
     expect(html).toContain('/images/depth/w800/layer1.webp 800w');
-    expect(html).not.toContain('2400w');
+    // The footer photograph (2026-12-26) offers its own tiers on every page.
+    expect(html.slice(html.indexOf('<main'), html.indexOf('</main>'))).not.toContain('2400w');
     const lower = html.toLowerCase();
     // Sales wording stays banned. The nav label is Contact, and this page
     // sets inquire={false}, so that CTA is absent too. Same count: zero.
@@ -888,7 +893,9 @@ describe('enforcement-gates case study', () => {
     expect(card).toContain('/images/photography/card/img-7395-enhanced-sr.avif 1280w');
     expect(card).toContain('/images/photography/gallery/img-7395-enhanced-sr.avif 1200w');
     expect(card).toContain('/images/photography/thumb/img-7395-enhanced-sr.avif 400w');
-    expect(card).not.toContain('/images/photography/hero/img-7395-enhanced-sr');
+    // Only past 1560px, where the shell outgrows the 1280 file (2026-12-26).
+    const laptop = card!.replace(/<source media="\(min-width: 1560px\)"[^>]*>/g, '');
+    expect(laptop).not.toContain('/images/photography/hero/img-7395-enhanced-sr');
     expect(card).toContain('width="1280"');
     expect(card).toContain('height="720"');
     expect(card).toContain('loading="lazy"');
@@ -933,16 +940,12 @@ describe('enforcement-gates case study', () => {
 
 describe('Cohesion pass (owner order 2026-11-24)', () => {
   const read = (p: string) => fs.readFileSync(path.join(distDir, p), 'utf8');
-  it('home: identity, the rooms, then service, then connect', () => {
+  it('home: identity, one light, the archive, the work, then service (owner ruling 2026-12-26)', () => {
     const home = read('index.html');
-    const inside = home.indexOf('>Inside<');
-    const service = home.indexOf('>In Service<');
-    const connect = home.indexOf('>Connect<');
-    expect(inside).toBeGreaterThan(0);
-    expect(service).toBeGreaterThan(inside);
-    expect(connect).toBeGreaterThan(service);
-    expect(home).not.toContain('>The Work<');
-    expect(home).toContain('>The plates<');
+    const order = ['>John D. Williams<', '>One light<', '>Every photograph, by its light<', '>Work</h2>', '>In Service<'].map((t) => home.indexOf(t));
+    order.forEach((at, i) => expect(at, String(i)).toBeGreaterThan(i ? order[i - 1] : 0));
+    // Retired with the ruling: the plates, the room tiles, the social tiles.
+    for (const gone of ['>The plates<', '>Inside<', '>Connect<', '>The Work<']) expect(home, gone).not.toContain(gone);
     expect(home).toContain('Global Christian Relief');
     expect(home).toContain('Restoring Faith');
     expect(home).toContain('STCH Ministries');
@@ -1316,13 +1319,13 @@ describe('Web performance pass (2026-11-25)', () => {
     }
     expect(read('photography/index.html')).toContain('/images/photography/mid/');
   });
-  it('Links serves small social thumbnails, Home serves a sized relief card', () => {
+  it('Links serves small social thumbnails', () => {
     const links = read('links/index.html');
     expect(links).toContain('/images/links/linkedin-240.avif');
     expect(links).toContain('/images/links/linkedin-240.webp');
     expect(links).not.toContain('/images/linkedin-hero.webp');
-    expect((links.match(/type="image\/avif"/g) || []).length).toBe(8);
-    expect(read('index.html')).toContain('/images/relief/card-800.avif 800w');
+    const main = links.slice(links.indexOf('<main'), links.indexOf('</main>'));
+    expect((main.match(/type="image\/avif"/g) || []).length).toBe(8);
   });
   it('emits valid OPSEC-clean /rss.xml covering all five case studies', () => {
     const rssPath = path.join(distDir, 'rss.xml');

@@ -3,11 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, totalImages, getPlaceholder } from '../../data/photography';
 import PhotographyGalleryStyles from '../../components/PhotographyGalleryStyles.astro';
-import { bleedSizes, GRID_SIZES, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../../utils/photo-src';
+import { hang } from '../../utils/hang';
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../../utils/photo-src';
 
 const SITE = 'https://thejohndwilliams.com';
 const HERO = 'img-1066';
 const hero = photoTiers(HERO);
+
+// Rows of one height, flush at both ends, in gallery order (src/utils/hang.ts).
+const rows = Object.fromEntries(categories.map((cat) => {
+  const ratios = cat.images.map((img) => { const { gallery } = photoTiers(img.file); return gallery.w / gallery.h; });
+  return [cat.id, { wide: hang(ratios, 3.1, 5), phone: hang(ratios, 1.5, 2) }];
+}));
 
 // JSON-LD ImageGallery schema - dedup by file so showcase re-listings
 // (e.g. `light` re-displaying images from `earth`/`water`) don't emit duplicate
@@ -94,7 +101,7 @@ const jsonLd = {
   </section>
   <div class="photo-hero-lockup">
     <div class="reveal max-w-2xl">
-      <p class="eyebrow mb-3 sm:mb-4">Noticing</p>
+      <p class="eyebrow verb">Noticing</p>
       <h1 class="t-title font-serif mb-4 sm:mb-6 tracking-tight">Photography</h1>
     </div>
   </div>
@@ -110,12 +117,12 @@ const jsonLd = {
       selection; no vessel, no chrome, no container. */}
   <nav class="border-y border-white/5 py-4 sm:py-5" aria-label="Browse by category">
     <div class="container-narrow">
-        <ul id="cat-list" class="nav-index flex items-center justify-start gap-6 sm:gap-9 max-w-full overflow-x-auto">
+        <ul id="cat-list" class="nav-index flex items-center max-w-full overflow-x-auto">
         {categories.map((cat) => (
           <li>
             <a
               href={`#gallery-${cat.id}`}
-              class="cat-link text-sm tracking-[0.15em] uppercase text-mute hover:text-cream transition-colors duration-300 whitespace-nowrap py-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              class="cat-link uppercase text-mute hover:text-cream transition-colors duration-300 whitespace-nowrap min-h-[44px] min-w-[44px] flex items-center"
               data-cat={cat.id}
             >
               {cat.name}
@@ -129,7 +136,7 @@ const jsonLd = {
   {/* GALLERY SECTIONS */}
   {categories.map((cat, catIndex) => (
     <section
-      class={`gallery-section scroll-mt-[84px] md:scroll-mt-[120px] py-10 sm:py-16 md:py-24 ${catIndex % 2 === 0 ? '' : 'section-light'}`}
+      class={`gallery-section scroll-mt-[84px] md:scroll-mt-[120px] py-6 sm:py-8 md:py-12 ${catIndex % 2 === 0 ? '' : 'section-light'}`}
       data-category={cat.id}
       id={`gallery-${cat.id}`}
     >
@@ -139,7 +146,7 @@ const jsonLd = {
           <p class="text-base text-mute italic">{cat.description}</p>
         </div>
 
-        <div class="photo-grid columns-2 md:columns-3 gap-2 sm:gap-3 md:gap-4">
+        <div class="photo-grid">
           {cat.images.map((img, i) => {
             // Tile takes the photograph's true aspect ratio (no crop) + LQIP blur
             // underneath. Triptych rows; framing preserved.
@@ -151,8 +158,11 @@ const jsonLd = {
               + (ph ? ` background-image: url('${ph.lqip}'); background-size: cover; background-position: center;` : '');
 
             const tier = photoTiers(img.file);
+            const wide = rows[cat.id].wide[i];
+            const phone = rows[cat.id].phone[i];
+            const sizes = `(max-width: 767px) ${Math.ceil(phone.s * 100)}vw, calc(${(wide.s * 1.05).toFixed(3)} * min(96vw, 88rem))`;
             return (
-              <div class="gallery-card break-inside-avoid mb-2 sm:mb-3 md:mb-4">
+              <div class="gallery-card" style={`--n:${phone.n};--s:${phone.s.toFixed(5)};--wn:${wide.n};--ws:${wide.s.toFixed(5)}`}>
               <a
                 href={`/photography/${img.file}/`}
                 data-astro-prefetch="false"
@@ -171,12 +181,12 @@ const jsonLd = {
                   <source
                     type="image/avif"
                     srcset={photoSrcset(img.file, 'avif')}
-                    sizes={GRID_SIZES}
+                    sizes={sizes}
                   />
                   <source
                     type="image/webp"
                     srcset={photoSrcset(img.file, 'webp')}
-                    sizes={GRID_SIZES}
+                    sizes={sizes}
                   />
                   <img
                     src={`/images/photography/gallery/${img.file}.webp`}

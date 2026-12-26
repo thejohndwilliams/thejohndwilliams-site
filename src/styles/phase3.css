@@ -343,13 +343,33 @@
 }
 
 .photo-hero-lockup {
-  padding: 1.5rem 1.5rem 0.5rem;
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: 1.75rem var(--gutter-r) 0.5rem var(--gutter);
 }
 
+/* The rooms hang in rows of one height (src/utils/hang.ts). */
+.photo-grid {
+  --g: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--g);
+  row-gap: 0.35rem;
+}
+.gallery-card { width: calc((100% - (var(--n) - 1) * var(--g)) * var(--s) - 0.03px); }
+@media (min-width: 768px) {
+  .photo-grid { --g: 1.15rem; row-gap: 0.75rem; }
+  .gallery-card { width: calc((100% - (var(--wn) - 1) * var(--g)) * var(--ws) - 0.03px); }
+}
+
+/* Five words, all in view on a phone. */
+.nav-index { justify-content: space-between; gap: 0.5rem; }
+.cat-link { font-size: 0.8125rem; letter-spacing: 0.06em; }
 @media (min-width: 640px) {
-  .photo-hero-lockup {
-    padding: 2rem 2.5rem 0.75rem;
-  }
+  .nav-index { justify-content: flex-start; gap: 2.5rem; }
+  .cat-link { font-size: 0.875rem; letter-spacing: 0.12em; }
 }
 
 .gallery-item.photo-frame {

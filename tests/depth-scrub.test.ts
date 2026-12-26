@@ -104,14 +104,13 @@ describe('/beyond figure and header grammar', () => {
   const css = read('src/styles/beyond.css');
   const study = read('src/styles/depth-study.css');
 
-  it('the hero is the Work hero verbatim: full-bleed, bleed-short exemption, the 8pt lockup padding', () => {
+  it('the hero is full-bleed under the bleed-short exemption, its lockup on the page edge (2026-12-26)', () => {
     expect(beyond).toContain('data-bleed-short');
     expect(beyond).toContain("const bannerSizes = '(max-width: 700px) 200vw, 100vw'");
     expect(css).not.toMatch(/\.beyond-banner__img \{[^}]*max-width: 2400px/);
-    expect(css).toMatch(/\.beyond-banner > \.beyond-title \{[^}]*padding: 0 2\.667rem 5\.333rem/);
-    expect(css).toContain('padding: 0 4.444rem 7.111rem');
+    expect(css).toMatch(/\.beyond-banner > \.beyond-title \{[^}]*max-width: var\(--shell\)[^}]*padding: 0 var\(--gutter-r\) 5\.333rem var\(--gutter\)/);
+    expect(css).toContain('padding-bottom: 7.111rem');
     expect(css).toContain('padding-bottom: 10.667rem');
-    expect(css).toContain('padding-left: 8.889rem');
     expect(css).toMatch(/\.beyond-banner \.beyond-title \.beyond-text \{[^}]*max-width: 42rem/);
     expect(css).not.toMatch(/\.beyond-title h1[^{]*\{[^}]*text-shadow/);
   });

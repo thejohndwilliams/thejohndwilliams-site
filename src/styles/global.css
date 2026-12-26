@@ -190,38 +190,22 @@
   .t-section { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.15; }
   .t-sub     { font-size: clamp(1.125rem, 0.98rem + 0.7vw, 1.6rem); line-height: 1.25; }
 
-  /* Containers - wider for expansive feel */
-  .container-narrow {
-    max-width: 56rem; /* 1008px - up from 768px */
+  /* One left edge (John, 2026-12-26). Every page's headline, text and rules
+     start on the same line as the monogram. --shell is the room, --gutter
+     the margin inside it, --edge where they meet the window. */
+  .container-narrow,
+  .container-wide,
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter-r);
   }
 
-  .container-wide {
-    max-width: 72rem; /* 1296px - for full-bleed sections */
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .container-narrow,
-    .container-wide {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container-narrow,
-    .container-wide {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-  }
+  /* Reading pages keep the narrow measure, set from the same edge. */
+  .container-narrow > * { max-width: 56rem; }
 
   /* Plate: the photograph's own aspect, centered, never wider than the
      bitmap and never taller than 80svh. Widths live in photo-frames.css.
@@ -274,6 +258,10 @@
   .hero-pos-lanterns {
     object-position: center 40%;
   }
+  /* Wide screens magnify the portrait; keep the rows below the header. */
+  @media (min-width: 1700px) {
+    .hero-pos-lanterns { object-position: center 36%; }
+  }
 
   /* Work project cards. The scrim that used to be an inline gradient, kept
      as a class so style-src stays 'self'. Text sits on the 0.95 stop. */
@@ -301,31 +289,14 @@
     );
   }
 
-  /* Nav shell - wider than body containers so the header reads as a distinct
-     shelf. Fluid clamp(): 1008px min (never narrower than container-narrow),
-     90vw preferred, 1536px max. Keeps the logo and CTA visually anchored to the
-     viewport edges on wide screens without letting the nav sprawl on ultrawide. */
+  /* The header stands on the page's own edge. */
   .nav-shell {
     width: 100%;
-    max-width: clamp(56rem, 90vw, 96rem);
+    max-width: var(--shell);
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .nav-shell {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .nav-shell {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
+    padding-left: var(--gutter);
+    padding-right: var(--gutter-r);
   }
 
   /* Touch press feedback - subtle scale-down on tap */
@@ -1019,6 +990,25 @@ html.lenis body { height: auto; }
    also removes a full-width blur repaint from every scroll frame.
    --header-h is measured by Header.astro; these are the measured
    fallbacks (phone 88, tablet 103, desktop 107). */
+/* The room and its margins. One definition for every page. */
+:root {
+  --shell: clamp(72rem, 82vw, 88rem);
+  --gutter: max(1rem, env(safe-area-inset-left, 0px));
+  --gutter-r: max(1rem, env(safe-area-inset-right, 0px));
+  --edge: calc(max(0px, (100vw - var(--shell)) / 2) + var(--gutter));
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: max(1.5rem, env(safe-area-inset-left, 0px));
+    --gutter-r: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: max(2rem, env(safe-area-inset-left, 0px));
+    --gutter-r: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
 :root { --header-h: 88px; }
 @media (min-width: 640px) { :root { --header-h: 103px; } }
 @media (min-width: 768px) { :root { --header-h: 107px; } }
@@ -1028,6 +1018,9 @@ html.lenis body { height: auto; }
 .about-hero[data-hero-under] { padding-top: calc(4.444rem + var(--header-h)); }
 @media (min-width: 640px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
 @media (min-width: 768px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
+/* The name stands beside the face, never across it (2026-12-26). */
+.about-name { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem); line-height: 1.02; }
+.about-name span { display: block; }
 /* About rows, 2026-11-24 second pass: one grammar for the three
    sections. Text and figure share a row from 1024px, centred on each other
    so neither leaves a void; the figure column is 560px; captions read
@@ -1205,29 +1198,6 @@ html.lenis body { height: auto; }
    pixel-identical at all widths. (Audit 2026-06-09, D5.)
    --------------------------------------------------------------------------- */
 @supports (padding: max(0px)) {
-  .container-narrow,
-  .container-wide {
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
-  }
-  @media (min-width: 640px) {
-    .container-narrow,
-    .container-wide {
-      padding-left: max(1.5rem, env(safe-area-inset-left));
-      padding-right: max(1.5rem, env(safe-area-inset-right));
-    }
-  }
-  @media (min-width: 1024px) {
-    .container-narrow,
-    .container-wide {
-      padding-left: max(2rem, env(safe-area-inset-left));
-      padding-right: max(2rem, env(safe-area-inset-right));
-    }
-  }
-  #site-header {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
   footer.glass-footer {
     padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   }
@@ -1920,26 +1890,31 @@ footer.glass-footer:hover::after { opacity: 1; }
   padding-top: calc(var(--header-h) + 1.333rem);
 }
 
-@supports (padding: max(0px)) {
-  [class].hero-lockup,
-  [class].enf-hero__lockup {
-    padding-left: max(2.667rem, calc(env(safe-area-inset-left) + 0.889rem));
-    padding-right: max(2.667rem, calc(env(safe-area-inset-right) + 0.889rem));
-  }
-  @media (min-width: 640px) {
-    [class].hero-lockup,
-    [class].enf-hero__lockup {
-      padding-left: max(4.444rem, calc(env(safe-area-inset-left) + 0.889rem));
-      padding-right: max(4.444rem, calc(env(safe-area-inset-right) + 0.889rem));
-    }
-  }
-  @media (min-width: 1024px) {
-    [class].hero-lockup,
-    [class].enf-hero__lockup {
-      padding-left: max(8.889rem, calc(env(safe-area-inset-left) + 0.889rem));
-      padding-right: max(8.889rem, calc(env(safe-area-inset-right) + 0.889rem));
-    }
-  }
+[class].hero-lockup {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+[class].enf-hero__lockup {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+
+/* The verb over each room: making visible, noticing, proving, lifting,
+   rising. Set as one quiet italic word, not a label. */
+.eyebrow.verb {
+  margin: 0 0 0.35rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: lowercase;
+  color: var(--ink-1);
 }
 
 /* Tabular figures for plate numbers, EXIF, and case-study indices. */
@@ -1970,7 +1945,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   }
 }
 .specimen-plate {
-  margin: 0 auto;
+  margin: 0;
   width: 100%;
 }
 .specimen-plate__link {
@@ -2057,121 +2032,72 @@ footer.glass-footer:hover::after { opacity: 1; }
   font-size: 0.875rem;
 }
 
-/* Print colophon footer. Wraps. Never overflows. */
-.colophon__top {
-  display: flex;
-  flex-direction: column;
+/* The close (John, 2026-12-26). Every page ends on a photograph, and the
+   colophon stands on the photograph's own black ground, so nothing is laid
+   over it. Below 900px the colophon follows the picture. */
+.colophon {
+  position: relative;
+  margin-top: clamp(5rem, 14vh, 10rem);
+  background: #000;
+}
+.colophon__photo {
+  display: block;
+  width: 100%;
+  height: 66vw;
+  max-width: none;
+  object-fit: cover;
+  object-position: 80% 30%;
+}
+.colophon__ground {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 1.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
+.colophon__sign { grid-column: 1 / -1; }
+.colophon__verse a {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-  gap: 1.5rem;
-}
-@media (min-width: 640px) {
-  .colophon__top {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    text-align: left;
-  }
-}
-.colophon__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
-}
-@media (min-width: 640px) {
-  .colophon__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.colophon__k {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #A89F8C;
-  margin-bottom: 0.5rem;
-}
-.colophon__group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.colophon__group a {
-  color: var(--ink-3);
-  font-size: 0.875rem;
-}
-.colophon__copy {
-  margin-top: 1.75rem;
-}
-
-/* In Service plates: clean photographs, captions below, OLED ground. */
-.service-band {
-  padding: clamp(3.5rem, 7vw, 7rem) 0;
-  background: var(--surface-0);
-}
-.service-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2.25rem, 5vw, 4rem);
-}
-@media (min-width: 768px) {
-  .service-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 3vw, 3.5rem);
-  }
-}
-.service-plate {
-  margin: 0 auto;
-  width: 100%;
-}
-.service-plate__link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-.service-plate__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--surface-0);
-}
-.service-plate__caption {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.3rem 0.9rem;
-  margin-top: 0.95rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--hairline);
-}
-.service-plate__num {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-3);
-}
-.service-plate__name {
+  min-height: 44px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-style: italic;
+  font-size: 1.4rem;
   color: var(--ink-1);
 }
-.service-plate__mission,
-.service-plate__meta {
-  grid-column: 1 / -1;
-}
-.service-plate__mission {
+.colophon__copy { color: var(--ink-3); font-size: 0.9375rem; }
+.colophon ul { list-style: none; margin: 0; padding: 0; }
+.colophon__list a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-2);
   font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--ink-3);
 }
-.service-plate__meta {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  line-height: 1.5;
-  color: var(--ink-3);
+.colophon__list a:hover { color: var(--ink-1); }
+.colophon__contact { align-self: end; justify-self: start; }
+@media (min-width: 900px) {
+  .colophon__photo {
+    height: min(75vw, max(100svh, 44rem));
+    object-position: 50% 100%;
+  }
+  .colophon__ground {
+    position: absolute;
+    inset: auto 0 0;
+    grid-template-columns: 1fr repeat(4, auto);
+    align-items: end;
+    gap: clamp(1.75rem, 4vw, 4.5rem);
+    padding-top: 0;
+  }
+  .colophon__sign { grid-column: auto; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .colophon__list a { min-height: 2.05rem; }
+}
+/* Beyond opens on the same photograph, so it does not close on it. */
+.page-beyond .colophon__photo { display: none; }
+.page-beyond .colophon__ground { position: static; padding-top: 3rem; }
 
 /* Phase 2: tactile hover weight on header chrome. Nav stays bare. */
 #site-header a {
@@ -2238,3 +2164,16 @@ footer.glass-footer:hover::after { opacity: 1; }
     display: none;
   }
 }
+
+/* Phone header: four words and the letter, in one row from 340px up. */
+.m-nav { flex: 1; justify-content: space-between; margin-left: clamp(0.25rem, 2.4vw, 1.25rem); max-width: 30rem; }
+.m-nav-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
+  transition: color 0.3s var(--ease-smooth);
+}
+.m-nav-item:last-child { justify-content: flex-end; }
