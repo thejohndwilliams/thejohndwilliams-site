@@ -1,0 +1,116 @@
+/* A series on one wall (SeriesWall.astro): Home and /photography/. */
+.series { padding-top: clamp(5rem, 13vh, 9rem); }
+.wall {
+  --print: min(64vh, 640px);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.1rem, 2.4vw, 2.4rem);
+  margin: clamp(1.75rem, 4vh, 3.25rem) 0 0;
+  padding: 0 var(--edge) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+.wall::-webkit-scrollbar { display: none; }
+.piece {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto 0fr;
+  scroll-snap-align: start;
+  transition: grid-template-columns 0.7s var(--ease-reveal);
+}
+.piece.is-open { grid-template-columns: auto 1fr; }
+.piece__print { width: min-content; }
+.piece__hang {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+.piece__photo, .piece__light {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--print);
+}
+.piece__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.45s linear;
+}
+.piece.is-lit .piece__light { opacity: 1; }
+/* The light arrives first, then the rest of the frame. */
+.wall-moves .piece__light { transition-duration: 1.5s; transition-timing-function: var(--ease-smooth); }
+.wall-moves .piece:not(.is-in) .piece__light { opacity: 1; transition: none; }
+.wall-moves .piece.is-lit .piece__light, .wall-moves .piece.is-in .piece__share:hover { transition-duration: 0.45s; }
+
+.piece__cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+.piece__title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--ink-1);
+}
+.piece__share {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s var(--ease-smooth);
+}
+.piece__share:hover, .piece__share[aria-pressed='true'] { color: var(--ink-1); }
+
+.piece__note { min-width: 0; overflow: hidden; opacity: 0; transition: opacity 0.35s linear; }
+.piece.is-open .piece__note { opacity: 1; transition-delay: 0.25s; }
+.piece__note > div { width: min(20rem, 78vw); padding-left: clamp(1.1rem, 2.2vw, 2rem); }
+.piece__note p {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ink-1);
+}
+.piece__tones { display: flex; height: 3.25rem; margin-top: 1.6rem; }
+.piece__note small { display: block; margin-top: 0.7rem; color: var(--ink-3); font-size: 0.9375rem; }
+.piece__tones span { min-width: 1px; transform-origin: bottom; }
+
+@media (max-width: 767.98px) {
+  /* A print never outgrows the phone: its caption stays in view. */
+  .wall .piece { --print: min(58vh, 480px, 82vw / var(--r)); }
+  .wall.is-wide .piece { --print: min(44vh, 350px, 82vw / var(--r)); }
+  .piece, .piece.is-open { grid-template-columns: auto; }
+  .piece { grid-template-rows: auto 0fr; transition-property: grid-template-rows; }
+  .piece.is-open { grid-template-rows: auto 1fr; }
+  .piece__note > div { width: min(19rem, 78vw); padding: 0.6rem 0 0; }
+}
+
+/* Mostly landscapes: a little lower, so two hang in view. */
+.wall.is-wide { --print: min(54vh, 540px); }
+/* The first series starts under the title, not a section away from it. */
+.photo-hero-lockup + .series { padding-top: 1.5rem; }
+.photo-rooms { margin-top: clamp(4rem, 11vh, 7rem); }
+
+/* The proof as two swatches: the shadows of this frame and its light. */
+.piece__share--pair { display: inline-flex; align-items: center; }
+.piece__share--pair span { width: 1.5rem; height: 1.1rem; transition: width 0.4s var(--ease-smooth); }
+.piece__share--pair:hover span, .piece__share--pair[aria-pressed='true'] span { width: 2.1rem; }

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeasuredLight from '../../components/MeasuredLight.astro';
-import ExifPlate from '../../components/ExifPlate.astro';
+import '../../styles/print-page.css';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
 import { frameClass, photoSrcset, photoTiers, plateSizes, RELATED_SIZES } from '../../utils/photo-src';
@@ -69,21 +69,18 @@ const jsonLd = {
   },
 };
 
-// Build EXIF detail lines
-const exifDetails: Array<{ label: string; value: string }> = [];
-if (meta.camera) exifDetails.push({ label: 'Camera', value: meta.camera });
-if (meta.lens) exifDetails.push({ label: 'Lens', value: meta.lens });
-if (meta.focalLength) exifDetails.push({ label: 'Focal Length', value: meta.focalLength });
-if (meta.aperture) exifDetails.push({ label: 'Aperture', value: meta.aperture });
-if (meta.shutter) exifDetails.push({ label: 'Shutter', value: meta.shutter });
-if (meta.iso) exifDetails.push({ label: 'ISO', value: String(meta.iso) });
-if (meta.captureDate) {
-  const d = new Date(meta.captureDate);
-  if (!isNaN(d.getTime())) {
-    exifDetails.push({ label: 'Date', value: d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) });
-  }
-}
-if (meta.location) exifDetails.push({ label: 'Location', value: meta.location });
+// What the camera recorded, in three plain lines. Each line is dropped when
+// the file does not carry it.
+const taken = meta.captureDate ? new Date(meta.captureDate) : null;
+const facts = [
+  [meta.camera, meta.lens].filter(Boolean).join(', '),
+  [meta.focalLength, meta.aperture, meta.shutter, meta.iso && `ISO ${meta.iso}`].filter(Boolean).join(', '),
+  [meta.location, taken && !Number.isNaN(taken.getTime()) && taken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })].filter(Boolean).join(', '),
+].filter(Boolean);
+
+// A tall print stands beside its words; a wide one stands over them.
+const ratio = heroDim.w / heroDim.h;
+const tall = ratio < 1;
 ---
 
 <BaseLayout
@@ -104,18 +101,18 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
     style={`background: radial-gradient(ellipse 80% 60% at 50% 30%, ${bleed.glow}, ${bleed.accent}, transparent 70%);`}
   ></div>
 
-  {/* The photograph at its own aspect, capped at 80svh. Copy sits below it. */}
-  <section class="relative z-10 pt-6 sm:pt-10 pb-8 sm:pb-12">
-    <div class="container-wide mb-4 sm:mb-6">
-      <a
-        href="/photography/"
-        data-photo-return={image.file}
-        class="inline-flex items-center justify-center gap-1.5 text-sm tracking-[0.15em] uppercase text-mute hover:text-cream transition-colors duration-300 min-h-[44px] min-w-[44px] px-2"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-        Gallery
-      </a>
-    </div>
+  {/* The photograph at its own aspect, capped at 80svh, on the same left edge
+      as every other room. Words and measurements share one foot. */}
+  <section class="print shell relative z-10">
+    <a
+      href="/photography/"
+      data-photo-return={image.file}
+      class="print__back"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+      Gallery
+    </a>
+    <div class:list={['print__body', tall ? 'is-tall' : 'is-wide']} style={`--r:${ratio.toFixed(4)}`}>
     <div
       class={`${frameClass(image.file)} min-w-0`}
       style={(() => {
@@ -167,49 +164,35 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
     )}
 
     </div>
-    <div class="container-narrow mt-6 sm:mt-8">
-      <div class="reveal max-w-2xl">
-        <p class="text-sm tracking-[0.22em] uppercase text-mute mb-2 sm:mb-3">
-          <a href={`/photography/#gallery-${category.id}`} class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-cream transition-colors duration-300">{category.name}</a>
-        </p>
-        <h1 class="t-section font-serif tracking-tight mb-2 sm:mb-3">{image.alt}</h1>
-        {/* 2026-11-24 cohesion pass: the camera settings printed twice, here
-            and in Technical details below. The table keeps them. */}
-        {image.note && (
-          <p class="photo-note text-base text-mute leading-relaxed mt-5 sm:mt-6 max-w-xl">{image.note}</p>
-        )}
+    <div class="print__foot">
+      <div class="print__words">
+        <p class="print__room"><a href={`/photography/#gallery-${category.id}`}>{category.name}</a></p>
+        <h1 class="font-serif">{image.alt}</h1>
+        {image.note && <p class="photo-note">{image.note}</p>}
       </div>
+      {/* This frame's tonal fingerprint, from the archive-wide measurement on
+          /measured-light/ (2026-12-17), and what the camera recorded. */}
+      <div class="print__measures">
+        <MeasuredLight file={image.file} />
+        {facts.length > 0 && <ul class="print__facts">{facts.map((f) => <li>{f}</li>)}</ul>}
+      </div>
+    </div>
     </div>
   </section>
 
-  {/* TECHNICAL DETAILS. The Acquire column (limited-edition print, Inquire
-      button, "Browse all prints") was removed 2026-11-14: prints are not for
-      sale yet (owner). Do not restore sales wording until there is a way to
-      fulfil an order. */}
-  {exifDetails.length > 0 && (
-    <section class="section-light py-10 sm:py-16 md:py-20 relative z-10">
-      <div class="container-narrow">
-        <ExifPlate file={image.file} plate={String(currentIdx + 1).padStart(2, '0')} />
-      </div>
-    </section>
-  )}
-
-  {/* MEASURED LIGHT (2026-12-17): this frame's tonal fingerprint, from
-      the archive-wide measurement on /measured-light/. */}
-  <MeasuredLight file={image.file} />
+  {/* Prints are not for sale (owner, 2026-11-14). Do not restore sales
+      wording until there is a way to fulfil an order. */}
 
   {/* RELATED IMAGES */}
   {related.length > 0 && (
-    <section class="py-10 sm:py-16 md:py-20 relative z-10">
+    <section class="print-more relative z-10">
       <div class="container-wide">
-        <div class="reveal">
-          <p class="text-sm tracking-[0.2em] uppercase text-mute mb-6 sm:mb-8">More from {category.name}</p>
-        </div>
+        <h2 class="home-h mb-6">More from {category.name.toLowerCase()}</h2>
         <div class="stagger-children grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
           {related.map((rel) => (
             <a
               href={`/photography/${rel.file}/`}
-              class="group relative block min-w-0 rounded-lg sm:rounded-card overflow-hidden aspect-[4/3] ring-1 ring-white/5 hover:ring-cream/20 focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
+              class="group relative block min-w-0 overflow-hidden aspect-[4/3] focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
             >
               <picture>
                 <source
@@ -236,20 +219,6 @@ if (meta.location) exifDetails.push({ label: 'Location', value: meta.location })
       </div>
     </section>
   )}
-
-  {/* Back to Gallery CTA */}
-  <section class="pb-12 sm:pb-16 md:pb-20 relative z-10">
-    <div class="container-narrow text-center">
-      <a
-        href="/photography/"
-        data-photo-return={image.file}
-        class="inline-flex items-center justify-center gap-2 text-sm tracking-[0.15em] uppercase text-mute hover:text-cream transition-colors duration-300 min-h-[44px] min-w-[44px] px-2"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-        Back to gallery
-      </a>
-    </div>
-  </section>
 
   <script src="../../scripts/photo-detail.ts"></script>
 

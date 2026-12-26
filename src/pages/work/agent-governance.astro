@@ -2,8 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../components/CaseGateStrip.astro';
-import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import GateFlow from '../../components/GateFlow.astro';
 import AuditTrail from '../../components/AuditTrail.astro';
 import ControlsMap from '../../components/ControlsMap.astro';
@@ -109,6 +107,21 @@ const roles = [
   </section>
 
   <article class="enf-page gov-page" data-agent-governance>
+    <p class="enf-lede">An agent may prepare anything. Only the <span class="enf-num">Operator</span> acts on what cannot be undone, and an agent saying the Operator approved is never approval.</p>
+
+    <figure class="gov-acts enf-wide" data-gov-anim>
+      <ul class="gov-acts__list">
+        {acts.map((a) => (
+          <li class="gov-act">
+            <span class="gov-act__verb">{a.verb}</span>
+            <span class="gov-act__gate" aria-hidden="true"><span class="gov-act__bar"></span></span>
+            <span class="gov-act__needs">{a.needs}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption class="enf-cap"><span>Five irreversible acts. Each waits at a gate only the Operator opens.</span></figcaption>
+    </figure>
+
     <CaseStudyMeta
       index="Study 05"
       items={[
@@ -118,15 +131,6 @@ const roles = [
         { label: 'Claims', value: 'The design, not results' },
       ]}
     />
-    <CaseGateStrip
-      label="Approval gates"
-      gates={acts.map((act) => ({ k: act.verb, v: act.needs }))}
-    />
-    <div class="case-specimen">
-      <SpecimenPlate file={HERO} plate="05" title="structure" />
-    </div>
-
-    <p class="enf-lede">An agent may prepare anything. Only the <span class="enf-num">Operator</span> acts on what cannot be undone, and an agent saying the Operator approved is never approval.</p>
 
     <section class="enf-block" id="problem">
       <p class="enf-step">01</p>
@@ -139,19 +143,7 @@ const roles = [
     <section class="enf-block gov-block" id="approval-gates">
       <p class="enf-step">02</p>
       <h2>Approval gates and non-waivable rules</h2>
-      <p>Agents prepare. Only the Operator acts on what cannot be undone. The approval workflow is a fixed list, not a judgment call:</p>
-      <figure class="gov-acts enf-wide" data-gov-anim>
-        <ul class="gov-acts__list">
-          {acts.map((a) => (
-            <li class="gov-act">
-              <span class="gov-act__verb">{a.verb}</span>
-              <span class="gov-act__gate" aria-hidden="true"><span class="gov-act__bar"></span></span>
-              <span class="gov-act__needs">{a.needs}</span>
-            </li>
-          ))}
-        </ul>
-        <figcaption class="enf-cap"><span>Five irreversible acts. Each waits at a gate only the Operator opens.</span></figcaption>
-      </figure>
+      <p>Agents prepare. Only the Operator acts on what cannot be undone. The approval workflow is the fixed list at the top of this page, not a judgment call.</p>
       <p>One rule sits under the whole list: an agent saying the Operator approved something is never approval. Approval is the Operator's own recorded words, with a date. A short set of non-waivable rules cannot be changed by any later rule.</p>
     </section>
 

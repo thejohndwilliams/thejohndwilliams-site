@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../../components/CaseStudyRail.astro';
 import CaseStudyMeta from '../../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../../components/CaseGateStrip.astro';
+import FindingFigure from '../../../components/figures/FindingFigure.astro';
 import LedgerCaption from '../../../components/LedgerCaption.astro';
 import {
   ledgerSnapshot as snap,
@@ -60,6 +60,11 @@ const jsonLd = {
       </nav>
     </header>
 
+    <figure class="study-figure" data-finding>
+      <FindingFigure id="ledger" labels />
+      <figcaption>One line per record, as tall as its exploit score percentile. Bright lines are in CISA's catalogue of vulnerabilities known to be exploited.</figcaption>
+    </figure>
+
     <CaseStudyMeta
       index="Study 01"
       items={[
@@ -67,14 +72,6 @@ const jsonLd = {
         { label: 'Snapshot', value: dateLabel },
         { label: 'Records', value: String(snap.counts.records) },
         { label: 'Status', value: snap.runStatus },
-      ]}
-    />
-    <CaseGateStrip
-      label="Priority bands"
-      gates={[
-        { k: 'High', v: `${snap.counts.byBand.High} records` },
-        { k: 'Elevated', v: `${snap.counts.byBand.Elevated} records` },
-        { k: 'Watch', v: `${snap.counts.byBand.Watch} records` },
       ]}
     />
 

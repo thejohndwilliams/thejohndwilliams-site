@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, totalImages, getPlaceholder } from '../../data/photography';
+import SeriesWall from '../../components/SeriesWall.astro';
 import PhotographyGalleryStyles from '../../components/PhotographyGalleryStyles.astro';
 import { hang } from '../../utils/hang';
 import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../../utils/photo-src';
@@ -106,6 +107,10 @@ const jsonLd = {
     </div>
   </div>
 
+  {/* The series come before the rooms: a claim about light, and its proof. */}
+  <SeriesWall series="two-lights" />
+  <SeriesWall series="one-light" />
+
   {/* CATEGORY CONTENTS - quiet, non-sticky wayfinding (not a persistent
       filter). Scrolls away with the page so no chrome follows the work; each
       link smooth-scrolls to its section via the global scroll-behavior. The
@@ -115,7 +120,7 @@ const jsonLd = {
       center"). Bare text, left-aligned to the section grid - the same law the
       top nav lives by (2026-06-06: nav items stay bare). The lit word IS the
       selection; no vessel, no chrome, no container. */}
-  <nav class="border-y border-white/5 py-4 sm:py-5" aria-label="Browse by category">
+  <nav class="photo-rooms border-y border-white/5 py-4 sm:py-5" aria-label="Browse by category">
     <div class="container-narrow">
         <ul id="cat-list" class="nav-index flex items-center max-w-full overflow-x-auto">
         {categories.map((cat) => (

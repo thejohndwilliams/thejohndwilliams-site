@@ -1,5 +1,5 @@
 /**
- * Home, below the opening: the wall, the archive in columns, the six findings.
+ * Home, below the opening: the archive in columns.
  * One AbortController per page life; everything is released on
  * astro:before-swap. With reduced motion every figure is shown finished.
  */
@@ -17,53 +17,6 @@ function whenSeen(el: Element, amount: number, run: () => void): void {
   }, { threshold: amount });
   io.observe(el);
   observers.push(io);
-}
-
-/* ---------- One light ---------- */
-function initWall(signal: AbortSignal, still: boolean): void {
-  const wall = document.querySelector<HTMLElement>('[data-wall]');
-  if (!wall) return;
-  const pieces = Array.from(wall.querySelectorAll<HTMLElement>('.piece'));
-
-  pieces.forEach((piece) => {
-    if (!still) whenSeen(piece, 0.35, () => piece.classList.add('is-in'));
-
-    const hang = piece.querySelector<HTMLButtonElement>('.piece__hang');
-    hang?.addEventListener('click', () => {
-      const was = piece.classList.contains('is-open');
-      pieces.forEach((p) => {
-        p.classList.remove('is-open');
-        p.querySelector('.piece__hang')?.setAttribute('aria-expanded', 'false');
-        p.querySelector('.piece__note')?.setAttribute('inert', '');
-      });
-      if (was) return;
-      piece.classList.add('is-open');
-      hang.setAttribute('aria-expanded', 'true');
-      piece.querySelector('.piece__note')?.removeAttribute('inert');
-      window.setTimeout(() => {
-        if (signal.aborted) return;
-        const pad = parseFloat(getComputedStyle(wall).paddingLeft) || 0;
-        wall.scrollTo({
-          left: wall.scrollLeft + piece.getBoundingClientRect().left - wall.getBoundingClientRect().left - pad,
-          behavior: still ? 'auto' : 'smooth',
-        });
-      }, still ? 0 : 420);
-    }, { signal });
-
-    // "5.0% light" proves itself: the frame keeps only those pixels.
-    const share = piece.querySelector<HTMLButtonElement>('.piece__share');
-    if (!share) return;
-    const show = (on: boolean) => {
-      piece.classList.toggle('is-lit', on);
-      share.setAttribute('aria-pressed', String(on));
-    };
-    share.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(true); }, { signal });
-    share.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(false); }, { signal });
-    share.addEventListener('click', (e) => {
-      if ((e as PointerEvent).pointerType === 'mouse') return;
-      show(!piece.classList.contains('is-lit'));
-    }, { signal });
-  });
 }
 
 /* ---------- The archive ---------- */
@@ -193,23 +146,13 @@ function initArchive(signal: AbortSignal, still: boolean): void {
   });
 }
 
-/* ---------- The findings ---------- */
-function initFindings(still: boolean): void {
-  document.querySelectorAll<HTMLElement>('[data-finding]').forEach((el) => {
-    if (still) { el.classList.add('is-in'); return; }
-    whenSeen(el, 0.5, () => el.classList.add('is-in'));
-  });
-}
-
 export function initHomeFigures(): void {
   closeHomeFigures();
   if (!document.querySelector('[data-home]')) return;
   ctl = new AbortController();
   const still = prefersReducedMotion();
   document.documentElement.classList.toggle('home-moves', !still);
-  initWall(ctl.signal, still);
   initArchive(ctl.signal, still);
-  initFindings(still);
 }
 
 export function closeHomeFigures(): void {

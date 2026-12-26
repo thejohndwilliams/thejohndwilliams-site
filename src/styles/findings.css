@@ -1,0 +1,102 @@
+/* The findings: six small drawings shared by Home, /work/ and the studies.
+   One ink. Bright means the thing the sentence is about. */
+.fig { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Names live in the drawing. The drawing scales with its column, so the type
+   is set per column width to land between 14 and 18 px on every screen. */
+.fg-label { fill: var(--ink-1); font: 400 19px 'EB Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+.fg-label.is-dim { fill: var(--ink-3); }
+.fg-brace { stroke: var(--ink-1); stroke-width: 1; }
+.fg-brace.is-dim { stroke: var(--ink-3); }
+.fg-key { stroke: var(--ink-1); stroke-width: 2; }
+.fg-key.is-faint { stroke: rgba(244, 234, 222, 0.34); stroke-width: 1; }
+.is-labelled .fg-read.is-after { fill: rgba(244, 234, 222, 0.3); }
+.fg-read.is-wrong { fill: transparent; }
+@media (min-width: 640px) { .fg-label, .is-labelled .fg-act { font-size: 16px; } }
+
+.fg-tick { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 1; }
+.fg-tick.is-lit { stroke: var(--ink-1); stroke-width: 2; }
+.fg-dot { fill: var(--ink-1); stroke: var(--ink-1); stroke-width: 1.25; }
+.fg-dot.is-asked { fill: rgba(244, 234, 222, 0.4); }
+.fg-dot.is-missed { fill: transparent; }
+.fg-cell { fill: transparent; stroke: rgba(244, 234, 222, 0.3); stroke-width: 1; }
+.fg-cell.is-lit { fill: var(--ink-1); stroke: var(--ink-1); }
+.fg-read { fill: var(--ink-1); stroke: var(--ink-1); stroke-width: 1.25; }
+.fg-act { fill: var(--ink-1); font: 400 19px 'EB Garamond', Georgia, serif; }
+.fg-run { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 1; }
+.fg-gate { stroke: var(--ink-1); stroke-width: 2; stroke-dasharray: 1; }
+.fg-person { fill: var(--ink-1); }
+.fg-noise, .fg-signal { fill: none; stroke-dasharray: 1; stroke-linejoin: round; }
+.fg-noise { stroke: rgba(244, 234, 222, 0.34); stroke-width: 1; }
+.fg-signal { stroke: var(--ink-1); stroke-width: 2; }
+.fg-mark { stroke: var(--ink-1); stroke-width: 1; }
+.fg-mark.is-late { stroke: var(--ink-3); }
+.fg-lead { fill: var(--ink-1); transform-box: fill-box; transform-origin: left; }
+
+/* Each figure plays once, as it is reached. */
+.figures-move [data-finding] :is(.fg-tick, .fg-run, .fg-gate, .fg-noise, .fg-signal) { transition: stroke-dashoffset 0.9s var(--ease-reveal); }
+.figures-move [data-finding]:not(.is-in) :is(.fg-tick, .fg-run, .fg-gate, .fg-noise, .fg-signal) { stroke-dashoffset: 1; }
+.figures-move [data-finding] .fg-tick { transition-delay: calc(var(--d) * 14ms); }
+.figures-move [data-finding] .fg-gate { transition-duration: 0.6s; }
+.figures-move [data-finding] .fg-run { transition-delay: calc(0.35s + var(--d) * 110ms); }
+.figures-move [data-finding] .fg-noise { transition-duration: 1.6s; }
+.figures-move [data-finding] .fg-signal { transition-duration: 1.4s; transition-delay: 0.9s; }
+.figures-move [data-finding] :is(.fg-dot, .fg-cell, .fg-read, .fg-person, .fg-mark) { transition: fill 0.45s linear, stroke 0.45s linear; }
+.figures-move [data-finding] :is(.fg-dot) { transition-delay: calc(var(--d) * 45ms); }
+.figures-move [data-finding]:not(.is-in) .fg-dot { fill: transparent; stroke: rgba(244, 234, 222, 0.24); }
+.figures-move [data-finding] .fg-cell { transition-delay: calc(var(--d) * 70ms); }
+.figures-move [data-finding] .fg-cell.is-lit { transition-delay: 0.9s; }
+.figures-move [data-finding]:not(.is-in) .fg-cell { fill: transparent; stroke: transparent; }
+.figures-move [data-finding] .fg-read.is-before { transition-delay: calc(var(--d) * 18ms); }
+.figures-move [data-finding] .fg-read.is-after { transition-delay: calc(1.3s + var(--d) * 26ms); }
+.figures-move [data-finding]:not(.is-in) .fg-read { fill: transparent; stroke: rgba(244, 234, 222, 0.28); }
+.figures-move [data-finding] .fg-person { transition-delay: 1.7s; }
+.figures-move [data-finding]:not(.is-in) .fg-person { fill: rgba(244, 234, 222, 0.12); }
+.figures-move [data-finding] .fg-mark { transition-delay: 1.9s; }
+.figures-move [data-finding]:not(.is-in) .fg-mark { stroke: transparent; }
+.figures-move [data-finding] .fg-lead { transition: transform 0.8s var(--ease-smooth) 2s; }
+.figures-move [data-finding]:not(.is-in) .fg-lead { transform: scaleX(0); }
+
+/* The names arrive with the last mark. */
+.figures-move [data-finding] :is(.fg-label, .fg-brace, .fg-key, .is-key) { transition: opacity 0.6s linear 1.1s; }
+.figures-move [data-finding]:not(.is-in) :is(.fg-label, .fg-brace, .fg-key, .is-key) { opacity: 0; }
+
+/* ---------- /work/: the exhibits ---------- */
+.exhibits { display: grid; }
+.exhibit {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6.5rem);
+  align-items: center;
+  padding: clamp(2.5rem, 7vh, 4.75rem) 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-1);
+}
+.exhibit:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 900px) { .exhibit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.exhibit__fig { min-width: 0; }
+@media (max-width: 899.98px) { .exhibit__fig { order: -1; } }
+.exhibit h2 { font-family: inherit; font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); }
+.exhibit__say {
+  margin-top: 0.7rem;
+  max-width: 16em;
+  color: var(--ink-1);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  font-variant-numeric: lining-nums;
+}
+.exhibit small { display: block; margin-top: 1rem; max-width: 26rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
+.exhibit__go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: var(--ink-1); }
+.exhibits__note { padding: 0 0 clamp(2.5rem, 7vh, 4.75rem); color: var(--ink-2); }
+
+/* Coursework: plain rows. */
+.course { display: grid; gap: 0.4rem clamp(2rem, 6vw, 6.5rem); padding: 1.6rem 0; border-top: 1px solid var(--hairline); color: var(--ink-1); }
+@media (min-width: 900px) { .course { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.course h3 { font-size: 1.45rem; line-height: 1.25; }
+.course p { max-width: 38rem; color: var(--ink-2); }
+.course small { display: block; margin-top: 0.4rem; color: var(--ink-3); font-size: 0.9375rem; }
+
+/* The head of a study: the finding, before anything is explained. */
+.study-figure { width: min(100%, 46rem); margin: 0 0 3.5rem; }
+.study-figure figcaption { margin-top: 0.9rem; color: var(--ink-3); font-size: 0.9375rem; }

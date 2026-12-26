@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { ONE_LIGHT, ONE_LIGHT_CEILING, lightShare } from '../src/data/one-light';
+import { ONE_LIGHT, ONE_LIGHT_CEILING, TWO_LIGHTS, TWO_LIGHTS_SHADOW, TWO_LIGHTS_SHIFT, lightShare } from '../src/data/series';
 import { hang } from '../src/utils/hang';
 import zones from '../src/data/zones.json';
 import enforcement from '../src/data/enforcement-sample.json';
@@ -25,7 +25,7 @@ describe('One light', () => {
       expect(lightShare(z!.shares), file).toBeLessThan(ONE_LIGHT_CEILING);
       expect(title).toMatch(/^[a-z]+$/);
     }
-    expect(read('src/components/home/OneLight.astro')).toContain('Eight photographs. In each, less than a tenth of the frame is light.');
+    expect(read('src/components/SeriesWall.astro')).toContain('Eight photographs. In each, less than a tenth of the frame is light.');
   });
 
   it('light plates hold only Zones VII to X, in about the share the caption prints', async () => {
@@ -38,6 +38,28 @@ describe('One light', () => {
       const share = lightShare(zones.photos.find((q) => q.file === file)!.shares);
       expect(Math.abs(lit / (info.width * info.height) - share), file).toBeLessThan(0.02);
     }
+  });
+});
+
+describe('Two lights', () => {
+  it('is eight photographs with blue shadows and a warmer light, as the page says', () => {
+    expect(TWO_LIGHTS).toHaveLength(8);
+    for (const { file, title } of TWO_LIGHTS) {
+      const split = zones.photos.find((p) => p.file === file)?.split;
+      expect(split, file).toBeTruthy();
+      expect(split!.shadowB, file).toBeLessThanOrEqual(TWO_LIGHTS_SHADOW);
+      expect(split!.shift, file).toBeGreaterThanOrEqual(TWO_LIGHTS_SHIFT);
+      expect(title).toMatch(/^[a-z]+$/);
+      for (const ext of ['avif', 'webp']) expect(existsSync(join(ROOT, 'public/images/split', `${file}.${ext}`)), file).toBe(true);
+    }
+    expect(read('src/components/SeriesWall.astro')).toContain('Eight photographs. In each, the shadows are blue and the light is warmer.');
+  });
+  it('hangs before the rooms on /photography/', () => {
+    const page = read('src/pages/photography/index.astro');
+    const [two, one, rooms] = ['series="two-lights"', 'series="one-light"', 'id="cat-list"'].map((s) => page.indexOf(s));
+    expect(two).toBeGreaterThan(-1);
+    expect(one).toBeGreaterThan(two);
+    expect(rooms).toBeGreaterThan(one);
   });
 });
 

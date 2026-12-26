@@ -596,7 +596,7 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     const heroIdx = work.indexOf('Selected Work');
     const stripIdx = work.indexOf('Case studies in controls, evidence and automated decisions.');
     expect(stripIdx).toBeGreaterThan(heroIdx);
-    expect(stripIdx).toBeLessThan(work.indexOf('Precision-Gated Enforcement'));
+    expect(stripIdx).toBeLessThan(work.indexOf('The Public Ledger'));
     expect(work).not.toContain('Consulting in data engineering');
     // Résumé back 2026-11-24 with the owner-approved PDF in the cleared framing.
     expect(work).toContain('Résumé (PDF)');
@@ -886,22 +886,21 @@ describe('enforcement-gates case study', () => {
     expect(page).not.toMatch(/\sstyle="/);
   });
 
-  it('serves the wide case-study card below the hero tier', () => {
+  it('Work shows the six findings, drawn and named, with no image cards (2026-12-26)', () => {
     const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
-    const card = work.match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*?img-7395-enhanced-sr(?:(?!<\/picture>)[\s\S])*?<\/picture>/)?.[0];
-    expect(card, 'case study picture').toBeTruthy();
-    expect(card).toContain('/images/photography/card/img-7395-enhanced-sr.avif 1280w');
-    expect(card).toContain('/images/photography/gallery/img-7395-enhanced-sr.avif 1200w');
-    expect(card).toContain('/images/photography/thumb/img-7395-enhanced-sr.avif 400w');
-    // Only past 1560px, where the shell outgrows the 1280 file (2026-12-26).
-    const laptop = card!.replace(/<source media="\(min-width: 1560px\)"[^>]*>/g, '');
-    expect(laptop).not.toContain('/images/photography/hero/img-7395-enhanced-sr');
-    expect(card).toContain('width="1280"');
-    expect(card).toContain('height="720"');
-    expect(card).toContain('loading="lazy"');
-    expect(card).toContain('decoding="async"');
-    expect(card).toContain('fetchpriority="low"');
-    expect(card).toContain('sizes="(max-width: 767px) 100vw, 1224px"');
+    const rows = work.match(/<a class="exhibit"[\s\S]*?<\/a>/g) || [];
+    expect(rows).toHaveLength(6);
+    for (const row of rows) {
+      expect(row).toContain('fig is-labelled');
+      expect(row).toContain('class="fg-label');
+      expect(row).toMatch(/<small>[^<]{8,}<\/small>/);
+      expect(row).not.toContain('<picture');
+      expect(row).not.toMatch(/\sstyle="/);
+    }
+    const t = sample.test;
+    expect(rows[1]).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
+    expect(rows[1]).toContain(`${t.auto_fp} good messages`);
+    expect((work.match(/<a class="course"/g) || []).length).toBe(2);
   });
 
   it('tells the scroll story from the data, with a static fallback', () => {
@@ -1126,10 +1125,9 @@ describe('Figure proof case study (2026-12-12)', () => {
     for (const banned of ['SpaceX', 'Starlink', 'Starshield', 'Sprinklr', 'ITAR', 'Enterprise operations']) expect(page, banned).not.toContain(banned);
     expect(page).toContain('Synthetic only');
   });
-  it('the Work page lists it with the wide card tier', () => {
+  it('the Work page lists it', () => {
     const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
     expect(work).toContain('href="/work/figure-proof/"');
-    expect(work).toContain('/images/photography/card/img-3094.avif 1280w');
   });
 });
 

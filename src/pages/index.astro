@@ -3,7 +3,7 @@ import frostLight from '../data/frost-light.json';
 import '../styles/home.css';
 import ArchiveTones from '../components/home/ArchiveTones.astro';
 import Findings from '../components/home/Findings.astro';
-import OneLight from '../components/home/OneLight.astro';
+import SeriesWall from '../components/SeriesWall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassPillGL from '../components/GlassPillGL.astro';
 import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
@@ -106,7 +106,7 @@ const charities = [
     </div>
   </section>
 
-  <OneLight />
+  <SeriesWall series="one-light" />
   <ArchiveTones />
   <Findings />
 

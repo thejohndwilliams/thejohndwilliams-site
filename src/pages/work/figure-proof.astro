@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import FindingFigure from '../../components/figures/FindingFigure.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../components/CaseGateStrip.astro';
-import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import {
   deriveState, displayCount, signedPct, COUNT_EXAMPLE, READERS, READ_N, interval,
   BARS, STATE_LABEL, type Envelope, type DeriveOptions,
@@ -103,6 +102,13 @@ const jsonLd = {
   </section>
 
   <article class="enf-page fp-page" data-fp-page>
+    <p class="enf-lede">Ask a model for a dashboard and it will draw one. The question is which of its figures you can act on, and how the page itself can tell you.</p>
+
+    <figure class="study-figure" data-finding>
+      <FindingFigure id="proof" labels />
+      <figcaption>The same 96 synthetic requests, read by one frontier model twice. The second time every claim had to quote the request.</figcaption>
+    </figure>
+
     <CaseStudyMeta
       index="Study 04"
       items={[
@@ -112,19 +118,6 @@ const jsonLd = {
         { label: 'Code', value: 'Python and SQL' },
       ]}
     />
-    <CaseGateStrip
-      label="Figure states"
-      gates={[
-        { k: 'Verified', v: 'Every row back, fresh, settled' },
-        { k: 'Incomplete', v: 'A page of rows, not the total' },
-        { k: 'Failed', v: 'The source reported an error' },
-      ]}
-    />
-    <div class="case-specimen">
-      <SpecimenPlate file={HERO} plate="04" title="sky" />
-    </div>
-
-    <p class="enf-lede">Ask a model for a dashboard and it will draw one. The question is which of its figures you can act on, and how the page itself can tell you.</p>
 
     <section class="enf-block" id="problem">
       <p class="enf-step">01</p>

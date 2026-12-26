@@ -1903,6 +1903,14 @@ footer.glass-footer:hover::after { opacity: 1; }
   padding-right: var(--gutter-r);
 }
 
+/* One section heading for every room. */
+.home-h {
+  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.home-line { margin-top: 0.85rem; max-width: 34em; color: var(--ink-2); }
+
 /* The verb over each room: making visible, noticing, proving, lifting,
    rising. Set as one quiet italic word, not a label. */
 .eyebrow.verb {
