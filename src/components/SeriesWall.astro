@@ -1,0 +1,92 @@
+---
+// A series on one wall. Press a print and it opens in place with its own
+// tones; ask for the proof in its caption and the frame shows only that:
+// the pixels that are light, or the two colours it is made of. Plates come
+// from scripts/build-frost-light.mjs.
+import '../styles/series-wall.css';
+import { getPhotoBySlug } from '../data/photography';
+import { ONE_LIGHT, TWO_LIGHTS, lightShare } from '../data/series';
+import zoneData from '../data/zones.json';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+
+interface Props { series: 'one-light' | 'two-lights' }
+const { series } = Astro.props;
+const wall = {
+  'one-light': {
+    title: 'One light',
+    line: 'Eight photographs. In each, less than a tenth of the frame is light.',
+    hung: ONE_LIGHT,
+    plates: 'light',
+  },
+  'two-lights': {
+    title: 'Two lights',
+    line: 'Eight photographs. In each, the shadows are blue and the light is warmer.',
+    hung: TWO_LIGHTS,
+    plates: 'split',
+  },
+}[series];
+
+const rows = wall.hung.map(({ file, title }) => {
+  const photo = getPhotoBySlug(file)?.image;
+  const zone = zoneData.photos.find((p) => p.file === file);
+  if (!photo?.note || !zone) throw new Error(`${wall.title}: ${file} is missing from the archive`);
+  if (series === 'two-lights' && !zone.split) throw new Error(`${wall.title}: ${file} has no split`);
+  const { gallery } = photoTiers(file);
+  return {
+    file, title, alt: photo.alt, note: photo.note, w: gallery.w, h: gallery.h,
+    share: (lightShare(zone.shares) * 100).toFixed(1),
+    split: zone.split,
+    tones: zone.shares.map((s, z) => ({ s, c: zone.colours[z] })).filter((t) => t.c && t.s >= 0.002),
+    sizes: `calc(min(64vh, 640px) * ${(gallery.w / gallery.h).toFixed(4)})`,
+  };
+});
+---
+
+<section class="series" id={series} aria-labelledby={`${series}-h`}>
+  <div class="shell reveal">
+    <h2 class="home-h" id={`${series}-h`}>{wall.title}</h2>
+    <p class="home-line">{wall.line}</p>
+  </div>
+  <ul class:list={['wall', series === 'two-lights' && 'is-wide']} data-wall>
+    {rows.map((r, i) => (
+      <li class="piece" style={`--r:${(r.w / r.h).toFixed(4)}`}>
+        <div class="piece__print">
+          <button class="piece__hang" type="button" aria-expanded="false" aria-controls={`${series}-note-${i}`} aria-label={`${r.alt}. Open`}>
+            <picture>
+              <source type="image/avif" srcset={photoSrcset(r.file, 'avif')} sizes={r.sizes} />
+              <source type="image/webp" srcset={photoSrcset(r.file, 'webp')} sizes={r.sizes} />
+              <img class="piece__photo" src={`/images/photography/gallery/${r.file}.webp`} alt="" width={r.w} height={r.h} loading="lazy" decoding="async" />
+            </picture>
+            <picture>
+              <source type="image/avif" srcset={`/images/${wall.plates}/${r.file}.avif`} />
+              <img class="piece__light" src={`/images/${wall.plates}/${r.file}.webp`} alt="" width={r.w} height={r.h} loading="lazy" decoding="async" />
+            </picture>
+          </button>
+          <div class="piece__cap">
+            <a class="piece__title link-draw" href={`/photography/${r.file}/`}>{r.title}</a>
+            {series === 'one-light' ? (
+              <button class="piece__share tabular-nums" type="button" aria-pressed="false" aria-label={`${r.share}% light in ${r.title}. Show only the light`}>{r.share}% light</button>
+            ) : (
+              <button class="piece__share piece__share--pair" type="button" aria-pressed="false" aria-label={`The two colors of ${r.title}, its shadows and its light. Show only these`}>
+                <span style={`background:${r.split!.shadow}`}></span><span style={`background:${r.split!.light}`}></span>
+              </button>
+            )}
+          </div>
+        </div>
+        <div class="piece__note" id={`${series}-note-${i}`} inert>
+          <div>
+            <p>{r.note}</p>
+            <a class="piece__tones" href={`/measured-light/?p=${r.file}#instrument`} aria-label={`Measure the tones of ${r.title}`}>
+              {r.tones.map((t) => <span style={`flex-grow:${t.s};background:${t.c}`}></span>)}
+            </a>
+            <small>Its tones, black to white</small>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import '../scripts/series-wall';
+</script>

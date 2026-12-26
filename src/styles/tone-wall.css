@@ -1,0 +1,21 @@
+/* ToneWall.astro: the archive by color, three high, one long wall. */
+.tone-wall { padding-top: clamp(5rem, 13vh, 9rem); }
+.tone-wall__hang {
+  --h: clamp(104px, 17.5vh, 176px);
+  display: grid;
+  gap: 0.5rem;
+  margin-top: clamp(1.75rem, 4vh, 3.25rem);
+  padding: 0.4rem var(--edge) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.tone-wall__hang::-webkit-scrollbar { display: none; }
+.tone-wall__row { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tone-wall__row li { flex: none; width: calc(var(--h) * var(--r)); height: var(--h); }
+.tone-wall__row a { display: block; min-width: 44px; height: 100%; outline-offset: 3px; }
+.tone-wall__row img { display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; transition: opacity 0.45s var(--ease-smooth); }
+@media (hover: hover) {
+  .tone-wall__hang:has(a:hover) a:not(:hover) img { opacity: 0.32; }
+}
+.tone-wall__hang:has(a:focus-visible) a:not(:focus-visible) img { opacity: 0.32; }

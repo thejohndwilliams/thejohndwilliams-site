@@ -36,10 +36,15 @@
   },
   "photography": {
     "noOpacityWashOnHero": true,
+    "openingFrost": { "pages": ["/"], "runs": 1, "ruling": "2026-12-26" },
     "explicitWidthHeight": true,
     "displayWidthLteNative": true,
     "imageTilesStayClean": true,
     "heroOpacityClassBanned": "opacity-"
+  },
+  "layout": {
+    "oneLeftEdge": true,
+    "tokens": ["--shell", "--gutter", "--edge"]
   },
   "typography": {
     "display": "EB Garamond",

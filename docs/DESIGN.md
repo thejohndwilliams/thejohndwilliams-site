@@ -15,7 +15,8 @@ OLED black is the sole default. VOICE.md still wins on public copy.
    on their own.
 3. Artwork is the design language. John's real gallery photographs hang
    as museum specimen plates. Never fabricate an image. Never wash a
-   photograph with glass or opacity.
+   photograph with glass or opacity. One exception, by John's ruling of
+   2026-12-26: the opening on Home (see The opening).
 4. One light. Hierarchy is brightness in the cream family. No hue accent.
 5. OPSEC and CSP stay locked. Public strings stay generic. Scripts stay
    external. `script-src 'self'`.
@@ -92,6 +93,75 @@ hung on OLED black with generous negative space.
 - Pointer caustics only under `(hover: hover)`.
 - All motion freezes under `prefers-reduced-motion`.
 
+## One left edge
+
+Adopted 2026-12-26. The monogram, every page headline, every section and the
+footer start on one line. Three tokens in `global.css` define it: `--shell`
+(the room, 72rem to 88rem), `--gutter` (the margin inside it) and `--edge`
+(where the text starts, for anything that bleeds past the shell). Use
+`.shell`, `.container-wide`, `.container-narrow` or `.hero-lockup`; never a
+padding of your own. Reading columns keep their measure and hang from the edge.
+
+Each room's verb (making visible, noticing, proving, lifting, rising) is one
+italic Garamond word above the headline, `.eyebrow.verb`, not a label.
+
+## The opening
+
+Home only, once per page life. The photograph arrives behind frosted glass and
+clears from its own brightest point outward in about three and a half seconds.
+The frost is the photograph's light, blurred in linear light; no tint, no white.
+A pointer clears it sooner, scrolling hurries it, and the visitor's hour changes
+behind it. When it has opened, the pane is removed and the photograph stands
+untouched. It stands down for reduced motion and reduced transparency. Live
+glass needs a pointer and a graphics card; phones, slow machines and pages
+without script get the same opening from two small stills and CSS.
+Do not add it to another page.
+
+## Home
+
+Five sections, one thought each: the photograph, One light, the archive by its
+light, the work as findings, In Service. Say it with the picture first.
+
+- One light is a series, hung at one height. Prints arrive light first. The
+  caption's share ("5.0% light") lifts the light out of the frame to prove it.
+- The archive is 86 columns of measured tones. Its reading walks once and rests
+  on the violet sunset, which left the plates for this place.
+- Each finding is a figure drawn at build time from the study's own data or
+  code, one sentence, and its source. No tags, no description.
+- `tests/home-one-light.test.ts` holds every number to its data.
+
+## Showing before saying
+
+Adopted 2026-12-26 for every page. A claim is drawn from the data that proves
+it, and the words beside it say what the drawing says.
+
+- **Findings** (`src/utils/findings.ts`, `FindingFigure.astro`): one sentence
+  and one figure per study, computed at build. Small on Home, large with the
+  names in the drawing on `/work/`, and at the head of a study. No image cards.
+- **Study covers** (`StudyCover.astro`): a serif masthead over one photograph,
+  small words low in the frame, nothing between them. All six studies. The body
+  keeps its heading in the left column and its words in the right; a wide
+  figure takes both (`study-layout.css`).
+- **Series** (`src/data/series.ts`, `SeriesWall.astro`): a series is a claim
+  about light that can be measured in every frame it hangs, and the caption
+  shows the proof. One light: only the light. Two lights: the two colors the
+  frame is made of. A new series needs a rule, a plate and a test.
+- **By color** (`ToneWall.astro`, `scripts/build-tone-wall.mjs`): every
+  photograph once, three high, whole frames, in the order of its measured hue.
+- **Print pages** (`print-page.css`): the photograph on the shared left edge,
+  then one foot of words and measurements. A tall print stands beside its
+  words. Camera facts are three plain lines.
+
+## The pane
+
+`/beyond/` opens on frosted glass over a photograph the visitor chooses. It
+clears under the hand and frosts over again. The frost is the photograph's own
+light, never a tint. One slow stroke shows what it does; nothing explains it.
+Live glass needs a fine pointer and a real graphics card. Everywhere else two
+stills under 4 KB and a moving mask do the same. It draws only while something
+changes. Reduced motion: a clear circle that stands where the hand puts it.
+Reduced transparency: the photograph.
+
 ## Zero toggles. It just works.
 
 Primary site chrome (header, footer, layout) carries zero display, theme,
@@ -120,8 +190,11 @@ Each of the six `/work/*` case studies carries a quiet editorial rail
 across the full body of work. Print styles hide screen chrome and keep
 the whitepaper.
 
-The footer is a print colophon: Core Wings, Fine Print, John 15:13.
-It wraps on small screens and never overflows.
+The footer is the close. Every page ends on the lone tree at last light, and
+the colophon (John 15:13, the wings, elsewhere, fine print, Contact) stands on
+the photograph's own black ground with nothing laid over it. Beyond opens on
+that photograph, so it closes on plain black. On a phone the header carries the
+same four words as the desktop, and a letter for Contact.
 
 ## OPSEC and CSP
 
@@ -135,14 +208,11 @@ It wraps on small screens and never overflows.
 
 ## In Service
 
-The home page keeps one In Service section. The four organizations stay:
-Global Christian Relief, Restoring Faith, STCH Ministries, St. Jude.
-Each keeps John's existing photograph.
-
-Plates hang on OLED black with hairline captions, tabular numbers, and
-the organization's own line. No logos, no donation buttons, no badges,
-and no claims about personal giving. The register is Matthew 6:1-4:
-the houses and the artwork, quietly.
+The home page keeps one In Service section, one row (two by two on a phone).
+The four organizations stay: Global Christian Relief, Restoring Faith, STCH
+Ministries, St. Jude. Each keeps John's existing photograph, its name and one
+line. No logos, no donation buttons, no badges, and no claims about personal
+giving. The register is Matthew 6:1-4: the houses and the artwork, quietly.
 
 ## Motion grammar
 
@@ -152,8 +222,11 @@ Phase 2, Draft PR. Shared choreography lives in `src/lib/motion.ts`.
 - `astro:before-swap` disconnects observers and aborts listeners.
 - `prefers-reduced-motion: reduce` is a static path: content is shown, travel
   and decorative motion stop, Lenis stays off.
-- The home time-of-day hero still crossfades once after decode. Reduced motion
-  keeps the midday frame. The banner is never removed.
+- The home time-of-day hero still crossfades once after decode, now behind the
+  frost. Reduced motion keeps the midday frame. The banner is never removed.
+- Home's figures play once, as they are reached (`src/scripts/home-figures.ts`).
+- Gallery rooms hang in rows of one height, flush at both ends, in list order
+  (`src/utils/hang.ts`).
 - Pointer specular writes `--mx` and `--my` through CSSOM. Hover effects stay
   gated to `(hover: hover)`.
 

@@ -1,6 +1,10 @@
 import { mkdirSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 
+// Screenshots go to the agent's artifact folder where it exists (CI), and to
+// Playwright's own output folder on a laptop, where /opt is not writable.
+const SHOTS = process.env.CI ? '/opt/cursor/artifacts/screenshots/depth-stack' : 'test-results/depth-stack';
+
 const CSP = [
   "default-src 'self'",
   "script-src 'self' https://static.cloudflareinsights.com",
@@ -133,7 +137,7 @@ test.describe('exploded depth stack', () => {
     await page.goto('/depth/?still=flat');
     await settle(page, 0);
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-1280-assembled.png`,
+      path: `${SHOTS}/${testInfo.project.name}-1280-assembled.png`,
     });
 
     const view = page.locator('.depth-stack__view');
@@ -144,7 +148,7 @@ test.describe('exploded depth stack', () => {
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.28, { steps: 8 });
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-1280-mid.png`,
+      path: `${SHOTS}/${testInfo.project.name}-1280-mid.png`,
     });
     await page.mouse.up();
     await expect.poll(() => sepOf(page), { timeout: 2500 }).toBeGreaterThan(0.2);
@@ -163,7 +167,7 @@ test.describe('exploded depth stack', () => {
       return farPlate.evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
     }, { timeout: 2000 }).toBeLessThan(0.7);
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-1280-exploded.png`,
+      path: `${SHOTS}/${testInfo.project.name}-1280-exploded.png`,
     });
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -176,15 +180,15 @@ test.describe('exploded depth stack', () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-390-exploded.png`,
+      path: `${SHOTS}/${testInfo.project.name}-390-exploded.png`,
     });
     await settle(page, 0.45);
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-390-mid.png`,
+      path: `${SHOTS}/${testInfo.project.name}-390-mid.png`,
     });
     await settle(page, 0);
     await page.screenshot({
-      path: `/opt/cursor/artifacts/screenshots/depth-stack/${testInfo.project.name}-390-assembled.png`,
+      path: `${SHOTS}/${testInfo.project.name}-390-assembled.png`,
     });
 
     const csp = await page.evaluate(() => (window as Window & { __csp?: string[] }).__csp || []);
@@ -260,11 +264,11 @@ test('reduced motion holds the labelled still and the slider still moves', async
     await range.focus();
     await page.keyboard.press('Home');
     await expect.poll(() => sepOf(page), { timeout: 1000 }).toBeCloseTo(0, 1);
-    await page.screenshot({ path: '/opt/cursor/artifacts/screenshots/depth-stack/reduced-1280.png' });
+    await page.screenshot({ path: `${SHOTS}/reduced-1280.png` });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.keyboard.press('End');
     await expect.poll(() => sepOf(page), { timeout: 1000 }).toBeCloseTo(1, 1);
-    await page.screenshot({ path: '/opt/cursor/artifacts/screenshots/depth-stack/reduced-390.png' });
+    await page.screenshot({ path: `${SHOTS}/reduced-390.png` });
     const csp = await page.evaluate(() => (window as Window & { __csp?: string[] }).__csp || []);
     expect(ownViolations(csp, browserName), ownProblems(problems, browserName).join('\n')).toEqual([]);
     expect(ownProblems(problems, browserName)).toEqual([]);
@@ -290,9 +294,9 @@ test('no-js shows the flat photograph only', async ({ browser }) => {
     await expect(page.locator('img[src*="layer2"]')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(/\b(purchase|sale|price)\b/i);
     await expect(page.locator('header a[aria-label="Contact"], footer a:has-text("Contact")')).toHaveCount(0);
-    await page.screenshot({ path: '/opt/cursor/artifacts/screenshots/depth-stack/nojs-1280.png' });
+    await page.screenshot({ path: `${SHOTS}/nojs-1280.png` });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: '/opt/cursor/artifacts/screenshots/depth-stack/nojs-390.png' });
+    await page.screenshot({ path: `${SHOTS}/nojs-390.png` });
   } finally {
     await context.close();
   }
@@ -320,7 +324,7 @@ test('viewport matrix keeps every exploded stack fully on screen', async ({ page
   test.skip(browserName !== 'chromium', 'the matrix is captured once');
   test.setTimeout(240000);
   const problems = await arm(page);
-  const dir = '/opt/cursor/artifacts/screenshots/depth-stack/matrix';
+  const dir = `${SHOTS}/matrix`;
   mkdirSync(dir, { recursive: true });
   const issues: string[] = [];
 

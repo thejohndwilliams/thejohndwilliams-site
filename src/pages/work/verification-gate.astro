@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import FindingFigure from '../../components/figures/FindingFigure.astro';
+import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../components/CaseGateStrip.astro';
-import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import { decide, CASES, type ReviewerInput } from '../../utils/verification-gate';
 import { photoSrcset, photoTiers } from '../../utils/photo-src';
 import '../../styles/enforcement-gates.css';
 import '../../styles/verification-gate.css';
 import '../../styles/case-study-print.css';
+import '../../styles/study-layout.css';
 
 // Case study: the verification gate John runs over his own AI agents' claims
 // (tri_fleet_gate.py, claim_lint.py and receipt_lint.py in his personal
@@ -58,32 +59,16 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
-      <img
-        src={`/images/photography/hero/${HERO}.webp`}
-        width={hero.hero.w}
-        height={hero.hero.h}
-        alt="City skyline burning blue at night"
-        class="vg-hero__img absolute inset-0 h-full w-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Case study · AI assurance</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
-        <p class="enf-deck">Two models from different vendors are told a claim is wrong. They pass it only by citing raw evidence, and the gate blocks anything they cannot prove.</p>
-      </div>
-    </div>
-  </section>
+  <StudyCover file={HERO} alt="City skyline burning blue at night" title={pageTitle} kind="Case study · AI assurance" imgClass="vg-hero__img">Two models from different vendors are told a claim is wrong. They pass it only by citing raw evidence, and the gate blocks anything they cannot prove.</StudyCover>
 
   <article class="enf-page vg-page" data-vg-page>
+    <p class="enf-lede">An agent that says <span class="enf-num">done</span> has made a claim. This gate treats every such claim as wrong until two independent reviewers can point to the proof.</p>
+
+    <figure class="study-figure" data-finding>
+      <FindingFigure id="verification" labels />
+      <figcaption>Every pair of answers two reviewers can give, run through the published rule on a claim that matters. The lit square is the only pass.</figcaption>
+    </figure>
+
     <CaseStudyMeta
       index="Study 03"
       items={[
@@ -93,18 +78,6 @@ const jsonLd = {
         { label: 'Code', value: 'Python' },
       ]}
     />
-    <CaseGateStrip
-      label="Gate states"
-      gates={[
-        { k: 'Pass', v: 'Cited evidence, schema held' },
-        { k: 'Blocked', v: 'Missing proof, prose, or dissent' },
-      ]}
-    />
-    <div class="case-specimen">
-      <SpecimenPlate file={HERO} plate="03" title="structure" />
-    </div>
-
-    <p class="enf-lede">An agent that says <span class="enf-num">done</span> has made a claim. This gate treats every such claim as wrong until two independent reviewers can point to the proof.</p>
 
     <section class="enf-block" id="problem">
       <p class="enf-step">01</p>

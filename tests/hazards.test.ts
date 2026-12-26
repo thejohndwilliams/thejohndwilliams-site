@@ -331,8 +331,11 @@ describe('hazard locks: /beyond is reachable (the experiments wing, 2026-07-31)'
   const work = readFileSync(join(SRC, 'pages/work.astro'), 'utf8');
   const gallery = readFileSync(join(SRC, 'pages/photography/index.astro'), 'utf8');
 
-  it('the home page grid carries a /beyond card', () => {
-    expect(home).toMatch(/href="\/beyond\/"/);
+  it('the home page hands off to /beyond in its body, not only in the header', () => {
+    // 2026-12-26: the room tiles retired; the archive section carries it.
+    const archive = readFileSync(join(SRC, 'components/home/ArchiveTones.astro'), 'utf8');
+    expect(home).toContain('<ArchiveTones />');
+    expect(archive).toMatch(/href="\/beyond\/"/);
   });
 
   it('/work hands off to Beyond by name', () => {
@@ -550,15 +553,11 @@ describe('hazard locks: phase 3 continuity rail, gallery return memory, Connect 
     expect(galleryScript).toContain("sessionStorage.getItem('jw-return-photo')");
   });
 
-  it('Home Connect bento serves responsive AVIF + WebP tiers and time-of-day hero includes mid tier', () => {
-    expect(home).toContain('srcset={link.connectAvif}');
+  it('the time-of-day hero includes the mid tier, and the four social links stand in the footer (2026-12-26)', () => {
     expect(home).toContain('/images/photography/mid/${stem}.${ext}');
-    for (const name of ['linkedin', 'github', 'instagram', 'behance']) {
-      for (const w of [400, 800, 1200, 1600]) {
-        expect(existsSync(join(ROOT, 'public', 'images', 'connect', `${name}-${w}.avif`)), `${name}-${w}.avif`).toBe(true);
-        expect(existsSync(join(ROOT, 'public', 'images', 'connect', `${name}-${w}.webp`)), `${name}-${w}.webp`).toBe(true);
-      }
-    }
+    const footer = readFileSync(join(SRC, 'components', 'Footer.astro'), 'utf8');
+    expect(footer).toContain('socialLinks.map');
+    expect(home).not.toContain('connectAvif');
   });
 
   it('interactive consoles sync non-default state via replaceState and redirects cover /resume and /security.txt', () => {

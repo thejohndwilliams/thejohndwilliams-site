@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../components/CaseGateStrip.astro';
-import SpecimenPlate from '../../components/SpecimenPlate.astro';
 import data from '../../data/enforcement-sample.json';
 import { wilson, runToCertify } from '../../utils/wilson';
 import { countsFromPoints, indexAtLeast, sliderText } from '../../utils/enforcement-counts';
@@ -12,6 +11,7 @@ import { photoSrcset, photoTiers } from '../../utils/photo-src';
 import '../../styles/enforcement-gates.css';
 import '../../styles/enforcement-story.css';
 import '../../styles/case-study-print.css';
+import '../../styles/study-layout.css';
 
 // Case study: a classifier used as an enforcement system with three bands.
 // Public data only (UCI SMS Spam Collection, CC BY 4.0). Every number on
@@ -89,33 +89,13 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <!-- Opening: the site's hero pattern (full-bleed, under the header). -->
-  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
-      <img
-        src={`/images/photography/hero/${HERO}.webp`}
-        width={hero.hero.w}
-        height={hero.hero.h}
-        alt="Storm front massing over rooftops"
-        class="enf-hero__img absolute inset-0 h-full w-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Case study · Trust and safety</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
-        <p class="enf-deck">Where a classifier may act alone, where a person decides, and what a sample of decisions can certify.</p>
-      </div>
-    </div>
-  </section>
+  <StudyCover file={HERO} alt="Storm front massing over rooftops" title={pageTitle} kind="Case study · Trust and safety" imgClass="enf-hero__img">Where a classifier may act alone, where a person decides, and what a sample of decisions can certify.</StudyCover>
 
   <article class="enf-page" data-enf-page>
+    <p class="enf-lede" data-enf-lede>
+      At the published gates, the model removes{' '}<span class="enf-num" data-bind="auto">{test.auto_tp}</span>{' '}of {spam} spam messages on its own, sends{' '}<span class="enf-num" data-bind="review">{test.review_spam + test.review_ham}</span>{' '}to a person, and lets{' '}<span class="enf-num" data-bind="missed">{test.allow_spam}</span>{' '}through.
+    </p>
+
     <CaseStudyMeta
       index="Study 02"
       items={[
@@ -125,21 +105,6 @@ const jsonLd = {
         { label: 'Scope', value: 'Personal project, public data' },
       ]}
     />
-    <CaseGateStrip
-      label="Published gates"
-      gates={[
-        { k: 'Allow', v: 'Below the review floor' },
-        { k: 'Review', v: 'A person decides' },
-        { k: 'Auto-action', v: 'The model may act alone' },
-      ]}
-    />
-    <div class="case-specimen">
-      <SpecimenPlate file={HERO} plate="02" title="sky" />
-    </div>
-
-    <p class="enf-lede" data-enf-lede>
-      At the published gates, the model removes{' '}<span class="enf-num" data-bind="auto">{test.auto_tp}</span>{' '}of {spam} spam messages on its own, sends{' '}<span class="enf-num" data-bind="review">{test.review_spam + test.review_ham}</span>{' '}to a person, and lets{' '}<span class="enf-num" data-bind="missed">{test.allow_spam}</span>{' '}through.
-    </p>
 
     <!-- HERO FIGURE. Hydrated by src/scripts/enforcement-gates.ts. Without
          JS the readout and the table below still carry every number. -->

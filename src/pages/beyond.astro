@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DepthPhoto from '../components/DepthPhoto.astro';
+import FrostWindow from '../components/FrostWindow.astro';
 import DepthStack from '../components/DepthStack.astro';
 import KineticPlate from '../components/KineticPlate.astro';
 import KineticPlate3D from '../components/KineticPlate3D.astro';
@@ -104,17 +105,26 @@ const thumbDims = Object.fromEntries(
          rest of the site. Geometry lives in beyond.css (.beyond-title). -->
     <header id="beyond" class="beyond-anchor beyond-title">
       <div class="beyond-text reveal">
-        <p class="eyebrow mb-3 sm:mb-4">Lifting</p>
+        <p class="eyebrow verb">Lifting</p>
         <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Beyond</h1>
         <p class="beyond-lede text-base leading-relaxed max-w-xl">
-          Experiments in what a photograph can become once it leaves the
-          frame. Each one starts the same way: a finished photograph, taken
-          seriously enough to ask what else it holds. Depth, first. Then
-          texture. Then surface. Then light, measured.
+          What a photograph can become once it leaves the frame.
         </p>
       </div>
     </header>
   </div>
+
+  <!-- GLASS (2026-12-26). The pane John described: frost over a photograph,
+       cleared by the hand. First, because it needs no explaining. -->
+  <section id="glass" class="beyond-section beyond-anchor">
+    <div class="beyond-col">
+      <div class="beyond-text beyond-head">
+        <p class="eyebrow">Glass</p>
+        <h2 class="t-sub font-serif">Clear it with your hand</h2>
+      </div>
+      <FrostWindow />
+    </div>
+  </section>
 
   <!-- ACT I · DEPTH. One act header, two figures. The layer figure used to
        sit here with no heading at all (owner: "awkward", 2026-10-28); it is
@@ -127,13 +137,9 @@ const thumbDims = Object.fromEntries(
         <p class="eyebrow">Depth</p>
         <h2 class="t-sub font-serif">Separate the photograph</h2>
         <p class="beyond-copy">
-          Every study here starts with one finished frame and a depth estimate
-          for each pixel. The first figure pulls a photograph apart into five
-          layers, far to near. The second cuts a frame into stacked planes or
-          scatters it into points, displaced along the axis the camera never
-          recorded. One fakes relief beautifully; the other actually has it.
-          Choose a subject, then Planes or Points, and sweep across the plate
-          to orbit it. Reduced motion holds a still frame.
+          One finished frame and a depth estimate for each pixel. First pulled
+          apart into five layers, then stacked as planes or scattered into
+          points. One fakes relief beautifully; the other actually has it.
         </p>
       </div>
       <DepthStack priority={false} autoplay={false} />
@@ -221,11 +227,8 @@ const thumbDims = Object.fromEntries(
         <p class="eyebrow">Texture</p>
         <h2 class="t-sub font-serif">Drawn from single frames</h2>
         <p class="beyond-copy">
-          The depth work above feeds these. Wallpapers, textures, and color
-          palettes, each taken from one photograph, free to take.
-        </p>
-        <p class="beyond-copy beyond-copy--italic">
-          Studies in texture, each one built from a single photograph.
+          Wallpapers, textures and color palettes, each taken from one
+          photograph. Free to take.
         </p>
       </div>
       <div class="beyond-plates">
@@ -248,9 +251,7 @@ const thumbDims = Object.fromEntries(
         <p class="eyebrow">Light</p>
         <h2 class="t-sub font-serif">Measured in every photograph</h2>
         <p class="beyond-copy">
-          Eleven values from black to paper white, read in every pixel of the
-          archive. Lift one zone out of a frame, meter any point in it, and
-          see where the whole archive keeps its light.
+          Every photograph here, darkest to lightest, by what its pixels measure.
         </p>
       </div>
       <a href="/measured-light/" class="beyond-light-band" aria-label="Measured Light, the study">

@@ -2,8 +2,8 @@
    Bands and states use cream brightness plus a text label. No hue. */
 
 .pl-page {
-  width: min(72rem, calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)));
-  margin: 0 auto;
+  width: min(72rem, calc(100% - var(--edge) - var(--gutter-r)));
+  margin: 0 0 0 var(--edge);
   padding: 2.5rem 0 6.5rem;
 }
 

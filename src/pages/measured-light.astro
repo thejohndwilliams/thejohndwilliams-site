@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ExifPlate from '../components/ExifPlate.astro';
 import zoneData from '../data/zones.json';
 import { categories } from '../data/photography';
 import { ROMAN, ZONE_NAME, pooledShares, pct, zoneOf, lean } from '../utils/zones';
@@ -106,22 +105,13 @@ const jsonLd = {
   </div>
 
   <article class="ml-col" data-ml-page>
-    <ExifPlate
-      file={HERO}
-      plate="01"
-      extra={[
-        { label: 'Mean L', value: String(first.z.meanL) },
-        { label: 'Key zone', value: ROMAN[first.z.keyZone] },
-      ]}
-    />
     <p class="ml-lede">
-      Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white, with middle grey at Zone V. Adams placed those zones when he exposed the negative. This study reads them from the other end, in the finished photographs: every pixel measured, every zone lifted out of the frame on its own.
+      Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white. Here every pixel of the finished photographs is measured against them.
     </p>
 
     <section class="ml-block" id="instrument" aria-labelledby="instrument-h">
       <h2 class="ml-h" id="instrument-h">One zone at a time</h2>
-      <p class="ml-copy">Choose a value on the scale and the photograph keeps only the pixels that live there. The swatches are not grey. Each one is the average colour of that zone in this photograph, so the scale is made of the frame it measures.</p>
-      <p class="ml-copy">The photograph is also a spot meter, the instrument Adams carried. Point at any part of the frame to read its value and zone; press to lift that zone out.</p>
+      <p class="ml-copy">Choose a value and the photograph keeps only the pixels that live there. Point anywhere in the frame to read it; press to lift that zone out.</p>
 
       <figure class="ml-instrument" data-ml-instrument>
         <div class="ml-picks" role="group" aria-label="Photograph to measure" data-ml-picks hidden>
@@ -168,7 +158,7 @@ const jsonLd = {
 
     <section class="ml-block" id="archive" aria-labelledby="archive-h">
       <h2 class="ml-h" id="archive-h">The archive, darkest to lightest</h2>
-      <p class="ml-copy">Every photograph on this site, {N} of them, measured the same way and laid side by side in order of average lightness. Each band is the centre of one frame. Move along it to see which photograph sits where.</p>
+      <p class="ml-copy">All {N} photographs on this site, one slice of each, by average lightness.</p>
 
       <figure class="ml-band" data-ml-band data-kind="light">
         <div class="ml-band__strip">
@@ -196,25 +186,29 @@ const jsonLd = {
 
     <section class="ml-block" id="light-map" aria-labelledby="light-map-h">
       <h2 class="ml-h" id="light-map-h">Where the light falls</h2>
-      <p class="ml-copy">Take only the brightest part of each photograph, Zone VII and above, and lay all {lm.photographs} frames over one another. Each frame is stretched to a square first, so a position means the same fraction of the frame in every photograph. What appears is not a picture anyone made. It is where this archive keeps its light.</p>
+      <p class="ml-copy">The brightest part of every photograph, Zone VII and above, laid over one another. Not a picture anyone made. It is where this archive keeps its light.</p>
+      <div class="ml-pair">
       <figure class="ml-map">
         <picture>
           <source type="image/avif" srcset="/images/measured-light/lightmap.avif" />
           <img src="/images/measured-light/lightmap.webp" width="800" height="800" alt={`The highlights of ${lm.photographs} photographs laid over one another: a pale band across the upper middle of the frame above a darker lower third.`} loading="lazy" decoding="async" />
         </picture>
-        <figcaption class="ml-map__cap">The highlights of {lm.photographs} photographs, laid over one another.</figcaption>
+        <figcaption class="ml-map__cap">{lm.photographs} photographs, each stretched to a square so a position means the same part of every frame.</figcaption>
       </figure>
+      <div>
       <dl class="ml-ledger">
         <div><dt>Upper third of the frame</dt><dd>{pct(lm.upper)}</dd></div>
         <div><dt>Middle third</dt><dd>{pct(lm.middle)}</dd></div>
         <div><dt>Lower third{lowerFifth ? ', less than one part in five' : ''}</dt><dd>{pct(lm.lower)}</dd></div>
       </dl>
-      <p class="ml-copy">Laid together, the highlights draw a horizon: light above, ground below. Side to side the light is even, {pct(lm.left)} left, {pct(lm.centre)} centre and {pct(lm.right)} right, so the archive does not lean toward either edge.</p>
+      <p class="ml-copy">Together they draw a horizon: light above, ground below. Side to side it is even, {pct(lm.left)} left, {pct(lm.centre)} centre and {pct(lm.right)} right.</p>
+      </div>
+      </div>
     </section>
 
     <section class="ml-block" id="split" aria-labelledby="split-h">
       <h2 class="ml-h" id="split-h">The colour of the dark and the light</h2>
-      <p class="ml-copy">The swatches above are measured, not chosen, so they can be compared. For every photograph with both, this band sets the average colour of its light, Zones VII to X, above the average colour of its shadows, Zones I to III, and orders the archive from the coolest light over warm shadows to the warmest light over cool ones. Total black is left out of the shadows; it has no colour to measure. Warmer, here, means further toward yellow on the CIELAB blue to yellow scale, b*.</p>
+      <p class="ml-copy">The average colour of each photograph's light above the average colour of its shadows, from the coolest light over warm shadows to the warmest light over cool ones.</p>
 
       <figure class="ml-band ml-band--split" data-ml-band data-kind="split" data-order={JSON.stringify(sp.order)}>
         <div class="ml-band__strip">
@@ -244,7 +238,7 @@ const jsonLd = {
         <div><dt>Shadows that lean blue</dt><dd>{sp.shadowsBlue} of {sp.measured}</dd></div>
         <div><dt>Light that leans warm</dt><dd>{sp.lightWarm} of {sp.measured}</dd></div>
       </dl>
-      <p class="ml-copy">In {sp.warmer} of {sp.measured} photographs the light is warmer than the shadows. Some of that is the world: low sun is warm and open shade is blue. Some of it is the grade. The measurement cannot separate the two, but it can say that the pairing holds across most of the archive, and it shows the exceptions at the cool end of the band, where blue light sits over warm ground.</p>
+      <p class="ml-copy">Some of that is the world: low sun is warm and open shade is blue. Some of it is the grade. The measurement cannot separate the two, but it shows the pairing holds across most of the archive.</p>
     </section>
 
     <section class="ml-block" id="reading" aria-labelledby="reading-h">
@@ -260,7 +254,7 @@ const jsonLd = {
 
     <section class="ml-block ml-method" id="method" aria-labelledby="method-h">
       <h2 class="ml-h" id="method-h">Method and limits</h2>
-      <p class="ml-copy">Each pixel's perceptual lightness is computed as CIE L* from its sRGB value, and assigned to the zone whose value it is nearest, Zone n at L* of 10n. An 18% grey card measures about 49.5, so it falls in Zone V, as the system requires. This is a reading of print values, not of exposure: Adams placed zones on the negative, and this study cannot see a negative.</p>
+      <p class="ml-copy">Each pixel's perceptual lightness is computed as CIE L* from its sRGB value, and assigned to the zone whose value it is nearest, Zone n at L* of 10n. An 18% grey card measures about 49.5, so it falls in Zone V, as the system requires. This is a reading of print values, not of exposure: Adams placed zones on the negative, and this study cannot see a negative. For the split, light means Zones VII to X and shadows Zones I to III; total black is left out because it has no colour to measure. Warmer means further toward yellow on the CIELAB blue to yellow scale, b*.</p>
       <p class="ml-copy">The measurements are taken from the photographs as published here, the 1200-pixel files a visitor's screen receives, not from the masters or from prints. Compression and export can crush the deepest shadows, which adds to Zone 0. On screen, each lifted zone's edge eases over a point and a half of lightness so the boundary follows the photograph's own gradient; every percentage uses the hard boundary. Where a zone's edge crosses smooth sky it can show the square blocks of image compression: that is the file, not the photograph. A print on paper would read differently again. Every number on the page is recomputed from the files whenever the archive changes.</p>
       <p class="ml-copy">Lineage, stated plainly. The Zone System is Ansel Adams and Fred Archer's. Reading zones as steps of ten in CIE L* is a convention of digital Zone System practice, not this study's. Showing where a chosen zone lives in a picture was done before in open-source raw editors. Compressing many images into one band of slices follows the movie barcode, and laying many photographs over one another follows a long line of composite and averaged photographs. What is this study's own is the measurement of this archive and what it found: the shares, the order, the light map's thirds, and the split between the colour of the shadows and the light.</p>
       <p class="ml-return"><a href="/beyond/" class="link-draw">More studies</a> · <a href="/photography/" class="link-draw">The photographs</a></p>

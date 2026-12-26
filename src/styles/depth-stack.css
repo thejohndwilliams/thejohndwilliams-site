@@ -28,48 +28,17 @@ body:has(.depth-page) #site-header {
   padding-bottom: 0.3rem;
 }
 
-body:has(.depth-page) footer.glass-footer {
-  padding-bottom: 0;
-}
-
-body:has(.depth-page) footer .container-narrow {
+/* One screen, one figure: the closing photograph and the lists stay on the
+   other pages. The verse, the name and the way home remain (2026-12-26). */
+body:has(.depth-page) .colophon { margin-top: 0; }
+body:has(.depth-page) :is(.colophon__photo, .colophon__list) { display: none; }
+body:has(.depth-page) .colophon__ground {
+  position: static;
+  display: block;
   padding-top: 0;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-
-/* The 44px footer hit boxes replaced the short line boxes. On a narrow
-   footer the copyright row stacks, and that gap is what used to absorb
-   the extra height. The boxes stay 44px. */
-@media (max-width: 639px) {
-  body:has(.depth-page) footer .gap-2 { gap: 0; }
-}
-
-body:has(.depth-page) footer .gap-8 { gap: 0.3rem; }
-body:has(.depth-page) footer .mt-10 { margin-top: 0.25rem; }
-body:has(.depth-page) footer .pt-6 { padding-top: 0.25rem; }
-body:has(.depth-page) footer a[href="/llms.txt"] { min-height: 1.5rem; }
-
-/* Colophon footer, compacted on this short figure so the exploded
-   stack still fits the viewport. Other pages keep the full colophon. */
-body:has(.depth-page) .colophon__top { gap: 0.3rem; }
-body:has(.depth-page) .colophon__grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.75rem;
-  margin-top: 0.25rem;
-  padding-top: 0.25rem;
-}
-body:has(.depth-page) .colophon__k { display: none; }
-body:has(.depth-page) .colophon__group ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.55rem;
-}
-body:has(.depth-page) .colophon__copy { display: none; }
-body:has(.depth-page) footer.colophon a {
-  min-height: 44px;
-  min-width: 44px;
-}
+body:has(.depth-page) .colophon__sign { display: flex; align-items: center; justify-content: space-between; }
 
 .depth-stack {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -380,7 +349,6 @@ img.depth-stack__plate:not([src]) {
 }
 
 @media (pointer: coarse) {
-  body:has(.depth-page) footer a[href="/llms.txt"] { min-height: 44px; }
   .depth-stack__range input { height: 44px; }
   .depth-stack__range input::-webkit-slider-thumb {
     width: 22px;

@@ -1,0 +1,119 @@
+---
+// One finding, drawn at build time from src/utils/findings.ts. `labels` adds
+// the names to the picture itself, for the large showing on /work/ and at the
+// head of a study. The sentence beside it says the same thing, so the drawing
+// is hidden from screen readers. No inline styles: data-d becomes --d in
+// src/scripts/findings.ts, and without script every figure is finished.
+import '../../styles/findings.css';
+import {
+  H, W, acts, answers, dots, kev, last, noise, pairs, plain, posted, postedAt, quoted, reads, records,
+  signal, test, ticks, warned, type FindingId,
+} from '../../utils/findings';
+
+interface Props { id: FindingId; labels?: boolean }
+const { id, labels = false } = Astro.props;
+const L = H + 21;
+// The matrix stands centred on its own, and beside its names when named.
+const MX = labels ? 172 : W / 2 - 71;
+const box = !labels ? `0 0 ${W} ${H}` : id === 'triage' ? `0 -24 ${W} ${H + 56}` : `0 0 ${W} ${H + 32}`;
+const lastLit = ticks[kev - 1].x;
+const firstRest = ticks[kev]?.x ?? W;
+---
+
+<svg class:list={['fig', labels && 'is-labelled']} viewBox={box} aria-hidden="true" focusable="false">
+  {id === 'ledger' && (
+    <Fragment>
+      {ticks.map((k, i) => <line class:list={['fg-tick', k.kev && 'is-lit']} x1={k.x} x2={k.x} y1={H - 8} y2={H - 8 - k.h} pathLength="1" data-d={i} />)}
+      {labels && (
+        <Fragment>
+          <path class="fg-brace" d={`M4 ${H - 1}H${lastLit}`} />
+          <path class="fg-brace is-dim" d={`M${firstRest} ${H - 1}H${W - 4}`} />
+          <text class="fg-label" x="4" y={L}>{kev} known to be exploited</text>
+          <text class="fg-label is-dim" x={W - 4} y={L} text-anchor="end">{records - kev} not listed</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'enforcement' && (
+    <Fragment>
+      {dots.map((d) => <circle class={`fg-dot is-${d.kind}`} cx={d.x} cy={d.y} r="5" data-d={d.d} />)}
+      {labels && (
+        <Fragment>
+          <text class="fg-label" x="5" y={L}>{test.auto_tp} caught by the model</text>
+          <text class="fg-label is-dim" x={W - 5} y={L} text-anchor="end">{test.review_spam} to a person, {test.allow_spam} missed</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'verification' && (
+    <Fragment>
+      {pairs.map((p) => <rect class:list={['fg-cell', p.pass && 'is-lit']} x={MX + p.x * 29} y={4 + p.y * 29} width="26" height="26" data-d={p.x + p.y} />)}
+      {labels && (
+        <Fragment>
+          {answers.map((a, i) => <text class:list={['fg-label', i > 0 && 'is-dim']} x="4" y={22 + i * 29}>{a.say}</text>)}
+          <text class="fg-label is-dim" x={MX} y={L + 1}>One reviewer down, the other across</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'proof' && (
+    <Fragment>
+      {reads.map((r) => <circle class:list={['fg-read', r.before ? 'is-before' : r.right ? 'is-after' : 'is-wrong']} cx={r.x} cy={r.y} r="5" data-d={r.d} />)}
+      {labels && (
+        <Fragment>
+          <circle class="fg-read is-key" cx="10" cy={L - 6} r="5" />
+          <text class="fg-label" x="22" y={L}>{plain} asked plainly</text>
+          <circle class="fg-read is-after is-key" cx="236" cy={L - 6} r="5" />
+          <text class="fg-label" x="248" y={L}>{quoted - plain} more, made to quote</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'oversight' && (
+    <Fragment>
+      {acts.map((a, i) => (
+        <Fragment>
+          <text class="fg-act" x="4" y={24 + i * 27}>{a}</text>
+          <line class="fg-run" x1="92" x2="330" y1={19 + i * 27} y2={19 + i * 27} pathLength="1" data-d={i} />
+        </Fragment>
+      ))}
+      <line class="fg-gate" x1="336" x2="336" y1="6" y2={H - 14} pathLength="1" />
+      <circle class="fg-person" cx="404" cy="73" r="9" />
+      {labels && (
+        <Fragment>
+          <text class="fg-label is-dim" x="92" y={L}>An agent prepares</text>
+          <text class="fg-label" x="404" y={L} text-anchor="middle">A person decides</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'triage' && (
+    <Fragment>
+      <path class="fg-noise" d={noise} pathLength="1" />
+      <path class="fg-signal" d={signal} pathLength="1" />
+      <rect class="fg-lead" x={warned} y="8" width={posted - warned} height="1.5" />
+      <line class="fg-mark" x1={warned} x2={warned} y1="8" y2={H - 10} />
+      <line class="fg-mark is-late" x1={posted} x2={posted} y1="8" y2={H - 10} />
+      {labels && (
+        <Fragment>
+          <text class="fg-label" x={warned - 8} y="15" text-anchor="end">Warning, {last.detect_time}</text>
+          <text class="fg-label" x={(warned + posted) / 2} y="-3" text-anchor="middle">{last.lead_minutes} minutes</text>
+          <text class="fg-label is-dim" x={posted + 8} y="15">Status page, {postedAt}</text>
+          <path class="fg-key" d={`M4 ${L - 6}h22`} />
+          <text class="fg-label" x="34" y={L}>What clears the gates</text>
+          <path class="fg-key is-faint" d={`M270 ${L - 6}h22`} />
+          <text class="fg-label is-dim" x="300" y={L}>Every mention</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+</svg>
+
+<script>
+  import '../../scripts/findings';
+</script>

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../../components/CaseStudyRail.astro';
+import StudyCover from '../../../components/StudyCover.astro';
 import CaseStudyMeta from '../../../components/CaseStudyMeta.astro';
-import CaseGateStrip from '../../../components/CaseGateStrip.astro';
+import FindingFigure from '../../../components/figures/FindingFigure.astro';
 import LedgerCaption from '../../../components/LedgerCaption.astro';
 import {
   ledgerSnapshot as snap,
@@ -15,7 +16,12 @@ import {
 import '../../../styles/enforcement-gates.css';
 import '../../../styles/public-ledger.css';
 import '../../../styles/case-study-print.css';
+import '../../../styles/study-layout.css';
 
+// Ribs of light: the photograph that looks most like the figure under it.
+const HERO = 'dscf1022';
+/** Rows on the overview; the case queue holds the rest. */
+const SHOWN = 10;
 const pageTitle = 'The Public Ledger';
 const description =
   'A clean-room ledger of public vulnerability signals, joined from NVD, CISA KEV and FIRST EPSS, with every figure bound to a static snapshot.';
@@ -43,14 +49,16 @@ const jsonLd = {
   ogImage="/og/pages/public-ledger.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
+  lcpImage={HERO}
+  lcpImageSizes="100vw"
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
+  <StudyCover file={HERO} alt="A wall combed into vertical ribs of light and shadow" title={pageTitle} kind="Case study · Public data">Public vulnerability records, joined and banded by rule, held as a static snapshot.</StudyCover>
+
   <article class="pl-page">
-    <header class="pl-hero reveal">
-      <p class="eyebrow mb-3">Case study · Public data</p>
-      <h1>{pageTitle}</h1>
-      <p class="pl-lede">Public vulnerability records, joined and banded by rule, held as a static snapshot.</p>
+    <header class="pl-hero">
+      <p class="pl-lede">{snap.counts.records} vulnerabilities. {snap.counts.kevMatches} already exploited.</p>
       <p class="pl-note">{snap.label}, {dateLabel}. Figures on this page come from run {snap.runId}.</p>
       <nav class="pl-nav" aria-label="Ledger">
         <a href="/work/public-ledger/cases/" class="link-draw">Case queue</a>
@@ -60,6 +68,11 @@ const jsonLd = {
       </nav>
     </header>
 
+    <figure class="study-figure" data-finding>
+      <FindingFigure id="ledger" labels />
+      <figcaption>One line per record, as tall as its exploit score percentile. Bright lines are in CISA's catalogue of vulnerabilities known to be exploited.</figcaption>
+    </figure>
+
     <CaseStudyMeta
       index="Study 01"
       items={[
@@ -67,14 +80,6 @@ const jsonLd = {
         { label: 'Snapshot', value: dateLabel },
         { label: 'Records', value: String(snap.counts.records) },
         { label: 'Status', value: snap.runStatus },
-      ]}
-    />
-    <CaseGateStrip
-      label="Priority bands"
-      gates={[
-        { k: 'High', v: `${snap.counts.byBand.High} records` },
-        { k: 'Elevated', v: `${snap.counts.byBand.Elevated} records` },
-        { k: 'Watch', v: `${snap.counts.byBand.Watch} records` },
       ]}
     />
 
@@ -120,7 +125,7 @@ const jsonLd = {
 
     <section class="pl-block" id="signals">
       <h2>Signals</h2>
-      <p>Each row is one CVE in this snapshot. Open a signal to read its case, evidence and recorded triage.</p>
+      <p>The {SHOWN} most likely to be exploited, of {snap.counts.records}. Open one to read its case, evidence and recorded triage.</p>
       <p class="pl-scroll-hint">On a narrow screen, scroll the table sideways for scores and band.</p>
       <div class="pl-table-wrap">
         <table class="pl-table">
@@ -138,7 +143,7 @@ const jsonLd = {
             </tr>
           </thead>
           <tbody>
-            {snap.cases.map((row) => (
+            {snap.cases.slice(0, SHOWN).map((row) => (
               <tr data-run-id={snap.runId}>
                 <td><a href={caseHref(row.id)} class="link-draw">{row.cveId}</a></td>
                 <td>{row.description}</td>
@@ -153,6 +158,7 @@ const jsonLd = {
           </tbody>
         </table>
       </div>
+      <p class="home-next"><a href="/work/public-ledger/cases/" class="link-draw">All {snap.counts.records} in the case queue</a></p>
     </section>
 
     <section class="pl-block" id="history">

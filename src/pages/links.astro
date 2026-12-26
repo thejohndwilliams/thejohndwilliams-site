@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassPillGL from '../components/GlassPillGL.astro';
 import { navItems, socialLinks } from '../utils/date';
-import { photoTiers } from '../utils/photo-src';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
 
 // 2026-11-14 review, pass 4: eight identical grey panels became rows that
 // each carry a small photograph, the same frames the home cards and page
@@ -20,19 +20,19 @@ const thumb = (file: string) => photoTiers(file).thumb;
   title="Links"
   description="John D. Williams: photography, work, and where to reach me."
 >
-  <section class="py-12 sm:py-16 md:py-24">
-    <div class="container-narrow max-w-xl">
+  <section class="links shell">
+    <div class="links__list">
       <p class="eyebrow mb-3 sm:mb-4">Connect</p>
-      <h1 class="mb-4">John D. Williams</h1>
-      <p class="text-lg opacity-70 mb-10 sm:mb-12">Operations, risk and controls. Fine-art photographer.</p>
+      <h1 class="t-title font-serif mb-3">John D. Williams</h1>
+      <p class="text-base text-mute mb-6">Operations, risk and controls. Fine-art photographer.</p>
 
-      <ul class="space-y-3 mb-10">
+      <ul class="links__rows">
         {navItems.map((item) => {
           const photo = NAV_PHOTO[item.href];
           const t = photo ? thumb(photo.file) : null;
           return (
             <li>
-              <a href={item.href} class="links-row glass-card text-cream">
+              <a href={item.href} class="links-row">
                 {photo && t && (
                   <picture class="links-row__thumb">
                     <source type="image/avif" srcset={`/images/photography/thumb/${photo.file}.avif`} />
@@ -55,14 +55,14 @@ const thumb = (file: string) => photoTiers(file).thumb;
         })}
       </ul>
 
-      <ul class="space-y-3 mb-12">
+      <ul class="links__rows">
         {socialLinks.map((item) => (
           <li>
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="links-row glass-card"
+              class="links-row"
             >
               <picture class="links-row__thumb">
                 <source srcset={item.thumbAvif} type="image/avif" />
@@ -77,8 +77,8 @@ const thumb = (file: string) => photoTiers(file).thumb;
                 />
               </picture>
               <span class="links-row__text">
-                <span class="block text-cream">{item.name}</span>
-                <span class="block text-sm text-mute">{item.description}</span>
+                <span class="block">{item.name}</span>
+                <span class="links-row__what">{item.description}</span>
               </span>
             </a>
           </li>
@@ -87,34 +87,28 @@ const thumb = (file: string) => photoTiers(file).thumb;
 
       <GlassPillGL label="Contact" href="mailto:jndwcreative@gmail.com" variant="c" />
     </div>
+    <picture class="links__photo">
+      <source media="(min-width: 900px)" type="image/avif" srcset={photoSrcset('dscf0671', 'avif')} sizes="46vw" />
+      <img src="/images/photography/thumb/dscf0671.webp" alt="Paper lanterns glowing against the night" width={thumb('dscf0671').w} height={thumb('dscf0671').h} loading="lazy" decoding="async" />
+    </picture>
   </section>
 </BaseLayout>
 
 <style>
-  .links-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 72px;
-    padding: 0.625rem 1.25rem 0.625rem 0.625rem;
-    opacity: 0.92;
-    transition: opacity 200ms linear;
-  }
-  .links-row:hover,
-  .links-row:focus-visible {
-    opacity: 1;
-  }
-  .links-row__thumb,
-  .links-row__thumb img {
-    display: block;
-    flex: 0 0 auto;
-    width: 52px;
-    height: 52px;
-    border-radius: 8px;
-    object-fit: cover;
-    overflow: hidden;
-  }
-  .links-row__text {
-    min-width: 0;
+  .links { display: grid; gap: clamp(2rem, 6vw, 6.5rem); padding-top: 2.5rem; padding-bottom: clamp(3rem, 8vh, 5rem); }
+  .links__photo { display: none; }
+  .links__rows { margin: 0 0 1.75rem; padding: 0; list-style: none; }
+  .links__rows li { border-top: 1px solid var(--hairline); }
+  .links__rows li:last-child { border-bottom: 1px solid var(--hairline); }
+  .links-row { display: flex; align-items: center; gap: 1.1rem; min-height: 72px; padding: 0.6rem 0; color: var(--ink-1); }
+  .links-row__thumb, .links-row__thumb img { display: block; flex: none; width: 52px; height: 52px; object-fit: cover; }
+  .links-row__thumb img { transition: opacity 0.4s var(--ease-smooth); opacity: 0.86; }
+  .links-row:hover .links-row__thumb img, .links-row:focus-visible .links-row__thumb img { opacity: 1; }
+  .links-row__text { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 1rem; min-width: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 1.35rem; }
+  .links-row__what { color: var(--ink-3); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 0.9375rem; }
+  @media (min-width: 900px) {
+    .links { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+    .links__photo { display: block; justify-self: end; position: sticky; top: 6.5rem; }
+    .links__photo img { display: block; width: auto; height: min(78svh, 52rem); }
   }
 </style>

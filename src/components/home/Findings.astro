@@ -1,0 +1,23 @@
+---
+// Six studies, six findings, in the order of /work/. The numbers and the
+// drawings come from src/utils/findings.ts.
+import FindingFigure from '../figures/FindingFigure.astro';
+import { FINDINGS } from '../../utils/findings';
+---
+
+<section class="shell findings" aria-labelledby="work-h">
+  <div class="reveal">
+    <h2 class="home-h" id="work-h">Work</h2>
+  </div>
+  <div class="findings__grid">
+    {FINDINGS.map((f) => (
+      <a class="finding" data-finding href={f.href}>
+        <FindingFigure id={f.id} />
+        <h3>{f.title}</h3>
+        <p>{f.say}</p>
+        <small>{f.source}</small>
+      </a>
+    ))}
+  </div>
+  <p class="home-next reveal"><a class="link-draw" href="/work/">All of the work</a></p>
+</section>

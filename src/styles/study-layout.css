@@ -1,0 +1,34 @@
+/* The body of a study. The heading holds the left column while its section is
+   read in the right one; a wide figure takes both. Screens only: print keeps
+   its single column (case-study-print.css). 2026-12-26. */
+@media screen {
+  .enf-block h2, .pl-page .pl-block > h2, .pl-page .pl-plate > h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.25vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+  }
+}
+@media screen and (min-width: 1100px) {
+  .enf-page { width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - var(--edge) - var(--gutter-r))); }
+  .enf-page > .enf-block {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5.5rem);
+    max-width: none;
+  }
+  .enf-page > .enf-block > * { grid-column: 2; min-width: 0; }
+  .enf-page > .enf-block > :is(p, ul, ol, dl) { max-width: var(--measure); }
+  .enf-page > .enf-block > .enf-step { grid-column: 1; grid-row: 1; align-self: start; }
+  /* Spanning rows that stay empty costs nothing: there is no row gap. */
+  .enf-page > .enf-block > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 24;
+    align-self: start;
+    max-width: 11em;
+    padding-top: 1.7rem;
+  }
+  /* It keeps its place beside the words, but never slides over a wide figure. */
+  .enf-page > .enf-block:not(:has(> .enf-wide)) > h2 { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .enf-page > .enf-block > .enf-wide { grid-column: 1 / -1; width: 100%; max-width: none; }
+}

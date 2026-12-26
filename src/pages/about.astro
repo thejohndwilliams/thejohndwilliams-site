@@ -32,7 +32,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
   lcpImageSizes={bleedSizes('john-portrait-bw')}
 >
   <!-- HERO - Portrait with full-bleed image. Width stops at the bitmap. -->
-  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero relative py-10 sm:py-16 md:py-24 overflow-hidden']} data-glass-bench data-hero-under>
+  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero relative py-10 sm:py-16 md:py-24 overflow-hidden']} data-hero-under>
     <picture>
       <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('john-portrait-bw', 'avif')} sizes={portraitSizes('john-portrait-bw')} />
       <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('john-portrait-bw', 'webp')} sizes={portraitSizes('john-portrait-bw')} />
@@ -63,24 +63,24 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
     <!-- (removed) duplicate hero grain: global body::before already supplies film grain across the whole site -->
     <div class="relative z-10 container-narrow">
       <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Rising</p>
-        <h1 class="mb-4 sm:mb-5">John D. Williams</h1>
+        <p class="eyebrow verb">Rising</p>
+        <h1 class="about-name mb-3 font-serif tracking-tight">John D. <span>Williams</span></h1>
         <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">Film, then business, then operations.</p>
       </div>
       {/* More stays under the name. The page-level pill is gone:
           the footer Contact is on this page. */}
-      <div class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none">
-        <GlassPillGL label="More" href="/" variant="c" class="w-full sm:w-auto justify-center" srSuffix=" from John D. Williams" />
+      <div class="reveal reveal-delay-2 flex">
+        <GlassPillGL label="More" href="/" variant="c" class="justify-center" srSuffix=" from John D. Williams" />
       </div>
     </div>
   </section>
 
   <!-- BACKGROUND · EARTH -->
-  <section class="section-light section-seam py-10 sm:py-16 md:py-24">
+  <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
         <div class="reveal prose max-w-2xl lg:flex-1">
-          <h2>Background</h2>
+          <h2 class="home-h">Background</h2>
           <p>
             A BA in Film and Digital Media from Baylor in 2015, then an MBA in
             Cybersecurity from Baylor in 2024. Film taught composition,
@@ -108,11 +108,11 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
   </section>
 
   <!-- NOTICING · LIGHT -->
-  <section class="py-10 sm:py-16 md:py-24">
+  <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
         <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
-          <h2>Noticing</h2>
+          <h2 class="home-h">Noticing</h2>
           <p>
             Outside of work I run Noticing: technology consulting, a photography
             practice in landscape and nature work, and a faith-based content
@@ -137,11 +137,11 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
   </section>
 
   <!-- PRACTICE · WATER -->
-  <section class="section-light section-seam py-10 sm:py-16 md:py-24">
+  <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
         <div class="reveal prose max-w-2xl lg:flex-1">
-          <h2>Practice</h2>
+          <h2 class="home-h">Practice</h2>
           <p>
             I am an Eagle Scout, a nature photographer and a person of faith.
             I believe in service, in showing up when it is hard, and in doing

@@ -1,5 +1,6 @@
 ---
-import { getCurrentYear } from '../utils/date';
+import { getCurrentYear, socialLinks } from '../utils/date';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
 import GlassPillGL from './GlassPillGL.astro';
 
 interface Props {
@@ -23,47 +24,40 @@ const finePrint = [
   { href: '/links/', label: 'Links' },
   { href: '/llms.txt', label: 'For AI agents' },
 ];
+const CLOSE = 'gv-3b61b429';
+const close = photoTiers(CLOSE).gallery;
 ---
 
-{/* Print colophon, 2026-12-23. Core wings, fine print, and the verse.
-    Zero display toggles. The inquiry stays beside the verse. */}
-<footer class="glass-footer colophon border-t border-white/5" transition:persist>
-  <div class="container-narrow py-12 sm:py-16">
-    <div class="colophon__top">
-      <p class="font-serif italic text-base sm:text-lg text-cream/70">
+{/* The close, 2026-12-26 (John). Every page ends on the lone tree at last
+    light; the colophon stands on its black foreground. Verse, wings,
+    elsewhere, fine print, and the one inquiry. Zero display toggles. */}
+<footer class="colophon" transition:persist>
+  <picture>
+    <source type="image/avif" srcset={photoSrcset(CLOSE, 'avif')} sizes="100vw" />
+    <source type="image/webp" srcset={photoSrcset(CLOSE, 'webp')} sizes="100vw" />
+    <img class="colophon__photo" src={`/images/photography/gallery/${CLOSE}.webp`} alt="Lone tree against a smoldering horizon" width={close.w} height={close.h} data-bleed-short loading="lazy" decoding="async" />
+  </picture>
+  <div class="shell colophon__ground">
+    <div class="colophon__sign">
+      <p class="colophon__verse">
         <a
           href="https://www.biblegateway.com/passage/?search=John%2015%3A13&amp;version=KJV"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1"
+          class="link-draw tap-44"
         >John 15:13</a>
       </p>
-      {inquire && <GlassPillGL label="Contact" href="mailto:jndwcreative@gmail.com" variant="c" class="shrink-0" />}
+      <p class="colophon__copy">&copy; {currentYear} John D. Williams</p>
     </div>
-
-    <div class="colophon__grid">
-      <nav class="colophon__group" aria-label="Core wings">
-        <p class="colophon__k">Core wings</p>
-        <ul>
-          {wings.map((item) => (
-            <li>
-              <a href={item.href} class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center min-h-[44px] min-w-[44px]">{item.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <nav class="colophon__group" aria-label="Fine print">
-        <p class="colophon__k">Fine print</p>
-        <ul>
-          {finePrint.map((item) => (
-            <li>
-              <a href={item.href} class="link-draw tap-44 hover:text-cream transition-colors duration-300 inline-flex items-center min-h-[44px] min-w-[44px]">{item.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-
-    <p class="colophon__copy text-xs text-mute">&copy; {currentYear} John D. Williams</p>
+    <nav class="colophon__list" aria-label="Core wings">
+      <ul>{wings.map((item) => <li><a href={item.href} class="tap-44">{item.label}</a></li>)}</ul>
+    </nav>
+    <nav class="colophon__list" aria-label="Elsewhere">
+      <ul>{socialLinks.map((item) => <li><a href={item.url} class="tap-44" target="_blank" rel="noopener noreferrer">{item.name}</a></li>)}</ul>
+    </nav>
+    <nav class="colophon__list" aria-label="Fine print">
+      <ul>{finePrint.map((item) => <li><a href={item.href} class="tap-44">{item.label}</a></li>)}</ul>
+    </nav>
+    {inquire && <div class="colophon__contact"><GlassPillGL label="Contact" href="mailto:jndwcreative@gmail.com" variant="c" class="shrink-0" /></div>}
   </div>
 </footer>

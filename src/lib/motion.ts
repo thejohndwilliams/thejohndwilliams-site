@@ -194,6 +194,8 @@ export function bindDisclose(root: ParentNode = document): void {
       'click',
       () => {
         sync(btn.getAttribute('aria-expanded') !== 'true');
+        // Safari does not focus a button on click, so Escape never reached it.
+        btn.focus({ preventScroll: true });
       },
       { signal },
     );

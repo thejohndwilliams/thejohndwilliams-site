@@ -31,7 +31,7 @@ describe('phase 3 platform cohesion', () => {
     expect(script).not.toMatch(/openai\.com|api\.x\.ai|anthropic\.com|generativelanguage/);
   });
 
-  it('unifies the six case studies with shared metadata, gates and the body-of-work rail', () => {
+  it('unifies the six case studies: finding first, shared metadata, the body-of-work rail', () => {
     const studies = [
       'src/pages/work/public-ledger/index.astro',
       'src/pages/work/enforcement-gates.astro',
@@ -43,7 +43,13 @@ describe('phase 3 platform cohesion', () => {
     for (const file of studies) {
       const body = readFileSync(join(ROOT, file), 'utf8');
       expect(body, file).toContain('CaseStudyMeta');
-      expect(body, file).toContain('CaseGateStrip');
+      // 2026-12-26 (John: more shown, less said): a study opens on its finding.
+      // The gate strip and the second print of the cover photograph retired.
+      expect(body, file).not.toContain('CaseGateStrip');
+      expect(body, file).not.toContain('SpecimenPlate');
+      const opening = body.search(/class="(enf-lede|pl-lede)"/);
+      expect(opening, file).toBeGreaterThan(-1);
+      expect(body.indexOf('<CaseStudyMeta'), file).toBeGreaterThan(opening);
       expect(body, file).toContain('CaseStudyRail');
     }
     expect(readFileSync(join(SRC, 'styles/case-study-print.css'), 'utf8')).toContain('.enf-meta');

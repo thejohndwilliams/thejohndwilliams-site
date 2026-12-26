@@ -4,18 +4,6 @@
    that set those outcomes. No red, no green, no cards with shadows.
    Measure 38rem for text, 64rem for figures. 2026-11-17. */
 
-.enf-hero {
-  min-height: 62vh;
-  min-height: 62svh;
-}
-
-@media (min-width: 768px) {
-  .enf-hero {
-    min-height: 72vh;
-    min-height: 72svh;
-  }
-}
-
 .enf-hero__img {
   object-position: 50% 72%;
 }
@@ -33,8 +21,8 @@
 .enf-page {
   --measure: 38rem;
   --figure: 64rem;
-  width: min(var(--figure), calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)));
-  margin: 0 auto;
+  width: min(var(--figure), calc(100% - var(--edge) - var(--gutter-r)));
+  margin: 0 0 0 var(--edge);
   padding: 3rem 0 6.5rem;
 }
 

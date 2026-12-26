@@ -1,0 +1,47 @@
+---
+// Every photograph on the site as one column of its own measured tones,
+// darkest to lightest. The picture hangs from its column. Data: zones.json,
+// the same measurement /measured-light/ publishes. The reading comes to rest
+// on the violet sunset, which left the plates on 2026-12-26 and lives here.
+import { getPhotoBySlug } from '../../data/photography';
+import zoneData from '../../data/zones.json';
+import { photoTiers } from '../../utils/photo-src';
+
+const REST = 'img-0078';
+const STOPS = ['7r51025-enhanced-sr', 'dscf0671', 'img-6552', REST];
+
+const tones = zoneData.photos.map((p) => {
+  const photo = getPhotoBySlug(p.file)?.image;
+  if (!photo) throw new Error(`Archive: ${p.file} has no title`);
+  const { thumb } = photoTiers(p.file);
+  return { f: p.file, t: photo.alt, m: p.meanL, s: p.shares, c: p.colours, w: thumb.w, h: thumb.h };
+});
+const indexOf = (file: string) => {
+  const i = tones.findIndex((t) => t.f === file);
+  if (i < 0) throw new Error(`Archive: ${file} is not measured`);
+  return i;
+};
+const rest = indexOf(REST);
+const first = tones[rest];
+const n = tones.length;
+const middle = `${(((n / 2 + 0.5) / n) * 100).toFixed(3)}%`;
+---
+
+<section class="shell archive" aria-labelledby="archive-h">
+  <div class="reveal">
+    <h2 class="home-h" id="archive-h">Every photograph, by its light</h2>
+  </div>
+  <div class="tones" data-tones data-rest={rest} data-stops={STOPS.map(indexOf).join(',')}>
+    <p class="tones__half" style={`--half:${middle}`}><span>Half are darker.</span></p>
+    <div class="tones__hand" data-hand role="slider" tabindex="0" aria-label="The archive, darkest to lightest" aria-valuemin="1" aria-valuemax={n} aria-valuenow={rest + 1} aria-valuetext={`${first.t}, ${rest + 1} of ${n}`}>
+      <canvas aria-hidden="true"></canvas>
+      <span class="tones__line" aria-hidden="true"></span>
+    </div>
+    <a class="tones__plate" data-plate href={`/photography/${first.f}/`}>
+      <img data-f={first.f} src={`/images/photography/thumb/${first.f}.webp`} alt="" width={first.w} height={first.h} loading="lazy" decoding="async" />
+      <span class="tones__cap"><span data-name>{first.t}</span><span class="tabular-nums" data-rank>{rest + 1} of {n}</span></span>
+    </a>
+    <script type="application/json" id="tones-data" set:html={JSON.stringify(tones)}></script>
+  </div>
+  <p class="home-next reveal"><a class="link-draw" href="/measured-light/">Measured Light</a><a class="link-draw" href="/beyond/">Beyond</a></p>
+</section>

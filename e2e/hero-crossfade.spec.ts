@@ -85,7 +85,10 @@ async function sampleUntilNight(page: Page, maxMs: number): Promise<Frame[]> {
     frames.push({ t: started - t0, buf });
     const src = await page.locator('#hero-img').getAttribute('src');
     const clones = await page.locator('.hero-xfade').count();
-    if (src === NIGHT && clones === 0 && started - t0 > 1200) break;
+    // 2026-12-26: the hour now changes behind the opening frost, so the
+    // picture has settled only when the pane is gone as well.
+    const frost = await page.locator('.hero-frost').count();
+    if (src === NIGHT && clones === 0 && frost === 0 && started - t0 > 1200) break;
     const wait = 50 - (Date.now() - started);
     if (wait > 0) await page.waitForTimeout(wait);
   }

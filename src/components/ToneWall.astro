@@ -1,0 +1,45 @@
+---
+// Every photograph once, hung three high by the color it holds (John's
+// bookmarks: film stills grouped by a single hue). Whole frames, no crops.
+// Pointing at one lets the others step back. Order: scripts/build-tone-wall.mjs.
+import '../styles/tone-wall.css';
+import { getPhotoBySlug } from '../data/photography';
+import wall from '../data/tone-wall.json';
+import { photoTiers } from '../utils/photo-src';
+
+const rows: Array<{ width: number; items: Array<{ file: string; alt: string; r: number }> }> = [0, 1, 2].map(() => ({ width: 0, items: [] }));
+for (const { file } of wall.photos) {
+  const photo = getPhotoBySlug(file)?.image;
+  if (!photo) throw new Error(`ToneWall: ${file} is missing from the archive`);
+  const { thumb } = photoTiers(file);
+  // The next frame goes to the shortest row, so the color moves left to
+  // right at one pace on all three.
+  const row = rows.reduce((a, b) => (b.width < a.width ? b : a));
+  const r = thumb.w / thumb.h;
+  row.items.push({ file, alt: photo.alt, r });
+  row.width += r;
+}
+---
+
+<section class="tone-wall" id="by-color" aria-labelledby="by-color-h" data-tone-wall>
+  <div class="shell reveal">
+    <h2 class="home-h" id="by-color-h">By color</h2>
+    <p class="home-line">All {wall.photos.length} photographs, in the order their color puts them.</p>
+  </div>
+  <div class="tone-wall__hang" tabindex="0" role="group" aria-label="Every photograph, by color">
+    {rows.map((row) => (
+      <ul class="tone-wall__row">
+        {row.items.map((p) => (
+          <li style={`--r:${p.r.toFixed(4)}`}>
+            <a href={`/photography/${p.file}/`} data-astro-prefetch="false" aria-label={p.alt}>
+              <picture>
+                <source type="image/avif" srcset={`/images/photography/thumb/${p.file}.avif`} />
+                <img src={`/images/photography/thumb/${p.file}.webp`} alt="" width={photoTiers(p.file).thumb.w} height={photoTiers(p.file).thumb.h} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
