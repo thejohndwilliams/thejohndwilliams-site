@@ -129,6 +129,12 @@ describe('security locks: built /security/ page', () => {
     const lower = html.toLowerCase();
     for (const phrase of BANNED) expect(lower, phrase).not.toContain(phrase);
 
+    // The figure at the top is counted from the tables under it.
+    const count = (re: RegExp) => (html.match(re) ?? []).length;
+    const live = count(/class="sec-status"/g);
+    const pending = new Set([...html.matchAll(/<td>([^<]+)<\/td>\s*<td class="sec-status is-pending"/g)].map((m) => (/DNSSEC|^DS /.test(m[1]) ? 'ds' : m[1])));
+    expect(html).toContain(`${live} controls are live. ${pending.size} are still to do.`);
+
     const home = readFileSync(join(DIST, 'index.html'), 'utf8');
     expect(home).toContain('href="/security/"');
 

@@ -2,15 +2,9 @@
    Instrument controls only. No display-mode chrome. */
 
 .atlas-col {
-  width: min(68rem, calc(100% - 2rem));
-  margin: 0 auto;
+  width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - var(--edge) - var(--gutter-r)));
+  margin: 0 0 0 var(--edge);
   padding: calc(var(--header-h, 4.5rem) + 2.5rem) 0 6rem;
-}
-
-@media (min-width: 640px) {
-  .atlas-col {
-    width: min(68rem, calc(100% - 3rem));
-  }
 }
 
 .atlas-lede {
@@ -67,18 +61,16 @@
 
 .atlas-read dt {
   margin: 0 0 0.2rem;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: var(--ink-3);
 }
 
 .atlas-read dd {
   margin: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-size: 1.125rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1.625rem;
   color: var(--ink-1);
 }
 
@@ -97,13 +89,13 @@
 .atlas-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 1.15rem;
   border: 1px solid var(--hairline-strong);
-  border-radius: 2px;
+  border-radius: 999px;
   background: transparent;
   color: var(--ink-1);
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -136,7 +128,7 @@
 .atlas-range label {
   display: block;
   margin: 0 0 0.4rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-2);
 }
 
@@ -229,9 +221,9 @@
 
 .atlas-probe {
   margin: 0 0 1.5rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-2);
 }
 

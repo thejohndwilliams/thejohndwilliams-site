@@ -14,10 +14,11 @@ export const W = 480;
 export const H = 150;
 
 // 1. The ledger: one line per record, as tall as its exploit score percentile.
-const cases = [...ledger.cases].sort((a, b) => Number(b.kev) - Number(a.kev) || (b.epssPercentile ?? 0) - (a.epssPercentile ?? 0));
+export const cases = [...ledger.cases].sort((a, b) => Number(b.kev) - Number(a.kev) || (b.epssPercentile ?? 0) - (a.epssPercentile ?? 0));
 export const kev = cases.filter((c) => c.kev).length;
 export const records = cases.length;
 export const ticks = cases.map((c, i) => ({
+  id: c.id,
   x: 4 + (i * (W - 8)) / (cases.length - 1),
   h: 6 + (c.epssPercentile ?? 0) * (H - 22),
   kev: c.kev,

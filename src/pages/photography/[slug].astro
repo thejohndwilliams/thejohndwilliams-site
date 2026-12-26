@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeasuredLight from '../../components/MeasuredLight.astro';
+import LightPlace from '../../components/LightPlace.astro';
 import '../../styles/print-page.css';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
@@ -182,6 +183,8 @@ const tall = ratio < 1;
 
   {/* Prints are not for sale (owner, 2026-11-14). Do not restore sales
       wording until there is a way to fulfil an order. */}
+
+  <LightPlace file={image.file} />
 
   {/* RELATED IMAGES */}
   {related.length > 0 && (

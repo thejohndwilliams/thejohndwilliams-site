@@ -1,0 +1,22 @@
+---
+// Records as rows. The line under each name is the chart: its length is the
+// chance of an attack within 30 days, as FIRST estimates it. Works with no
+// script.
+import { caseHref, caseName, chance, ledgerSnapshot as snap, type LedgerCase } from '../utils/public-ledger';
+import '../styles/ledger-sheets.css';
+
+interface Props { rows: LedgerCase[] }
+const { rows } = Astro.props;
+---
+
+<ol class="lr">
+  {rows.map((row) => (
+    <li>
+      <a href={caseHref(row.id)} data-run-id={snap.runId} style={`--w:${row.epss ?? 0}`}>
+        <span class="lr__name">{caseName(row)}</span>
+        <span class="lr__id">{row.cveId}</span>
+        <span class="lr__pct">{chance(row)}%<span class="sr-only"> chance of an attack within 30 days</span></span>
+      </a>
+    </li>
+  ))}
+</ol>

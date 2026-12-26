@@ -1038,6 +1038,17 @@ html.lenis body { height: auto; }
 }
 /* The fine print: words at a reading measure, tables a little wider. */
 .fine-print .prose > :not(.sec-table-wrap, pre) { max-width: 40rem; }
+/* The fine print is set like a study: the question left, the answer right. */
+.fine-print.fine-print .prose.prose h2.t-section { margin: 0; padding: 0; max-width: 11em; font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.1rem); line-height: 1.12; letter-spacing: -0.012em; }
+@media screen and (min-width: 1000px) {
+  .fine-print .prose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5.5rem); }
+  .fine-print.fine-print .prose.prose > * { grid-column: 2; margin: 0 0 1.1rem; min-width: 0; }
+  .fine-print.fine-print .prose.prose > h2 { grid-column: 1; }
+  .fine-print.fine-print .prose.prose > h2 + * { margin-top: 0; }
+  .fine-print.fine-print .prose.prose > :not(h2):has(+ h2) { margin-bottom: clamp(3rem, 8vh, 5rem); }
+  .fine-print.fine-print .prose.prose > .sec-table-wrap { grid-column: 1 / -1; margin-top: 0.75rem; }
+}
+@media (max-width: 999.98px) { .fine-print.fine-print .prose.prose > h2:not(:first-child) { margin-top: 3rem; } }
 /* One room, not three bands: the sections breathe by one measure. */
 .about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
 .about-act .prose .home-h { margin: 0 0 1.25rem; font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem); font-weight: 400; line-height: 1.08; }
@@ -1122,11 +1133,9 @@ html.lenis body { height: auto; }
 .eyebrow {
   display: block;
   font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(244, 234, 222, 0.9);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-2);
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6), 0 0 2px rgba(0, 0, 0, 0.5);
 }
 
@@ -1979,9 +1988,8 @@ footer.glass-footer:hover::after { opacity: 1; }
   border-top: 1px solid var(--hairline);
 }
 .specimen-plate__num {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: var(--ink-3);
 }
 .specimen-plate__title {
@@ -1992,8 +2000,8 @@ footer.glass-footer:hover::after { opacity: 1; }
 }
 .specimen-plate__meta {
   grid-column: 1 / -1;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--ink-3);
 }
@@ -2005,10 +2013,8 @@ footer.glass-footer:hover::after { opacity: 1; }
   border-top: 1px solid var(--hairline);
 }
 .case-rail__k {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #A89F8C;
   margin-bottom: 0.85rem;
 }
@@ -2035,9 +2041,8 @@ footer.glass-footer:hover::after { opacity: 1; }
   color: var(--ink-1);
 }
 .case-rail__n {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
 }
 .case-rail__title {
   font-size: 0.875rem;

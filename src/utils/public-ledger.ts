@@ -77,3 +77,46 @@ export function casesByBand(band: LedgerBand): LedgerCase[] {
 export function casesByState(state: LedgerState): LedgerCase[] {
   return snapshot.cases.filter((c) => c.recordedState === state);
 }
+
+/** The record's own name, or the first words of its description. */
+export function caseName(row: LedgerCase): string {
+  const name = row.evidence.kev?.fields.vulnerabilityName;
+  return name ? name.replace(/ Vulnerability$/, '') : row.description;
+}
+
+/** 0.99961 reads 99.96. */
+export function percentile(row: LedgerCase): string {
+  return typeof row.epssPercentile === 'number' ? (Math.floor(row.epssPercentile * 1e4) / 100).toFixed(2) : 'n/a';
+}
+
+/** EPSS is the chance of an attack within 30 days: 0.99844 reads 99.8. */
+export function chance(row: LedgerCase): string {
+  if (typeof row.epss !== 'number') return 'n/a';
+  const pct = row.epss * 100;
+  return pct < 0.1 ? 'under 0.1' : (Math.floor(pct * 10) / 10).toFixed(1);
+}
+
+/** The four rules, in words. The coded definitions are in the snapshot. */
+export const RULE_WORDS: Record<string, string> = {
+  R1: 'CISA lists it as already exploited: High.',
+  R2: 'The chance of an attack is 50% or more: up one.',
+  R3: 'Severity is 9.0 or higher: up one.',
+  R4: 'CISA added it that same week: marked new.',
+};
+
+export function dayLabel(iso: string): string {
+  return snapshotDateLabel(iso.length === 10 ? `${iso}T00:00:00Z` : `${iso.replace(/Z$/, '')}Z`);
+}
+
+/** Whole days between two dates, said the way a person would. */
+export function between(a: string, b: string): string {
+  const day = (s: string) => Date.parse(`${s.slice(0, 10)}T00:00:00Z`) / 864e5;
+  const days = day(b) - day(a);
+  if (days <= 0) return 'Same day';
+  if (days < 61) return days === 1 ? '1 day' : `${days} days`;
+  const months = Math.round(days / 30.44);
+  if (months < 24) return `${months} months`;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  return rest ? `${years} years, ${rest} ${rest === 1 ? 'month' : 'months'}` : `${years} years`;
+}

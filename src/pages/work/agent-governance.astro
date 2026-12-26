@@ -157,7 +157,7 @@ const roles = [
             return (
               <g class="gov-loop__node">
                 <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="9" class="gov-loop__pin" />
-                <text x={x.toFixed(1)} y={(y + (y < 160 ? -18 : 28)).toFixed(1)} text-anchor="middle" class="gov-loop__k">{node.k}</text>
+                <text x={(x + (i === 1 ? 8 : i === 4 ? -8 : 0)).toFixed(1)} y={(y + (i === 0 ? -18 : y < 160 ? -20 : 28)).toFixed(1)} text-anchor={i === 1 ? 'start' : i === 4 ? 'end' : 'middle'} class="gov-loop__k">{node.k}</text>
               </g>
             );
           })}

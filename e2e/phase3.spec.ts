@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 test.describe('Phase 3 surfaces', () => {
   test('eval dashboard shows answer-first KPIs and a keyboard heatmap', async ({ page }) => {
     await page.goto('/work/public-ledger/evals/');
+    await expect(page.locator('#eval-scorecard')).toBeHidden();
+    await page.locator('[data-scorecard]').click();
     await expect(page.locator('[data-kpi-pass]')).toHaveText('n/a');
     await expect(page.locator('[data-kpi-reg]')).toHaveText('n/a');
     await expect(page.locator('[data-kpi-run]')).toHaveText('none');
@@ -10,7 +12,7 @@ test.describe('Phase 3 surfaces', () => {
     await cell.focus();
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('[data-heat-read]')).toContainText('join');
-    await page.locator('[data-disclose]').click();
+    await page.locator('#trace [data-disclose]').click();
     await expect(page.locator('#eval-trace-panel')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#eval-trace-panel')).toBeHidden();

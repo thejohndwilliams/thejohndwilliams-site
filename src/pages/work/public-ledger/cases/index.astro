@@ -1,26 +1,32 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import LedgerCaption from '../../../../components/LedgerCaption.astro';
+import LedgerRows from '../../../../components/LedgerRows.astro';
 import {
   ledgerSnapshot as snap,
   snapshotDateLabel,
-  formatEpss,
-  formatScore,
-  caseHref,
   casesByBand,
-  casesByState,
   type LedgerBand,
-  type LedgerState,
 } from '../../../../utils/public-ledger';
 import '../../../../styles/enforcement-gates.css';
 import '../../../../styles/public-ledger.css';
+import '../../../../styles/ledger-sheets.css';
 import '../../../../styles/case-study-print.css';
 
 const pageTitle = 'Public Ledger cases';
-const description = 'Case queue for The Public Ledger. Filter by band and by recorded state. Static snapshot.';
+const description = 'Every record in The Public Ledger, grouped by priority and drawn by how likely it is to be attacked. Static snapshot.';
 const dateLabel = snapshotDateLabel(snap.snapshotAt);
 const bands: LedgerBand[] = ['High', 'Elevated', 'Watch'];
-const states: LedgerState[] = ['open', 'reviewed', 'closed'];
+const why: Record<LedgerBand, string> = {
+  High: 'On CISA\u2019s list of vulnerabilities known to be exploited.',
+  Elevated: 'Severity of 9.0 or higher, not on the list.',
+  Watch: 'No rule fired.',
+};
+const groups = bands.map((band) => {
+  const rows = casesByBand(band).sort((a, b) => (b.epssPercentile ?? 0) - (a.epssPercentile ?? 0));
+  const state = rows[0].recordedState;
+  if (rows.some((r) => r.recordedState !== state)) throw new Error(`ledger: ${band} no longer shares one recorded state`);
+  return { band, rows, state };
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,92 +44,25 @@ const jsonLd = {
 <BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <article class="pl-page">
+  <article class="pl-page pl-sheet pl-inner">
     <header class="pl-hero reveal">
-      <p class="eyebrow mb-3">Case study · Public data</p>
-      <h1>Case queue</h1>
-      <p class="pl-lede">Filter by band and by recorded state. Links on this page work with script off.</p>
-      <p class="pl-note">{snap.label}, {dateLabel}. Run {snap.runId}.</p>
-      <nav class="pl-nav" aria-label="Ledger">
-        <a href="/work/public-ledger/" class="link-draw">Overview</a>
-        <a href="/work/public-ledger/method/" class="link-draw">Method and provenance</a>
-      </nav>
+      <h1>All {snap.counts.records} records</h1>
+      <p class="pl-lede">The longer the line, the likelier an attack within 30 days.</p>
+      <p class="pl-note">{snap.label}, {dateLabel}, run {snap.runId}.</p>
     </header>
 
-    <section class="pl-plate" data-run-id={snap.runId}>
-      <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />
-      <nav class="pl-filter" aria-label="Filter by band">
-        {bands.map((band) => (
-          <a href={`#band-${band.toLowerCase()}`} class="link-draw">{band} ({snap.counts.byBand[band]})</a>
-        ))}
-      </nav>
-      <nav class="pl-filter" aria-label="Filter by recorded state">
-        {states.map((state) => (
-          <a href={`#state-${state}`} class="link-draw">{state} ({snap.counts.byState[state]})</a>
-        ))}
-      </nav>
-      <p class="pl-plate__caption">Recorded states are written into the snapshot. They are not live operator actions.</p>
-    </section>
-
-    {bands.map((band) => (
-      <section class="pl-block" id={`band-${band.toLowerCase()}`} data-run-id={snap.runId}>
-        <h2>{band}</h2>
-        <div class="pl-table-wrap">
-          <table class="pl-table">
-            <caption class="sr-only">{band} cases in {snap.runId}</caption>
-            <thead>
-              <tr>
-                <th scope="col">CVE</th>
-                <th scope="col">Signal</th>
-                <th scope="col" class="pl-num">CVSS</th>
-                <th scope="col" class="pl-num">EPSS</th>
-                <th scope="col">Recorded state</th>
-              </tr>
-            </thead>
-            <tbody>
-              {casesByBand(band).map((row) => (
-                <tr>
-                  <td><a href={caseHref(row.id)} class="link-draw">{row.cveId}</a></td>
-                  <td>{row.description}</td>
-                  <td class="pl-num">{formatScore(row.cvss)}</td>
-                  <td class="pl-num">{formatEpss(row.epss)}</td>
-                  <td>{row.recordedState}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    {groups.map(({ band, rows, state }) => (
+      <section class="pl-block pl-split" id={`band-${band.toLowerCase()}`} data-run-id={snap.runId}>
+        <div class="pl-side" id={`state-${state}`}>
+          <span class="pl-count">{rows.length}</span>
+          <h2>{band}</h2>
+          <p>{why[band]} Recorded {state}.</p>
         </div>
+        <LedgerRows rows={rows} />
       </section>
     ))}
 
-    {states.map((state) => (
-      <section class="pl-block" id={`state-${state}`} data-run-id={snap.runId}>
-        <h2>Recorded {state}</h2>
-        <div class="pl-table-wrap">
-          <table class="pl-table">
-            <caption class="sr-only">Cases recorded {state} in {snap.runId}</caption>
-            <thead>
-              <tr>
-                <th scope="col">CVE</th>
-                <th scope="col">Band</th>
-                <th scope="col">Recorded state</th>
-              </tr>
-            </thead>
-            <tbody>
-              {casesByState(state).map((row) => (
-                <tr>
-                  <td><a href={caseHref(row.id)} class="link-draw">{row.cveId}</a></td>
-                  <td class={`pl-band pl-band--${row.band.toLowerCase()}`}>{row.band}</td>
-                  <td>{row.recordedState}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    ))}
-
-    <p class="pl-note">Recorded case states follow <a href="/work/agent-governance/" class="link-draw">Human Oversight for a Multi-Agent System</a>. The public view cannot change a case.</p>
+    <p class="pl-note">Recorded states follow <a href="/work/agent-governance/" class="link-draw">Human Oversight for a Multi-Agent System</a>. They are written into the snapshot, and nobody can change one from this page. <a href="/work/public-ledger/method/" class="link-draw">How the ledger is made</a></p>
     <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
     <p class="enf-return"><a href="/work/public-ledger/">Back to the ledger</a></p>
   </article>

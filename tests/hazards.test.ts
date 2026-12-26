@@ -343,7 +343,7 @@ describe('hazard locks: /beyond is reachable (the experiments wing, 2026-07-31)'
   });
 
   it('/photography links the object axis with a photograph, not a 12px line', () => {
-    const idx = gallery.indexOf('href="/beyond/"');
+    const idx = gallery.indexOf('href="/beyond/#relief"');
     expect(idx).toBeGreaterThan(-1);
     expect(gallery.slice(idx, idx + 900)).toContain('/images/relief/');
   });

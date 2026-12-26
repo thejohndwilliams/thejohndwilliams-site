@@ -1,0 +1,53 @@
+---
+// Where one photograph stands among all of them, darkest to lightest. One bar
+// per photograph: its height is the frame's mean lightness, its colour the
+// frame's own lightest tone. The neighbours are the next photograph darker
+// and the next one lighter, so the archive can be walked by light on a phone,
+// where the hover arrows do not exist. Reads src/data/zones.json. No script.
+import zoneData from '../data/zones.json';
+import { getPhotoBySlug } from '../data/photography';
+import { photoSrcset } from '../utils/photo-src';
+
+interface Props { file: string }
+const { file } = Astro.props;
+const photos = zoneData.photos;
+const at = photos.findIndex((p) => p.file === file);
+const step = 1000 / photos.length;
+const most = Math.max(...photos.map((p) => p.meanL));
+const tall = (l: number) => Math.max(3, (l / most) * 100);
+/** The brightest zone that covers at least two percent of the frame. */
+const tone = (p: (typeof photos)[number]) => {
+  for (let z = p.shares.length - 1; z >= 0; z--) if (p.shares[z] >= 0.02 && p.colours[z]) return p.colours[z] as string;
+  return '#F4EADE';
+};
+const sides = [
+  { row: photos[at - 1], say: 'Darker', rel: 'prev' },
+  { row: photos[at + 1], say: 'Lighter', rel: 'next' },
+].flatMap((s) => {
+  const alt = s.row && getPhotoBySlug(s.row.file)?.image.alt;
+  return alt ? [{ file: s.row.file, say: s.say, alt }] : [];
+});
+---
+
+{at >= 0 && (
+  <section class="lplace relative z-10" aria-label="Photographs either side in light">
+    <div class="shell">
+      <svg viewBox="0 0 1000 104" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        {photos.map((p, i) => <rect x={(i * step).toFixed(1)} y={(100 - tall(p.meanL)).toFixed(1)} width={(step * 0.62).toFixed(1)} height={tall(p.meanL).toFixed(1)} fill={i === at ? '#F4EADE' : tone(p)} class:list={[i === at && 'is-here']} />)}
+        <rect x={(at * step).toFixed(1)} y="101.5" width={(step * 0.62).toFixed(1)} height="2.5" fill="#F4EADE" class="is-here" />
+      </svg>
+      <div class="lplace__sides">
+        {sides.map((s) => (
+          <a href={`/photography/${s.file}/`} class:list={[s.say === 'Lighter' && 'is-right']}>
+            <picture>
+              <source type="image/avif" srcset={photoSrcset(s.file, 'avif')} sizes="(max-width: 639px) 46vw, 120px" />
+              <source type="image/webp" srcset={photoSrcset(s.file, 'webp')} sizes="(max-width: 639px) 46vw, 120px" />
+              <img src={`/images/photography/thumb/${s.file}.webp`} alt="" width="120" height="80" loading="lazy" decoding="async" />
+            </picture>
+            <span><small>{s.say}</small>{s.alt}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

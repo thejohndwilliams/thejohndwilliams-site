@@ -89,10 +89,8 @@
 }
 
 .depth-thumb span {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
 }
 
 .depth-thumb[aria-pressed='true'] {
@@ -216,10 +214,8 @@
 
 .plate-tag {
   margin: 0 0 0.85rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: rgba(244, 234, 222, 0.62);
 }
 

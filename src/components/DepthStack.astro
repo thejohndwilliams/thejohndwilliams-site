@@ -17,12 +17,12 @@ const layerset = (file: string) =>
   `/images/depth/w800/${file} 800w, /images/depth/w1200/${file} 1200w, /images/depth/${file} 1600w`;
 const ALT = 'Layered canyon walls receding toward a hazy far rim, with a small river below.';
 const UPPER = [
-  { i: '1', label: 'LAYER 2', file: 'layer2.webp' },
-  { i: '2', label: 'LAYER 3', file: 'layer3.webp' },
-  { i: '3', label: 'LAYER 4', file: 'layer4.webp' },
-  { i: '4', label: 'LAYER 5 NEAR', file: 'layer5.webp' },
+  { i: '1', label: 'Second', file: 'layer2.webp' },
+  { i: '2', label: 'Third', file: 'layer3.webp' },
+  { i: '3', label: 'Fourth', file: 'layer4.webp' },
+  { i: '4', label: 'Nearest', file: 'layer5.webp' },
 ] as const;
-const LABELS = ['LAYER 1 FAR', 'LAYER 2', 'LAYER 3', 'LAYER 4', 'LAYER 5 NEAR'] as const;
+const LABELS = ['Farthest', 'Second', 'Third', 'Fourth', 'Nearest'] as const;
 ---
 
 <figure class="depth-stack" id="depth-stack" data-autoplay={autoplay ? undefined : '0'}>

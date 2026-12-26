@@ -2,22 +2,18 @@
    Bands and states use cream brightness plus a text label. No hue. */
 
 .pl-page {
-  width: min(72rem, calc(100% - var(--edge) - var(--gutter-r)));
+  width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - var(--edge) - var(--gutter-r)));
   margin: 0 0 0 var(--edge);
   padding: 2.5rem 0 6.5rem;
 }
 
 .pl-kicker,
-.pl-caption__idx,
-.pl-caption__date,
 .pl-label,
 .pl-rail__date,
 .pl-rail__run,
 .pl-stamp {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -70,19 +66,6 @@
 .pl-plate[id],
 .pl-block[id] {
   scroll-margin-top: calc(var(--header-h, 88px) + 1.5rem);
-}
-
-.pl-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0 0 1rem;
-  padding: 0 0 0.75rem;
-  border-bottom: 1px solid #1a1a1a;
-}
-
-.pl-caption__date {
-  text-align: right;
 }
 
 .pl-plate__caption,
@@ -148,18 +131,16 @@
 }
 
 .pl-table thead th {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #a89f8c;
 }
 
 .pl-table td.pl-num,
 .pl-table th.pl-num {
   text-align: right;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   white-space: nowrap;
 }
 
@@ -246,10 +227,8 @@
 
 .pl-dl dt {
   margin: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 

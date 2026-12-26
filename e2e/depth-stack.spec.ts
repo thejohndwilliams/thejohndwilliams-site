@@ -154,8 +154,8 @@ test.describe('exploded depth stack', () => {
     await expect.poll(() => sepOf(page), { timeout: 2500 }).toBeGreaterThan(0.2);
 
     await settle(page, 1);
-    await expect(page.getByText('LAYER 1 FAR')).toBeVisible();
-    await expect(page.getByText('LAYER 5 NEAR')).toBeVisible();
+    await expect(page.getByText('Farthest')).toBeVisible();
+    await expect(page.getByText('Nearest')).toBeVisible();
     const desktopLabels = await page.locator('.depth-stack__tag').evaluateAll((els) =>
       els.filter((el) => getComputedStyle(el).display !== 'none').length,
     );
@@ -176,7 +176,7 @@ test.describe('exploded depth stack', () => {
     const mobileLabels = await page.locator('.depth-stack__tag').evaluateAll((els) =>
       els.filter((el) => getComputedStyle(el).display !== 'none').map((el) => el.textContent),
     );
-    expect(mobileLabels).toEqual(['LAYER 1 FAR', 'LAYER 2', 'LAYER 3', 'LAYER 4', 'LAYER 5 NEAR']);
+    expect(mobileLabels).toEqual(['Farthest', 'Second', 'Third', 'Fourth', 'Nearest']);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
     await page.screenshot({
@@ -257,7 +257,7 @@ test('reduced motion holds the labelled still and the slider still moves', async
   try {
     await page.goto('/depth/');
     await expect.poll(() => sepOf(page), { timeout: 3000 }).toBeCloseTo(1, 1);
-    await expect(page.getByText('LAYER 1 FAR')).toBeVisible();
+    await expect(page.getByText('Farthest')).toBeVisible();
     const duration = await page.locator('.depth-stack__stage').evaluate((el) => getComputedStyle(el).transitionDuration);
     expect(duration.replace(/\s/g, '')).toMatch(/^(0s|0ms)(,(0s|0ms))*$/);
     const range = page.locator('#depth-separation');

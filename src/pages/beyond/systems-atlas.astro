@@ -33,9 +33,8 @@ const jsonLd = {
     <p class="eyebrow mb-3 sm:mb-4">A routing study</p>
     <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
     <p class="atlas-lede">
-      Four policy gates sit on a dark field. A packet that clears a gate
-      continues. A packet that misses is held, then dropped if the hold fills.
-      Drag the source, scrub a gate, step the clock.
+      Four gates. A packet that clears one goes on. One that misses is held,
+      then dropped when the hold is full.
     </p>
 
     <figure class="atlas-stage">
@@ -54,28 +53,20 @@ const jsonLd = {
 
     <dl class="atlas-read">
       <div>
-        <dt>Tick</dt>
-        <dd class="tabular-nums" data-atlas-tick>00</dd>
-      </div>
-      <div>
-        <dt>In flight</dt>
-        <dd class="tabular-nums" data-atlas-flight>00</dd>
+        <dt>Passed</dt>
+        <dd class="tabular-nums" data-atlas-passed>00</dd>
       </div>
       <div>
         <dt>Held</dt>
         <dd class="tabular-nums" data-atlas-held>00</dd>
       </div>
       <div>
-        <dt>Passed</dt>
-        <dd class="tabular-nums" data-atlas-passed>00</dd>
-      </div>
-      <div>
         <dt>Dropped</dt>
         <dd class="tabular-nums" data-atlas-dropped>00</dd>
       </div>
       <div>
-        <dt>Mean hops</dt>
-        <dd class="tabular-nums" data-atlas-hops>0.00</dd>
+        <dt>In flight</dt>
+        <dd class="tabular-nums" data-atlas-flight>00</dd>
       </div>
       <div>
         <dt>Gate</dt>
@@ -84,6 +75,14 @@ const jsonLd = {
       <div>
         <dt>Threshold</dt>
         <dd class="tabular-nums" data-atlas-threshold>0.35</dd>
+      </div>
+      <div>
+        <dt>Step</dt>
+        <dd class="tabular-nums" data-atlas-tick>00</dd>
+      </div>
+      <div>
+        <dt>Gates cleared, on average</dt>
+        <dd class="tabular-nums" data-atlas-hops>0.00</dd>
       </div>
     </dl>
 
@@ -116,13 +115,11 @@ const jsonLd = {
     </div>
 
     <p class="atlas-copy" id="atlas-howto">
-      Focus the field. Arrow keys move the probe. Space steps the clock.
-      Keys 1 to 4 select a gate. Brackets change its threshold. R resets.
+      Drag anywhere on the field. From the keyboard: arrows move the mark,
+      space steps, 1 to 4 pick a gate, brackets move it, R resets.
     </p>
     <p class="atlas-copy">
-      The study is synthetic. Scores are drawn, not measured from a live
-      system. Reduced motion holds a stepped field. A lean device drops
-      trails and lowers the packet cap.
+      The packets are invented, not measured from a live system.
     </p>
 
     <noscript>

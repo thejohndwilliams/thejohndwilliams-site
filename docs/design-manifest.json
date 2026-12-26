@@ -49,7 +49,7 @@
   "typography": {
     "display": "EB Garamond",
     "ui": "IBM Plex Sans",
-    "figures": "JetBrains Mono",
+    "figures": "EB Garamond",
     "tabularNums": true,
     "fontLightBanned": true
   },

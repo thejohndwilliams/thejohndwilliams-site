@@ -766,7 +766,8 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
     expect(sitemap).not.toContain('/plane-of-focus');
     const photo = fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8');
-    expect(photo).toContain('href="/plane-of-focus/"');
+    // Unlinked 2026-12-26: it prints placeholder notes until John supplies the photograph and the words.
+    expect(photo).not.toContain('href="/plane-of-focus/"');
     expect(photo).toContain('Photographs cut as relief');
     expect(photo).toContain('href="/beyond/"');
   });
@@ -1011,6 +1012,7 @@ describe('No orphaned pages (owner ruling 2026-12-13)', () => {
   // reason; an entry here is a decision waiting on John, not a pass.
   const HELD: Record<string, string> = {
     '/grown/': 'placeholder copy; unlinking is locked until the copy is final',
+    '/plane-of-focus/': 'placeholder photograph and copy; linked from Photography again when John supplies both',
   };
   it('every indexable page is reachable from /', () => {
     const pages = new Map<string, string>();
@@ -1049,6 +1051,26 @@ describe('No orphaned pages (owner ruling 2026-12-13)', () => {
     expect(orphans).toEqual([]);
     expect(seen.has('/work/figure-proof/')).toBe(true);
     expect(seen.has('/links/')).toBe(true);
+  });
+});
+
+describe('Words keep their spaces (2026-12-26)', () => {
+  // The HTML compressor drops the line break between a word and a link on the
+  // next line. Privacy went out reading "seeUse and creditfor exact terms".
+  it('no link or code term is glued to the word beside it', () => {
+    const glued: string[] = [];
+    const walk = (dir: string): void => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (e.name.endsWith('.html')) {
+          const html = fs.readFileSync(full, 'utf8').replace(/<(script|svg|style)\b[\s\S]*?<\/\1>/g, '');
+          for (const m of html.matchAll(/[a-z,;:]<(?:a|code)\b[^>]*>[^<]{1,40}|<\/(?:a|code)>[A-Za-z(][^<]{0,20}/g)) glued.push(`${path.relative(distDir, full)}: ${m[0].replace(/<[^>]*>/g, '|')}`);
+        }
+      }
+    };
+    walk(distDir);
+    expect(glued).toEqual([]);
   });
 });
 

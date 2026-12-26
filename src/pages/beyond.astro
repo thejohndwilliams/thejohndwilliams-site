@@ -71,6 +71,15 @@ const thumbDims = Object.fromEntries(
     SUBJECTS.map(async (row) => [row.file, await publicBitmap(`/images/photography/thumb/${row.file}.webp`)] as const),
   ),
 );
+
+// The four gates at their resting thresholds (src/utils/systems-atlas.ts), and
+// seven requests drawn at their score. A request stops at the first gate
+// whose bar it does not clear.
+const gates = [0.35, 0.48, 0.55, 0.42];
+const runs = [0.93, 0.8, 0.67, 0.52, 0.45, 0.4, 0.2].map((score) => {
+  const stop = gates.findIndex((g) => score < g);
+  return { y: 210 - score * 200, end: stop < 0 ? 1000 : 200 * (stop + 1) };
+});
 ---
 
 <BaseLayout
@@ -274,10 +283,17 @@ const thumbDims = Object.fromEntries(
         <p class="eyebrow">Systems</p>
         <h2 class="t-sub font-serif">Gates on a quiet field</h2>
         <p class="beyond-copy">
-          Four policy gates. Packets pass, hold, or drop. Drag a probe,
-          step the clock, read the count.
+          Four gates, each stricter or looser than the last. Some requests
+          pass, some wait, some are dropped. Move a gate and watch.
         </p>
       </div>
+      <a class="gates-link" href="/beyond/systems-atlas/" aria-label="Open the study of four gates" tabindex="-1">
+        <svg viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
+          {gates.map((g, i) => <line class="gates-post" x1={200 * (i + 1)} x2={200 * (i + 1)} y1="10" y2={210 - g * 200} />)}
+          {gates.map((g, i) => <line class="gates-bar" x1={200 * (i + 1)} x2={200 * (i + 1)} y1={210 - g * 200} y2="210" />)}
+          {runs.map((r) => <Fragment><line class:list={['gates-run', r.end === 1000 && 'is-through']} x1="0" x2={r.end} y1={r.y} y2={r.y} /><circle class:list={['gates-dot', r.end === 1000 && 'is-through']} cx={r.end === 1000 ? 994 : r.end - 8} cy={r.y} r="4" /></Fragment>)}
+        </svg>
+      </a>
       <p class="beyond-copy">
         <a href="/beyond/systems-atlas/" class="link-draw text-cream">Open the study</a>
       </p>
