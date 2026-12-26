@@ -4,18 +4,6 @@
    that set those outcomes. No red, no green, no cards with shadows.
    Measure 38rem for text, 64rem for figures. 2026-11-17. */
 
-.enf-hero {
-  min-height: 62vh;
-  min-height: 62svh;
-}
-
-@media (min-width: 768px) {
-  .enf-hero {
-    min-height: 72vh;
-    min-height: 72svh;
-  }
-}
-
 .enf-hero__img {
   object-position: 50% 72%;
 }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import benchmark from '../../data/signal-triage.json';
 import {
@@ -96,30 +97,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
-      <img
-        src={`/images/photography/hero/${HERO}.webp`}
-        width={hero.hero.w}
-        height={hero.hero.h}
-        alt="Glass tower rising into the night"
-        class="sig-hero__img absolute inset-0 h-full w-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Case study · Public signals</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
-        <p class="enf-deck">Boolean gates without a NEAR operator, a person approving every change, and a brief that checks its own citations: turning noisy public posts into an early outage warning.</p>
-      </div>
-    </div>
-  </section>
+  <StudyCover file={HERO} alt="Glass tower rising into the night" title={pageTitle} kind="Case study · Public signals" imgClass="sig-hero__img">Boolean gates without a NEAR operator, a person approving every change, and a brief that checks its own citations: turning noisy public posts into an early outage warning.</StudyCover>
 
   <article class="enf-page sig-page" data-sig-page>
     <p class="enf-lede">

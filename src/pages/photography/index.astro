@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, totalImages, getPlaceholder } from '../../data/photography';
 import SeriesWall from '../../components/SeriesWall.astro';
+import ToneWall from '../../components/ToneWall.astro';
 import PhotographyGalleryStyles from '../../components/PhotographyGalleryStyles.astro';
 import { hang } from '../../utils/hang';
 import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../../utils/photo-src';
@@ -110,6 +111,7 @@ const jsonLd = {
   {/* The series come before the rooms: a claim about light, and its proof. */}
   <SeriesWall series="two-lights" />
   <SeriesWall series="one-light" />
+  <ToneWall />
 
   {/* CATEGORY CONTENTS - quiet, non-sticky wayfinding (not a persistent
       filter). Scrolls away with the page so no chrome follows the work; each

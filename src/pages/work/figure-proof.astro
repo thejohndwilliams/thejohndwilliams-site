@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import FindingFigure from '../../components/figures/FindingFigure.astro';
+import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import {
   deriveState, displayCount, signedPct, COUNT_EXAMPLE, READERS, READ_N, interval,
@@ -76,30 +77,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
-      <img
-        src={`/images/photography/hero/${HERO}.webp`}
-        width={hero.hero.w}
-        height={hero.hero.h}
-        alt="Towering cloud in a darkening sky"
-        class="fp-hero__img absolute inset-0 h-full w-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Case study · AI assurance</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{pageTitle}</h1>
-        <p class="enf-deck">A model draws a dashboard from live data. Every figure it shows is bound to its source, carries a state that code derives, and is never final.</p>
-      </div>
-    </div>
-  </section>
+  <StudyCover file={HERO} alt="Towering cloud in a darkening sky" title={pageTitle} kind="Case study · AI assurance" imgClass="fp-hero__img">A model draws a dashboard from live data. Every figure it shows is bound to its source, carries a state that code derives, and is never final.</StudyCover>
 
   <article class="enf-page fp-page" data-fp-page>
     <p class="enf-lede">Ask a model for a dashboard and it will draw one. The question is which of its figures you can act on, and how the page itself can tell you.</p>

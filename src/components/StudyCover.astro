@@ -1,0 +1,36 @@
+---
+// The opening of a study, set like a magazine cover (John's bookmark: Air &
+// Space, 1980s): a serif masthead over one photograph, small words low in the
+// frame, nothing between them.
+import '../styles/study-cover.css';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+
+interface Props { file: string; alt: string; title: string; kind: string; imgClass?: string }
+const { file, alt, title, kind, imgClass = '' } = Astro.props;
+const { hero } = photoTiers(file);
+---
+
+<section class="cover enf-hero relative overflow-hidden" data-hero-under>
+  <picture>
+    <source type="image/avif" srcset={photoSrcset(file, 'avif')} sizes="100vw" />
+    <source type="image/webp" srcset={photoSrcset(file, 'webp')} sizes="100vw" />
+    <img
+      src={`/images/photography/hero/${file}.webp`}
+      width={hero.w}
+      height={hero.h}
+      alt={alt}
+      class:list={[imgClass, 'absolute inset-0 h-full w-full object-cover']}
+      data-bleed-short
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="cover__scrim absolute inset-0"></div>
+  <div class="cover__lockup enf-hero__lockup relative z-10 w-full">
+    <h1 class="cover__mast reveal font-serif">{title}</h1>
+    <div class="cover__foot reveal">
+      <p class="enf-deck"><slot /></p>
+      <p class="cover__kind">{kind}</p>
+    </div>
+  </div>
+</section>

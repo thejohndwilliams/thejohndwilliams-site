@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyRail from '../../components/CaseStudyRail.astro';
+import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import GateFlow from '../../components/GateFlow.astro';
 import AuditTrail from '../../components/AuditTrail.astro';
@@ -81,30 +82,7 @@ const roles = [
   lcpImageSizes="100vw"
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-  <section class="enf-hero relative flex items-end overflow-hidden" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
-      <img
-        src={`/images/photography/hero/${HERO}.webp`}
-        width={hero.hero.w}
-        height={hero.hero.h}
-        alt="Temple reflected in purple water"
-        class="gov-hero__img absolute inset-0 h-full w-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="enf-hero__lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">Case study · AI governance</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">{title}</h1>
-        <p class="enf-deck">{deck}</p>
-      </div>
-    </div>
-  </section>
+  <StudyCover file={HERO} alt="Temple reflected in purple water" title={title} kind="Case study · AI governance" imgClass="gov-hero__img">{deck}</StudyCover>
 
   <article class="enf-page gov-page" data-agent-governance>
     <p class="enf-lede">An agent may prepare anything. Only the <span class="enf-num">Operator</span> acts on what cannot be undone, and an agent saying the Operator approved is never approval.</p>

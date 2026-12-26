@@ -1323,7 +1323,7 @@ describe('Web performance pass (2026-11-25)', () => {
     expect(links).toContain('/images/links/linkedin-240.webp');
     expect(links).not.toContain('/images/linkedin-hero.webp');
     const main = links.slice(links.indexOf('<main'), links.indexOf('</main>'));
-    expect((main.match(/type="image\/avif"/g) || []).length).toBe(8);
+    expect((main.match(/type="image\/avif"/g) || []).length).toBe(9); // eight rows and the photograph beside them
   });
   it('emits valid OPSEC-clean /rss.xml covering all five case studies', () => {
     const rssPath = path.join(distDir, 'rss.xml');

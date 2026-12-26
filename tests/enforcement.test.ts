@@ -82,8 +82,9 @@ describe('enforcement source locks', () => {
     expect(css).toContain('.enf-plot-frame {\n  container-type: inline-size;');
     expect(css).not.toMatch(/\.enf-plot \{[^}]*container-type/);
     expect(script.indexOf('layout();\n  root.setAttribute(\'data-ready\'')).toBeGreaterThan(0);
-    expect(css).toContain('min-height: 62svh');
-    expect(css).toContain('min-height: 62vh');
+    // The opening is the shared cover now; vh stays as the fallback for svh.
+    const cover = read('src/styles/study-cover.css');
+    expect(cover).toContain('min-height: min(94vh, 64rem); min-height: min(94svh, 64rem);');
     expect(page).not.toMatch(/\sstyle="/);
     expect(page).not.toContain('\u2014');
   });

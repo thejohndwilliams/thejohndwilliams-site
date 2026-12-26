@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { ONE_LIGHT, ONE_LIGHT_CEILING, TWO_LIGHTS, TWO_LIGHTS_SHADOW, TWO_LIGHTS_SHIFT, lightShare } from '../src/data/series';
 import { BEHIND_GLASS } from '../src/data/frost-window';
 import { hang } from '../src/utils/hang';
+import toneWall from '../src/data/tone-wall.json';
 import zones from '../src/data/zones.json';
 import enforcement from '../src/data/enforcement-sample.json';
 import ledger from '../src/data/public-ledger/snapshot.json';
@@ -61,6 +62,29 @@ describe('Two lights', () => {
     expect(two).toBeGreaterThan(-1);
     expect(one).toBeGreaterThan(two);
     expect(rooms).toBeGreaterThan(one);
+  });
+});
+
+describe('By color', () => {
+  it('hangs every photograph once, colors first, and says how many', () => {
+    const files = toneWall.photos.map((p) => p.file);
+    expect(new Set(files).size).toBe(files.length);
+    expect([...files].sort()).toEqual(zones.photos.map((p) => p.file).sort());
+    const firstQuiet = toneWall.photos.findIndex((p) => p.chroma < toneWall.neutral);
+    expect(toneWall.photos.slice(firstQuiet).every((p) => p.chroma < toneWall.neutral)).toBe(true);
+    const turn = (h: number) => (h - toneWall.start + 360) % 360;
+    const hues = toneWall.photos.slice(0, firstQuiet).map((p) => turn(p.hue));
+    expect(hues).toEqual([...hues].sort((a, b) => a - b));
+  });
+});
+
+describe('Every study opens like a cover', () => {
+  it('one photograph, one title, small words low in the frame', () => {
+    for (const p of ['public-ledger/index', 'enforcement-gates', 'verification-gate', 'figure-proof', 'agent-governance', 'signal-triage']) {
+      const page = read(`src/pages/work/${p}.astro`);
+      expect(page.match(/<StudyCover /g), p).toHaveLength(1);
+      expect(page, p).toContain('lcpImage={HERO}');
+    }
   });
 });
 
