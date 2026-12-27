@@ -22,6 +22,37 @@ test('the bar steps aside going down and comes back going up', async ({ page }) 
   await expect.poll(top).toBeGreaterThan(40);
 });
 
+test('closing a photograph deep in the gallery returns to the same place, with the bar', async ({ page }) => {
+  await page.goto('/photography/');
+  const tile = page.locator('.gallery-item').nth(24);
+  await tile.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy({ top: 60, behavior: 'instant' }));
+  await expect(page.locator('#site-header')).toHaveClass(/is-away/);
+  await page.waitForTimeout(400);
+  const before = await page.evaluate(() => window.scrollY);
+  await tile.click();
+  await expect(page.locator('#lightbox')).toHaveClass(/active/, { timeout: 10000 });
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lightbox')).not.toHaveClass(/active/, { timeout: 10000 });
+  // Straight back to the same place, not a flight down from the top.
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(4);
+  await page.waitForTimeout(600);
+  await expect(page.locator('#site-header')).not.toHaveClass(/is-away/);
+  await expect
+    .poll(() => page.locator('#site-header').evaluate((el) => el.getBoundingClientRect().bottom))
+    .toBeGreaterThan(0);
+});
+
+test('a shared link to one photograph closes onto that photograph', async ({ page }) => {
+  await page.goto('/photography/?photo=dscf0671');
+  await expect(page.locator('#lightbox')).toHaveClass(/active/, { timeout: 10000 });
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lightbox')).not.toHaveClass(/active/, { timeout: 10000 });
+  await expect(page.locator('.gallery-item[data-file="dscf0671"]')).toBeInViewport();
+});
+
 test('the bar stays put under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work/');

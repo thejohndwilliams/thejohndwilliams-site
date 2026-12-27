@@ -121,6 +121,12 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
           window.requestAnimationFrame(() => {
             const y = window.scrollY;
             header.classList.toggle('scrolled', y > 40);
+            // The viewer pins the page while a photograph is open, so the
+            // scroll position reads zero. That is not the reader moving.
+            if (document.documentElement.classList.contains('lb-open')) {
+              ticking = false;
+              return;
+            }
             if (still.matches || y < 240) {
               header.classList.remove('is-away');
               turn = y;
@@ -133,6 +139,12 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
           ticking = true;
         }
       }, { passive: true });
+      // Closing a photograph puts the page back where it was. The bar comes
+      // back with it, and the jump does not count as scrolling down.
+      document.addEventListener('viewer:closed', () => {
+        header.classList.remove('is-away');
+        turn = window.scrollY;
+      });
     }
 
     header.classList.remove('is-away');

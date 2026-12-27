@@ -125,7 +125,9 @@
       document.body.style.left = '';
       document.body.style.right = '';
       document.body.style.width = '';
-      window.scrollTo(0, savedScrollY);
+      // Instant, by name: the page's own scroll-behavior is smooth, so a bare
+      // scrollTo sent the reader to the top and flew them back down.
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       lenis()?.start?.();
     }
 
@@ -273,7 +275,8 @@
         lightbox.classList.remove('active');
         document.documentElement.classList.remove('lb-open');
         unlockScroll();
-        lastFocused?.focus();
+        lastFocused?.focus({ preventScroll: true });
+        document.dispatchEvent(new CustomEvent('viewer:closed'));
       };
       if (canVT() && src) {
         lightboxImg.style.viewTransitionName = 'lb-photo';
@@ -496,7 +499,7 @@
         if (idx >= 0) {
           const r = deepTarget.getBoundingClientRect();
           const y = Math.max(0, Math.round(window.scrollY + r.top - Math.max(96, (window.innerHeight - r.height) / 2)));
-          window.scrollTo(0, y);
+          window.scrollTo({ top: y, behavior: 'instant' });
           lastFocused = deepTarget;
           openLightbox(idx, true);
           lastFocused = deepTarget;
@@ -528,7 +531,7 @@
           const l = lenis();
           l?.resize?.();
           if (l?.scrollTo) l.scrollTo(y, { immediate: true, force: true });
-          else window.scrollTo(0, y);
+          else window.scrollTo({ top: y, behavior: 'instant' });
           target.focus({ preventScroll: true });
         });
       }

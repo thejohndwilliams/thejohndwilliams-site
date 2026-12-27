@@ -9,6 +9,12 @@ const files = [...new Set(categories.flatMap((c) => c.images.map((i) => i.file))
 const built = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
 
 describe('round three (2026-12-27): how the site feels', () => {
+  it('a jump in the page is an instant jump: the stylesheet makes a bare scrollTo glide', () => {
+    for (const f of ['photography-gallery', 'depth-study', 'photo-carry']) {
+      expect(readFileSync(`src/scripts/${f}.ts`, 'utf8'), f).not.toMatch(/window\.scrollTo\(\s*0\s*,/);
+    }
+  });
+
   it('every finding lights words it contains, and leaves some quiet', () => {
     for (const f of FINDINGS) {
       expect(f.say, f.id).toContain(f.lit);
