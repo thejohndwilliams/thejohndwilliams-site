@@ -41,8 +41,8 @@
   .ways {
     --names: clamp(13rem, 19vw, 21rem);
     --top: clamp(1rem, 3vh, 2.5rem);
-    /* The header's own edge, until the window outgrows the shell. */
-    --right: min(var(--edge), 6rem);
+    /* The header's own right edge. */
+    --right: var(--edge);
     --wall-h: calc(100svh - var(--header-h, 107px) - 2 * var(--top) - 2.6rem);
     --wall-w: calc(100vw - var(--edge) - var(--right) - var(--names));
     position: relative;
@@ -75,6 +75,8 @@
   .ways:not(.is-live) .way:is(:hover, :focus-within) .way__plate { opacity: 1; }
   .ways:not(.is-live):has(.way:is(:hover, :focus-within)) .ways__rest { opacity: 0; }
 }
+/* A very wide window: the photograph takes the room the shell leaves. */
+@media (min-width: 2400px) and (min-height: 520px) and (hover: hover) { .ways { --right: 6rem; } }
 @media (prefers-reduced-motion: reduce) {
   .ways .ways__rest, .ways .way__plate { transition: none; }
 }
