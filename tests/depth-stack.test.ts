@@ -103,8 +103,8 @@ describe('depth stack draft route', () => {
       expect(lower).not.toContain('>contact<');
       expect(body).not.toContain('aria-label="Contact"');
     }
-    expect(figure).toContain('LAYER 1 FAR');
-    expect(figure).toContain('LAYER 5 NEAR');
+    expect(figure).toContain('Farthest');
+    expect(figure).toContain('Nearest');
     expect(figure).toContain('The photograph separated into five depth layers, far to near.');
   });
 });

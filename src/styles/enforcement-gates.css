@@ -53,10 +53,8 @@
 .enf-flow__k,
 .enf-stepper__k,
 .enf-key {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: rgba(244, 234, 222, 0.55);
 }
 
@@ -114,11 +112,11 @@
 
 .enf-stat__v {
   margin-top: 0.5rem !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   line-height: 1;
   color: #f4eade;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   min-width: 6ch;
 }
 
@@ -245,9 +243,8 @@
 }
 
 .enf-tick {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.04em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
   fill: #868686;
 }
 
@@ -364,11 +361,9 @@
   background: transparent;
   border: 1px solid rgba(244, 234, 222, 0.32);
   color: rgba(244, 234, 222, 0.75);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-style: normal;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
   cursor: pointer;
   transition: border-color 160ms linear, color 160ms linear;
 }
@@ -463,22 +458,18 @@
 
 .enf-ci__tick,
 .enf-ci__n {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
   fill: #868686;
 }
 
 .enf-ci__tick--target {
   fill: #f4eade;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .enf-ci__label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
   fill: rgba(244, 234, 222, 0.7);
 }
 
@@ -540,10 +531,8 @@
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -617,10 +606,10 @@
 }
 
 .enf-flow__v {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 1.625rem;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 2.125rem;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: #f4eade;
 }
 
@@ -697,11 +686,9 @@
 }
 
 .enf-table thead th {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.625rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #868686;
 }
 
@@ -718,10 +705,8 @@
 }
 
 .enf-return a {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #868686;
 }
 
@@ -753,10 +738,8 @@
 }
 
 .enf-next__k {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -827,8 +810,8 @@
 .enf-rule { margin: 0; padding: 1.5rem 1.4rem; background: #0a0a0a; }
 .enf-rule__k {
   margin: 0 0 0.75rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: #a89f8c;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem; color: #a89f8c;
 }
 .enf-rule__v { margin: 0 0 1rem; font-family: 'EB Garamond', Georgia, serif; font-size: 1.25rem; line-height: 1.35; color: #f4eade; }
 .enf-rule__n { margin: 0; font-variant-numeric: tabular-nums lining-nums; color: #f4eade; font-size: 0.9375rem; }
@@ -837,8 +820,8 @@
 .enf-appeal { margin: 2rem 0 2.25rem; display: grid; gap: 1.25rem; }
 .enf-appeal__k {
   margin: 0 0 0.5rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: #a89f8c;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem; color: #a89f8c;
 }
 .enf-appeal__cells { display: flex; flex-wrap: wrap; gap: 4px; }
 .enf-appeal__cell {
@@ -866,3 +849,12 @@
   color: #a89f8c;
   overflow-wrap: anywhere;
 }
+
+/* A flex caption is laid out inside the first column; keep it a caption. */
+caption.enf-cap { display: table-caption; caption-side: top; padding-bottom: 0.6rem; text-align: left; }
+.enf-table:is(.vg-cases, .sig-stages, .fp-cases, .fp-readers) thead tr:first-child th { text-align: left; }
+
+/* Type inside a drawing scales with it, so it is set per width to stay
+   between 14 and 17 pixels on a laptop and above 10 on a phone. */
+.enf-ci__svg { overflow: visible; }
+@media (max-width: 639.98px) { .enf-ci__tick, .enf-ci__n, .enf-ci__label { font-size: 21px; } }

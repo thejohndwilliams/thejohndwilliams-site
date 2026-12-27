@@ -30,3 +30,20 @@
   }
   .is-tall .print__foot { margin-top: 0; max-width: 30rem; }
 }
+
+/* Its place among the rest, and the frame either side. */
+.lplace { padding: clamp(1.5rem, 5vh, 3rem) 0 clamp(3rem, 9vh, 5.5rem); }
+.lplace svg { display: block; width: 100%; height: clamp(56px, 9vw, 112px); }
+.lplace rect { opacity: 0.42; }
+.lplace rect.is-here { opacity: 1; }
+.lplace__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+.lplace__sides a { display: flex; align-items: center; gap: 1rem; min-width: 0; color: var(--ink-1); line-height: 1.35; }
+.lplace__sides a.is-right { grid-column: 2; flex-direction: row-reverse; text-align: right; }
+.lplace__sides img { flex: none; width: 120px; height: 80px; object-fit: cover; filter: brightness(0.86); transition: filter 0.4s var(--ease-smooth); }
+.lplace__sides a:is(:hover, :focus-visible) img { filter: brightness(1); }
+.lplace__sides small { display: block; color: var(--ink-3); font-size: 0.9375rem; }
+@media (max-width: 639.98px) {
+  .lplace__sides a, .lplace__sides a.is-right { flex-direction: column; align-items: flex-start; gap: 0.7rem; text-align: left; }
+  .lplace__sides picture { width: 100%; }
+  .lplace__sides img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+}

@@ -3,7 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../utils/date';
 import '../styles/security.css';
 
-const lastUpdated = '2026-12-23';
+const lastUpdated = '2026-12-26';
+// Counted against the tables below by tests/security.test.ts.
+const LIVE = 23;
+const PENDING = ['DNSSEC at the registrar', 'the HSTS preload list', 'branch protection'];
 ---
 
 <BaseLayout
@@ -13,15 +16,14 @@ const lastUpdated = '2026-12-23';
   <section class="pt-6 pb-10 md:pt-10">
     <div class="container-narrow fine-print">
       <h1 class="t-title font-serif mb-4">Security</h1>
-      <p class="text-base text-mute mb-8">Last updated: {formatDate(lastUpdated)}</p>
+      <p class="sec-say font-serif">{LIVE} controls are live. {PENDING.length} are still to do.</p>
+      <div class="sec-dots" aria-hidden="true">
+        {Array.from({ length: LIVE }, () => <i></i>)}
+        {PENDING.map(() => <i class="is-pending"></i>)}
+      </div>
+      <p class="text-base text-mute mb-8">Still to do: {PENDING.slice(0, -1).join(', ')} and {PENDING[PENDING.length - 1]}. Every line below can be <a href="#verify" class="link-draw">checked with a command</a>. Last updated {formatDate(lastUpdated)}.</p>
 
       <div class="prose max-w-none space-y-6 text-base sm:text-lg opacity-90 leading-relaxed">
-        <p>
-          This page records the live security posture of thejohndwilliams.com.
-          Each claim is written so an engineer can check it with the commands
-          at the end. Status is marked Live or Pending.
-        </p>
-
         <h2 class="t-section font-serif pt-4" id="architecture">Static architecture</h2>
         <p>
           The site is a static Astro build served by Cloudflare Pages. Public
@@ -141,7 +143,7 @@ const lastUpdated = '2026-12-23';
           The domain does not send mail. There is no MX record. SPF rejects
           every sender. DMARC rejects failures for the apex and for
           subdomains, with strict alignment. A wildcard DKIM record publishes
-          a null key, so a verifier finds no signing key under
+          a null key, so a verifier finds no signing key under{' '}
           <code>_domainkey</code>.
         </p>
         <div class="sec-table-wrap">
@@ -181,7 +183,7 @@ const lastUpdated = '2026-12-23';
               </tr>
               <tr>
                 <td>DS at the registrar</td>
-                <td class="sec-status">Pending</td>
+                <td class="sec-status is-pending">Pending</td>
                 <td>The parent zone currently returns no DS record, so resolvers do not set the AD flag.</td>
               </tr>
             </tbody>
@@ -230,11 +232,8 @@ const lastUpdated = '2026-12-23';
           </table>
         </div>
 
-        <h2 class="t-section font-serif pt-4" id="pending">Live and pending</h2>
-        <p>
-          Live means a public check succeeds today. Pending means a manual
-          step remains.
-        </p>
+        <h2 class="t-section font-serif pt-4" id="pending">Still to do</h2>
+        <p>Each of these is a step taken by hand.</p>
         <div class="sec-table-wrap">
           <table class="sec-table">
             <thead>
@@ -246,23 +245,18 @@ const lastUpdated = '2026-12-23';
             </thead>
             <tbody>
               <tr>
-                <td>HSTS header with preload directive</td>
-                <td class="sec-status">Live</td>
-                <td>Browsers that have seen the site honor the two-year policy.</td>
-              </tr>
-              <tr>
                 <td>HSTS preload list submission</td>
-                <td class="sec-status">Pending</td>
+                <td class="sec-status is-pending">Pending</td>
                 <td>hstspreload.org currently reports status unknown for this domain. The header directive is present. Inclusion on the preload list is a separate submission.</td>
               </tr>
               <tr>
                 <td>DNSSEC DS at registrar</td>
-                <td class="sec-status">Pending</td>
+                <td class="sec-status is-pending">Pending</td>
                 <td>Cloudflare publishes DNSKEY. The registrar still needs to publish the DS record at the parent.</td>
               </tr>
               <tr>
                 <td>GitHub branch protection</td>
-                <td class="sec-status">Pending</td>
+                <td class="sec-status is-pending">Pending</td>
                 <td>Treat protection of <code>main</code> as a manual repository setting until it is confirmed in GitHub.</td>
               </tr>
             </tbody>
@@ -272,19 +266,20 @@ const lastUpdated = '2026-12-23';
         <h2 class="t-section font-serif pt-4" id="evals">Optional nightly evals Worker</h2>
         <p>
           The Public Ledger eval pages currently read a committed static
-          snapshot. The optional Worker under
-          <code>workers/public-ledger-evals/</code> is not deployed:
-          <code>/api/ledger/evals/latest.json</code> returns 404 from Pages.
-          When that Worker is deployed later, it exposes only read-only JSON.
-          Compute runs on a Cron schedule behind a kill switch. Both
+          snapshot. The optional Worker under{' '}
+          <code>workers/public-ledger-evals/</code> is not deployed:{' '}
+          <code>/api/ledger/evals/latest.json</code> answers with that same
+          committed file, marked <code>static-fallback</code>. When the
+          Worker is deployed later, it exposes only read-only JSON.
+          Compute runs on a Cron schedule behind a kill switch. Both{' '}
           <code>EVALS_ENABLED</code> and the database control row must be on
           before a run makes provider calls.
         </p>
 
         <h2 class="t-section font-serif pt-4" id="verify">Verify</h2>
         <p>
-          These commands check the live site. The first <code>curl</code>
-          should show <code>cross-origin-resource-policy: same-origin</code>
+          These commands check the live site. The first <code>curl</code>{' '}
+          should show <code>cross-origin-resource-policy: same-origin</code>{' '}
           together with the other headers named above.
         </p>
 
@@ -312,7 +307,7 @@ dig +short DS thejohndwilliams.com
 curl -s "https://hstspreload.org/api/v2/status?domain=thejohndwilliams.com"</code></pre>
 
         <h3 class="font-serif">Optional Worker</h3>
-        <pre><code>curl -sI https://thejohndwilliams.com/api/ledger/evals/latest.json</code></pre>
+        <pre><code>curl -s https://thejohndwilliams.com/api/ledger/evals/latest.json</code></pre>
 
         <h2 class="t-section font-serif pt-4">Contact</h2>
         <p>

@@ -26,18 +26,16 @@
 }
 
 .sec-table thead th {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #a89f8c;
 }
 
 .sec-table td:first-child,
 .sec-status {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.8125rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #f4eade;
 }
 
@@ -98,3 +96,9 @@
 .prose p + .sec-table-wrap {
   margin-top: 0;
 }
+
+.sec-say { max-width: 16em; margin: 0 0 1.5rem; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem); line-height: 1.2; color: var(--ink-1); font-variant-numeric: lining-nums; }
+.sec-dots { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.25rem; }
+.sec-dots i, .sec-status::before { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--ink-1); border-radius: 50%; background: var(--ink-1); }
+.sec-dots i.is-pending, .sec-status.is-pending::before { background: transparent; }
+.sec-status::before { content: ''; width: 8px; height: 8px; margin-right: 0.55rem; vertical-align: 1px; }

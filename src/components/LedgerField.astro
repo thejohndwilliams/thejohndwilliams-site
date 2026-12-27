@@ -1,0 +1,19 @@
+---
+// The 48 records as one line each, in the order Home and the overview use:
+// the exploited ones first, then the rest, tallest where exploitation is most
+// likely. `at` lights one record. `fired` lights every record a rule fired on.
+// The words beside it say the same thing, so the drawing is hidden from
+// screen readers.
+import { H, W, cases, ticks } from '../utils/findings';
+
+interface Props { at?: string; fired?: string }
+const { at, fired } = Astro.props;
+const lit = (i: number) => (at ? ticks[i].id === at : cases[i].rulesFired.includes(fired ?? ''));
+const top = fired ? 26 : H;
+---
+
+<svg class:list={['lf', fired && 'lf--row']} viewBox={`0 0 ${W} ${top}`} aria-hidden="true" focusable="false">
+  {ticks.map((k, i) => (
+    <line class:list={['lf__line', lit(i) && 'is-lit', !fired && k.kev && 'is-kev']} x1={k.x} x2={k.x} y1={top - 1} y2={fired ? 2 : top - 1 - k.h} />
+  ))}
+</svg>

@@ -23,9 +23,7 @@
   display: block;
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
   color: #c7c0af;
 }
 
@@ -75,8 +73,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 16px;
   margin: 14px 0 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   line-height: 1.4;
   color: #c7c0af;
 }
@@ -90,9 +88,7 @@
 .pof-readout dt {
   margin: 0;
   color: #8c8c8c;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
 }
 
 .pof-readout dd {
@@ -211,8 +207,8 @@
 }
 
 .pof-ctrl .pof-val {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #f4eade;
 }
 
@@ -358,7 +354,7 @@
   padding: 0 0.2rem;
   border-bottom: 1px solid rgba(244, 234, 222, 0.45);
   color: #f4eade;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'EB Garamond', Georgia, serif;
   font-size: 0.95rem;
   cursor: ew-resize;
   touch-action: none;

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import LedgerCaption from '../../../../components/LedgerCaption.astro';
+import LedgerField from '../../../../components/LedgerField.astro';
 import {
   ledgerSnapshot as snap,
   ledgerManifest as manifest,
@@ -10,16 +10,35 @@ import {
   EPSS_NOTICE,
   EPSS_CITATION,
   CLEAN_ROOM,
+  RULE_WORDS,
   allowedSourceHref,
 } from '../../../../utils/public-ledger';
 import '../../../../styles/enforcement-gates.css';
 import '../../../../styles/public-ledger.css';
+import '../../../../styles/ledger-sheets.css';
 import '../../../../styles/case-study-print.css';
 
 const pageTitle = 'Public Ledger method';
 const description = 'Method, rule set and provenance for The Public Ledger static snapshot.';
 const dateLabel = snapshotDateLabel(snap.snapshotAt);
 const ingestHref = 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/public-ledger/ingest.mjs';
+
+const read = (id: string) => manifest.sources.find((s) => s.id === id)?.recordCount ?? 0;
+// Four squares, one scale: a square's area is the number of records it holds.
+const feeds = [
+  { n: read('epss'), say: 'exploit scores, from FIRST' },
+  { n: read('nvd'), say: 'records published or changed that week, from NVD' },
+  { n: read('kev'), say: 'vulnerabilities known to be exploited, from CISA' },
+  { n: snap.counts.records, say: 'kept', kept: true },
+];
+const GAP = 22;
+const squares = feeds.reduce<Array<{ x: number; side: number; kept?: boolean }>>((out, f) => {
+  const last = out[out.length - 1];
+  return [...out, { x: last ? last.x + last.side + GAP : 1, side: Math.sqrt(f.n), kept: f.kept }];
+}, []);
+const wide = squares[3].x + squares[3].side + 1;
+const tall = squares[0].side + 2;
+const fired = (id: string) => snap.cases.filter((c) => c.rulesFired.includes(id)).length;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,73 +56,87 @@ const jsonLd = {
 <BaseLayout title={pageTitle} description={description} ogImage="/og/pages/public-ledger.jpg" ogImageWidth={1200} ogImageHeight={630}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <article class="pl-page">
+  <article class="pl-page pl-sheet pl-inner">
     <header class="pl-hero reveal">
-      <p class="eyebrow mb-3">Case study · Public data</p>
-      <h1>Method and provenance</h1>
-      <p class="pl-lede">The pipeline, the rule set, and the hashes for this static snapshot.</p>
-      <p class="pl-note">{snap.label}, {dateLabel}. Run {snap.runId}, status {snap.runStatus}.</p>
-      <nav class="pl-nav" aria-label="Ledger">
-        <a href="/work/public-ledger/" class="link-draw">Overview</a>
-        <a href="/work/public-ledger/cases/" class="link-draw">Case queue</a>
-      </nav>
+      <h1>How the ledger is made</h1>
+      <p class="pl-lede">Three public feeds are read, joined by ID, and cut to {snap.counts.records} records by rule.</p>
     </header>
 
-    <section class="pl-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <p>The ingest script fetches the NVD CVE API 2.0 for a seven-day window, the CISA Known Exploited Vulnerabilities JSON feed, and the daily FIRST EPSS CSV. Each raw response is saved, hashed with SHA-256, and recorded with its source URL and fetch time in UTC. Records join on CVE ID. Rule set {snap.ruleSetVersion} then writes the snapshot. Offline mode rebuilds the snapshot from the committed raw subsets with no network.</p>
-      <p>Change detection and release-gated rules follow <a href="/work/signal-triage/" class="link-draw">Public-Signal Triage and Outage Detection</a>. Figures on the ledger stay bound to the run, as in <a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>.</p>
-      <p>{snap.selectionRule}</p>
-      <p>Source descriptions are stored as plain text. If a source description contains an em-dash, normalization replaces it with a comma. KEV notes and third-party linked content are omitted.</p>
+    <figure class="pl-scale" id="scale">
+      <svg viewBox={`0 0 ${wide.toFixed(1)} ${tall.toFixed(1)}`} aria-hidden="true" focusable="false">
+        {squares.map((q) => <rect class:list={[q.kept && 'is-kept']} x={q.x.toFixed(1)} y={(tall - 1 - q.side).toFixed(1)} width={q.side.toFixed(1)} height={q.side.toFixed(1)} />)}
+      </svg>
+      <ul>
+        {feeds.map((f) => <li><b>{f.n.toLocaleString('en-US')}</b>{f.say}</li>)}
+      </ul>
+    </figure>
+
+    <section class="pl-block pl-split" id="pipeline">
+      <h2>From feed to record</h2>
+      <p>A script fetches each feed, saves the raw file, and records its hash, address and time. Records join on CVE ID, and rule set {snap.ruleSetVersion} writes the snapshot. The same files rebuild it with no network.</p>
+      <p>Which {snap.counts.records}: every CISA entry added that week, up to six severity 7.0 to 8.9 records from the week, then the most severe of the rest.</p>
+      <details class="pl-proof">
+        <summary>The selection rule, in full</summary>
+        <p>{snap.selectionRule}</p>
+        <p>Source descriptions are stored as plain text. If a source description contains an em-dash, normalization replaces it with a comma. KEV notes and third-party linked content are omitted.</p>
+      </details>
+      <p class="pl-quiet-note">Change detection follows <a href="/work/signal-triage/" class="link-draw">Public-Signal Triage and Outage Detection</a>. Figures stay bound to the run, as in <a href="/work/figure-proof/" class="link-draw">Figures That Carry Their Proof</a>.</p>
     </section>
 
-    <section class="pl-block" id="rules">
-      <h2>Rule set {snap.ruleSetVersion}</h2>
-      <p>Triage is deterministic code. Starting band is Watch. If no rule fires, the band remains Watch. R1 sets High when the CVE is listed in KEV. R2 and R3 each raise one band, capped at High. R4 marks a KEV addition inside the snapshot window as new. Recorded states in this snapshot: window KEV additions are open, remaining High and Elevated cases are reviewed, Watch cases are closed.</p>
-      <ul class="pl-parts">
+    <section class="pl-block pl-split" id="rules" data-run-id={snap.runId}>
+      <h2>Four rules set the priority</h2>
+      <p>Every record starts at Watch. A bright line is a record the rule fired on.</p>
+      <ul class="pl-why">
         {snap.rules.map((rule) => (
-          <li><span class="pl-hash">{rule.id}</span>: {rule.definition}</li>
+          <li>
+            {RULE_WORDS[rule.id]}
+            <LedgerField fired={rule.id} />
+            <small>{rule.id} fired on {fired(rule.id)} of {snap.counts.records}. {rule.definition}</small>
+          </li>
         ))}
       </ul>
+      <p class="pl-quiet-note">High is the ceiling. Entries CISA added that week are recorded open, the other High and Elevated records reviewed, and Watch closed.</p>
     </section>
 
-    <section class="pl-plate" id="provenance" data-run-id={snap.runId}>
-      <LedgerCaption index={`LEDGER / ${snap.runId}`} date={dateLabel} />
-      <h2>Provenance</h2>
-      <dl class="pl-dl">
-        <div><dt>Run ID</dt><dd data-run-id={snap.runId}>{manifest.runId}</dd></div>
-        <div><dt>Run status</dt><dd>{manifest.runStatus}</dd></div>
-        <div><dt>Schema</dt><dd>{manifest.schemaVersion}</dd></div>
-        <div><dt>Rule set</dt><dd>{manifest.ruleSetVersion}</dd></div>
-        <div><dt>EPSS model</dt><dd>{manifest.epssModelVersion}</dd></div>
-        <div><dt>EPSS score date</dt><dd>{manifest.epssScoreDate}</dd></div>
-      </dl>
+    <section class="pl-block pl-split" id="provenance" data-run-id={snap.runId}>
+      <h2>The proof</h2>
+      <div>
+        {manifest.sources.map((source) => {
+          const href = allowedSourceHref(source.url);
+          return (
+            <details class="pl-proof">
+              <summary>{source.name}</summary>
+              <dl class="pl-dl">
+                <div><dt>Address</dt><dd>{href ? <a href={href} class="link-draw" rel="noopener noreferrer">{source.url}</a> : source.url}</dd></div>
+                <div><dt>Fetched</dt><dd class="pl-hash">{source.fetchedAt}</dd></div>
+                <div><dt>SHA-256</dt><dd class="pl-hash">{source.sha256}</dd></div>
+                <div><dt>Whole feed</dt><dd class="pl-hash">{source.fullFeedSha256}</dd></div>
+                <div><dt>Records</dt><dd>{source.recordCount.toLocaleString('en-US')} read, {source.subsetCount} kept</dd></div>
+              </dl>
+            </details>
+          );
+        })}
+        <details class="pl-proof">
+          <summary>This run</summary>
+          <dl class="pl-dl">
+            <div><dt>Run</dt><dd data-run-id={snap.runId}>{manifest.runId}, {manifest.runStatus}</dd></div>
+            <div><dt>Written</dt><dd>{dateLabel}</dd></div>
+            <div><dt>Schema</dt><dd>{manifest.schemaVersion}</dd></div>
+            <div><dt>Rule set</dt><dd>{manifest.ruleSetVersion}</dd></div>
+            <div><dt>EPSS model</dt><dd>{manifest.epssModelVersion}</dd></div>
+            <div><dt>EPSS scores</dt><dd>{manifest.epssScoreDate}</dd></div>
+          </dl>
+        </details>
+        <p class="pl-note">The committed files hold every record shown, and each SHA-256 matches its file. The whole-feed hash is the original download. <a href={ingestHref} class="link-draw" rel="noopener noreferrer">Read the script</a></p>
+      </div>
+    </section>
 
-      {manifest.sources.map((source) => {
-        const href = allowedSourceHref(source.url);
-        return (
-          <div class="pl-block">
-            <h2>{source.name}</h2>
-            <dl class="pl-dl">
-              <div><dt>URL</dt><dd>{href ? <a href={href} class="link-draw" rel="noopener noreferrer">{source.url}</a> : source.url}</dd></div>
-              <div><dt>Fetch time</dt><dd class="pl-hash">{source.fetchedAt}</dd></div>
-              <div><dt>SHA-256</dt><dd class="pl-hash">{source.sha256}</dd></div>
-              <div><dt>Full feed SHA-256</dt><dd class="pl-hash">{source.fullFeedSha256}</dd></div>
-              <div><dt>Records</dt><dd>{source.recordCount}</dd></div>
-              <div><dt>Subset</dt><dd>{source.subsetCount}</dd></div>
-            </dl>
-          </div>
-        );
-      })}
-
-      <p class="pl-plate__caption">Committed raw files are subsets covering every CVE shown. SHA-256 values above match those files. Full feed hashes record the original downloads.</p>
-      <p>{NVD_NOTICE}</p>
-      <p>Normalized or joined NVD fields on this ledger are labeled Derived from NVD data.</p>
-      <p>{KEV_NOTICE}</p>
-      <p>{EPSS_NOTICE}</p>
-      <p>{EPSS_CITATION}</p>
+    <section class="pl-block pl-split" id="credit">
+      <h2>Credit</h2>
       <p>{CLEAN_ROOM}</p>
-      <p><a href={ingestHref} class="link-draw" rel="noopener noreferrer">Ingestion script</a> · scripts/public-ledger/ingest.mjs</p>
+      <p>{NVD_NOTICE} Joined NVD fields are labeled Derived from NVD data.</p>
+      <p>{KEV_NOTICE}</p>
+      <p>{EPSS_NOTICE}. {EPSS_CITATION}.</p>
     </section>
 
     <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>

@@ -41,10 +41,8 @@
 .sig-k {
   display: block;
   margin: 0 0 0.65rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -136,15 +134,14 @@
 
 @media (min-width: 768px) {
   .sig-specimen {
-    grid-template-columns: 7.5rem minmax(0, 1fr) 8.5rem;
+    grid-template-columns: 10rem minmax(0, 1fr) 8.5rem;
     align-items: baseline;
   }
 }
 
 .sig-specimen__meta {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
   font-variant-numeric: tabular-nums;
 }
@@ -161,10 +158,8 @@
 }
 
 .sig-specimen__tag {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -234,9 +229,8 @@
 }
 
 .sig-burst__label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
   fill: #a89f8c;
 }
 
@@ -246,8 +240,8 @@
 }
 
 .sig-burst__tick {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
   fill: #868686;
 }
 
@@ -258,10 +252,8 @@
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -314,10 +306,8 @@
 }
 
 .sig-brief__stamp {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -451,10 +441,8 @@
   display: grid;
   gap: 0.4rem 1.25rem;
   padding: 0 0 0.6rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -482,10 +470,8 @@
 .sig-loop__return,
 .sig-gate__state,
 .sig-care dt {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
@@ -678,4 +664,23 @@
   .sig-prox__post {
     transition: none;
   }
+}
+
+.sig-burst__svg { overflow: visible; }
+.sig-burst__label, .sig-burst__tick { font-size: 8.5px; }
+@media (max-width: 899.98px) { .sig-burst__label, .sig-burst__tick { font-size: 12px; } }
+@media (max-width: 639.98px) {
+  .sig-burst__label, .sig-burst__tick { font-size: 18px; }
+  .sig-burst__label--status { transform: translateY(9px); }
+}
+
+/* On a phone each stage is its own short block, so nothing is scrolled for. */
+@media screen and (max-width: 639.98px) {
+  .sig-stages, .sig-stages :is(caption, tbody, tr, th, td) { display: block; }
+  .sig-stages thead { display: none; }
+  .sig-stages tr { position: relative; padding: 0.9rem 0; border-bottom: 1px solid var(--hairline); }
+  .sig-stages tbody :is(th, td) { padding: 0; border: 0; line-height: 1.7; }
+  .sig-stages tbody th { padding-right: 5rem; margin-bottom: 0.35rem; color: var(--ink-1); font-size: 1rem; }
+  .sig-stages td[data-l]::before { content: attr(data-l); display: inline-block; width: 7rem; color: var(--ink-3); }
+  .sig-stages td:last-child { position: absolute; top: 0.9rem; right: 0; }
 }

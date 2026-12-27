@@ -129,7 +129,7 @@ const jsonLd = {
           <li>
             <a
               href={`#gallery-${cat.id}`}
-              class="cat-link uppercase text-mute hover:text-cream transition-colors duration-300 whitespace-nowrap min-h-[44px] min-w-[44px] flex items-center"
+              class="cat-link text-mute hover:text-cream transition-colors duration-300 whitespace-nowrap min-h-[44px] min-w-[44px] flex items-center"
               data-cat={cat.id}
             >
               {cat.name}
@@ -248,82 +248,50 @@ const jsonLd = {
       <div class="min-w-0 text-left">
         <p id="lightbox-caption" class="text-base text-cream whitespace-nowrap truncate"></p>
         <div class="flex items-baseline gap-2.5 mt-0.5 min-w-0">
-          <span id="lightbox-count" class="shrink-0 font-mono text-xs text-stone-light/80 tracking-[0.12em] tabular-nums"></span>
-          <p id="lightbox-meta" class="text-sm text-mute tracking-[0.1em] truncate"></p>
+          <span id="lightbox-count" class="shrink-0 text-sm text-stone-light/80 tabular-nums"></span>
+          <p id="lightbox-meta" class="text-sm text-mute truncate"></p>
         </div>
       </div>
       <a
         id="lightbox-detail"
         href="/photography/"
-        class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] pl-3 sm:pl-4 border-l border-white/10 text-xs tracking-[0.16em] uppercase text-stone-light hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream focus-visible:outline-offset-2 transition-colors duration-300 whitespace-nowrap"
+        class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] pl-3 sm:pl-4 border-l border-white/10 text-sm text-stone-light hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-cream focus-visible:outline-offset-2 transition-colors duration-300 whitespace-nowrap"
       >
         Notes<span aria-hidden="true"> →</span>
       </a>
     </div>
   </div>
 
-  {/* ABOUT / EQUIPMENT / COLLECTING */}
-  <section class="section-light py-12 sm:py-16 md:py-24">
-    <div class="container-narrow">
-      <div class="reveal grid sm:grid-cols-2 gap-8 sm:gap-12 md:gap-16">
-        <div>
-          <p class="text-sm tracking-[0.2em] uppercase text-mute mb-3 sm:mb-4">Equipment</p>
-          <p class="text-base sm:text-lg font-serif mb-1.5 sm:mb-2 opacity-80">Sony Alpha 7R V</p>
-          <p class="text-base text-mute mb-4 sm:mb-6">Landscape, macro, and fine art work.</p>
-          <p class="text-base sm:text-lg font-serif mb-1.5 sm:mb-2 opacity-80">Fujifilm X100VI</p>
-          <p class="text-base text-mute">Street, travel, and night photography.</p>
-        </div>
-        <div>
-          <p class="text-sm tracking-[0.2em] uppercase text-mute mb-3 sm:mb-4">Philosophy</p>
-          <p class="text-base text-mute leading-relaxed mb-6 sm:mb-8">
-            A thunderhead and a rain-wet leaf carry the same weight. Scale is not the subject; attention is. I photograph the threshold between the vast and the intimate, where looking up and looking close become the same act.
-          </p>
-          {/* Archive (was "Collecting"). The print offer (archival prints by
-              inquiry, giclée on Hahnemühle) was removed 2026-11-14: prints are
-              not for sale yet (owner). */}
-          <p class="text-sm tracking-[0.2em] uppercase text-mute mb-3 sm:mb-4">Archive</p>
-          <p class="text-sm tracking-[0.12em] uppercase text-mute mb-3 sm:mb-4">{totalImages} selected from an archive of 3,000+</p>
-          {/* A2.1 (owner ruling 2026-07-31): the floating pill is retired
-              from this colophon - "tasteful with text." The sentence carries
-              the inquiry; the nav's ivory key remains the page's flame. */}
-          {/* Object axis. Still not a second ivory CTA (Contact holds the only
-              light on this surface), but a photograph rather than a 12px line:
-              the first version shipped as text so quiet nobody found the page.
-              Navigation gets an image here, the same as every other surface. */}
-          <a href="/beyond/" class="press-feedback glass-luminous group relative mt-8 sm:mt-10 flex items-stretch gap-4 rounded-card overflow-hidden ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-            <picture class="shrink-0 block w-20 sm:w-24 self-stretch">
-              <source type="image/avif" srcset="/images/relief/edition-16x20.avif" />
-              <source type="image/webp" srcset="/images/relief/edition-16x20.webp" />
-              <img src="/images/relief/edition-16x20.webp" alt="A bas-relief panel of the Shanghai Tower, its facade raised out of a shallow surface and lit from one side" width="620" height="775" class="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105" loading="lazy" decoding="async" />
-            </picture>
-            <span class="flex flex-col justify-center py-4 pr-4 sm:pr-5">
-              <span class="text-sm tracking-[0.2em] uppercase text-stone-light group-hover:text-cream transition-colors duration-300 mb-1.5">Photographs cut as relief</span>
-              <span class="text-base text-mute leading-relaxed">No ink. The image is carried in a surface a few millimetres deep and arrives only when light crosses it.</span>
-            </span>
-          </a>
-          <a href="/plane-of-focus/" class="press-feedback glass-luminous group relative mt-4 flex items-stretch gap-4 rounded-card overflow-hidden ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-            <picture class="shrink-0 block w-20 sm:w-24 self-stretch">
-              <source type="image/avif" srcset="/images/plane-of-focus/still.avif" />
-              <source type="image/webp" srcset="/images/plane-of-focus/still.webp" />
-              <img src="/images/plane-of-focus/still.webp" alt="A staged line drawing of a standing figure at the plane of focus, with nearer and farther layers softened" width="960" height="640" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-            </picture>
-            <span class="flex flex-col justify-center py-4 pr-4 sm:pr-5">
-              <span class="text-sm tracking-[0.2em] uppercase text-stone-light group-hover:text-cream transition-colors duration-300 mb-1.5">The plane of focus</span>
-              <span class="text-base text-mute leading-relaxed">One distance stays sharp. Aperture, focal length, and where the subject stands move the near and far limits.</span>
-            </span>
-          </a>
-          <a href="/measured-light/" class="press-feedback glass-luminous group relative mt-4 flex items-stretch gap-4 rounded-card overflow-hidden ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth">
-            <picture class="shrink-0 block w-20 sm:w-24 self-stretch">
-              <source type="image/avif" srcset="/images/measured-light/card.avif" />
-              <source type="image/webp" srcset="/images/measured-light/card.webp" />
-              <img src="/images/measured-light/card.webp" alt="Narrow slices of many photographs side by side, ordered from dark to light" width="192" height="384" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-            </picture>
-            <span class="flex flex-col justify-center py-4 pr-4 sm:pr-5">
-              <span class="text-sm tracking-[0.2em] uppercase text-stone-light group-hover:text-cream transition-colors duration-300 mb-1.5">Measured light</span>
-              <span class="text-base text-mute leading-relaxed">Eleven values, black to paper white, measured in every photograph here. Lift one zone out of a frame, or walk the whole archive by its light.</span>
-            </span>
-          </a>
-        </div>
+  {/* How it is made, and two studies that start from a photograph. The print
+      offer was removed 2026-11-14: prints are not for sale yet (owner). The
+      plane-of-focus study is unlinked until John supplies its photograph and
+      words (round two, 2026-12-26). */}
+  <section class="gfoot">
+    <div class="shell reveal">
+      <p class="gfoot__say font-serif">A thunderhead and a rain-wet leaf carry the same weight. Scale is not the subject; attention is.</p>
+      <ul class="gfoot__facts">
+        <li><b>{totalImages}</b> chosen from more than 3,000</li>
+        <li><b>Sony Alpha 7R V</b> landscape, macro and fine art</li>
+        <li><b>Fujifilm X100VI</b> street, travel and night</li>
+      </ul>
+      <div class="gfoot__doors">
+        <a href="/beyond/#relief">
+          <picture>
+            <source type="image/avif" srcset="/images/relief/edition-16x20.avif" />
+            <source type="image/webp" srcset="/images/relief/edition-16x20.webp" />
+            <img src="/images/relief/edition-16x20.webp" alt="A bas-relief panel of the Shanghai Tower, its facade raised out of a shallow surface and lit from one side" width="620" height="775" loading="lazy" decoding="async" />
+          </picture>
+          <span class="font-serif">Photographs cut as relief</span>
+          <small>No ink. It appears when light crosses it.</small>
+        </a>
+        <a href="/measured-light/">
+          <picture>
+            <source type="image/avif" srcset="/images/measured-light/band.avif" />
+            <img src="/images/measured-light/band.webp" alt="Narrow slices of many photographs side by side, ordered from dark to light" width="2752" height="480" loading="lazy" decoding="async" />
+          </picture>
+          <span class="font-serif">Measured light</span>
+          <small>Eleven values, black to paper white, measured in every frame.</small>
+        </a>
       </div>
     </div>
   </section>

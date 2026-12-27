@@ -7,75 +7,14 @@
 
 .case-meta__idx {
   margin: 0 0 0.85rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: max(14px, 0.875rem);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
 .enf-meta dd.tabular-nums,
 .case-meta .enf-meta dd {
   font-variant-numeric: tabular-nums;
-}
-
-.case-gates {
-  margin: 0 0 2.5rem;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.case-gates__k {
-  margin: 0 0 0.85rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #a89f8c;
-}
-
-.case-gates__list {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 768px) {
-  .case-gates__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.case-gates__item {
-  display: grid;
-  grid-template-columns: 2.2rem 1fr;
-  gap: 0.15rem 0.75rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid #1a1a1a;
-}
-
-.case-gates__n {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  color: #a89f8c;
-}
-
-.case-gates__name {
-  color: #f4eade;
-  font-size: 0.9375rem;
-}
-
-.case-gates__v {
-  grid-column: 2;
-  color: #868686;
-  font-size: 0.875rem;
-}
-
-.case-specimen {
-  margin: 0 0 2.5rem;
 }
 
 .eval-kpi {
@@ -99,18 +38,16 @@
 
 .eval-kpi__k {
   margin: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
 .eval-kpi__v {
   margin: 0.45rem 0 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
   color: #f4eade;
 }
 
@@ -132,10 +69,8 @@
 }
 
 .eval-heat th {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
   font-weight: 400;
 }
@@ -150,8 +85,8 @@
   border: 1px solid #1a1a1a;
   background: #0a0a0a;
   color: #868686;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -222,9 +157,8 @@
   border: 1px solid #1a1a1a;
   background: transparent;
   color: #f4eade;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
 }
 
 .eval-trace {
@@ -280,54 +214,9 @@
 }
 
 .eval-trace__k {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
-}
-
-.exif-plate {
-  margin: 0 0 1.5rem;
-  max-width: 100%;
-}
-
-.exif-plate__cap {
-  display: flex;
-  gap: 0.85rem;
-  align-items: baseline;
-  margin: 0 0 1rem;
-  padding: 0 0 0.75rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.exif-plate__num,
-.exif-plate__k,
-.exif-plate dt {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #a89f8c;
-}
-
-.exif-plate__grid {
-  display: grid;
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.exif-plate__grid .exif-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.exif-plate dd {
-  margin: 0;
-  color: #f4eade;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
 .gallery-caption {
@@ -366,10 +255,25 @@
 
 /* Five words, all in view on a phone. */
 .nav-index { justify-content: space-between; gap: 0.5rem; }
-.cat-link { font-size: 0.8125rem; letter-spacing: 0.06em; }
+.cat-link { font-size: 1rem; }
 @media (min-width: 640px) {
   .nav-index { justify-content: flex-start; gap: 2.5rem; }
-  .cat-link { font-size: 0.875rem; letter-spacing: 0.12em; }
+}
+
+/* The foot of Photography. */
+.gfoot { padding: clamp(4rem, 12vh, 8rem) 0; }
+.gfoot__say { max-width: 20em; font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.9rem); line-height: 1.16; letter-spacing: -0.012em; color: var(--ink-1); text-wrap: balance; }
+.gfoot__facts { display: grid; gap: 1.1rem 2.5rem; margin: clamp(2.25rem, 6vh, 3.5rem) 0; padding: 0; list-style: none; color: var(--ink-3); }
+.gfoot__facts b { display: block; color: var(--ink-1); font: 400 1.35rem/1.35 'EB Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+.gfoot__doors { display: grid; gap: 2rem 2.5rem; }
+.gfoot__doors a { display: block; min-width: 0; color: var(--ink-1); }
+.gfoot__doors img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; transition: filter 0.6s var(--ease-smooth); filter: brightness(0.86); }
+.gfoot__doors a:is(:hover, :focus-visible) img { filter: brightness(1); }
+.gfoot__doors span { display: block; margin-top: 0.9rem; font-size: 1.45rem; line-height: 1.25; }
+.gfoot__doors small { display: block; margin-top: 0.2rem; color: var(--ink-3); font-size: 0.9375rem; }
+@media (min-width: 768px) {
+  .gfoot__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gfoot__doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .gallery-item.photo-frame {

@@ -67,7 +67,11 @@ Rules are 1px. No drop shadows used as decoration.
 
 - Display: EB Garamond, weight 400. No font-light.
 - UI: IBM Plex Sans.
-- Figures and plate numbers: JetBrains Mono with `tabular-nums`.
+- Labels are quiet sentences: IBM Plex Sans, 15px, sentence case, ink-3. No
+  small capitals, no tracked mono (round two, 2026-12-26).
+- Large figures: EB Garamond with `lining-nums tabular-nums`.
+- JetBrains Mono is for things that are code: IDs, hashes, commands.
+- Type inside a scaled drawing is set per width, so it reads on a phone.
 - Fluid root size already scales from 16px to 18px. Keep it.
 - Captions stay under eight words, declarative.
 
@@ -76,7 +80,7 @@ Rules are 1px. No drop shadows used as decoration.
 A specimen plate is a real photograph from `src/data/photography.ts`,
 hung on OLED black with generous negative space.
 
-- Plate number: two digits, tabular, mono, cream mute.
+- Plate number: two digits, tabular, cream mute.
 - Title: one word, lowercase, matching the photograph's category register.
 - Meta: camera, focal length, aperture, shutter, ISO when the archive has them.
 - Hairline under the plate, never a card chrome stack.
@@ -241,9 +245,14 @@ stands down under reduced motion, reduced transparency, and slow refresh.
 Draft PR. Tracks 3A, 3B and 3C sit on the OLED ladder and the Phase 2
 motion runtime.
 
-- `/work/public-ledger/evals/` opens with pass rate, regressions and last
-  run, then a monochrome family matrix and a dithered trend. Empty cells
-  stay empty until a live run exists. The Worker stays parked.
+- `/work/public-ledger/evals/` opens on the test itself: seven kinds of
+  question, one shown of each with its answer. The scorecard (pass rate,
+  family matrix, trend) is folded away until a live run fills it. The Worker
+  stays parked.
+- A ledger record opens on its place among all of them, then three facts and
+  a timeline. Hashes and addresses sit in a disclosure per source.
+- Each photograph's page shows its place in the archive by light, with the
+  darker and the lighter frame either side.
 - The six `/work/*` studies share metadata plates, gate strips, and the
   body-of-work rail. Cleared copy stays.
 - `/photography/` and `/measured-light/` hang optical plates, keep tiles

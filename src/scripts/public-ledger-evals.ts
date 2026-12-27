@@ -211,6 +211,13 @@ async function hydrate() {
   if (!data || !data.finishedAt || !data.evalRunId) return;
   if (!Array.isArray(data.models) || data.models.length === 0) return;
 
+  // A finished run opens the scorecard; until then it stays folded away.
+  const card = root.querySelector<HTMLButtonElement>('[data-scorecard][aria-expanded="false"]');
+  if (card) {
+    text(card.querySelector('.eval-trace__closed'), 'Open the scorecard');
+    card.click();
+  }
+
   root.setAttribute('data-eval-source', data.source || 'live');
   text(root.querySelector('[data-eval-label]'), data.label || `Eval run ${data.evalRunId}.`);
   text(root.querySelector('[data-eval-run]'), data.evalRunId);

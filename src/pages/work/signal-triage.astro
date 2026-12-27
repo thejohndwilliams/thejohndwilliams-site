@@ -198,9 +198,9 @@ const jsonLd = {
               {stages.map((s) => (
                 <tr>
                   <th scope="row">{s.label}</th>
-                  <td>{pct(s.precision)} ({pct(s.wilson[0])} to {pct(s.wilson[1])})</td>
-                  <td>{pct(s.recall)}</td>
-                  <td>{s.fp} ({s.pre_fault_alarms} false {s.pre_fault_alarms === 1 ? 'page' : 'pages'})</td>
+                  <td data-l="Precision">{pct(s.precision)} ({pct(s.wilson[0])} to {pct(s.wilson[1])})</td>
+                  <td data-l="Recall">{pct(s.recall)}</td>
+                  <td data-l="False alarms">{s.fp} ({s.pre_fault_alarms} false {s.pre_fault_alarms === 1 ? 'page' : 'pages'})</td>
                   <td class:list={[{ 'sig-stages__blocked': !s.ships }]}>{s.ships ? 'Clears' : 'Blocked'}</td>
                 </tr>
               ))}
@@ -321,7 +321,7 @@ const jsonLd = {
           )}
 
           <line x1={xCenter(meta.status_ack_window).toFixed(1)} x2={xCenter(meta.status_ack_window).toFixed(1)} y1="28" y2={TL.bottom} class="sig-burst__marker" />
-          <text x={xCenter(meta.status_ack_window).toFixed(1)} y="25" text-anchor="start" dx="4" class="sig-burst__label">Status {meta.status_ack_utc}</text>
+          <text x={xCenter(meta.status_ack_window).toFixed(1)} y="25" text-anchor="start" dx="4" class="sig-burst__label sig-burst__label--status">Status {meta.status_ack_utc}</text>
 
           {tickWindows.map((w) => (
             <text x={xCenter(w).toFixed(1)} y={TL.h - 10} text-anchor="middle" class="sig-burst__tick">{hhmmFromWindow(w, meta.window_minutes)}</text>

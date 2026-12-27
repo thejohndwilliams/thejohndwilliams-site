@@ -269,19 +269,17 @@
 }
 
 .enf-run__k {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
 .enf-run__v {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   line-height: 1;
   color: #f4eade;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   min-width: 5ch;
   transition: color 300ms linear;
 }
@@ -319,10 +317,8 @@
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
   color: #a89f8c;
 }
 
