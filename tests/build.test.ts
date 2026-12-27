@@ -1119,7 +1119,7 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
     const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
     expect(beyond).toContain('id="light"');
-    expect(beyond).toContain('class="beyond-light-band"');
+    expect(beyond).toMatch(/<section id="light" class="field[\s\S]*?href="\/measured-light\/"/);
   });
   it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
     expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');

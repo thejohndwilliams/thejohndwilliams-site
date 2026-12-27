@@ -156,12 +156,25 @@ it, and the words beside it say what the drawing says.
   then one foot of words and measurements. A tall print stands beside its
   words. Camera facts are three plain lines.
 
+## The field
+
+Beyond, after the sunset goes black (2026-12-27, from John's red vortex). The
+eight light plates of One light are read in the browser; their lit pixels are
+the points, each in the color it had. Every photograph keeps its own band of
+the disc, lanterns at the core, so when one is called home it leaves a gap.
+Points are added in linear light and spilled once: halation, not a glow filter.
+Name a photograph and its light lands on the pixels it came from, then the
+photograph comes up under it. It draws only in view, drops its resolution and
+then stands down on a slow machine, and is a still under reduced motion. Never
+add a point that is not a pixel of a photograph.
+
 ## The pane
 
-`/beyond/` opens on frosted glass over a photograph the visitor chooses. It
-clears under the hand and frosts over again. The frost is the photograph's own
+`/beyond/` has a pane of glass over a photograph the visitor chooses. Each
+photograph has its own glass: blocks that clear whole, reeds, or frost. It
+clears under the hand and comes back. The frost is the photograph's own
 light, never a tint. One slow stroke shows what it does; nothing explains it.
-Live glass needs a fine pointer and a real graphics card. Everywhere else two
+Live glass needs a real graphics card, on a phone too. Everywhere else two
 stills under 4 KB and a moving mask do the same. It draws only while something
 changes. Reduced motion: a clear circle that stands where the hand puts it.
 Reduced transparency: the photograph.

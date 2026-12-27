@@ -39,14 +39,36 @@ const BASE = `uniform sampler2D t;uniform vec4 fit;
 void main(){vec3 c=lin(texture(t,vec2(u.x,1.-u.y)*fit.xy+fit.zw).rgb);float l=max(c.r,max(c.g,c.b));o=vec4(c*(1.+5.*l*l*l),1);}`;
 const BLUR = `uniform sampler2D t;uniform vec2 d;
 void main(){vec3 s=vec3(0);float w=0.;for(int i=-12;i<=12;i++){float x=float(i)/5.;float g=exp(-.5*x*x);s+=texture(t,u+d*x).rgb*g;w+=g;}o=vec4(s/w,1);}`;
-const PANE = `uniform sampler2D t,b1,b2,b3,p2,p3,f;uniform vec4 fit;uniform vec2 res,cell;uniform float turn;
+const PANE = `uniform sampler2D t,b1,b2,b3,p2,p3,f;uniform vec4 fit;uniform vec2 res,cell;uniform float turn,kind;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),k=fract(p);k=k*k*(3.-2.*k);return mix(mix(h(i),h(i+vec2(1,0)),k.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),k.x),k.y);}
 float ice(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 // Undo the highlight lift: a flat tone returns unchanged, only spilled light shows.
 vec3 tm(vec3 c){float M=max(c.r,max(c.g,c.b)),x=min(M,1.);for(int i=0;i<5;i++){float q=x*x*x;x-=(x*(1.+5.*q)-M)/(1.+20.*q);}return c*(x/max(M,1e-5));}
 float field(vec2 p){vec2 e=.75*cell;return(texture(f,p+e).r+texture(f,p-e).r+texture(f,p+vec2(e.x,-e.y)).r+texture(f,p+vec2(-e.x,e.y)).r)*.25;}
+// Glass blocks and reeded glass (/beyond/): each cell is a lens that turns the
+// view inside it, softens it a little, and catches light along its edges. A
+// block clears whole; a reed clears along its length.
+vec3 seen(vec2 v,float k,vec3 s){vec3 A=tm(texture(b1,v).rgb),B=tm(texture(b2,v).rgb),C=tm(texture(b3,v).rgb);return k<1.?mix(s,A,k):k<2.?mix(A,B,k-1.):mix(B,B*.55+C*.45,k-2.);}
+vec3 lens(){
+ bool reed=kind>1.5;float n0=reed?46.:7.;vec2 size=reed?vec2(res.x/n0,res.y):vec2(res.y/n0);
+ vec2 g=u*res/size;if(!reed)g.x+=.5*fract(res.x/size.x);vec2 id=floor(g),f0=fract(g)-.5;
+ vec2 mid=(id+.5)*size/res;if(!reed)mid.x-=.5*fract(res.x/size.x)*size.x/res.x;else mid.y=u.y;
+ float c=smoothstep(.16,.62,field(reed?vec2(mid.x,u.y):mid));
+ vec2 bend=reed?vec2(sin(f0.x*3.14159)*.95*size.x/res.x,0.):f0*(-.35+1.5*dot(f0,f0))*size/res;
+ vec2 v=u-(reed?bend*2.1:bend*1.5)*(1.-c)+(vec2(h(floor(u*res)),h(floor(u*res)+71.3))-.5)*(1.-c)*vec2(.004,.004*res.x/res.y);
+ vec3 s=lin(texture(t,vec2(v.x,1.-v.y)*fit.xy+fit.zw).rgb);
+ vec3 o0=seen(v,(1.-c)*(reed?1.15:1.9),s);
+ vec2 e=reed?vec2(.5-abs(f0.x),.5):vec2(.5)-abs(f0);float w0=1.4*max(res.x,1.)/1500.;
+ float rim=1.-smoothstep(0.,w0*2.4,min(e.x*size.x,reed?9.:e.y*size.y));
+ vec3 near=tm(texture(b2,u).rgb);
+ float lit=reed?.5-.5*f0.x*2.:.5+.5*sign(f0.y*step(e.y,e.x)-f0.x*step(e.x,e.y));
+ o0*=1.+(1.-c)*(reed?.30*f0.x:.16*f0.y);
+ o0+=near*rim*(.18+.75*lit)*(reed?.22:.8)*mix(.35,1.,1.-c);
+ return o0*(1.-(reed?0.:.25*rim*(1.-lit)));
+}
 void main(){
+ if(kind>.5){vec3 k=lens();if(turn<1.){vec3 P=tm(texture(p2,u).rgb)*.55+tm(texture(p3,u).rgb)*.45;k=mix(P,k,turn);}o=vec4(enc(min(k,1.))+(h(u*res+3.)-.5)*.014,1);return;}
  vec2 px=u*res;float c0=field(u);float g0=ice(px/26.)-.5,g1=ice(px/5.)-.5;float edge=4.*c0*(1.-c0);
  float c=smoothstep(.10,.92,c0+(g0*.15+g1*.03)*edge);float fr=1.-c;
  vec3 s=lin(texture(t,vec2(u.x,1.-u.y)*fit.xy+fit.zw).rgb);
@@ -154,7 +176,7 @@ export function makeGlass(canvas: HTMLCanvasElement, host: HTMLElement) {
       now = [a, b, c];
       if (!was.length) was = [];
     },
-    paint(clear: Float32Array, turn: number) {
+    paint(clear: Float32Array, turn: number, kind = 0) {
       for (let i = 0; i < clear.length; i += 1) bytes[i] = clear[i] * 255;
       gl.bindTexture(gl.TEXTURE_2D, fieldTex);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -171,6 +193,7 @@ export function makeGlass(canvas: HTMLCanvasElement, host: HTMLElement) {
         gl.uniform2f(pane.u('res'), W, H);
         gl.uniform2f(pane.u('cell'), 1 / GW, 1 / GH);
         gl.uniform1f(pane.u('turn'), turn);
+        gl.uniform1f(pane.u('kind'), kind);
       });
     },
     end() { gl.getExtension('WEBGL_lose_context')?.loseContext(); },

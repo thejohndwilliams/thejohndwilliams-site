@@ -55,6 +55,7 @@
   color: var(--ink-3);
   font-family: 'EB Garamond', Georgia, serif;
   font-size: 1.2rem;
+  text-align: left;
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch);
 }

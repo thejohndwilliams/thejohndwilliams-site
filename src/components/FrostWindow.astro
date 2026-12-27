@@ -7,16 +7,16 @@
 // stands over the brightest part. src/scripts/frost-window.ts.
 import '../styles/frost-window.css';
 import { getPhotoBySlug } from '../data/photography';
-import { BEHIND_GLASS } from '../data/frost-window';
+import { BEHIND_GLASS, GLASSES } from '../data/frost-window';
 import { publicBitmap } from '../utils/bitmap';
 import { photoSrcset, photoTiers } from '../utils/photo-src';
 
-const panes = await Promise.all(BEHIND_GLASS.map(async ({ file, name, at }) => {
+const panes = await Promise.all(BEHIND_GLASS.map(async ({ file, name, at, glass }) => {
   const photo = getPhotoBySlug(file)?.image;
   if (!photo) throw new Error(`FrostWindow: ${file} is missing from the archive`);
   const { gallery } = photoTiers(file);
   return {
-    file, name, at, alt: photo.alt, w: gallery.w, h: gallery.h,
+    file, name, at, glass: GLASSES.indexOf(glass), alt: photo.alt, w: gallery.w, h: gallery.h,
     src: `/images/photography/gallery/${file}.webp`,
     set: photoSrcset(file, 'webp'),
     far: `/images/frost/${file}.webp`,
@@ -29,7 +29,7 @@ const first = panes[0];
 const sizes = '(max-width: 640px) 180vw, 88rem';
 ---
 
-<figure class="pane" data-pane style={`--x:${first.at[0]}%;--y:${first.at[1]}%`}>
+<figure class="pane" data-pane data-glass={first.glass} style={`--x:${first.at[0]}%;--y:${first.at[1]}%`}>
   <div class="pane__glass" data-pane-glass>
     <img class="pane__photo" data-pane-photo src={first.src} srcset={first.set} sizes={sizes} width={first.w} height={first.h} alt={first.alt} loading="lazy" decoding="async" />
     <img class="pane__still is-near" data-pane-near src={first.near} width={first.nearDim.width} height={first.nearDim.height} alt="" loading="lazy" decoding="async" />
@@ -37,7 +37,7 @@ const sizes = '(max-width: 640px) 180vw, 88rem';
   </div>
   <figcaption class="pane__choice" role="group" aria-label="Photograph behind the glass" data-pane-choice hidden>
     {panes.map((p, i) => (
-      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-src={p.src} data-set={p.set} data-near={p.near} data-far={p.far} data-alt={p.alt} data-x={p.at[0]} data-y={p.at[1]}>{p.name}</button>
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-src={p.src} data-set={p.set} data-near={p.near} data-far={p.far} data-alt={p.alt} data-glass={p.glass} data-x={p.at[0]} data-y={p.at[1]}>{p.name}</button>
     ))}
   </figcaption>
 </figure>

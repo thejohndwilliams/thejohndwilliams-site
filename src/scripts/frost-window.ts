@@ -3,8 +3,9 @@
  * over again behind it. Nobody is told to do anything: when the pane is
  * reached, one slow stroke is drawn across it, and the frost comes back.
  *
- * Live glass (hero-frost.ts) for a fine pointer and a real graphics card; the
- * two stills and a moving mask everywhere else. It draws only while something
+ * Live glass (hero-frost.ts) wherever there is a real graphics card, phones
+ * included: the pane is small and still most of the time. Two stills and a
+ * moving mask everywhere else. It draws only while something
  * is changing on screen. Reduced motion: no stroke and no live glass, the
  * clear circle simply stands where the hand puts it.
  */
@@ -39,7 +40,6 @@ function init(): void {
   const ctl = new AbortController();
   const { signal } = ctl;
   const still = prefersReducedMotion();
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   choice.hidden = false;
 
   let glass: ReturnType<typeof makeGlass> = null;
@@ -55,6 +55,7 @@ function init(): void {
   let turn = 1;
   let level = Number(choice.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.y ?? 50) / 100;
   let openness = still ? 1 : 0;
+  let kind = Number(root.dataset.glass ?? 0);
 
   const rest = () => { window.cancelAnimationFrame(raf); raf = 0; };
   const wake = () => {
@@ -110,7 +111,7 @@ function init(): void {
       if (at) pour(at, dt);
       if (turn < 1) { turn = Math.min(1, turn + dt / DISSOLVE); busy = true; }
       if (top > 0.02) busy = true; else if (!at) clear.fill(0);
-      glass.paint(clear, turn);
+      glass.paint(clear, turn, kind);
     } else {
       const aim = at ? 1 : 0;
       openness += (aim - openness) * (1 - Math.exp(-dt / (at ? 160 : 900)));
@@ -145,7 +146,7 @@ function init(): void {
   const load = () => {
     if (!glass || !photo.naturalWidth) return;
     glass.load(photo);
-    glass.paint(clear, turn);
+    glass.paint(clear, turn, kind);
   };
 
   choice.addEventListener('click', (e) => {
@@ -166,6 +167,8 @@ function init(): void {
       await photo.decode().catch(() => {});
       if (signal.aborted) return;
       level = Number(b.dataset.y) / 100;
+      kind = Number(b.dataset.glass ?? 0);
+      root.dataset.glass = String(kind);
       if (still) {
         root.style.setProperty('--x', `${b.dataset.x}%`);
         root.style.setProperty('--y', `${b.dataset.y}%`);
@@ -183,7 +186,7 @@ function init(): void {
     if (!photo.complete) await new Promise((r) => { photo.addEventListener('load', r, { once: true, signal }); photo.addEventListener('error', r, { once: true, signal }); });
     await photo.decode().catch(() => {});
     if (signal.aborted) return;
-    if (fine && !still) {
+    if (!still) {
       canvas = document.createElement('canvas');
       canvas.className = 'pane__live';
       canvas.setAttribute('aria-hidden', 'true');
