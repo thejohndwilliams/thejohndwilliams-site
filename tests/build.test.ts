@@ -1080,12 +1080,12 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = html();
     expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
     expect(page).toContain('data-ml-canvas');
-    expect(page).toContain('/images/measured-light/band.webp');
+    expect(page).toContain('/images/measured-light/band-2.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
     expect(page).toMatch(/\d+ of 86<\/dd>/);
     expect(page).toContain('class="ml-ledger"');
     expect(page).not.toContain('ml-facts');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-2.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
     const page = html();
@@ -1100,7 +1100,7 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/split.webp');
+    expect(page).toContain('/images/measured-light/split-2.webp');
     expect(page).toContain('data-kind="split"');
     expect(page).toContain('data-zones="1,2,3"');
     expect(page).toContain('Lineage, stated plainly');
@@ -1109,10 +1109,10 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the light map and the spot meter ship', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/lightmap.webp');
+    expect(page).toContain('/images/measured-light/lightmap-2.webp');
     expect(page).toContain('data-ml-reticle');
     expect(page).toContain('data-ml-archive');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-2.avif'))).toBe(true);
   });
   it('is findable: one line on the home page and an act of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');

@@ -53,3 +53,6 @@ https://www.thejohndwilliams.com/* https://thejohndwilliams.com/:splat 301
 /photography/7r52355/ /photography/ 301
 /photography/7r52352 /photography/ 301
 /photography/7r52352/ /photography/ 301
+# 2026-12-27: the fern was exported again without the Lens Blur damage, under a new name.
+/photography/dsc-0009-2-enhanced-sr /photography/dsc-0009-2-fern/ 301
+/photography/dsc-0009-2-enhanced-sr/ /photography/dsc-0009-2-fern/ 301
