@@ -5,6 +5,7 @@ import GlassPillGL from '../components/GlassPillGL.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
 import { bleedSizes, heroCapClass, photoSrcset } from '../utils/photo-src';
+import Say from '../components/figures/Say.astro';
 import { FINDINGS } from '../utils/findings';
 
 
@@ -97,7 +98,7 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
             <a class="exhibit" data-finding href={f.href} id={i === 0 ? 'public-ledger' : undefined}>
               <div class="exhibit__text">
                 <h2>{f.title}</h2>
-                <p class="exhibit__say">{f.say}</p>
+                <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
                 <small>{f.meta}</small>
                 <span class="exhibit__go"><span class="link-draw">Read the study</span></span>
               </div>

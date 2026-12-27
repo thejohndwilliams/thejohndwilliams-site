@@ -62,7 +62,7 @@
   font-size: 0.875rem;
   line-height: 1.25;
   cursor: pointer;
-  transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch), background-color var(--t-touch) var(--ease-touch);
 }
 
 .sig-clause:hover {

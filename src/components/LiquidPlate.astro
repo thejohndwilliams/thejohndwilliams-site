@@ -168,14 +168,14 @@ const hero = tier('hero', 'webp');
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
     border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; padding: 5px 10px; cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.22);
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
+    transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch), transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
   .lp-ctl:active { transform: scale(1.04, 0.9); }
   .lp-ctl:hover { color: #fdfcfa; border-color: rgba(253,252,250,0.4); }
   .lp-ctl:disabled { opacity: 0.45; cursor: default; }
   .lp-fitgroup { display: inline-flex; border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; overflow: hidden; }
   .lp-fit { color: #a89f8c;
     background: transparent; border: 0; padding: 5px 10px; cursor: pointer;
-    transition: color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
+    transition: color var(--t-touch) var(--ease-touch), background 0.2s ease, transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
   .lp-fit:active { transform: scale(1.04, 0.9); }
   .lp-fit + .lp-fit { border-left: 0.5px solid rgba(168,159,140,0.4); }
   .lp-fit.on { color: #0a0a0a;
@@ -186,7 +186,7 @@ const hero = tier('hero', 'webp');
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
     border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; padding: 5px 8px; cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.22);
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
+    transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch), transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
   .lp-dev:active { transform: scale(1.04, 0.9); }
   .lp-dev svg { stroke: currentColor; fill: none; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; display: block; }
   .lp-dev:hover { color: #fdfcfa; border-color: rgba(253,252,250,0.4); }
@@ -211,31 +211,34 @@ const hero = tier('hero', 'webp');
     .lp-ctl, .lp-fit, .lp-dev { min-height: 44px; min-width: 44px; padding: 8px 12px; }
   }
 
-  /* One control material on /beyond (2026-11-14 review, pass 4): the
-     atelier keys take the page's bordered Mono box (beyond.css
-     .bfig__action) instead of their own beige glass. Same markup, same
-     behaviour; the touch rule above still gives 44px on coarse pointers. */
+  /* One control material on /beyond: words and small drawings, no boxes.
+     Pointing at one lights it; the fit in use stays lit and underlined. */
   .lp-ctl, .lp-dev, .lp-fit {
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    font-size: 0.875rem; font-weight: 500;
-    color: rgba(244, 234, 222, 0.62);
-    background: transparent; box-shadow: none; border-radius: 0;
+    font-size: 0.9375rem; font-weight: 500;
+    color: var(--ink-3);
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+    border: 0; box-shadow: none; border-radius: 0; padding: 0;
     min-height: 32px; min-width: 32px;
+    transition: color var(--t-touch) var(--ease-touch), background-size var(--t-touch) var(--ease-touch);
   }
-  .lp-ctl, .lp-dev { border: 1px solid rgba(244, 234, 222, 0.32); }
-  .lp-fitgroup { border: 1px solid rgba(244, 234, 222, 0.32); border-radius: 0; }
-  .lp-fit + .lp-fit { border-left: 1px solid rgba(244, 234, 222, 0.32); }
-  .lp-ctl:hover, .lp-dev:hover, .lp-fit:hover { color: #f4eade; border-color: #f4eade; }
-  .lp-fit.on { color: #f4eade; background: rgba(244, 234, 222, 0.08); box-shadow: inset 0 0 0 1px #f4eade; }
+  .lp-ctl, .lp-fit { margin-right: 0.9rem; }
+  .lp-palette .lp-ctl { margin-left: 0.7rem; }
+  .lp-fitgroup { border: 0; border-radius: 0; overflow: visible; }
+  .lp-fit + .lp-fit { border-left: 0; }
+  .lp-ctl:hover, .lp-dev:hover, .lp-fit:hover { color: var(--ink-1); border: 0; }
+  .lp-fit.on { color: var(--ink-1); background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat; box-shadow: none; }
   .lp-ctl:active, .lp-dev:active, .lp-fit:active { transform: none; }
   .lp-ctl:focus-visible, .lp-dev:focus-visible, .lp-fit:focus-visible, .lp-sw:focus-visible {
     outline: 1px solid #f4eade; outline-offset: 3px;
   }
   .lp-sw { width: 32px; height: 28px; border-radius: 0; }
   .lp-msg { font-size: 0.875rem; }
+  .lp-dev { justify-content: flex-start; }
   @media (pointer: coarse) {
     .lp-sw { width: 44px; height: 44px; }
-    .lp-ctl, .lp-fit, .lp-dev { min-height: 44px; min-width: 44px; }
+    .lp-ctl, .lp-fit, .lp-dev { min-height: 44px; min-width: 44px; padding: 0; justify-content: flex-start; text-align: left; }
+    .lp-palette .lp-ctl { margin-left: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -276,7 +276,11 @@
   .gfoot__doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Half a pixel is square to the eye. It is here for Safari: with no radius at
+   all, WebKit paints all 86 clipped tiles again for every view transition and
+   the viewer takes three seconds to open instead of a quarter of one. */
 .gallery-item.photo-frame {
+  border-radius: 0.5px;
   background: #000;
 }
 

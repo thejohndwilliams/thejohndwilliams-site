@@ -312,6 +312,9 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
         document.documentElement.classList.remove('nav-back');
       });
     </script>
+    <script>
+      import '../scripts/photo-carry';
+    </script>
     {/* Lenis: patient smooth scroll (Reverent Dark "slowness is the brand").
          Desktop wheel; touch stays native. Off under reduced-motion, including
          a live preference change. Exposed as window.__lenis so in-page anchors

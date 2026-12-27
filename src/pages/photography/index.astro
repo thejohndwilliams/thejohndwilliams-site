@@ -173,7 +173,7 @@ const jsonLd = {
               <a
                 href={`/photography/${img.file}/`}
                 data-astro-prefetch="false"
-                class={`gallery-item photo-frame pf-${img.file} photo-protect press-feedback group relative overflow-hidden block w-full rounded-lg sm:rounded-card ring-1 ring-white/5 hover:ring-cream/20 active:ring-cream/25 focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth cursor-pointer`}
+                class={`gallery-item photo-frame pf-${img.file} photo-protect press-feedback group relative overflow-hidden block w-full focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,transform,outline,outline-offset] duration-500 ease-smooth cursor-pointer`}
                 data-src={`/images/photography/hero/${img.file}.webp`}
                 data-lb-avif={photoSrcset(img.file, 'avif', ['mid', 'gallery', 'tall', 'hero'])}
                 data-lb-webp={photoSrcset(img.file, 'webp', ['mid', 'gallery', 'tall', 'hero'])}

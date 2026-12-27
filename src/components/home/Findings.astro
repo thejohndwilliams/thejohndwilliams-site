@@ -2,6 +2,7 @@
 // Six studies, six findings, in the order of /work/. The numbers and the
 // drawings come from src/utils/findings.ts.
 import FindingFigure from '../figures/FindingFigure.astro';
+import Say from '../figures/Say.astro';
 import { FINDINGS } from '../../utils/findings';
 ---
 
@@ -14,7 +15,7 @@ import { FINDINGS } from '../../utils/findings';
       <a class="finding" data-finding href={f.href}>
         <FindingFigure id={f.id} />
         <h3>{f.title}</h3>
-        <p>{f.say}</p>
+        <p class="say"><Say say={f.say} lit={f.lit} /></p>
         <small>{f.source}</small>
       </a>
     ))}

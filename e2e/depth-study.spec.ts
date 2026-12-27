@@ -97,6 +97,8 @@ test('the banner and the depth figure stay put when a mode is chosen', async ({ 
 });
 
 test('the title stays inside the banner on short landscape phones', async ({ page }) => {
+  // Measured at rest: the word rises out of the ground as the page opens.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const sizes = [
     { width: 667, height: 375 },
     { width: 640, height: 360 },
@@ -108,9 +110,9 @@ test('the title stays inside the banner on short landscape phones', async ({ pag
     await page.setViewportSize({ width: size.width, height: size.height });
     await page.goto('/beyond/?still=flat');
     const label = `${size.width}x${size.height}`;
-    await expect(page.locator('#beyond .eyebrow'), label).toBeVisible();
-    await expect(page.locator('#beyond h1'), label).toBeVisible();
-    await expect(page.locator('#beyond .beyond-lede'), label).toBeVisible();
+    await expect(page.locator('.beyond-banner .eyebrow'), label).toBeVisible();
+    await expect(page.locator('.beyond-banner h1'), label).toBeVisible();
+    await expect(page.locator('.beyond-banner .beyond-lede'), label).toBeVisible();
     const boxes = await page.evaluate(() => {
       const rect = (el: Element) => {
         const r = el.getBoundingClientRect();
@@ -118,9 +120,9 @@ test('the title stays inside the banner on short landscape phones', async ({ pag
       };
       return {
         banner: rect(document.querySelector('.beyond-banner')!),
-        eyebrow: rect(document.querySelector('#beyond .eyebrow')!),
-        h1: rect(document.querySelector('#beyond h1')!),
-        lede: rect(document.querySelector('#beyond .beyond-lede')!),
+        eyebrow: rect(document.querySelector('.beyond-banner .eyebrow')!),
+        h1: rect(document.querySelector('.beyond-banner h1')!),
+        lede: rect(document.querySelector('.beyond-banner .beyond-lede')!),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
@@ -143,7 +145,7 @@ test('a phone shows the intro on the first screen and a full-width figure', asyn
   await expect(page.locator('.beyond-banner')).toBeVisible();
   const band = await page.locator('.beyond-banner').boundingBox();
   expect(band?.height).toBeGreaterThan(844 * 0.35);
-  expect(band?.height).toBeLessThanOrEqual(844 * 0.5 + 1);
+  expect(band?.height).toBeLessThanOrEqual(844 * 0.72 + 1);
   const intro = await page.locator('.beyond-lede').boundingBox();
   expect((intro?.y ?? 9999) + (intro?.height ?? 9999)).toBeLessThan(844);
   const img = page.locator('.beyond-banner__img');

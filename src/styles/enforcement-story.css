@@ -66,7 +66,7 @@
   width: 18px;
   height: 2px;
   background: rgba(244, 234, 222, 0.16);
-  transition: background-color 300ms linear;
+  transition: background-color var(--t-touch) var(--ease-touch);
 }
 
 .enf-story-rail__tick.is-on {
@@ -281,7 +281,7 @@
   color: #f4eade;
   font-variant-numeric: lining-nums tabular-nums;
   min-width: 5ch;
-  transition: color 300ms linear;
+  transition: color var(--t-touch) var(--ease-touch);
 }
 
 .enf-run.is-certified [data-run-lb] {

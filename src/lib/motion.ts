@@ -100,8 +100,15 @@ export function initBottomNav(): void {
     }
   };
   let ticking = false;
+  // It offers itself on the way back up, and stays off the photographs and
+  // off the close the rest of the time.
+  let turn = window.scrollY;
+  let up = false;
   const syncBackToTop = () => {
-    setBackToTop(window.innerWidth >= 768 && window.scrollY > 600);
+    const y = window.scrollY;
+    if (Math.abs(y - turn) > 8) { up = y < turn; turn = y; }
+    const close = y + window.innerHeight > document.documentElement.scrollHeight - 320;
+    setBackToTop(window.innerWidth >= 768 && y > 600 && up && !close);
   };
   window.addEventListener(
     'scroll',

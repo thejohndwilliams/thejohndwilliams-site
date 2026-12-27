@@ -504,11 +504,12 @@ describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped
     expect(galleryStyles).toContain(':global(#lightbox.idle .glass-plate-lb)');
   });
 
-  it('photo rooms use warm candle atmosphere and carry no orphaned print-frame code', () => {
+  it('photo rooms take their light from the photograph, never a category hue, and carry no orphaned print-frame code', () => {
     expect(slugPage).not.toContain('70, 100, 160');
     expect(slugPage).not.toContain('160, 120, 60');
     expect(slugPage).not.toContain('50, 130, 140');
-    expect(slugPage).toContain('rgba(216, 196, 168');
+    expect(slugPage).not.toContain('categoryColors');
+    expect(slugPage).toContain('const room = roomLight(image.file);');
     expect(slugPage).not.toContain('id="print-frame"');
     expect(slugPage).not.toContain('initPrintPreview');
   });

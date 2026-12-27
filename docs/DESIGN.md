@@ -166,6 +166,37 @@ stills under 4 KB and a moving mask do the same. It draws only while something
 changes. Reduced motion: a clear circle that stands where the hand puts it.
 Reduced transparency: the photograph.
 
+## How it feels
+
+Round three, 2026-12-27, from a frame-by-frame reading of John's bookmarks.
+
+- **A photograph is carried, never swapped.** Follow a link to a photograph and
+  the frame on screen travels to its place on the next page; go back and it
+  lands on the wall it came from. `src/scripts/photo-carry.ts`. Reduced motion
+  and older browsers change pages as before.
+- **The room takes the photograph's light.** A print page is lit by the
+  strongest color in that frame's own measured tones (`photo-light.ts`), from
+  the side it hangs on. Never a category hue.
+- **The others step back.** With one print open, its neighbours fall to 22% and
+  stay where they are. Under each wall, the wall in miniature: one stroke per
+  print, as wide as the print, in its own light; the strokes in view are lit.
+- **A sentence lights the words that decide it.** `say` and `lit` in
+  `findings.ts`. Quiet is ink-3, lit is ink-1. No bold, no color.
+- **The word stands in the photograph.** On Beyond the title is lit into the sky
+  behind the tree with `mix-blend-mode: color-dodge`, so black branches and
+  black ground stay in front. It rises from the horizon and goes down behind
+  it. One page only. It must stay a direct child of the band: a wrapper with
+  opacity or a transform ends the blend.
+- **The close opens from its sun.** The lone tree is revealed outward from the
+  last light as the reader arrives. At rest nothing is laid over it.
+- **The chrome leaves the work alone.** The bar steps aside going down and
+  returns on any move up or a key press. Back to top offers itself only on the
+  way up, and never over the close.
+- **One response.** What a hand touches answers in 0.2s on `--ease-touch`. What
+  changes place settles on `--ease-settle`. Do not write a new pair.
+- **No trim.** Photographs hang square, without a ring. Actions are words with
+  an underline, not boxes; the one in use is lit.
+
 ## Zero toggles. It just works.
 
 Primary site chrome (header, footer, layout) carries zero display, theme,

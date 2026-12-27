@@ -1,0 +1,8 @@
+---
+// A finding as a sentence: quiet, with its decisive words lit.
+interface Props { say: string; lit: string }
+const { say, lit } = Astro.props;
+const at = say.indexOf(lit);
+if (at < 0) throw new Error(`Say: "${lit}" is not in "${say}"`);
+---
+<Fragment>{say.slice(0, at)}<b class="lit">{lit}</b>{say.slice(at + lit.length)}</Fragment>

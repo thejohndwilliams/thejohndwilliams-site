@@ -48,6 +48,11 @@
   /* Quiet-luxury reveal curve. Shared by section load-in and stagger. */
   --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-disclose: cubic-bezier(0.2, 0, 0, 1);
+  /* What a hand touches answers in a fifth of a second, on one curve. What
+     changes place settles on the other. */
+  --t-touch: 0.2s;
+  --ease-touch: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --dither-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23F4EADE' fill-opacity='0.9'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23F4EADE' fill-opacity='0.45'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23F4EADE' fill-opacity='0.7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23F4EADE' fill-opacity='0.35'/%3E%3C/svg%3E");
   /* The seventh ingredient (study 2026-08-15): grain inside the glass.
      Defeats 8-bit banding on the onyx base; the strongest anti-clone
@@ -134,9 +139,9 @@
        Privacy links add hover:underline (text-decoration-line).
        The site focus ring sets outline and outline-offset. */
     transition:
-      color 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
-      text-decoration-color 0.3s var(--ease-smooth),
+      color var(--t-touch) var(--ease-touch),
+      border-color var(--t-touch) var(--ease-touch),
+      text-decoration-color var(--t-touch) var(--ease-touch),
       text-decoration-line 0.3s var(--ease-smooth);
   }
 
@@ -410,7 +415,7 @@
     /* .glass-tag:hover changes these three. backdrop-filter stays put. */
     transition:
       background 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
+      border-color var(--t-touch) var(--ease-touch),
       box-shadow 0.3s var(--ease-smooth);
   }
 
@@ -579,7 +584,7 @@
        border-color, box-shadow, and backdrop-filter (fine pointer). */
     transition:
       transform 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
+      border-color var(--t-touch) var(--ease-touch),
       box-shadow 0.3s var(--ease-smooth),
       backdrop-filter 0.3s var(--ease-smooth),
       -webkit-backdrop-filter 0.3s var(--ease-smooth);
@@ -955,9 +960,13 @@ html.lenis body { height: auto; }
      not interpolated while content moves underneath. Border and shadow
      still ease on small screens, where those values actually change. */
   transition:
-    border-color 160ms linear,
+    translate 0.42s var(--ease-settle),
+    border-color var(--t-touch) var(--ease-touch),
     box-shadow 160ms linear;
 }
+/* Going down, the bar leaves the photographs alone. Any move up, or a key
+   press that reaches it, brings it back. */
+#site-header.is-away:not(:focus-within) { translate: 0 -101%; }
 #site-header::before {
   content: "";
   position: absolute;
@@ -1381,7 +1390,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   border-radius: 9999px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 4px 18px rgba(0,0,0,0.30);
   animation: glassBreath 5.5s ease-in-out infinite;
-  transition: transform 0.3s var(--ease-smooth), border-color 0.3s ease;
+  transition: transform 0.3s var(--ease-smooth), border-color var(--t-touch) var(--ease-touch);
 }
 .glass-disc::after {
   content: '';
@@ -1801,7 +1810,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-smooth), color 0.3s ease;
+  transition: background-size 0.4s var(--ease-smooth), color var(--t-touch) var(--ease-touch);
 }
 .link-draw:hover,
 .link-draw:focus-visible { background-size: 100% 1px; }
@@ -2064,6 +2073,21 @@ footer.glass-footer:hover::after { opacity: 1; }
   object-fit: cover;
   object-position: 80% 30%;
 }
+/* The picture opens from its sun: the last light first, then the sky it
+   lights. At rest nothing is laid over it. */
+@property --bloom { syntax: '<percentage>'; inherits: false; initial-value: 165%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .colophon__photo {
+      -webkit-mask-image: radial-gradient(circle farthest-corner at 51% var(--sun-y, 60%), #000 calc(var(--bloom) - 60%), transparent var(--bloom));
+      mask-image: radial-gradient(circle farthest-corner at 51% var(--sun-y, 60%), #000 calc(var(--bloom) - 60%), transparent var(--bloom));
+      animation: bloom linear both;
+      animation-timeline: view();
+      animation-range: entry 18% entry 90%;
+    }
+  }
+}
+@keyframes bloom { from { --bloom: 0%; } to { --bloom: 165%; } }
 .colophon__ground {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2095,6 +2119,7 @@ footer.glass-footer:hover::after { opacity: 1; }
 .colophon__contact { align-self: end; justify-self: start; }
 @media (min-width: 900px) {
   .colophon__photo {
+    --sun-y: 48%;
     height: min(75vw, max(100svh, 44rem));
     object-position: 50% 100%;
   }
@@ -2107,6 +2132,7 @@ footer.glass-footer:hover::after { opacity: 1; }
     padding-top: 0;
   }
   .colophon__sign { grid-column: auto; }
+  .colophon__list { align-self: start; }
 }
 @media (hover: hover) and (pointer: fine) {
   .colophon__list a { min-height: 2.05rem; }
@@ -2118,10 +2144,10 @@ footer.glass-footer:hover::after { opacity: 1; }
 /* Phase 2: tactile hover weight on header chrome. Nav stays bare. */
 #site-header a {
   transition:
-    color 0.35s var(--ease-smooth),
-    opacity 0.35s var(--ease-smooth),
-    border-color 0.35s var(--ease-smooth),
-    background-color 0.35s var(--ease-smooth);
+    color var(--t-touch) var(--ease-touch),
+    opacity var(--t-touch) var(--ease-touch),
+    border-color var(--t-touch) var(--ease-touch),
+    background-color var(--t-touch) var(--ease-touch);
 }
 #site-header:not(.scrolled) a {
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72), 0 0 3px rgba(0, 0, 0, 0.55);
@@ -2190,6 +2216,6 @@ footer.glass-footer:hover::after { opacity: 1; }
   min-width: 44px;
   min-height: 44px;
   font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
-  transition: color 0.3s var(--ease-smooth);
+  transition: color var(--t-touch) var(--ease-touch);
 }
 .m-nav-item:last-child { justify-content: flex-end; }

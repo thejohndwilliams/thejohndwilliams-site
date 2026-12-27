@@ -113,13 +113,20 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
     if (!glassHeaderBound) {
       glassHeaderBound = true;
       let ticking = false;
+      // The bar follows intent, not every pixel: eight in one direction.
+      let turn = window.scrollY;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
       window.addEventListener('scroll', () => {
         if (!ticking) {
           window.requestAnimationFrame(() => {
-            if (window.scrollY > 40) {
-              header.classList.add('scrolled');
-            } else {
-              header.classList.remove('scrolled');
+            const y = window.scrollY;
+            header.classList.toggle('scrolled', y > 40);
+            if (still.matches || y < 240) {
+              header.classList.remove('is-away');
+              turn = y;
+            } else if (Math.abs(y - turn) > 8) {
+              header.classList.toggle('is-away', y > turn);
+              turn = y;
             }
             ticking = false;
           });
@@ -128,6 +135,7 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
       }, { passive: true });
     }
 
+    header.classList.remove('is-away');
     if (window.scrollY > 40) header.classList.add('scrolled');
 
     // Publish the real header height so [data-hero-under] heroes slide

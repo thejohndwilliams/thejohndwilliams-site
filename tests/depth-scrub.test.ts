@@ -108,11 +108,16 @@ describe('/beyond figure and header grammar', () => {
     expect(beyond).toContain('data-bleed-short');
     expect(beyond).toContain("const bannerSizes = '(max-width: 700px) 200vw, 100vw'");
     expect(css).not.toMatch(/\.beyond-banner__img \{[^}]*max-width: 2400px/);
-    expect(css).toMatch(/\.beyond-banner > \.beyond-title \{[^}]*max-width: var\(--shell\)[^}]*padding: 0 var\(--gutter-r\) 5\.333rem var\(--gutter\)/);
-    expect(css).toContain('padding-bottom: 7.111rem');
-    expect(css).toContain('padding-bottom: 10.667rem');
-    expect(css).toMatch(/\.beyond-banner \.beyond-title \.beyond-text \{[^}]*max-width: 42rem/);
-    expect(css).not.toMatch(/\.beyond-title h1[^{]*\{[^}]*text-shadow/);
+    expect(css).toMatch(/\.beyond-banner > \.beyond-title \{[^}]*max-width: var\(--shell\)[^}]*padding: 0 var\(--gutter-r\) 2\.5rem var\(--gutter\)/);
+  });
+
+  it('the word stands behind the tree: blended, unwashed, and a direct child of the band (2026-12-27)', () => {
+    expect(css).toMatch(/\.beyond-word \{[^}]*mix-blend-mode: color-dodge/);
+    expect(css).toMatch(/\.beyond-banner \{[^}]*isolation: isolate/);
+    expect(css).not.toMatch(/\.beyond-word[^{]*\{[^}]*text-shadow/);
+    expect(css).not.toContain('beyond-scrim');
+    // A wrapper with a reveal on it would isolate the word and end the blend.
+    expect(beyond).toMatch(/<\/picture>\s*\{\/\*[\s\S]*?\*\/\}\s*<h1 id="beyond" class="beyond-word beyond-anchor font-serif">Beyond<\/h1>/);
   });
 
   it('every act opens with eyebrow, serif h2, copy; the orphan layer figure has a heading now', () => {
@@ -129,12 +134,11 @@ describe('/beyond figure and header grammar', () => {
     expect(css).toMatch(/\.beyond-text h2 \{[^}]*margin: 0\.5rem 0 1\.5rem/);
   });
 
-  it('one control material on the page: the layer figure Replay box, no glass chip rail', () => {
+  it('one control material on the page: words, no boxes, no glass chip rail (2026-12-27)', () => {
     expect(beyond).not.toContain('glass-chip-rail');
     expect(beyond).toContain('class="depth-mode__btn bfig__action" data-depth-mode="planes"');
     expect(beyond).toContain('class="depth-mode__btn bfig__action" data-depth-mode="points"');
-    expect(css).toMatch(/\.bfig__action \{[^}]*border: 1px solid rgba\(244, 234, 222, 0\.72\)/);
-    expect(css).toMatch(/\.bfig__action \{[^}]*min-height: 44px/);
+    expect(css).toMatch(/\.bfig__action, \.depth-stack__replay \{[^}]*min-height: 44px[^}]*border: 0;/);
     expect(study).not.toContain('glass-chip-rail');
   });
 

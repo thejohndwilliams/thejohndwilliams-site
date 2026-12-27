@@ -57,6 +57,9 @@
     "module": "src/lib/motion.ts",
     "easeReveal": "cubic-bezier(0.22, 0.61, 0.36, 1)",
     "staggerMs": 70,
+    "touch": "0.2s cubic-bezier(0.23, 1, 0.32, 1)",
+    "settle": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "photographsAreCarried": true,
     "reducedMotionStatic": true,
     "teardownOnBeforeSwap": true
   },

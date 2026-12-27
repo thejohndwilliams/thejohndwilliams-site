@@ -108,19 +108,20 @@ const runs = [0.93, 0.8, 0.67, 0.52, 0.45, 0.4, 0.2].map((score) => {
         decoding="async"
       />
     </picture>
-    <div class="beyond-scrim"></div>
-    <!-- The lockup is the Work and Photography hero pattern verbatim:
-         eyebrow, t-title, one lede, inside .reveal so it fades up with the
-         rest of the site. Geometry lives in beyond.css (.beyond-title). -->
-    <header id="beyond" class="beyond-anchor beyond-title">
-      <div class="beyond-text reveal">
+    {/* The word stands in the photograph's sky and behind its tree (John's
+        bookmark: the X-29 crossing the Air & Space masthead). Color dodge
+        lights only what already holds light, so the black branches and the
+        black ground stay in front of the letters. It has to be a sibling of
+        the picture: any wrapper with opacity or a transform breaks the blend. */}
+    <h1 id="beyond" class="beyond-word beyond-anchor font-serif">Beyond</h1>
+    <div class="beyond-title">
+      <div class="beyond-text">
         <p class="eyebrow verb">Lifting</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Beyond</h1>
         <p class="beyond-lede text-base leading-relaxed max-w-xl">
           What a photograph can become once it leaves the frame.
         </p>
       </div>
-    </header>
+    </div>
   </div>
 
   <!-- GLASS (2026-12-26). The pane John described: frost over a photograph,

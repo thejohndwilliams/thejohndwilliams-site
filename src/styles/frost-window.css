@@ -56,7 +56,7 @@
   font-family: 'EB Garamond', Georgia, serif;
   font-size: 1.2rem;
   cursor: pointer;
-  transition: color 0.3s var(--ease-smooth);
+  transition: color var(--t-touch) var(--ease-touch);
 }
 .pane__choice button:hover, .pane__choice button[aria-pressed='true'] { color: var(--ink-1); }
 

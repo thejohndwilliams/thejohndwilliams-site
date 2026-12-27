@@ -3,30 +3,21 @@
    inset is 16px. Section rhythm is padding-top only, so two sections
    never add their padding together. */
 
-/* The photograph and the title are one band - the Work and Photography
-   hero, verbatim: 65vh / 75vh / 80vh at the Tailwind sm and md steps,
-   lockup on the lower left at the page padding, not the column. */
+/* The photograph and its word are one band. The word is set from the
+   photograph's own geometry, not the window's: --iw and --ih are the size the
+   master takes under object-fit: cover, so the baseline stays on the horizon
+   at every width. */
 .beyond-banner {
   position: relative;
   display: flex;
   align-items: flex-end;
+  container-type: size;
+  isolation: isolate;
   width: 100%;
-  min-height: 65vh;
+  height: max(80vh, 25rem);
   margin: 0;
   overflow: hidden;
-  background: #0a0a0a;
-}
-
-@media (min-width: 640px) {
-  .beyond-banner {
-    min-height: 75vh;
-  }
-}
-
-@media (min-width: 768px) {
-  .beyond-banner {
-    min-height: 80vh;
-  }
+  background: #000;
 }
 
 .beyond-banner picture {
@@ -51,94 +42,74 @@
   object-position: 32% 72%;
 }
 
-/* Same stops as .hero-scrim-left. A class keeps style-src at 'self'. */
-.beyond-scrim {
+/* The masthead. It lifts out of the ground as the page opens, stands on the
+   horizon, and goes down behind it as the reader leaves. */
+.beyond-word {
+  --iw: max(100cqw, 100cqh * var(--master));
+  --ih: calc(var(--iw) / var(--master));
   position: absolute;
-  inset: 0;
+  left: var(--edge);
+  top: calc((100cqh - var(--ih)) * var(--py) + var(--ih) * 0.572);
   z-index: 1;
-  pointer-events: none;
-  background-image: linear-gradient(
-    to right,
-    rgba(10, 10, 10, 0.92) 0%,
-    rgba(10, 10, 10, 0.78) 22%,
-    rgba(10, 10, 10, 0.56) 44%,
-    rgba(10, 10, 10, 0.28) 68%,
-    rgba(10, 10, 10, 0) 100%
-  );
+  margin: 0;
+  /* Never taller than the sky it stands in. */
+  font-size: min(var(--word), (100cqh - var(--ih)) * var(--py) * 1.27 + var(--ih) * 0.572 * 1.27);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: #c9b89f;
+  mix-blend-mode: color-dodge;
+  translate: -0.04em -0.78em;
 }
 
-/* Lockup padding = the Work hero's px-6 / sm:px-10 / lg:px-20 and
-   pb-12 / sm:pb-16 / md:pb-24, written here because this selector
-   outranks the utilities. The site's spacing scale is the 8pt grid in
-   tailwind.config (6 = 2.667rem = 48px, 10 = 4.444rem = 80px,
-   12 = 5.333rem = 96px, 16 = 7.111rem = 128px, 20 = 8.889rem = 160px,
-   24 = 10.667rem = 192px), not Tailwind's defaults; measured against
-   /work at 390 / 640 / 768 / 1024 / 1440 on 2026-10-28. */
+.beyond-banner {
+  --master: 1.332;
+  --py: 0.72;
+  --word: 31.5cqw;
+}
+
 .beyond-banner > .beyond-title {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: var(--shell);
   margin-inline: auto;
-  padding: 0 var(--gutter-r) 5.333rem var(--gutter);
-}
-
-@media (min-width: 640px) {
-  .beyond-banner > .beyond-title {
-    padding-bottom: 7.111rem;
-  }
+  padding: 0 var(--gutter-r) 2.5rem var(--gutter);
 }
 
 @media (min-width: 768px) {
-  .beyond-banner > .beyond-title {
-    padding-bottom: 10.667rem;
-  }
-}
-
-/* The lockup block is the Work hero's max-w-2xl (42rem), not the page
-   column's 680px text measure. */
-.beyond-banner .beyond-title .beyond-text {
-  max-width: 42rem;
+  .beyond-banner > .beyond-title { padding-bottom: 4rem; }
 }
 
 @media (max-width: 700px) {
-  /* The frame is wider than the phone band, so cover keeps the full
-     height (sky and ground) and trims the sides. Sit the window on the
-     tree, whose branches reach about 85% across the master.
-     Portrait phones keep a half-viewport floor. A short landscape band
-     grows with the title so the eyebrow, heading, and lede stay inside. */
-  .beyond-banner {
-    min-height: 49svh;
-  }
+  .beyond-banner { height: max(72svh, 25rem); --py: 1; }
+  .beyond-banner__img { object-position: 92% 100%; }
+}
 
-  /* The phone band is capped at half the viewport. A shorter text block
-     leaves the warm sky above the eyebrow instead of only the black foreground. */
-  .beyond-banner > .beyond-title {
-    padding-bottom: 1rem;
-  }
+/* A wide, short window shows less sky: the whole word stands clear of the
+   tree instead of losing its last letter behind it. */
+@media (min-aspect-ratio: 2/1) {
+  .beyond-banner { --word: calc((66cqw - var(--edge)) / 2.7); }
+}
 
-  .beyond-title .beyond-lede {
-    margin-top: 0.85rem;
-  }
+/* An upright tablet trims the sides too: keep the tree in the frame. */
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .beyond-banner__img { object-position: 74% 72%; }
+}
 
-  .beyond-banner__img {
-    object-position: 92% 100%;
-  }
-
-  /* The lede runs the full column, so the scrim rises from the bottom.
-     Same 0.92-to-0 family as .hero-scrim-left. The dark stops cover the
-     text; above that the sky stays visible. */
-  .beyond-scrim {
-    background-image: linear-gradient(
-      to top,
-      rgba(10, 10, 10, 0.92) 0%,
-      rgba(10, 10, 10, 0.86) 28%,
-      rgba(10, 10, 10, 0.62) 58%,
-      rgba(10, 10, 10, 0.28) 74%,
-      rgba(10, 10, 10, 0) 100%
-    );
+@media (prefers-reduced-motion: no-preference) {
+  .beyond-word { animation: beyond-lift 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards; }
+  @supports (animation-timeline: scroll()) {
+    .beyond-word {
+      animation: beyond-lift 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards, beyond-set linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 80vh;
+    }
   }
 }
+@keyframes beyond-lift { from { translate: -0.04em -0.02em; } }
+@keyframes beyond-set { to { transform: translateY(0.72em); } }
 
 .beyond-section {
   padding-top: 64px;
@@ -163,27 +134,6 @@
   letter-spacing: -0.015em;
 }
 
-/* The heading carries the Work hero's own type and spacing (t-title,
-   mb-4 / sm:mb-5). No text-shadow: the scrim is the legibility
-   control, never a painted halo. The lede follows at the heading's
-   margin, so the three lines read as one lockup. */
-.beyond-title .beyond-lede {
-  margin-top: 0;
-}
-
-/* On a short landscape phone the title fills the band, so the eyebrow
-   sits at the top of the frame where the portrait scrim has faded.
-   Hold the same 0.92 black through the text. */
-@media (max-width: 700px) and (orientation: landscape) {
-  .beyond-scrim {
-    background-image: linear-gradient(
-      to top,
-      rgba(10, 10, 10, 0.92) 0%,
-      rgba(10, 10, 10, 0.88) 60%,
-      rgba(10, 10, 10, 0.78) 100%
-    );
-  }
-}
 
 .beyond-section > .beyond-col + .beyond-col,
 .beyond-section > .beyond-layers + .beyond-col {
@@ -467,39 +417,30 @@ main > .beyond-section:last-child {
   margin-top: 1.5rem;
 }
 
-/* Actions: the layer figure's Replay, verbatim, for every figure.
-   Toggles (Planes / Points) use the same box; aria-pressed lights it. */
-.bfig__action {
+/* Actions are words, not boxes (John's bookmark: details made seamless, the
+   trim taken off). The one in use is lit and underlined. */
+.bfig__action, .depth-stack__replay {
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  margin: 0;
-  padding: 0.55rem 1.1rem;
-  background: transparent;
-  border: 1px solid rgba(244, 234, 222, 0.72);
+  margin: 0 1.1rem 0 0;
+  padding: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
+  border: 0;
   border-radius: 0;
-  color: #f4eade;
+  color: var(--ink-1);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-weight: 500;
   font-size: 0.9375rem;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 160ms linear, color 160ms linear;
+  transition: color var(--t-touch) var(--ease-touch), background-size var(--t-touch) var(--ease-touch);
 }
-
-.bfig__action[aria-pressed='false'] {
-  border-color: rgba(244, 234, 222, 0.32);
-  color: rgba(244, 234, 222, 0.62);
-}
-
-.bfig__action:hover,
-.bfig__action[aria-pressed='true'] {
-  border-color: #f4eade;
-  color: #f4eade;
-}
+.bfig__action[aria-pressed='false'] { color: var(--ink-3); background-size: 0 1px; }
+.bfig__action:hover, .bfig__action[aria-pressed='true'] { color: var(--ink-1); background-size: 100% 1px; }
 
 .bfig__action:focus {
   outline: none;
@@ -581,7 +522,7 @@ main > .beyond-section:last-child {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: rgba(244, 234, 222, 0.45);
-  transition: color 160ms linear;
+  transition: color var(--t-touch) var(--ease-touch);
 }
 
 .bfig__tick.is-current {

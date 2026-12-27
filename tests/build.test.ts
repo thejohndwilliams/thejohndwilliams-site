@@ -899,7 +899,8 @@ describe('enforcement-gates case study', () => {
       expect(row).not.toMatch(/\sstyle="/);
     }
     const t = sample.test;
-    expect(rows[1]).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
+    const said = rows[1].replace(/<\/?b\b[^>]*>/g, '');
+    expect(said).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
     expect(rows[1]).toContain(`${t.auto_fp} good messages`);
     expect((work.match(/<a class="course"/g) || []).length).toBe(2);
   });

@@ -8,12 +8,12 @@
   min-height: 44px;
   margin-bottom: 0.6rem;
   color: var(--ink-2);
-  transition: color 0.3s var(--ease-smooth);
+  transition: color var(--t-touch) var(--ease-touch);
 }
 .print__back:hover { color: var(--ink-1); }
 .print__body .photo-frame { margin-inline: 0; }
 .print__foot { display: grid; gap: 2.25rem clamp(2rem, 6vw, 6.5rem); margin-top: 1.75rem; }
-.print__room a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-3); transition: color 0.3s var(--ease-smooth); }
+.print__room a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-3); transition: color var(--t-touch) var(--ease-touch); }
 .print__room a:hover { color: var(--ink-1); }
 .print__words h1 { max-width: 15em; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.9rem); line-height: 1.1; letter-spacing: -0.015em; }
 .print__words .photo-note { max-width: 32rem; margin-top: 1rem; color: var(--ink-2); line-height: 1.65; }

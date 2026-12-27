@@ -365,7 +365,7 @@
   font-style: normal;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: border-color 160ms linear, color 160ms linear;
+  transition: border-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch);
 }
 
 .enf-action:hover {
