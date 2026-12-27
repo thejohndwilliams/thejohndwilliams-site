@@ -253,6 +253,7 @@ function init(): void {
   let last = 0;
   let clock = 40;
   let seen = false;
+  let facing = false;
   let chosen = -1;
   let shown = -1;
   let asked = false;
@@ -320,7 +321,8 @@ function init(): void {
     }
     clock += dt / 1000;
     if (!asked) {
-      watched += dt;
+      // The lanterns wait until the reader is actually in front of the field.
+      if (facing || watched > FIRST) watched += dt;
       if (chosen < 0 && watched > FIRST && watched < FIRST + STAY) choose(0);
       else if (watched >= FIRST + STAY) { asked = true; choose(-1); }
     }
@@ -425,9 +427,11 @@ function init(): void {
     }
     root.classList.add('is-live');
     const io = new IntersectionObserver((entries) => {
-      seen = entries[entries.length - 1].isIntersecting;
+      const now = entries[entries.length - 1];
+      seen = now.isIntersecting;
+      facing = now.intersectionRatio >= 0.6;
       if (seen) wake(); else { window.cancelAnimationFrame(raf); raf = 0; }
-    }, { threshold: 0.12 });
+    }, { threshold: [0.12, 0.6] });
     io.observe(stage);
     signal.addEventListener('abort', () => io.disconnect(), { once: true });
   };
