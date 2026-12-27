@@ -112,10 +112,10 @@ async function assertPlatePainted(fig: Locator): Promise<void> {
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`/beyond/ paints the chosen plate at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+  test(`/beyond/depth/ paints the chosen plate at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.goto('/beyond/');
+    await page.goto('/beyond/depth/');
 
     await expect(page.locator('figure.kinetic-plate, figure.kplate3d')).toHaveCount(0);
     await expect(page.locator('[data-depth-photo] img')).toBeVisible();

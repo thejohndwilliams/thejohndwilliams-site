@@ -97,25 +97,3 @@ test('an open print keeps its light while the others step back', async ({ page }
   await expect.poll(() => prints.nth(0).evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   await expect.poll(() => prints.nth(1).evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.3);
 });
-
-test('the word on Beyond stands on the horizon at every width', async ({ page }) => {
-  for (const [width, height] of [[1440, 900], [1024, 700], [390, 844]]) {
-    await page.setViewportSize({ width, height });
-    await page.goto('/beyond/');
-    await page.waitForTimeout(2800);
-    const got = await page.evaluate(() => {
-      const word = document.querySelector('.beyond-word')!;
-      const img = document.querySelector<HTMLImageElement>('.beyond-banner__img')!;
-      const band = img.getBoundingClientRect();
-      const py = Number.parseFloat(getComputedStyle(img).objectPosition.split(' ')[1]) / 100;
-      const scale = Math.max(band.width / 1200, band.height / 901);
-      const horizon = band.top + (band.height - 901 * scale) * py + 901 * scale * 0.572;
-      const style = getComputedStyle(word);
-      const box = word.getBoundingClientRect();
-      return { blend: style.mixBlendMode, off: (box.top + Number.parseFloat(style.fontSize) * 0.78 - horizon) / band.height, right: box.right - band.right };
-    });
-    expect(got.blend).toBe('color-dodge');
-    expect(Math.abs(got.off), `${width}`).toBeLessThan(0.03);
-    expect(got.right, `${width}`).toBeLessThanOrEqual(1);
-  }
-});

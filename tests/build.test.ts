@@ -59,13 +59,13 @@ describe('Astro Build', () => {
     expect(xml).toContain('<image:license>');
   });
 
-  it('emits /beyond carrying the relief render set (the experiments wing)', () => {
+  it('emits /beyond/surface/ carrying the relief render set', () => {
     // The page is only worth shipping if the renders ship with it. These
     // assets are produced OUTSIDE the repo (relief_render.py needs a
     // panel-resolution depth pass and a ~900 KB luminance plate per frame),
     // so nothing in the build regenerates them: a careless `git clean` or a
     // partial copy would leave a page of broken frames with a green build.
-    expect(fs.existsSync(path.join(distDir, 'beyond', 'index.html'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'beyond', 'surface', 'index.html'))).toBe(true);
 
     const relief = path.join(distDir, 'images', 'relief');
     expect(fs.existsSync(relief)).toBe(true);
@@ -631,83 +631,58 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(about).not.toContain('Credentials &amp; Practice');
     expect(about).not.toContain('<h2>Outside of work</h2>');
   });
-  it('beyond: photograph at rest, plates stay in templates until a mode is chosen', async () => {
-    const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
-    const live = beyond.replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, '');
-    const mainStart = beyond.indexOf('<main');
-    const mainEnd = beyond.indexOf('</main>');
-    const main = beyond.slice(mainStart, mainEnd);
-    // Trailing space keeps the figure class from matching __canvas / __stage.
+  it('beyond: one photograph, five names, and nothing to operate (2026-12-27)', () => {
+    const html = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    expect(main).not.toMatch(/<(canvas|video|button|input|template)\b/);
+    expect((main.match(/<img\b/g) || []).length).toBe(6);
+    expect((main.match(/class="way__name"/g) || []).length).toBe(5);
+    expect(main).toContain('Lone tree against a smoldering horizon');
+    const words = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
+    expect(words.length).toBeLessThanOrEqual(60);
+    for (const href of ['/measured-light/', '/beyond/depth/', '/beyond/surface/', '/beyond/texture/', '/beyond/systems-atlas/']) {
+      expect(main).toContain(`href="${href}"`);
+      expect(fs.existsSync(path.join(distDir, href, 'index.html')), href).toBe(true);
+    }
+    // Old addresses still land on the right name.
+    for (const id of ['light', 'depth', 'relief', 'texture', 'systems']) expect(main).toContain(`id="${id}"`);
+  });
+  it('the studies keep their figures, each on a page of its own', async () => {
+    const read = (p: string) => fs.readFileSync(path.join(distDir, 'beyond', p, 'index.html'), 'utf8');
+    const depth = read('depth');
+    const live = depth.replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, '');
     // Nothing is mounted on first paint: a resting visit opens no depth WebGL context.
     expect((live.match(/class="kplate3d /g) || []).length).toBe(0);
     expect((live.match(/class="kinetic-plate /g) || []).length).toBe(0);
-    expect((beyond.match(/class="kplate3d /g) || []).length).toBe(4);
-    expect((beyond.match(/class="kinetic-plate /g) || []).length).toBe(4);
-    expect((beyond.match(/data-study-tpl=/g) || []).length).toBe(4);
+    expect((depth.match(/class="kplate3d /g) || []).length).toBe(4);
+    expect((depth.match(/class="kinetic-plate /g) || []).length).toBe(4);
+    expect((depth.match(/data-study-tpl=/g) || []).length).toBe(4);
     expect((live.match(/Hologram · stacked planes/g) || []).length).toBe(0);
-    expect(beyond).toContain('Hologram · stacked planes');
-    expect(beyond).toContain('Point cloud · true depth');
-    expect(beyond).toContain('data-depth-layers');
-    expect(beyond).toContain('id="depth-layers"');
-    expect(beyond).not.toMatch(/id="depth-layers"[^>]*\shidden/);
-    expect(beyond).toContain('class="beyond-banner"');
-    expect(beyond).toContain('Lone tree against a smoldering horizon');
-    expect((beyond.match(/id="depth-stack"/g) || []).length).toBe(1);
-    expect((beyond.match(/id="depth-separation"/g) || []).length).toBe(1);
-    expect(beyond).toContain('The photograph separated into five depth layers, far to near.');
-    expect(beyond).toContain('data-autoplay="0"');
-    const banner = beyond.match(/<img\b[^>]*beyond-banner__img[^>]*>/i)?.[0];
-    expect(banner, 'banner img').toBeTruthy();
-    expect(banner).toContain('fetchpriority="high"');
-    expect(banner).toContain('width="1200"');
-    expect(banner).toContain('height="901"');
-    expect(banner).not.toContain('style=');
-    const bannerPicture = beyond.slice(beyond.indexOf('class="beyond-banner"'), beyond.indexOf('id="beyond"'));
-    for (const tag of bannerPicture.match(/<(?:img|source)\b[^>]*>/gi) || []) {
-      const srcset = tag.match(/\bsrcset="([^"]+)"/)?.[1];
-      expect(srcset, tag).toBeTruthy();
-      for (const part of srcset!.split(',')) {
-        const candidate = part.trim().match(/^(\S+)\s+(\d+)w$/);
-        expect(candidate, part).toBeTruthy();
-        const file = await sharp(path.join(process.cwd(), 'public', candidate![1])).metadata();
-        expect(file.width, candidate![1]).toBe(Number(candidate![2]));
+    expect(depth).toContain('Hologram · stacked planes');
+    expect(depth).toContain('Point cloud · true depth');
+    expect(depth).not.toMatch(/id="depth-layers"[^>]*\shidden/);
+    expect((depth.match(/id="depth-stack"/g) || []).length).toBe(1);
+    expect((depth.match(/id="depth-separation"/g) || []).length).toBe(1);
+    expect(depth).toContain('The photograph separated into five depth layers, far to near.');
+    expect(depth).toContain('data-autoplay="0"');
+    const surface = read('surface');
+    expect(surface).toContain('Seven depths, one photograph.');
+    expect((surface.match(/class="depth-scrub__frame/g) || []).length).toBe(2);
+    expect(surface).toMatch(/<input[^>]*type="range"[^>]*max="6"[^>]*aria-valuetext="4 mm"[^>]*data-scrub-range/);
+    const texture = read('texture');
+    for (const file of ['img-2528', 'dsc-0014', 'dscf1022']) expect(texture).toContain(file);
+    for (const [name, html] of [['Depth', depth], ['Surface', surface], ['Texture', texture], ['Beyond', fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')]] as const) {
+      const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+      expect((main.match(/<h1\b/g) || []).length, name).toBe(1);
+      expect(main, name).not.toContain('—');
+      expect(main, name).not.toContain('glass-chip-rail');
+      for (const tag of html.match(/<img\b[^>]*>/gi) || []) {
+        const src = tag.match(/\bsrc="([^"]+)"/)?.[1] ?? tag.match(/\bdata-src="([^"]+)"/)?.[1];
+        expect(src, tag).toBeTruthy();
+        const meta = await sharp(path.join(process.cwd(), 'public', src!)).metadata();
+        expect(String(meta.width), src).toBe(tag.match(/\bwidth="(\d+)"/)?.[1]);
+        expect(String(meta.height), src).toBe(tag.match(/\bheight="(\d+)"/)?.[1]);
       }
-    }
-    const stackBase = beyond.match(/<img\b[^>]*depth-stack__base[^>]*>/i)?.[0];
-    expect(stackBase, 'depth stack base').toBeTruthy();
-    expect(stackBase).toContain('loading="lazy"');
-    expect(stackBase).not.toContain('fetchpriority');
-    expect((beyond.match(/fetchpriority="high"/g) || []).length).toBe(2);
-    expect(beyond).not.toContain('Beyond%20Photography');
-    expect(beyond).toContain('img-2528');
-    expect(beyond).toContain('dsc-0014');
-    expect(beyond).toContain('dscf1022');
-    expect(beyond).toContain('>Contact<');
-    expect(main).not.toContain('>Contact<');
-    expect(main).not.toContain('—');
-    expect(main).toContain('Back to the photographs');
-    // 2026-10-28 rebuild: the hero is full-bleed under the bleed-short
-    // exemption, the seven relief thumbnails are one scrubbed figure, and
-    // the page's controls share the layer figure's box (no glass chip rail).
-    expect(banner).toContain('data-bleed-short');
-    expect(main).toContain('Seven depths, one photograph.');
-    expect((main.match(/class="depth-scrub__frame/g) || []).length).toBe(2);
-    expect(main).toMatch(/<input[^>]*type="range"[^>]*max="6"[^>]*aria-valuetext="4 mm"[^>]*data-scrub-range/);
-    expect(main).not.toContain('glass-chip-rail');
-    expect(main).not.toContain('depth-grid');
-    expect(main).not.toContain('The depth studies');
-    const imgs = beyond.match(/<img\b[^>]*>/gi) || [];
-    expect(imgs.length).toBeGreaterThan(0);
-    for (const tag of imgs) {
-      const src = tag.match(/\bsrc="([^"]+)"/)?.[1] ?? tag.match(/\bdata-src="([^"]+)"/)?.[1];
-      const width = tag.match(/\bwidth="(\d+)"/)?.[1];
-      const height = tag.match(/\bheight="(\d+)"/)?.[1];
-      expect(src, tag).toBeTruthy();
-      expect(width, src).toBeTruthy();
-      expect(height, src).toBeTruthy();
-      const meta = await sharp(path.join(process.cwd(), 'public', src!)).metadata();
-      expect(String(meta.width), src).toBe(width);
-      expect(String(meta.height), src).toBe(height);
     }
   });
   it('depth: draft figure is noindex, unlinked from the sitemap, and has no inline styles', () => {
@@ -1115,11 +1090,10 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).toContain('data-ml-archive');
     expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-2.avif'))).toBe(true);
   });
-  it('is findable: one line on the home page and an act of its own on Beyond', () => {
+  it('is findable: one line on the home page and a name of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
     const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
-    expect(beyond).toContain('id="light"');
-    expect(beyond).toMatch(/<section id="light" class="field[\s\S]*?href="\/measured-light\/"/);
+    expect(beyond).toMatch(/<li class="way" id="light"[^>]*>\s*<a class="way__link" href="\/measured-light\/"/);
   });
   it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
     expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');
@@ -1160,7 +1134,7 @@ describe('iPhone Duo (2026-11-24)', () => {
     return fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
   };
   it('heroes keep their lockup clear of the header on short screens', () => {
-    expect(css()).toMatch(/\[data-hero-under\]:not\(\.about-hero\):not\(\.beyond-banner\)\{padding-top:calc\(var\(--header-h\) \+ 1\.333rem\)\}/);
+    expect(css()).toMatch(/\[data-hero-under\]:not\(\.about-hero\)\{padding-top:calc\(var\(--header-h\) \+ 1\.333rem\)\}/);
   });
   it('lockups take the side safe-area inset as a floor', () => {
     const all = css();

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudyHead from '../../components/StudyHead.astro';
+import LiquidPlate from '../../components/LiquidPlate.astro';
+import '../../styles/beyond.css';
+---
+
+<BaseLayout
+  title="Texture"
+  description="Wallpapers, textures and color palettes, each taken from one photograph by John D. Williams. Free to take."
+  ogImage="/og/photography/dscf1022.jpg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  bodyClass="page-beyond"
+>
+  <StudyHead title="Texture">
+    Wallpapers, textures and color palettes, each taken from one photograph.
+    Free to take.
+  </StudyHead>
+
+  <section id="texture" class="beyond-section beyond-anchor">
+    <div class="beyond-col">
+      <div class="beyond-plates">
+        <LiquidPlate src="img-2528" alt="A ribbon of light drawn in the dark" label="Ribbon" note="A ribbon of light drawn in the dark." index={0} />
+        <LiquidPlate src="dsc-0014" alt="A carved ram emerging from black" label="Ram" note="A carved ram emerging from black." index={1} />
+        <LiquidPlate src="dscf1022" alt="A wall combed into vertical ribs of light and shadow" label="Stone" note="A wall, raked into ribs of light." index={2} />
+      </div>
+    </div>
+  </section>
+
+  <section class="beyond-section">
+    <div class="beyond-col">
+      <p class="beyond-return"><a href="/beyond/systems-atlas/">Next: systems</a></p>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/beyond-study';
+  </script>
+</BaseLayout>

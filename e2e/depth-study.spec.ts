@@ -1,10 +1,10 @@
-// /beyond keeps the photograph in the frame until a mode is chosen.
+// /beyond/depth/ keeps the photograph in the frame until a mode is chosen.
 // One plate mounts at a time. The other subjects stay in <template>.
 import { test, expect } from '@playwright/test';
 
 test.describe('depth study selector', () => {
   test('the photograph rests, and one mode mounts at a time', async ({ page }) => {
-    await page.goto('/beyond/');
+    await page.goto('/beyond/depth/');
     const group = page.getByRole('group', { name: 'Depth study' });
     const buttons = group.getByRole('button');
     await expect(buttons).toHaveCount(4);
@@ -60,17 +60,9 @@ test.describe('depth study selector', () => {
   });
 });
 
-test('the banner and the depth figure stay put when a mode is chosen', async ({ page }) => {
+test('the depth figure stays put when a mode is chosen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/beyond/?still=flat');
-  const banner = page.locator('.beyond-banner__img');
-  await expect(banner).toBeVisible();
-  const shell = await page.locator('.beyond-banner').boundingBox();
-  const band = await banner.boundingBox();
-  const viewport = page.viewportSize();
-  expect(shell?.width).toBeGreaterThan((viewport?.width ?? 0) - 2);
-  expect(band?.width).toBeGreaterThan((viewport?.width ?? 0) - 2);
-  expect(band?.height).toBeGreaterThan(200);
+  await page.goto('/beyond/depth/?still=flat');
   const stack = page.locator('#depth-layers #depth-stack');
   await expect(stack).toBeVisible();
   await stack.scrollIntoViewIfNeeded();
@@ -96,67 +88,9 @@ test('the banner and the depth figure stay put when a mode is chosen', async ({ 
   expect(await sep()).toBeLessThan(0.05);
 });
 
-test('the title stays inside the banner on short landscape phones', async ({ page }) => {
-  // Measured at rest: the word rises out of the ground as the page opens.
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const sizes = [
-    { width: 667, height: 375 },
-    { width: 640, height: 360 },
-    { width: 568, height: 320 },
-    { width: 390, height: 844 },
-    { width: 1440, height: 900 },
-  ] as const;
-  for (const size of sizes) {
-    await page.setViewportSize({ width: size.width, height: size.height });
-    await page.goto('/beyond/?still=flat');
-    const label = `${size.width}x${size.height}`;
-    await expect(page.locator('.beyond-banner .eyebrow'), label).toBeVisible();
-    await expect(page.locator('.beyond-banner h1'), label).toBeVisible();
-    await expect(page.locator('.beyond-banner .beyond-lede'), label).toBeVisible();
-    const boxes = await page.evaluate(() => {
-      const rect = (el: Element) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
-      };
-      return {
-        banner: rect(document.querySelector('.beyond-banner')!),
-        eyebrow: rect(document.querySelector('.beyond-banner .eyebrow')!),
-        h1: rect(document.querySelector('.beyond-banner h1')!),
-        lede: rect(document.querySelector('.beyond-banner .beyond-lede')!),
-        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      };
-    });
-    expect(boxes.overflow, label).toBeLessThanOrEqual(0);
-    for (const name of ['eyebrow', 'h1', 'lede'] as const) {
-      const box = boxes[name];
-      expect(box.width, `${label} ${name}`).toBeGreaterThan(0);
-      expect(box.height, `${label} ${name}`).toBeGreaterThan(0);
-      expect(box.y, `${label} ${name} top`).toBeGreaterThanOrEqual(boxes.banner.y - 1);
-      expect(box.bottom, `${label} ${name} bottom`).toBeLessThanOrEqual(boxes.banner.bottom + 1);
-      expect(box.x, `${label} ${name} left`).toBeGreaterThanOrEqual(boxes.banner.x - 1);
-      expect(box.right, `${label} ${name} right`).toBeLessThanOrEqual(boxes.banner.right + 1);
-    }
-  }
-});
-
-test('a phone shows the intro on the first screen and a full-width figure', async ({ page }) => {
+test('a phone shows a full-width figure', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/beyond/?still=flat');
-  await expect(page.locator('.beyond-banner')).toBeVisible();
-  const band = await page.locator('.beyond-banner').boundingBox();
-  expect(band?.height).toBeGreaterThan(844 * 0.35);
-  expect(band?.height).toBeLessThanOrEqual(844 * 0.72 + 1);
-  const intro = await page.locator('.beyond-lede').boundingBox();
-  expect((intro?.y ?? 9999) + (intro?.height ?? 9999)).toBeLessThan(844);
-  const img = page.locator('.beyond-banner__img');
-  await expect(img).toBeVisible();
-  const pos = await img.evaluate((el) => getComputedStyle(el).objectPosition);
-  expect(pos).toBe('92% 100%');
-  const sharp = await img.evaluate((node) => {
-    const el = node as HTMLImageElement;
-    return { css: el.clientWidth, bitmap: el.naturalWidth };
-  });
-  expect(sharp.bitmap).toBeGreaterThanOrEqual(sharp.css * 2);
+  await page.goto('/beyond/depth/?still=flat');
   const col = page.locator('#depth-layers .beyond-col');
   const fit = page.locator('#depth-stack .depth-stack__fit');
   await fit.scrollIntoViewIfNeeded();
@@ -168,7 +102,7 @@ test('a phone shows the intro on the first screen and a full-width figure', asyn
 
 test('the figure fills the column on an ipad width', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
-  await page.goto('/beyond/?still=flat');
+  await page.goto('/beyond/depth/?still=flat');
   const fit = page.locator('#depth-stack .depth-stack__fit');
   await fit.scrollIntoViewIfNeeded();
   const colBox = await page.locator('#depth-layers .beyond-col').boundingBox();
@@ -199,7 +133,7 @@ test('each study fills its stage and the strip uses one frame', async ({ page })
   for (const width of widths) {
     const height = width === 390 ? 844 : width === 820 ? 1180 : width === 1024 ? 800 : 900;
     await page.setViewportSize({ width, height });
-    await page.goto('/beyond/?still=flat');
+    await page.goto('/beyond/depth/?still=flat');
     for (const study of STUDIES) {
       await page.getByRole('button', { name: study.name, exact: true }).click();
       const img = page.locator('#depth [data-depth-photo] img');
@@ -259,7 +193,7 @@ test('no-js shows the photograph and every depth subject, with no plates', async
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
-    await page.goto('/beyond/');
+    await page.goto('/beyond/depth/');
     await expect(page.locator('[data-depth-slot] [data-depth-photo] img')).toBeVisible();
     await expect(page.locator('[data-depth-slot] .kplate3d')).toHaveCount(0);
     await expect(page.locator('[data-depth-slot] .kinetic-plate')).toHaveCount(0);

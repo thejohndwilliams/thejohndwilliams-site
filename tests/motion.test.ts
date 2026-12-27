@@ -51,7 +51,6 @@ describe('phase 2 motion runtime', () => {
     expect(css).toContain('.section-seam::before');
     expect(css).toMatch(/prefers-reduced-transparency: reduce/);
     expect(css).toMatch(/update: slow/);
-    expect(css).not.toMatch(/\.beyond-banner__img[^{]*\{[^}]*opacity:\s*0\./);
     const live = css.replace(/\/\*[\s\S]*?\*\//g, '');
     expect(live).not.toContain('mask-image: url(');
     expect(live).not.toContain('backdrop-filter: url(');

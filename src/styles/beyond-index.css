@@ -1,0 +1,80 @@
+/* /beyond/: five names and one photograph. */
+.ways__line {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.ways img { display: block; width: 100%; height: auto; }
+.ways__list { margin: 0; padding: 0; list-style: none; }
+.ways__head .t-title { margin: 0; letter-spacing: -0.015em; }
+.way__link { color: var(--ink-1); }
+.way__name {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+  line-height: 1.2;
+}
+
+/* A hand that touches: the photographs hang one under another, each with its
+   name. Nothing waits behind a hover. */
+.ways__rest { margin: 0; }
+.ways__rest .ways__line { display: none; }
+.ways__head { padding: 1.75rem var(--gutter-r) 0 var(--gutter); }
+.ways__list {
+  display: grid;
+  gap: 4.5rem 2.5rem;
+  padding: 4rem var(--gutter-r) 0 var(--gutter);
+}
+.way { scroll-margin-top: calc(var(--header-h, 88px) + 1.5rem); }
+.way__link { display: flex; flex-direction: column; align-items: flex-start; }
+.way__plate { display: contents; }
+.way__plate picture { order: 1; width: min(100%, 62vh * var(--r)); }
+.way__name { order: 2; margin-top: 1rem; }
+.way__plate .ways__line { order: 3; margin-top: 0.25rem; }
+@media (min-width: 700px) { .ways__list { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+/* A hand that points: the names stand at the left, the photograph at the
+   right, whole, at its own shape. One changes for another and nothing moves. */
+@media (min-width: 900px) and (min-height: 520px) and (hover: hover) {
+  .ways {
+    --names: clamp(13rem, 19vw, 21rem);
+    --top: clamp(1rem, 3vh, 2.5rem);
+    /* The header's own edge, until the window outgrows the shell. */
+    --right: min(var(--edge), 6rem);
+    --wall-h: calc(100svh - var(--header-h, 107px) - 2 * var(--top) - 2.6rem);
+    --wall-w: calc(100vw - var(--edge) - var(--right) - var(--names));
+    position: relative;
+    display: grid;
+    grid-template: auto 1fr / var(--names) 1fr;
+    min-height: calc(100svh - var(--header-h, 107px));
+    padding: var(--top) var(--right) var(--top) var(--edge);
+  }
+  .ways__head { grid-area: 1 / 1; padding: 0; }
+  .ways__list { grid-area: 2 / 1; display: block; align-self: end; padding: 0; }
+  .ways__rest .ways__line { display: block; }
+  .way__link { display: inline-flex; }
+  .way__name { margin: 0; padding: 0.42rem 1.5rem 0.42rem 0; transition: color var(--t-touch) var(--ease-touch); }
+  .ways:has(.way.is-on) .way:not(.is-on) .way__name { color: var(--ink-3); }
+
+  .ways__rest, .way__plate {
+    position: absolute;
+    top: var(--top);
+    right: var(--right);
+    display: block;
+    width: min(var(--wall-w), var(--wall-h) * var(--r));
+    transition: opacity 0.6s linear;
+  }
+  .way__plate picture { width: auto; }
+  .way__plate .ways__line { margin-top: 0.8rem; }
+  .way__plate { opacity: 0; pointer-events: none; }
+  .way.is-on .way__plate { opacity: 1; pointer-events: auto; }
+  .ways:has(.way.is-on) .ways__rest { opacity: 0; }
+  /* Without the script, for as long as the name is under the hand. */
+  .ways:not(.is-live) .way:is(:hover, :focus-within) .way__plate { opacity: 1; }
+  .ways:not(.is-live):has(.way:is(:hover, :focus-within)) .ways__rest { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ways .ways__rest, .ways .way__plate { transition: none; }
+}

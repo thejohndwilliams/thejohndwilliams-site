@@ -16,7 +16,7 @@ describe('depth stack draft route', () => {
   const nav = read('src/utils/date.ts');
   const header = read('src/components/Header.astro');
   const footer = read('src/components/Footer.astro');
-  const beyond = read('src/pages/beyond.astro');
+  const beyond = read('src/pages/beyond/depth.astro');
   const photos = read('src/data/photography.ts');
 
   it('stays off the three public planes until John publishes it', () => {
@@ -32,7 +32,7 @@ describe('depth stack draft route', () => {
     expect(nav).not.toContain('/depth');
     expect(header).not.toContain('/depth/');
     expect(footer).not.toContain('/depth/');
-    expect(beyond).not.toContain('/depth/');
+    expect(beyond).not.toContain('href="/depth/');
     expect(beyond).toContain('DepthStack');
     expect(beyond).toContain('autoplay={false}');
     expect(photos).not.toContain('/images/depth/');

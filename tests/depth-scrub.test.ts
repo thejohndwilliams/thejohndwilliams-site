@@ -15,15 +15,16 @@ describe('relief depth scrub (the seven depths as one figure)', () => {
   const script = read('src/scripts/depth-scrub.ts');
   const relief = read('src/components/ReliefStudies.astro');
   const css = read('src/styles/beyond.css');
-  const beyond = read('src/pages/beyond.astro');
 
   it('replaces the thumbnail grid and is wired into the page bootstrap', () => {
     expect(relief).toContain('<DepthScrub />');
     expect(relief).not.toContain('depth-grid');
     expect(relief).not.toContain('depth__label');
-    expect(beyond).toContain("import { initDepthScrub } from '../scripts/depth-scrub'");
-    // Once on load and once per view-transition swap, like the depth study.
-    expect(beyond.match(/initDepthScrub\(\)/g)).toHaveLength(2);
+    // On load and after every view-transition swap, like the depth study.
+    const study = read('src/scripts/beyond-study.ts');
+    expect(study).toMatch(/function start\(\)[\s\S]*initDepthStudy\(\);\s*initDepthScrub\(\);/);
+    expect(study).toMatch(/start\(\);\s*document\.addEventListener\('astro:after-swap', start\)/);
+    for (const page of ['depth', 'surface', 'texture']) expect(read(`src/pages/beyond/${page}.astro`), page).toContain("import '../../scripts/beyond-study'");
   });
 
   it('exposes one seven-stop keyboard range that announces millimetres', () => {
@@ -98,46 +99,32 @@ describe('relief depth scrub (the seven depths as one figure)', () => {
   });
 });
 
-describe('/beyond figure and header grammar', () => {
-  const beyond = read('src/pages/beyond.astro');
+describe('the studies under /beyond: figure and header grammar', () => {
+  const depth = read('src/pages/beyond/depth.astro');
   const relief = read('src/components/ReliefStudies.astro');
   const css = read('src/styles/beyond.css');
   const study = read('src/styles/depth-study.css');
 
-  it('the hero is full-bleed under the bleed-short exemption, its lockup on the page edge (2026-12-26)', () => {
-    expect(beyond).toContain('data-bleed-short');
-    expect(beyond).toContain("const bannerSizes = '(max-width: 700px) 200vw, 100vw'");
-    expect(css).not.toMatch(/\.beyond-banner__img \{[^}]*max-width: 2400px/);
-    expect(css).toMatch(/\.beyond-banner > \.beyond-title \{[^}]*max-width: var\(--shell\)[^}]*padding: 0 var\(--gutter-r\) 2\.5rem var\(--gutter\)/);
+  it('every study opens with the way back, its name, and one paragraph', () => {
+    const head = read('src/components/StudyHead.astro');
+    expect(head).toMatch(/<p class="eyebrow"><a href="\/beyond\/">Beyond<\/a><\/p>\s*<h1 class="t-sub font-serif">/);
+    for (const page of ['depth', 'surface', 'texture']) expect(read(`src/pages/beyond/${page}.astro`), page).toContain('<StudyHead title=');
+    expect(css).toMatch(/\.beyond-text h1 \{[^}]*margin: 0\.5rem 0 1\.5rem/);
   });
 
-  it('the word stands behind the tree: blended, unwashed, and a direct child of the band (2026-12-27)', () => {
-    expect(css).toMatch(/\.beyond-word \{[^}]*mix-blend-mode: color-dodge/);
-    expect(css).toMatch(/\.beyond-banner \{[^}]*isolation: isolate/);
-    expect(css).not.toMatch(/\.beyond-word[^{]*\{[^}]*text-shadow/);
-    expect(css).not.toContain('beyond-scrim');
-    // A wrapper with a reveal on it would isolate the word and end the blend.
-    expect(beyond).toMatch(/<\/picture>\s*\{\/\*[\s\S]*?\*\/\}\s*<h1 id="beyond" class="beyond-word beyond-anchor font-serif">Beyond<\/h1>/);
-  });
-
-  it('every act opens with eyebrow, serif h2, copy; the orphan layer figure has a heading now', () => {
-    const main = beyond.slice(beyond.indexOf('<section id="depth-layers"'));
-    expect(main).toMatch(/<p class="eyebrow">Depth<\/p>\s*<h2 class="t-sub font-serif">/);
-    expect(main).toMatch(/<p class="eyebrow">Texture<\/p>\s*<h2 class="t-sub font-serif">/);
-    expect(relief).toMatch(/<p class="eyebrow">Surface<\/p>\s*<h2 class="t-sub font-serif">/);
-    expect(main).toMatch(/<p class="eyebrow">Open questions<\/p>\s*<h2 class="t-sub font-serif">What only a print can answer<\/h2>/);
-    // The depth study is the act's second figure, not a second heading.
-    expect(beyond).not.toContain('The depth studies');
-    expect(beyond).not.toContain('Texture and Gaussian studies');
-    expect(relief).not.toContain('Object studies');
-    expect(relief).not.toContain('<h2>The light does the work</h2>');
-    expect(css).toMatch(/\.beyond-text h2 \{[^}]*margin: 0\.5rem 0 1\.5rem/);
+  it('/beyond itself loads none of it, and hides nothing behind a hover on touch', () => {
+    const index = read('src/pages/beyond.astro');
+    for (const part of ['DepthStack', 'KineticPlate', 'LiquidPlate', 'ReliefStudies', 'beyond.css']) expect(index, part).not.toContain(part);
+    const list = read('src/styles/beyond-index.css');
+    const at = list.indexOf('and (hover: hover)');
+    expect(at).toBeGreaterThan(0);
+    expect(list.slice(0, at)).not.toMatch(/opacity:\s*0/);
   });
 
   it('one control material on the page: words, no boxes, no glass chip rail (2026-12-27)', () => {
-    expect(beyond).not.toContain('glass-chip-rail');
-    expect(beyond).toContain('class="depth-mode__btn bfig__action" data-depth-mode="planes"');
-    expect(beyond).toContain('class="depth-mode__btn bfig__action" data-depth-mode="points"');
+    expect(depth).not.toContain('glass-chip-rail');
+    expect(depth).toContain('class="depth-mode__btn bfig__action" data-depth-mode="planes"');
+    expect(depth).toContain('class="depth-mode__btn bfig__action" data-depth-mode="points"');
     expect(css).toMatch(/\.bfig__action, \.depth-stack__replay \{[^}]*min-height: 44px[^}]*border: 0;/);
     expect(study).not.toContain('glass-chip-rail');
   });
@@ -148,8 +135,8 @@ describe('/beyond figure and header grammar', () => {
       expect(body).toContain('<p class="bfig__tag">');
       expect(body).toContain('<p class="bfig__cap">');
     }
-    expect(beyond).toContain('<p class="bfig__tag">{row.title}</p>');
-    expect(beyond).toContain('<p class="bfig__cap">{row.note}</p>');
+    expect(depth).toContain('<p class="bfig__tag">{row.title}</p>');
+    expect(depth).toContain('<p class="bfig__cap">{row.note}</p>');
     expect(css).toMatch(/\.bfig__cap \{[^}]*font-family: 'EB Garamond'/);
     expect(css).toMatch(/\.bfig__controls \{[^}]*margin-top: 1\.25rem/);
     expect(css).toMatch(/\.bfig__notes \{[^}]*margin-top: 1\.5rem/);

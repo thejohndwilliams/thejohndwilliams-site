@@ -1,327 +1,82 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DepthPhoto from '../components/DepthPhoto.astro';
-import FrostWindow from '../components/FrostWindow.astro';
-import LightField from '../components/LightField.astro';
-import DepthStack from '../components/DepthStack.astro';
-import KineticPlate from '../components/KineticPlate.astro';
-import KineticPlate3D from '../components/KineticPlate3D.astro';
-import LiquidPlate from '../components/LiquidPlate.astro';
-import ReliefStudies from '../components/ReliefStudies.astro';
-import { publicBitmap } from '../utils/bitmap';
+import { WAYS } from '../data/beyond';
 import { photoSrcset, photoTiers } from '../utils/photo-src';
-import '../styles/beyond.css';
-import '../styles/depth-study.css';
+import '../styles/beyond-index.css';
 
-// Opening photograph, then the depth figure at rest, then the studies.
-// The figure is the same component /depth uses. This page does not link
-// to that route. The banner file is the page's existing landscape hero.
-const SUBJECTS = [
-  {
-    id: 'earth',
-    label: 'Earth',
-    title: 'Earth · rain-wet leaf',
-    note: 'A dark subject. Luminance buries it; depth stands it forward.',
-    file: '7r51025-enhanced-sr',
-    alt: 'Rain-wet leaf in darkness',
-  },
-  {
-    id: 'structure',
-    label: 'Structure',
-    title: 'Structure · Shanghai Tower',
-    note: 'Shot against bright sky. Depth keeps the tower near, the sky far.',
-    file: 'img-7576-enhanced',
-    alt: 'Shanghai Tower from below',
-  },
-  {
-    id: 'sky',
-    label: 'Sky',
-    title: 'Sky · thunderheads',
-    note: 'The nearest billows read closest; the void recedes to black.',
-    file: '7r52326',
-    alt: 'Thunderheads against black sky',
-  },
-  {
-    id: 'water',
-    label: 'Water',
-    title: 'Water · El Arco',
-    note: 'A distant scene. The arch holds its place in real space.',
-    file: '7r50674-enhanced-sr',
-    alt: 'El Arco de Cabo San Lucas',
-  },
-] as const;
-
-const earth = SUBJECTS[0];
-
-function orientOf(file: string): 'portrait' | 'landscape' | 'square' {
-  const { w, h } = photoTiers(file).hero;
-  const ratio = w / h;
-  if (ratio > 0.92 && ratio < 1.08) return 'square';
-  return h > w ? 'portrait' : 'landscape';
-}
-const BANNER = 'gv-3b61b429';
-const bannerAlt = 'Lone tree against a smoldering horizon';
-const banner = photoTiers(BANNER);
-/* Phones ask for 2x the CSS width so cover does not upscale the thumb.
-   Wider screens ask for the viewport: the band is full-bleed like Work and
-   Photography, and data-bleed-short lets a 2400px master fill a wider
-   display rather than leaving gutters (see e2e/image-resolution.spec.ts). */
-const bannerSizes = '(max-width: 700px) 200vw, 100vw';
-const thumbDims = Object.fromEntries(
-  await Promise.all(
-    SUBJECTS.map(async (row) => [row.file, await publicBitmap(`/images/photography/thumb/${row.file}.webp`)] as const),
-  ),
-);
-
-// The four gates at their resting thresholds (src/utils/systems-atlas.ts), and
-// seven requests drawn at their score. A request stops at the first gate
-// whose bar it does not clear.
-const gates = [0.35, 0.48, 0.55, 0.42];
-const runs = [0.93, 0.8, 0.67, 0.52, 0.45, 0.4, 0.2].map((score) => {
-  const stop = gates.findIndex((g) => score < g);
-  return { y: 210 - score * 200, end: stop < 0 ? 1000 : 200 * (stop + 1) };
-});
+// One photograph and five names (2026-12-27, John: the version before this was
+// "ostentatious and loud"). The studies have pages of their own; this page
+// only says where they are. docs/DESIGN.md, "Beyond is a list".
+const REST = 'gv-3b61b429';
+const ratio = (file: string) => { const { gallery } = photoTiers(file); return gallery.w / gallery.h; };
+const wall = (file: string) => `(min-width: 900px) min(66vw, calc((100vh - 13rem) * ${ratio(file).toFixed(3)})), 100vw`;
+const rest = photoTiers(REST).gallery;
 ---
 
 <BaseLayout
   title="Beyond"
-  description="Beyond the frame: photographs rebuilt as holograms and true point clouds, then studied as texture and as surface. The experiments of John D. Williams."
-  ogImage="/og/photography/gv-3b61b429.jpg"
+  description="What a photograph can become once it leaves the frame: measured light, depth, surface, texture and systems. Studies by John D. Williams."
+  ogImage={`/og/photography/${REST}.jpg`}
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage={BANNER}
-  lcpImageSizes={bannerSizes}
+  lcpImage={REST}
+  lcpImageSizes={wall(REST)}
   bodyClass="page-beyond"
 >
-  <div class="beyond-banner" data-hero-under>
-    <picture>
-      <source type="image/avif" srcset={photoSrcset(BANNER, 'avif')} sizes={bannerSizes} />
-      <img
-        class="beyond-banner__img"
-        src={`/images/photography/gallery/${BANNER}.webp`}
-        srcset={photoSrcset(BANNER, 'webp')}
-        sizes={bannerSizes}
-        width={banner.gallery.w}
-        height={banner.gallery.h}
-        alt={bannerAlt}
-        data-bleed-short
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    {/* The word stands in the photograph's sky and behind its tree (John's
-        bookmark: the X-29 crossing the Air & Space masthead). Color dodge
-        lights only what already holds light, so the black branches and the
-        black ground stay in front of the letters. It has to be a sibling of
-        the picture: any wrapper with opacity or a transform breaks the blend. */}
-    <h1 id="beyond" class="beyond-word beyond-anchor font-serif">Beyond</h1>
-    <div class="beyond-title">
-      <div class="beyond-text">
-        <p class="eyebrow verb">Lifting</p>
-        <p class="beyond-lede text-base leading-relaxed max-w-xl">
-          What a photograph can become once it leaves the frame.
-        </p>
-      </div>
-    </div>
-  </div>
+  <section class="ways" data-ways>
+    <figure class="ways__rest" style={`--r:${ratio(REST).toFixed(4)}`}>
+      <picture>
+        <source type="image/avif" srcset={photoSrcset(REST, 'avif')} sizes={wall(REST)} />
+        <img
+          src={`/images/photography/gallery/${REST}.webp`}
+          srcset={photoSrcset(REST, 'webp')}
+          sizes={wall(REST)}
+          width={rest.w}
+          height={rest.h}
+          alt="Lone tree against a smoldering horizon"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <figcaption class="ways__line">What a photograph can become once it leaves the frame.</figcaption>
+    </figure>
 
-  <!-- LIGHT (2026-12-27). The sunset ends in black; out of the black, the
-       light of eight photographs. It took the place of the static band that
-       stood near the foot of the page. -->
-  <LightField />
-
-  <!-- GLASS (2026-12-26). The pane John described: frost over a photograph,
-       cleared by the hand. First, because it needs no explaining. -->
-  <section id="glass" class="beyond-section beyond-anchor">
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Glass</p>
-        <h2 class="t-sub font-serif">Clear it with your hand</h2>
-      </div>
-      <FrostWindow />
+    <div class="ways__head">
+      <p class="eyebrow verb">Lifting</p>
+      <h1 id="beyond" class="t-title font-serif">Beyond</h1>
     </div>
+
+    <ul class="ways__list">
+      {WAYS.map((way) => {
+        const { gallery } = photoTiers(way.file);
+        return (
+          <li class="way" id={way.anchor} data-way={way.id}>
+            <a class="way__link" href={way.href}>
+              <span class="way__name">{way.id}</span>
+              <span class="way__plate" style={`--r:${ratio(way.file).toFixed(4)}`}>
+                <picture>
+                  <source type="image/avif" srcset={photoSrcset(way.file, 'avif')} sizes={wall(way.file)} />
+                  <img
+                    src={`/images/photography/gallery/${way.file}.webp`}
+                    srcset={photoSrcset(way.file, 'webp')}
+                    sizes={wall(way.file)}
+                    width={gallery.w}
+                    height={gallery.h}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <span class="ways__line">{way.line}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
 
-  <!-- ACT I · DEPTH. One act header, two figures. The layer figure used to
-       sit here with no heading at all (owner: "awkward", 2026-10-28); it is
-       now the first figure of the act, and the Planes / Points study below
-       is the second. The ids, hooks and the resting autoplay="0" are locked
-       in tests/build.test.ts and e2e/depth-study.spec.ts. -->
-  <section id="depth-layers" class="beyond-section beyond-anchor beyond-layers" data-depth-layers>
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Depth</p>
-        <h2 class="t-sub font-serif">Separate the photograph</h2>
-        <p class="beyond-copy">
-          One finished frame and a depth estimate for each pixel. First pulled
-          apart into five layers, then stacked as planes or scattered into
-          points. One fakes relief beautifully; the other actually has it.
-        </p>
-      </div>
-      <DepthStack priority={false} autoplay={false} />
-    </div>
-  </section>
-
-  <section id="depth" class="beyond-section beyond-anchor" data-depth-study data-subject="earth" data-orient={orientOf(earth.file)} data-mode="rest">
-    <div class="beyond-col" data-depth-slot>
-      <div class="depth-layout">
-      <div class="depth-stage">
-        <div class="depth-frame" data-depth-frame data-mode="rest">
-          <div data-depth-photo>
-            <DepthPhoto file={earth.file} alt={earth.alt} />
-          </div>
-          <div data-depth-plate></div>
-        </div>
-
-        <!-- The aside follows the page's figure grammar: tag, caption,
-             then the control row. Without JS the four subject notes all
-             show and the controls stay hidden (depth-study.css). -->
-        <div class="depth-aside bfig__side">
-          <ul class="depth-index">
-            {SUBJECTS.map((row, i) => (
-              <li class:list={['depth-index__item', { 'is-shown': i === 0 }]} data-study-note={row.id}>
-                <p class="bfig__tag">{row.title}</p>
-                <p class="bfig__cap">{row.note}</p>
-              </li>
-            ))}
-          </ul>
-
-          <div class="depth-controls">
-            <div class="depth-mode bfig__controls" role="group" aria-label="Depth rendering">
-              <button type="button" class="depth-mode__btn bfig__action" data-depth-mode="planes" aria-pressed="false">Planes</button>
-              <button type="button" class="depth-mode__btn bfig__action" data-depth-mode="points" aria-pressed="false">Points</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="depth-controls depth-controls--strip">
-        <div class="depth-thumbs" role="group" aria-label="Depth study">
-          {SUBJECTS.map((row, i) => (
-            <button
-              type="button"
-              class="depth-thumb"
-              data-study={row.id}
-              data-orient={orientOf(row.file)}
-              aria-pressed={i === 0 ? 'true' : 'false'}
-            >
-              <picture>
-                <source type="image/avif" srcset={photoSrcset(row.file, 'avif', ['thumb', 'mid', 'gallery'])} sizes="(max-width: 700px) 92vw, 520px" />
-                <source type="image/webp" srcset={photoSrcset(row.file, 'webp', ['thumb', 'mid', 'gallery'])} sizes="(max-width: 700px) 92vw, 520px" />
-                <img src={`/images/photography/thumb/${row.file}.webp`} alt="" width={thumbDims[row.file].width} height={thumbDims[row.file].height} />
-              </picture>
-              <span>{row.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      </div>
-    </div>
-
-    {SUBJECTS.map((row) => (
-      <template data-study-tpl={row.id}>
-        <div data-part="photo">
-          <DepthPhoto file={row.file} alt={row.alt} />
-        </div>
-        <div data-part="hologram">
-          <p class="plate-tag">Hologram · stacked planes</p>
-          <KineticPlate category={row.id} />
-        </div>
-        <div data-part="cloud">
-          <p class="plate-tag">Point cloud · true depth</p>
-          <KineticPlate3D category={row.id} />
-        </div>
-      </template>
-    ))}
-  </section>
-
-  <!-- ACT II · TEXTURE. Same header grammar as the other acts: eyebrow,
-       serif h2, one paragraph, one italic method line. -->
-  <section id="texture" class="beyond-section beyond-anchor">
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Texture</p>
-        <h2 class="t-sub font-serif">Drawn from single frames</h2>
-        <p class="beyond-copy">
-          Wallpapers, textures and color palettes, each taken from one
-          photograph. Free to take.
-        </p>
-      </div>
-      <div class="beyond-plates">
-        <LiquidPlate src="img-2528" alt="A ribbon of light drawn in the dark" label="Ribbon" note="A ribbon of light drawn in the dark." index={0} />
-        <LiquidPlate src="dsc-0014" alt="A carved ram emerging from black" label="Ram" note="A carved ram emerging from black." index={1} />
-        <LiquidPlate src="dscf1022" alt="A wall combed into vertical ribs of light and shadow" label="Stone" note="A wall, raked into ribs of light." index={2} />
-      </div>
-    </div>
-  </section>
-
-  <ReliefStudies />
-
-  <!-- ACT V · SYSTEMS. Isolated Canvas 2D study. The script loads only
-       on /beyond/systems-atlas/, so this index stays a quiet link. -->
-  <section id="systems" class="beyond-section beyond-anchor">
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Systems</p>
-        <h2 class="t-sub font-serif">Gates on a quiet field</h2>
-        <p class="beyond-copy">
-          Four gates, each stricter or looser than the last. Some requests
-          pass, some wait, some are dropped. Move a gate and watch.
-        </p>
-      </div>
-      <a class="gates-link" href="/beyond/systems-atlas/" aria-label="Open the study of four gates" tabindex="-1">
-        <svg viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
-          {gates.map((g, i) => <line class="gates-post" x1={200 * (i + 1)} x2={200 * (i + 1)} y1="10" y2={210 - g * 200} />)}
-          {gates.map((g, i) => <line class="gates-bar" x1={200 * (i + 1)} x2={200 * (i + 1)} y1={210 - g * 200} y2="210" />)}
-          {runs.map((r) => <Fragment><line class:list={['gates-run', r.end === 1000 && 'is-through']} x1="0" x2={r.end} y1={r.y} y2={r.y} /><circle class:list={['gates-dot', r.end === 1000 && 'is-through']} cx={r.end === 1000 ? 994 : r.end - 8} cy={r.y} r="4" /></Fragment>)}
-        </svg>
-      </a>
-      <p class="beyond-copy">
-        <a href="/beyond/systems-atlas/" class="link-draw text-cream">Open the study</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- CLOSE. One open question. 2026-11-24 cohesion pass (owner): the
-       calibration paragraph (blur, saturation and contrast bounds) was the
-       builder talking to himself; the bounds live in the CSS and its tests,
-       not in the page. -->
-  <section id="method" class="beyond-section beyond-anchor">
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Open questions</p>
-        <h2 class="t-sub font-serif">What only a print can answer</h2>
-        <p class="beyond-copy">
-          Which relief depth survives ordinary room light? That one gets
-          answered by a printed sample, not by a render.
-        </p>
-        <p class="beyond-return">
-          <a href="/photography/">Back to the photographs</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-<script>
-  import { initDepthStudy } from '../scripts/depth-study';
-  import { initDepthScrub } from '../scripts/depth-scrub';
-
-  function syncBeyondPage(): void {
-    const path = window.location.pathname.replace(/\/$/, '') || '/';
-    document.body.classList.toggle('page-beyond', path === '/beyond');
-  }
-
-  const flag = window as Window & { __beyondPage?: boolean };
-  syncBeyondPage();
-  initDepthStudy();
-  initDepthScrub();
-  if (!flag.__beyondPage) {
-    flag.__beyondPage = true;
-    document.addEventListener('astro:after-swap', () => {
-      syncBeyondPage();
-      initDepthStudy();
-      initDepthScrub();
-    });
-  }
-</script>
+  <script>
+    import '../scripts/beyond-index';
+  </script>
 </BaseLayout>

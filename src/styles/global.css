@@ -1907,7 +1907,7 @@ footer.glass-footer:hover::after { opacity: 1; }
       pose, not only in landscape. Text that runs edge to edge outside the
       .container-* classes takes the inset as a floor.
    ============================================================ */
-[data-hero-under]:not(.about-hero):not(.beyond-banner) {
+[data-hero-under]:not(.about-hero) {
   padding-top: calc(var(--header-h) + 1.333rem);
 }
 
@@ -2190,9 +2190,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   position: relative;
   z-index: 1;
 }
-.page-beyond .beyond-banner,
 .page-measured-light .ml-hero,
-.page-beyond .beyond-banner::before,
 .page-measured-light .ml-hero::before {
   background-image: none;
 }

@@ -3,114 +3,6 @@
    inset is 16px. Section rhythm is padding-top only, so two sections
    never add their padding together. */
 
-/* The photograph and its word are one band. The word is set from the
-   photograph's own geometry, not the window's: --iw and --ih are the size the
-   master takes under object-fit: cover, so the baseline stays on the horizon
-   at every width. */
-.beyond-banner {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  container-type: size;
-  isolation: isolate;
-  width: 100%;
-  height: max(80vh, 25rem);
-  margin: 0;
-  overflow: hidden;
-  background: #000;
-}
-
-.beyond-banner picture {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-/* Full-bleed like the Work and Photography heroes. No width cap: a 2400px
-   master fills a wider display under the data-bleed-short exemption
-   (e2e/image-resolution.spec.ts) instead of leaving black gutters. */
-.beyond-banner__img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 32% 72%;
-}
-
-/* The masthead. It lifts out of the ground as the page opens, stands on the
-   horizon, and goes down behind it as the reader leaves. */
-.beyond-word {
-  --iw: max(100cqw, 100cqh * var(--master));
-  --ih: calc(var(--iw) / var(--master));
-  position: absolute;
-  left: var(--edge);
-  top: calc((100cqh - var(--ih)) * var(--py) + var(--ih) * 0.572);
-  z-index: 1;
-  margin: 0;
-  /* Never taller than the sky it stands in. */
-  font-size: min(var(--word), (100cqh - var(--ih)) * var(--py) * 1.27 + var(--ih) * 0.572 * 1.27);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: #c9b89f;
-  mix-blend-mode: color-dodge;
-  translate: -0.04em -0.78em;
-}
-
-.beyond-banner {
-  --master: 1.332;
-  --py: 0.72;
-  --word: 31.5cqw;
-}
-
-.beyond-banner > .beyond-title {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: var(--shell);
-  margin-inline: auto;
-  padding: 0 var(--gutter-r) 2.5rem var(--gutter);
-}
-
-@media (min-width: 768px) {
-  .beyond-banner > .beyond-title { padding-bottom: 4rem; }
-}
-
-@media (max-width: 700px) {
-  .beyond-banner { height: max(72svh, 25rem); --py: 1; }
-  .beyond-banner__img { object-position: 92% 100%; }
-}
-
-/* A wide, short window shows less sky: the whole word stands clear of the
-   tree instead of losing its last letter behind it. */
-@media (min-aspect-ratio: 2/1) {
-  .beyond-banner { --word: calc((66cqw - var(--edge)) / 2.7); }
-}
-
-/* An upright tablet trims the sides too: keep the tree in the frame. */
-@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
-  .beyond-banner__img { object-position: 74% 72%; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .beyond-word { animation: beyond-lift 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards; }
-  @supports (animation-timeline: scroll()) {
-    .beyond-word {
-      animation: beyond-lift 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards, beyond-set linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 80vh;
-    }
-  }
-}
-@keyframes beyond-lift { from { translate: -0.04em -0.02em; } }
-@keyframes beyond-set { to { transform: translateY(0.72em); } }
-
 .beyond-section {
   padding-top: 64px;
 }
@@ -127,7 +19,7 @@
 /* Section header grammar (2026-10-28): every act opens with eyebrow,
    serif h2, then copy. Eyebrow to h2 0.5rem, h2 to copy 1.5rem, copy to
    the first figure 2rem (.beyond-col .beyond-text + * below). */
-.beyond-text h2 {
+.beyond-text h1 {
   margin: 0.5rem 0 1.5rem;
   font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
   line-height: 1.08;
@@ -232,11 +124,21 @@
   font-size: 1rem;
   line-height: 1.7;
   color: #868686;
+  text-wrap: pretty;
 }
 
-.beyond-lede {
-  margin-top: 2rem;
+/* The top of a study: its figure follows it, not a section away. */
+.study-head + .beyond-section { padding-top: 3rem; }
+.study-head .beyond-copy { text-wrap: balance; }
+.study-head .eyebrow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  transition: color var(--t-touch) var(--ease-touch);
 }
+.study-head .eyebrow a:hover { color: var(--ink-1); }
 
 .beyond-copy + .beyond-copy {
   margin-top: 1rem;
@@ -610,13 +512,3 @@ main > .beyond-section:last-child {
     }
   }
 }
-
-/* Four gates at rest, as a drawing. */
-.gates-link { display: block; }
-.gates-link svg { display: block; width: 100%; height: auto; overflow: visible; }
-.gates-post { stroke: rgba(244, 234, 222, 0.16); }
-.gates-bar { stroke: #f4eade; stroke-width: 3; }
-.gates-run { stroke: rgba(244, 234, 222, 0.28); }
-.gates-run.is-through { stroke: rgba(244, 234, 222, 0.7); }
-.gates-dot { fill: #868686; }
-.gates-dot.is-through { fill: #f4eade; }

@@ -156,28 +156,28 @@ it, and the words beside it say what the drawing says.
   then one foot of words and measurements. A tall print stands beside its
   words. Camera facts are three plain lines.
 
-## The field
+## Beyond is a list
 
-Beyond, after the sunset goes black (2026-12-27, from John's red vortex). The
-eight light plates of One light are read in the browser; their lit pixels are
-the points, each in the color it had. Every photograph keeps its own band of
-the disc, lanterns at the core, so when one is called home it leaves a gap.
-Points are added in linear light and spilled once: halation, not a glow filter.
-Name a photograph and its light lands on the pixels it came from, then the
-photograph comes up under it. It draws only in view, drops its resolution and
-then stands down on a slow machine, and is a still under reduced motion. Never
-add a point that is not a pixel of a photograph.
+`/beyond/` is one photograph and five names (`src/data/beyond.ts`). Point at a
+name and its photograph takes the wall; go to it and the study opens on a page
+of its own. No canvas, no video, no control, sixty words at most (locked in
+`tests/build.test.ts`). On a phone the five photographs hang one under another,
+in the open.
 
-## The pane
+Why: the version before it had a turning field of points, three kinds of glass
+and a title lit into the sky. John, 2026-12-27: "ostentatious and loud". The
+same day we read the sites of sixteen working photographers (Kawauchi, van der
+Molen, Wu, Kenna, Sugimoto, Harvey, Schutmaat, Carter and others). None used a
+canvas or an effect. What they share is the rule here:
 
-`/beyond/` has a pane of glass over a photograph the visitor chooses. Each
-photograph has its own glass: blocks that clear whole, reeds, or frost. It
-clears under the hand and comes back. The frost is the photograph's own
-light, never a tint. One slow stroke shows what it does; nothing explains it.
-Live glass needs a real graphics card, on a phone too. Everywhere else two
-stills under 4 KB and a moving mask do the same. It draws only while something
-changes. Reduced motion: a clear circle that stands where the hand puts it.
-Reduced transparency: the photograph.
+- One photograph at a time, whole, at its own shape, and still.
+- Names, not descriptions. Half of the front pages say fewer than sixty words.
+- The making has a room of its own, one step in, for whoever asks.
+- The skill is in the photograph. If a visitor notices the page, take
+  something away.
+
+An effect may stay in a study when it is the subject of the study. It never
+opens a page.
 
 ## How it feels
 
@@ -195,11 +195,6 @@ Round three, 2026-12-27, from a frame-by-frame reading of John's bookmarks.
   print, as wide as the print, in its own light; the strokes in view are lit.
 - **A sentence lights the words that decide it.** `say` and `lit` in
   `findings.ts`. Quiet is ink-3, lit is ink-1. No bold, no color.
-- **The word stands in the photograph.** On Beyond the title is lit into the sky
-  behind the tree with `mix-blend-mode: color-dodge`, so black branches and
-  black ground stay in front. It rises from the horizon and goes down behind
-  it. One page only. It must stay a direct child of the band: a wrapper with
-  opacity or a transform ends the blend.
 - **The close opens from its sun.** The lone tree is revealed outward from the
   last light as the reader arrives. At rest nothing is laid over it.
 - **The chrome leaves the work alone.** The bar steps aside going down and
