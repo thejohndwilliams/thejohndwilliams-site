@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../utils/date';
 
-const lastUpdated = '2026-11-26';
+const lastUpdated = '2026-12-27';
 ---
 
 <BaseLayout
@@ -32,11 +32,9 @@ const lastUpdated = '2026-11-26';
           export individual visitor IP logs or build profiles of visitors.
         </p>
         <p>
-          Cloudflare Web Analytics may inject a first-party beacon (Cloudflare Insights)
-          in the browser. The site Content-Security-Policy allows{' '}
-          <code>static.cloudflareinsights.com</code> and <code>cloudflareinsights.com</code>{' '}
-          for that reason. That beacon is not an ad network. It is used for aggregate
-          page-view counts. No cookies are set by the application itself. Your
+          No analytics script runs in your browser. The site Content-Security-Policy
+          keeps every script and connection on this origin, so no third-party beacon
+          can load. No cookies are set by the application itself. Your
           browser may receive Cloudflare security cookies (e.g. <code>__cf_bm</code>)
           which are used to distinguish humans from bots and expire after 30
           minutes of inactivity.

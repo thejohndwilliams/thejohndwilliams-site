@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../utils/date';
 import '../styles/security.css';
 
-const lastUpdated = '2026-12-26';
+const lastUpdated = '2026-12-27';
 // Counted against the tables below by tests/security.test.ts.
 const LIVE = 23;
 const PENDING = ['DNSSEC at the registrar', 'the HSTS preload list', 'branch protection'];
@@ -71,9 +71,9 @@ const PENDING = ['DNSSEC at the registrar', 'the HSTS preload list', 'branch pro
           TLS 1.1 does not. The certificate chain verifies. HSTS is set for
           two years, includes subdomains, and carries the preload directive.
           The Content-Security-Policy keeps scripts, styles, fonts, and
-          connections on this origin, with Cloudflare Insights allowed for
-          the analytics beacon named on the{' '}
-          <a href="/privacy/">Privacy</a> page.
+          connections on this origin. No analytics script runs in the
+          browser; the <a href="/privacy/">Privacy</a> page says what the
+          server logs.
         </p>
         <div class="sec-table-wrap">
           <table class="sec-table">
