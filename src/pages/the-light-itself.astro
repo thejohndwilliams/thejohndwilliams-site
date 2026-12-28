@@ -1,0 +1,43 @@
+---
+// The light itself (roadmap 3, 2026-12-28): one light followed through a day.
+// A preview for John's eye: not built for production, not in the sitemap.
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') {
+  return Astro.redirect('/photography/');
+}
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { clock } from '../data/bodies';
+import { LIGHTS } from '../data/light';
+import { getPhotoBySlug } from '../data/photography';
+import { photoTiers } from '../utils/photo-src';
+import '../styles/light.css';
+
+const photos = LIGHTS.map((l) => {
+  const { hero } = photoTiers(l.photo);
+  return { ...l, w: hero.w, h: hero.h, small: hero.w > hero.h ? 1280 : 900, alt: getPhotoBySlug(l.photo)!.image.alt };
+});
+---
+
+<BaseLayout title="The light itself" description="One light, followed through a day." noindex>
+  <section class="light" data-light style={`--n:${photos.length}`}>
+    <div class="light__stage">
+      <h1 class="light__title t-title font-serif">The light itself</h1>
+      <canvas class="light__dark" aria-hidden="true"></canvas>
+      {photos.map((p, i) => (
+        <figure class="light__photo" style={`--r:${(p.w / p.h).toFixed(4)}`} data-at={p.at.join(' ')} data-r={p.r}>
+          <img
+            src={`/images/light/${p.photo}.jpg`}
+            srcset={`/images/light/${p.photo}-s.jpg ${p.small}w, /images/light/${p.photo}.jpg ${p.w}w`}
+            sizes={`min(100vw, calc((100svh - 10.5rem) * ${(p.w / p.h).toFixed(3)}))`}
+            width={p.w} height={p.h} alt={p.alt} draggable="false"
+            loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async"
+          />
+          <figcaption>{clock(p.taken)}, {p.place}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/light.ts';
+</script>

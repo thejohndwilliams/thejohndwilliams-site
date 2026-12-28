@@ -1,0 +1,19 @@
+/* The light itself (/the-light-itself/). Without script, or with less motion
+   asked for: the title and six photographs, one under the other, on black. */
+.light { position: relative; background: #000; }
+.light__title { margin: 0; padding: 16vh var(--edge, var(--gutter)) 0; }
+.light__dark { display: none; }
+.light__photo { width: min(100vw, calc((100svh - 10.5rem) * var(--r))); margin: clamp(5rem, 18vh, 11rem) auto; }
+.light__photo img { display: block; width: 100%; height: auto; dynamic-range-limit: no-limit; }
+.light__photo figcaption { margin-top: 0.85rem; color: var(--ink-3); font: 1.125rem/1.3 'EB Garamond', Georgia, serif; }
+@media (max-width: 767px) { .light__photo figcaption { padding-inline: var(--gutter); } }
+
+/* Followed: the photographs stand in one place and the page is the day. */
+.light.is-followed { margin-top: calc(-1 * var(--header-h, 107px)); height: calc(var(--n) * 170vh + 65vh); }
+.is-followed .light__stage { position: sticky; top: 0; display: grid; height: 100vh; height: 100svh; padding: 5.5rem 0 5rem; box-sizing: border-box; place-items: center; overflow: hidden; }
+.is-followed .light__photo { grid-area: 1 / 1; }
+.is-followed .light__photo { position: relative; margin: 0; }
+.is-followed .light__photo img { opacity: var(--open, 0); }
+.is-followed .light__photo figcaption { position: absolute; top: 100%; left: 0; margin-top: 0.85rem; opacity: var(--open, 0); }
+.is-followed .light__dark { grid-area: auto; position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.is-followed .light__title { grid-area: auto; position: absolute; z-index: 1; left: 0; bottom: clamp(4rem, 14vh, 8rem); padding: 0 var(--edge, var(--gutter)); opacity: var(--title, 1); }

@@ -281,6 +281,27 @@ minutes from daybreak to dusk.)
   at 4.5:1. Adding one means measuring it.
 - Not explained anywhere on the page. A visitor who notices, notices.
 
+## The light itself
+
+`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). The first trial put six
+photographs with brighter highlights in a column and asked the visitor to press
+them. It was not about light, and an ordinary screen showed nothing. This one is.
+
+- The page is black except for one light. The photograph opens around it, the
+  brightest tones first and the nearest before the far, falls back in the same
+  order until only the light is left, and the light crosses the dark to where
+  the next one stands. One day: a street lamp before dawn, the sun in eclipse,
+  a window in a roof, the last of the sun, a lamp under the eaves, a street lamp.
+- Nothing is added to a photograph. Each point is shown as printed or held back
+  (`src/scripts/light.ts`, one small shader). No glow is drawn.
+- Scrolling is the only control and every place in it is a picture. No words but
+  the name, the hour and the place. The last light goes out as the page leaves.
+- Open, the photograph is the file itself, with a map of how much brighter than
+  white the camera recorded its light (`scripts/build-bright.py`, measured from
+  the raw file). A screen that can show it does; no other screen is told.
+- Without WebGL, without script or with less motion asked for: the name and six
+  photographs, whole, one under the other.
+
 ## A body of work
 
 Adopted 2026-12-28 (roadmap 2; `src/data/bodies.ts`, `BodyOfWork.astro`). The
