@@ -80,3 +80,14 @@ test('the work is six names and one figure, and the last one chosen stays', asyn
   await items.nth(5).locator('a').first().focus();
   await expect(items.nth(5)).toHaveClass(/is-on/);
 });
+
+test('the photograph starts exactly at the top edge, at any width', async ({ page }) => {
+  // A fraction shows as a dark hair above it, and turns the hour change into
+  // the page's largest paint, seconds late.
+  for (const width of [390, 700, 820, 1024, 1350, 1700]) {
+    await page.setViewportSize({ width, height: 940 });
+    await page.goto('/');
+    await expect.poll(() => page.locator('[data-home]').evaluate((el) => el.getBoundingClientRect().top), { message: String(width) }).toBe(0);
+    expect(await page.locator('#site-header').evaluate((el) => el.getBoundingClientRect().height % 1), String(width)).toBe(0);
+  }
+});

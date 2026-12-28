@@ -1004,8 +1004,7 @@ html.lenis body { height: auto; }
    ([data-hero-under] pulls the hero up by the header height) and the
    header goes solid once scrolled. Dropping the 44px backdrop blur at rest
    also removes a full-width blur repaint from every scroll frame.
-   --header-h is measured by Header.astro; these are the measured
-   fallbacks (phone 88, tablet 103, desktop 107). */
+   --header-h is measured by Header.astro; until then it is --bar. */
 /* The room and its margins. One definition for every page. */
 :root {
   --shell: clamp(72rem, 82vw, 88rem);
@@ -1025,9 +1024,13 @@ html.lenis body { height: auto; }
     --gutter-r: max(2rem, env(safe-area-inset-right, 0px));
   }
 }
-:root { --header-h: 88px; }
-@media (min-width: 640px) { :root { --header-h: 103px; } }
-@media (min-width: 768px) { :root { --header-h: 107px; } }
+/* The bar is a whole number of pixels tall. With a fraction the photograph
+   under it starts a hair off the edge: a dark line above it on some screens,
+   and Chrome then times Home's main image from the hour change, near four
+   seconds, instead of from the first paint (2026-12-27). */
+:root { --bar: calc(44px + 2.73rem); --bar: round(up, calc(44px + 2.73rem), 1px); --header-h: var(--bar); }
+@media (min-width: 768px) { :root { --bar: 5.91rem; --bar: round(up, 5.91rem, 1px); } }
+#site-header { min-height: var(--bar); }
 [data-hero-under] { margin-top: calc(-1 * var(--header-h)); }
 /* About centres its lockup with padding, so it gives back the header
    height on top (py-10 / sm:py-16 / md:py-24 on the 8pt scale). */

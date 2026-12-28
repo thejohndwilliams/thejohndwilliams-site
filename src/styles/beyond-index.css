@@ -43,12 +43,12 @@
     --top: clamp(1rem, 3vh, 2.5rem);
     /* The header's own right edge. */
     --right: var(--edge);
-    --wall-h: calc(100svh - var(--header-h, 107px) - 2 * var(--top) - 2.6rem);
+    --wall-h: calc(100svh - var(--header-h, 5.9rem) - 2 * var(--top) - 2.6rem);
     --wall-w: calc(100vw - var(--edge) - var(--right) - var(--names));
     position: relative;
     display: grid;
     grid-template: auto 1fr / var(--names) 1fr;
-    min-height: calc(100svh - var(--header-h, 107px));
+    min-height: calc(100svh - var(--header-h, 5.9rem));
     padding: var(--top) var(--right) var(--top) var(--edge);
   }
   .ways__head { grid-area: 1 / 1; padding: 0; }

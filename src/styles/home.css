@@ -12,7 +12,8 @@
 .archive, .findings, .service-row { padding-top: clamp(5rem, 13vh, 9rem); }
 
 /* ---------- The opening ---------- */
-.home-hero { min-height: min(92vh, 70rem); }
+/* Whole pixels, so the photograph and the hour's photograph measure the same. */
+.home-hero { min-height: min(92vh, 70rem); min-height: round(down, min(92vh, 70rem), 1px); }
 .home-hero__scrim {
   position: absolute;
   inset: auto 0 0;
