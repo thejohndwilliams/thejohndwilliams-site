@@ -7,6 +7,12 @@ test('the title stands in one place from room to room', async ({ page }) => {
   const seen: { path: string; height: number; foot: number; left: number }[] = [];
   for (const path of ['/', '/photography/', '/work/', '/about/', '/measured-light/']) {
     await page.goto(path);
+    // Reduced motion turns every change into a 0.01ms transition, the fluid root
+    // size included, so a reading in the same frame can still be the old one.
+    await page.evaluate(async () => {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await Promise.allSettled(document.documentElement.getAnimations().map((a) => a.finished));
+    });
     seen.push({
       path,
       ...(await page.evaluate(() => {

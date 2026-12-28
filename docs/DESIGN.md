@@ -231,13 +231,32 @@ let go, and the photograph returns.
 
 - The photograph is never redrawn, filtered or dimmed. A veil of black with
   holes in it is laid over it, only while it is held.
-- Nothing shows at rest except one line of words above the print. No button, no
-  badge, no panel, no autoplay.
+- Nothing asks in words (John, 2026-12-28: "a simpler visual ... icon, symbol").
+  A ring with a point in it, a spot meter's mark, stands on a bright and calm
+  part of the photograph. Once a visit it presses itself and the picture answers.
+  After the visitor has pressed a photograph the ring does not come back until
+  the next visit. The mouse pointer is the same ring.
+- From Zone VII up the highlights are lifted together. One step of them alone
+  punches holes in a cloud.
+- A click or a tap shows the light for a moment; it does not need to be held.
 - A hand on black is given the brightest light the frame has.
 - The measured bar beneath a print is the same control: point at a tone, or walk
   it with the arrow keys.
 - A finger that moves within 200ms is scrolling. Reduced motion changes at once.
-- Do not add it to a photograph that is a link or an opening.
+- The openings of Home, Photography, Work and Measured Light answer too. Do not
+  add it to a photograph that is a link, or to John's portrait.
+
+## The front room
+
+Adopted 2026-12-28 (`/photography/`, `src/data/front-room.ts`). Twelve to twenty
+photographs, most of them alone on black, tall ones in pairs, with a title and
+nothing else. Each arrives over two seconds by its own light, highlights first and
+shadows last (`src/scripts/arrive.ts`); words and links stay quick. The
+archive (`/photography/archive/`) is one step behind, and its door is a strip of
+it. Old addresses (`?photo=`, `#gallery-`) are passed on.
+
+Each main room closes on its own photograph (`CLOSES` in `Footer.astro`). No
+photograph opens or closes two rooms.
 
 ## Beyond is a list
 

@@ -454,7 +454,7 @@ describe('hazard locks: scroll smoothness on the enforcement story (2026-11-25)'
 
 describe('hazard locks: wave 1 fluidity and zero-waste viewer (2026-11-26)', () => {
   const liquid = readFileSync(join(SRC, 'components', 'LiquidPlate.astro'), 'utf8');
-  const galleryPage = readFileSync(join(SRC, 'pages', 'photography', 'index.astro'), 'utf8');
+  const galleryPage = readFileSync(join(SRC, 'pages', 'photography', 'archive.astro'), 'utf8');
   const galleryScript = readFileSync(join(SRC, 'scripts', 'photography-gallery.ts'), 'utf8');
   const base = readFileSync(join(SRC, 'layouts', 'BaseLayout.astro'), 'utf8');
 
@@ -488,7 +488,7 @@ describe('hazard locks: wave 1 fluidity and zero-waste viewer (2026-11-26)', () 
 });
 
 describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped disclosure (2026-11-26)', () => {
-  const galleryPage = readFileSync(join(SRC, 'pages', 'photography', 'index.astro'), 'utf8');
+  const galleryPage = readFileSync(join(SRC, 'pages', 'photography', 'archive.astro'), 'utf8');
   const galleryStyles = readFileSync(join(SRC, 'components', 'PhotographyGalleryStyles.astro'), 'utf8');
   const galleryScript = readFileSync(join(SRC, 'scripts', 'photography-gallery.ts'), 'utf8');
   const slugPage = readFileSync(join(SRC, 'pages', 'photography', '[slug].astro'), 'utf8');
@@ -570,7 +570,7 @@ describe('hazard locks: phase 4 whitepaper print, RSS syndication, viewer deep l
   const baseLayout = readFileSync(join(SRC, 'layouts', 'BaseLayout.astro'), 'utf8');
   const printCss = readFileSync(join(SRC, 'styles', 'case-study-print.css'), 'utf8');
   const rssTs = readFileSync(join(SRC, 'pages', 'rss.xml.ts'), 'utf8');
-  const photoIndex = readFileSync(join(SRC, 'pages', 'photography', 'index.astro'), 'utf8');
+  const photoIndex = readFileSync(join(SRC, 'pages', 'photography', 'archive.astro'), 'utf8');
   const galleryScript = readFileSync(join(SRC, 'scripts', 'photography-gallery.ts'), 'utf8');
   const privacy = readFileSync(join(SRC, 'pages', 'privacy.astro'), 'utf8');
   const linksPage = readFileSync(join(SRC, 'pages', 'links.astro'), 'utf8');

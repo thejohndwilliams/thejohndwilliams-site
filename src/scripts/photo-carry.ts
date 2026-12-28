@@ -7,7 +7,7 @@
  */
 import { prefersReducedMotion } from '../lib/motion';
 
-const PHOTO = /^\/photography\/([^/]+)\/?$/;
+const PHOTO = /^\/photography\/(?!archive\/?$)([^/]+)\/?$/;
 const slugOf = (path: string) => PHOTO.exec(path)?.[1] ?? '';
 const MAIN = '.print__body picture img';
 const PATIENCE = 450;
@@ -69,7 +69,7 @@ document.addEventListener('astro:before-preparation', (e) => {
   if (!to) {
     // Going back only carries when the next page hangs this photograph.
     leaving = from;
-    if (!/^\/($|photography\/?$)/.test(ev.to.pathname)) return;
+    if (!/^\/($|photography\/?$|photography\/archive\/?$)/.test(ev.to.pathname)) return;
   }
   held = frame;
   held.style.viewTransitionName = 'carried';

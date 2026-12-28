@@ -35,11 +35,11 @@ describe('round three (2026-12-27): how the site feels', () => {
   it('each wall carries itself in miniature, one stroke per print', () => {
     const strokes = (html: string) => html.split('data-wall-map').slice(1).map((m) => (m.slice(0, m.indexOf('</div>')).match(/<i /g) ?? []).length);
     expect(strokes(built(''))).toEqual([ONE_LIGHT.length]);
-    expect(strokes(built('photography/'))).toEqual([TWO_LIGHTS.length, ONE_LIGHT.length]);
+    expect(strokes(built('photography/archive/'))).toEqual([TWO_LIGHTS.length, ONE_LIGHT.length]);
   });
 
   it('photographs hang without a ring or a rounded corner', () => {
-    const tile = readFileSync('src/pages/photography/index.astro', 'utf8').match(/class=\{`gallery-item[^`]*`\}/)?.[0] ?? '';
+    const tile = readFileSync('src/pages/photography/archive.astro', 'utf8').match(/class=\{`gallery-item[^`]*`\}/)?.[0] ?? '';
     expect(tile).not.toMatch(/rounded|ring-1/);
   });
 

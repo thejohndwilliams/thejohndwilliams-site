@@ -26,7 +26,7 @@ describe('One light', () => {
       expect(lightShare(z!.shares), file).toBeLessThan(ONE_LIGHT_CEILING);
       expect(title).toMatch(/^[a-z]+$/);
     }
-    expect(read('src/components/SeriesWall.astro')).toContain('Eight photographs. In each, less than a tenth of the frame is light.');
+    expect(read('src/components/SeriesWall.astro')).toContain('Less than a tenth of each frame is light.');
   });
 
   it('light plates hold only Zones VII to X, in about the share the caption prints', async () => {
@@ -53,10 +53,10 @@ describe('Two lights', () => {
       expect(title).toMatch(/^[a-z]+$/);
       for (const ext of ['avif', 'webp']) expect(existsSync(join(ROOT, 'public/images/split', `${file}.${ext}`)), file).toBe(true);
     }
-    expect(read('src/components/SeriesWall.astro')).toContain('Eight photographs. In each, the shadows are blue and the light is warmer.');
+    expect(read('src/components/SeriesWall.astro')).toContain('The shadows are blue and the light is warmer.');
   });
-  it('hangs before the rooms on /photography/', () => {
-    const page = read('src/pages/photography/index.astro');
+  it('hangs before the rooms in the archive', () => {
+    const page = read('src/pages/photography/archive.astro');
     const [two, one, rooms] = ['series="two-lights"', 'series="one-light"', 'id="cat-list"'].map((s) => page.indexOf(s));
     expect(two).toBeGreaterThan(-1);
     expect(one).toBeGreaterThan(two);

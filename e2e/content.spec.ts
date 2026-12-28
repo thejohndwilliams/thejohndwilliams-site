@@ -69,13 +69,13 @@ test.describe('Work page', () => {
 
 test.describe('Photography gallery + lightbox', () => {
   test('gallery renders a substantial tile set', async ({ page }) => {
-    await page.goto('/photography');
+    await page.goto('/photography/archive/');
     const tiles = page.locator('[data-src^="/images/photography/hero/"]');
     expect(await tiles.count()).toBeGreaterThan(50);
   });
 
   test('lightbox opens from a tile and closes on Escape', async ({ page }) => {
-    await page.goto('/photography');
+    await page.goto('/photography/archive/');
     const tile = page.locator('[data-src^="/images/photography/hero/"]').first();
     await tile.scrollIntoViewIfNeeded();
     await page.waitForTimeout(800); // gallery init binds post-load; scroll settles

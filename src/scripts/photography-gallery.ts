@@ -170,7 +170,7 @@
         lightboxCount.textContent = visibleItems.length ? `${currentIndex + 1} / ${visibleItems.length}` : '';
       }
       if (lightboxMeta) lightboxMeta.textContent = item.dataset.meta || '';
-      if (lightboxDetail) lightboxDetail.href = file ? `/photography/${file}/` : '/photography/';
+      if (lightboxDetail) lightboxDetail.href = file ? `/photography/${file}/` : '/photography/archive/';
       syncPhotoParam(file || null);
     }
 
@@ -482,7 +482,7 @@
       lightboxImg.style.opacity = '1';
     }, { passive: true, signal });
 
-    // Shareable viewer deep link (2026-11-26): /photography/?photo=<slug>
+    // Shareable viewer deep link (2026-11-26): /photography/archive/?photo=<slug>
     // opens directly into the lightbox and stages the underlying grid row so
     // closing the viewer lands on that photograph in context.
     let initialPhoto = '';

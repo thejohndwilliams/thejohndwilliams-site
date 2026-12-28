@@ -1,6 +1,7 @@
 ---
 import { getCurrentYear, socialLinks } from '../utils/date';
 import { photoSrcset, photoTiers } from '../utils/photo-src';
+import { getPhotoBySlug } from '../data/photography';
 import GlassPillGL from './GlassPillGL.astro';
 
 interface Props {
@@ -17,19 +18,29 @@ const finePrint = [
   { href: '/links/', label: 'Links' },
   { href: '/llms.txt', label: 'For AI agents' },
 ];
-const CLOSE = 'gv-3b61b429';
+// Each main room closes on its own photograph; every other page closes on the
+// tree (2026-12-28). Chosen for a dark lower third, where the colophon stands.
+const CLOSES: Record<string, string> = {
+  '/photography': 'img-3058',
+  '/photography/archive': 'img-3058',
+  '/work': 'dsc-0131',
+  '/about': '7r50993-enhanced-sr',
+  '/beyond': '7r51024-enhanced-sr',
+  '/measured-light': 'dsc-0101',
+};
+const CLOSE = CLOSES[Astro.url.pathname.replace(/\/$/, '')] ?? 'gv-3b61b429';
 const close = photoTiers(CLOSE).gallery;
 ---
 
-{/* The close, 2026-12-26 (John). Every page ends on the lone tree at last
-    light; the colophon stands on its black foreground. Verse,
+{/* The close, 2026-12-26 (John). A page ends on a photograph; the
+    colophon stands on its dark foreground. Verse,
     elsewhere, fine print, and the one inquiry, which is the one piece of
     glass on the page. The rooms are in the header; they are not said twice. Zero display toggles. */}
-<footer class="colophon" transition:persist>
+<footer class="colophon" transition:persist={`close-${CLOSE}`}>
   <picture>
     <source type="image/avif" srcset={photoSrcset(CLOSE, 'avif')} sizes="100vw" />
     <source type="image/webp" srcset={photoSrcset(CLOSE, 'webp')} sizes="100vw" />
-    <img class="colophon__photo" src={`/images/photography/gallery/${CLOSE}.webp`} alt="A tree on a ridge with the sun at the horizon" width={close.w} height={close.h} data-bleed-short loading="lazy" decoding="async" />
+    <img class="colophon__photo" src={`/images/photography/gallery/${CLOSE}.webp`} alt={getPhotoBySlug(CLOSE)?.image.alt ?? ''} width={close.w} height={close.h} data-bleed-short loading="lazy" decoding="async" />
   </picture>
   <div class="shell colophon__ground">
     <div class="colophon__sign">

@@ -241,7 +241,7 @@ describe('Generated HTML Content', () => {
     indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
     aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf-8');
     workHtml = fs.readFileSync(path.join(distDir, 'work', 'index.html'), 'utf-8');
-    photographyHtml = fs.readFileSync(path.join(distDir, 'photography', 'index.html'), 'utf-8');
+    photographyHtml = fs.readFileSync(path.join(distDir, 'photography', 'archive', 'index.html'), 'utf-8');
   }, 60000);
 
   describe('Reachability of /beyond (the experiments wing)', () => {
@@ -506,7 +506,7 @@ describe('Liquid Glass CSS', () => {
 
   it('ships the chip lens markup on the photography rail', () => {
     const html = fs.readFileSync(
-      path.join(distDir, 'photography', 'index.html'),
+      path.join(distDir, 'photography', 'archive', 'index.html'),
       'utf-8'
     );
     // A2.1 owner ruling (2026-07-31): the capsule rail and its lens vessel
@@ -623,10 +623,8 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(about).not.toContain('/data/kinetic/structure.json');
     expect(about).not.toContain('/data/kinetic/sky.json');
     // Elemental sequence (2026-11-24 second pass): Earth, Light, Water.
-    expect(about).toContain('Earth · rain-wet leaf');
-    expect(about).toContain('Light · neon traced across the night');
-    expect(about).toContain('Water · turquoise sea against rock formations');
-    expect(about.indexOf('Light · ')).toBeLessThan(about.indexOf('Water · '));
+    // The element is the whole caption (2026-12-28, "say less").
+    expect([...about.matchAll(/class="about-caption">([^<]+)</g)].map((m) => m[1])).toEqual(['Earth', 'Light', 'Water']);
     expect(about).not.toContain('Credentials &amp; Practice');
     expect(about).not.toContain('<h2>Outside of work</h2>');
   });
@@ -636,7 +634,7 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(main).not.toMatch(/<(canvas|video|button|input|template)\b/);
     expect((main.match(/<img\b/g) || []).length).toBe(6);
     expect((main.match(/class="way__name"/g) || []).length).toBe(5);
-    expect(main).toContain('A tree on a ridge with the sun at the horizon');
+    expect(main).toContain('Cumulus cloud in late light');
     const words = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
     expect(words.length).toBeLessThanOrEqual(60);
     for (const href of ['/measured-light/', '/beyond/depth/', '/beyond/surface/', '/beyond/texture/', '/beyond/systems-atlas/']) {
@@ -1165,7 +1163,7 @@ describe('Case studies say it with figures (owner order 2026-11-24)', () => {
     const about = read('about/index.html');
     expect(about).toContain('object-[center_12%]');
     expect(about).toMatch(/>More<|More<span/);
-    expect(about).toContain('Light · neon traced across the night');
+    expect(about).toMatch(/class="about-caption">Light</);
   });
 });
 
@@ -1204,18 +1202,20 @@ describe('Every photograph has a note (owner 2026-11-24)', () => {
     expect(src).not.toMatch(/note: '[^']*—/);
   });
 
-  it('the front selection is captioned plainly (owner 2026-12-28)', () => {
+  it('every photograph is captioned plainly (owner 2026-12-28)', () => {
     const src = fs.readFileSync(path.join(process.cwd(), 'src/data/photography.ts'), 'utf8');
-    const front = ['7r52326', '7r52314', '7r52330', 'img-3058', 'img-6662', 'gv-3b61b429', '7r51848', 'dscf1941', '7r52268', '7r51018-enhanced-sr', 'img-0075', 'dscf1022', 'dscf0261', 'img-0132', 'dscf0671', 'dscf0331', 'dscf0530', 'dsc-0329', 'dsc-0014', '7r52035'];
-    const purple = /\b(lone|solitary|luminous|ember|adrift|drift\w*|breath\w*|bleed\w*|smolder\w*|bruised|swallowed|emerg\w*|thinning|suspended|glowing|raining|reduced|becomes?|against|reaching|darkness)\b/i;
-    for (const f of front) {
-      const row = src.split('\n').find((l) => l.includes(`{ file: '${f}'`)) ?? '';
+    const purple = /\b(lone|solitary|luminous|ember|adrift|drift\w*|breath\w*|bleed\w*|smolder\w*|bruised|swallowed|emerg\w*|thinning|suspended|glowing|raining|reduced|becomes?|against|darkness|dissolv\w*|climbs?|holds?)\b/i;
+    const titles: string[] = [];
+    for (const row of src.split('\n').filter((l) => /^\s*\{ file: '/.test(l))) {
       const title = row.match(/alt: '((?:[^'\\]|\\.)*)'/)?.[1] ?? '';
       const note = row.match(/note: '((?:[^'\\]|\\.)*)'/)?.[1] ?? '';
-      expect(title.length, f).toBeGreaterThan(0);
+      expect(title.length, row.slice(0, 40)).toBeGreaterThan(0);
       expect(title.split(' ').length, title).toBeLessThanOrEqual(5);
-      expect(`${title} ${note}`, f).not.toMatch(purple);
+      expect(`${title} ${note}`, title).not.toMatch(purple);
+      expect(note.split(/\s+/).length, title).toBeLessThanOrEqual(24);
+      if (!titles.includes(title)) titles.push(title);
     }
+    expect(titles.length).toBeGreaterThan(80);
   });
 });
 

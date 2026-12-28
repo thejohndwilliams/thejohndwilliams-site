@@ -13,9 +13,8 @@
 .print__back:hover { color: var(--ink-1); }
 .print__top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 0.6rem; }
 .print__top .print__back { margin-bottom: 0; }
-/* The line waits for its script, and lights while the photograph is held. */
-.print__says { visibility: hidden; margin: 0; color: var(--ink-3); font-size: 1rem; line-height: 1.4; text-align: right; font-variant-numeric: lining-nums tabular-nums; transition: color var(--t-touch) var(--ease-touch); }
-.print__says.is-ready { visibility: visible; }
+/* Empty at rest. While the photograph is held it says which light that is. */
+.print__says { margin: 0; color: var(--ink-3); font-size: 1rem; line-height: 1.4; text-align: right; font-variant-numeric: lining-nums tabular-nums; transition: color var(--t-touch) var(--ease-touch); }
 .print:has(img[data-held]) .print__says { color: var(--ink-1); }
 .print:has(img[data-held]) :is(#nav-prev, #nav-next) { visibility: hidden; }
 .print__body .photo-frame { margin-inline: 0; }

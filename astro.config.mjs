@@ -49,7 +49,7 @@ export default defineConfig({
         if (!item.url.startsWith(`${SITE}/photography`)) return item;
 
         // Gallery index: attach all canonical photographs.
-        if (item.url === `${SITE}/photography/` || item.url === `${SITE}/photography`) {
+        if (item.url === `${SITE}/photography/archive/`) {
           item.img = canonicalPhotos.map(p => ({
             url: `${SITE}/images/photography/hero/${p.file}.webp`,
             caption: p.alt,

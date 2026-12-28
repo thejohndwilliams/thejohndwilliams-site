@@ -7,7 +7,7 @@ import '../styles/beyond-index.css';
 // One photograph and five names (2026-12-27, John: the version before this was
 // "ostentatious and loud"). The studies have pages of their own; this page
 // only says where they are. docs/DESIGN.md, "Beyond is a list".
-const REST = 'gv-3b61b429';
+const REST = 'img-3094';
 const ratio = (file: string) => { const { gallery } = photoTiers(file); return gallery.w / gallery.h; };
 const wall = (file: string) => `(min-width: 900px) min(66vw, calc((100vh - 13rem) * ${ratio(file).toFixed(3)})), 100vw`;
 const rest = photoTiers(REST).gallery;
@@ -33,7 +33,7 @@ const rest = photoTiers(REST).gallery;
           sizes={wall(REST)}
           width={rest.w}
           height={rest.h}
-          alt="A tree on a ridge with the sun at the horizon"
+          alt="Cumulus cloud in late light"
           fetchpriority="high"
           decoding="async"
         />

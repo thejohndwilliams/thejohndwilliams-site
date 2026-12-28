@@ -36,6 +36,8 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   const byFile = new Map(archive.map((p) => [p.file, p]));
   const firstFile = picks.querySelector<HTMLButtonElement>('.ml-pick')?.dataset.file ?? archive[0].file;
   let current = byFile.get(firstFile) ?? archive[0];
+  /** The photograph last asked for. It leads `current` until its file has drawn. */
+  let wanted = current;
   let source: ImageData | null = null;
   let lmap: Uint8Array | null = null;
   /** Zones lifted out of the frame; empty means all zones. */
@@ -106,6 +108,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
 
   const load = async (photo: Photo, scroll = false): Promise<void> => {
     const mine = ++token;
+    wanted = photo;
     if (scroll) root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     const img = new Image();
     img.decoding = 'async';
@@ -113,6 +116,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
     try {
       await img.decode();
     } catch {
+      if (mine === token) wanted = current;
       return;
     }
     if (mine !== token || signal.aborted) return;
@@ -147,7 +151,7 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
   pickButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const p = byFile.get(btn.dataset.file!);
-      if (p && p !== current) void load(p);
+      if (p && p !== wanted) void load(p);
     }, { signal });
   });
   document.addEventListener('keydown', (event) => {
@@ -158,13 +162,13 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
       return;
     }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    const index = pickButtons.findIndex((btn) => btn.dataset.file === current.file);
+    const index = pickButtons.findIndex((btn) => btn.dataset.file === wanted.file);
     if (index < 0) return;
     const nextIndex = event.key === 'ArrowRight'
       ? Math.min(pickButtons.length - 1, index + 1)
       : Math.max(0, index - 1);
     const next = byFile.get(pickButtons[nextIndex]?.dataset.file || '');
-    if (!next || next === current) return;
+    if (!next || next === wanted) return;
     event.preventDefault();
     void load(next);
   }, { signal });
@@ -207,11 +211,12 @@ function initInstrument(signal: AbortSignal, archive: Photo[]): Instrument | nul
 
   // Draw the requested photograph once the instrument is near the viewport.
   const want = new URLSearchParams(location.search).get('p');
-  if (want && byFile.has(want)) current = byFile.get(want)!;
+  if (want && byFile.has(want)) wanted = current = byFile.get(want)!;
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
       io.disconnect();
-      if (!loaded) void load(current);
+      // A photograph already chosen keeps its place; only an untouched page asks for the first.
+      if (!loaded && token === 0) void load(current);
     }
   }, { rootMargin: '400px 0px' });
   io.observe(frame);

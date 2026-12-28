@@ -13,7 +13,8 @@ This is a canonical, self-authored brief for AI agents summarizing John D. Willi
 
 ## Pages
 - [Home](https://thejohndwilliams.com/): overview of the work.
-- [Photography](https://thejohndwilliams.com/photography): curated fine-art photography: sky, earth, water, structure, light.
+- [Photography](https://thejohndwilliams.com/photography/): twelve photographs, chosen.
+- [The archive](https://thejohndwilliams.com/photography/archive/): every photograph on the site, by color, by light and by subject.
 - [Work](https://thejohndwilliams.com/work): case studies in controls, evidence and automated decisions; MBA coursework; the experience record.
   - [The Public Ledger](https://thejohndwilliams.com/work/public-ledger/): a clean-room ledger of public vulnerability signals from NVD, CISA KEV and FIRST EPSS, held as a static snapshot.
     - [Public Ledger evals](https://thejohndwilliams.com/work/public-ledger/evals/): nightly evals of live models on a fixed public task set, graded by code. No live eval run yet.
