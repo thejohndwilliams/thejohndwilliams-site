@@ -194,6 +194,33 @@ buttons, and nothing said twice. So:
 - Before adding, take something away. If a page is better without a thing, the
   thing was the problem.
 
+## One opening
+
+Adopted 2026-12-28 (`.opening` in `global.css`). Home, Photography, Work, About
+and Measured Light open the same way: the photograph runs to the top edge, the
+menu rests on it, and the title stands in one place, one height, one foot. The
+foot keeps its room where a page has nothing to say there, so the title does not
+move from room to room. The frost stays Home's alone. A bright photograph gets
+shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
+line stands level with the last name and never moves.
+
+## Hold a photograph
+
+Adopted 2026-12-28 (`src/scripts/hold-light.ts`). The site's one signature.
+Press and hold a photograph on its own page or in the viewer and the light under
+the hand stays; the rest falls to a trace of itself; move, and the light moves;
+let go, and the photograph returns.
+
+- The photograph is never redrawn, filtered or dimmed. A veil of black with
+  holes in it is laid over it, only while it is held.
+- Nothing shows at rest except one line of words above the print. No button, no
+  badge, no panel, no autoplay.
+- A hand on black is given the brightest light the frame has.
+- The measured bar beneath a print is the same control: point at a tone, or walk
+  it with the arrow keys.
+- A finger that moves within 200ms is scrolling. Reduced motion changes at once.
+- Do not add it to a photograph that is a link or an opening.
+
 ## Beyond is a list
 
 `/beyond/` is one photograph and five names (`src/data/beyond.ts`). Point at a

@@ -57,7 +57,7 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
 >
   <!-- HERO. Full-bleed lockup. dscf0331 is a 1349px portrait; the position
        class keeps the lanterns and the car in the wide crop. -->
-  <section class="relative min-h-[65vh] sm:min-h-[75vh] md:min-h-[80vh] flex items-end overflow-hidden" data-hero-under>
+  <section class="opening" data-hero-under>
     <picture>
       <source type="image/avif" srcset={photoSrcset('dscf0331', 'avif')} sizes="100vw" />
       <source type="image/webp" srcset={photoSrcset('dscf0331', 'webp')} sizes="100vw" />
@@ -70,18 +70,16 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
         decoding="async"
       />
     </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    <div class="hero-lockup relative z-10 w-full pb-6 sm:pb-8">
-      <div class="reveal max-w-2xl">
+    <div class="opening__scrim"></div>
+    <div class="hero-lockup opening__lockup">
+      <div class="reveal">
         <p class="eyebrow verb">Proving</p>
-        <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Selected Work</h1>
-        <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">
-          Case studies in controls, evidence and automated decisions.
-        </p>
+        <h1 class="t-title font-serif tracking-tight">Selected Work</h1>
+        <div class="opening__foot">
+        <p>Case studies in controls, evidence and automated decisions.</p>
         <!-- Résumé restored 2026-11-24 (owner ruling 2026-10-25: back only
              with a new PDF in the cleared framing; owner approved the draft). -->
-        <div class="reveal reveal-delay-2 work-print-hide flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none">
-          <a class="word" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
+        <a class="word work-print-hide" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
         </div>
       </div>
     </div>

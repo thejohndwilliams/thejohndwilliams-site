@@ -294,13 +294,15 @@ describe('Generated HTML Content', () => {
       // Gradient starts semi-transparent (0.92, not solid black) and fades
       // to fully transparent so the photograph breathes.
       const notFoundHtml = fs.readFileSync(path.join(distDir, '404.html'), 'utf-8');
-      // 2026-12-26: Home reads from the bottom of its photograph instead
-      // (home-hero__scrim, src/styles/home.css), so the frame stays open.
-      for (const html of [aboutHtml, workHtml, notFoundHtml]) {
+      // 2026-12-28: every main room reads from the foot of its photograph
+      // instead (opening__scrim, src/styles/global.css), so the frame stays
+      // open. The 404 keeps the side scrim.
+      for (const html of [aboutHtml, workHtml]) expect(html).toContain('opening__scrim');
+      for (const html of [notFoundHtml]) {
         expect(html).toContain('hero-scrim-left');
         expect(html).not.toContain('linear-gradient(to right');
       }
-      expect(indexHtml).toContain('home-hero__scrim');
+      expect(indexHtml).toContain('opening__scrim');
       expect(indexHtml).not.toContain('linear-gradient(to right');
       expect(aboutHtml).not.toContain('about-print');
       const assetsDir = path.join(distDir, '_assets');
@@ -1132,7 +1134,7 @@ describe('iPhone Duo (2026-11-24)', () => {
     return fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
   };
   it('heroes keep their lockup clear of the header on short screens', () => {
-    expect(css()).toMatch(/\[data-hero-under\]:not\(\.about-hero\)\{padding-top:calc\(var\(--header-h\) \+ 1\.333rem\)\}/);
+    expect(css()).toMatch(/\[data-hero-under\]\{padding-top:calc\(var\(--header-h\) \+ 1\.333rem\)\}/);
   });
   it('lockups take the side safe-area inset as a floor', () => {
     const all = css();

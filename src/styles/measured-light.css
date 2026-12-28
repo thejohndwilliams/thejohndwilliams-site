@@ -4,16 +4,12 @@
    photographs' own: the scale swatches are colours measured from the frame.
    Lit ivory marks the pressed zone and nothing else. 2026-12-16. */
 
-.ml-hero { min-height: 46vh; min-height: 46svh; }
-@media (min-width: 768px) {
-  .ml-hero { min-height: 58vh; min-height: 58svh; }
-}
 .ml-hero__img { object-position: center 55%; }
 
 .ml-col {
   width: min(calc(var(--shell) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter)));
   margin: 0 0 0 var(--edge);
-  padding: 0.5rem 0 6rem;
+  padding: clamp(3rem, 8vh, 5.5rem) 0 6rem;
 }
 
 .ml-lede {

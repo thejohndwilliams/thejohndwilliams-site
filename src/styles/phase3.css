@@ -224,13 +224,6 @@
   height: auto;
 }
 
-.photo-hero-lockup {
-  width: 100%;
-  max-width: var(--shell);
-  margin-inline: auto;
-  padding: 1.75rem var(--gutter-r) 0.5rem var(--gutter);
-}
-
 /* The rooms hang in rows of one height (src/utils/hang.ts). */
 .photo-grid {
   --g: 0.6rem;

@@ -1028,14 +1028,6 @@ html.lenis body { height: auto; }
 @media (min-width: 768px) { :root { --bar: 5.91rem; --bar: round(up, 5.91rem, 1px); } }
 #site-header { min-height: var(--bar); }
 [data-hero-under] { margin-top: calc(-1 * var(--header-h)); }
-/* About centres its lockup with padding, so it gives back the header
-   height on top (py-10 / sm:py-16 / md:py-24 on the 8pt scale). */
-.about-hero[data-hero-under] { padding-top: calc(4.444rem + var(--header-h)); }
-@media (min-width: 640px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
-@media (min-width: 768px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
-/* The name stands beside the face, never across it (2026-12-26). */
-.about-name { font-size: var(--fs-title); line-height: 1.02; }
-.about-name span { display: block; }
 /* About rows, 2026-11-24 second pass: one grammar for the three
    sections. Text and figure share a row from 1024px, centred on each other
    so neither leaves a void; the figure column is 560px; captions read
@@ -1067,10 +1059,6 @@ html.lenis body { height: auto; }
 /* One room, not three bands: the sections breathe by one measure. */
 .about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
 .about-act .prose .home-h { margin: 0 0 1.25rem; font-size: var(--fs-head); font-weight: 400; line-height: 1.08; }
-/* Short screens (the Duo open is 669 points tall): less wall above the name. */
-@media (max-height: 720px) {
-  .about-hero[data-hero-under] { padding-top: calc(4.444rem + var(--header-h)); }
-}
 #site-header:not(.scrolled) {
   background: linear-gradient(to bottom, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0));
   /* The gradient is sized to the padding box and would tile one row into
@@ -1911,7 +1899,7 @@ footer.glass-footer:hover::after { opacity: 1; }
       pose, not only in landscape. Text that runs edge to edge outside the
       .container-* classes takes the inset as a floor.
    ============================================================ */
-[data-hero-under]:not(.about-hero) {
+[data-hero-under] {
   padding-top: calc(var(--header-h) + 1.333rem);
 }
 
@@ -2247,3 +2235,55 @@ img[data-hold-light] {
 }
 #lightbox img[data-hold-light] { touch-action: none; }
 #lightbox:has(img[data-held]) :is(#lightbox-prev, #lightbox-next, #lightbox-close) { visibility: hidden; }
+
+/* One opening for every room (2026-12-28). The photograph runs to the top
+   edge, the menu rests on it, and the title stands in the same place on
+   Home, Photography, Work, About and Measured Light. The foot under the
+   title keeps its room even where a page has nothing to say there, so the
+   title does not move from one room to the next. */
+.opening {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  /* Whole pixels, so the photograph and the hour's photograph measure the same. */
+  min-height: min(92vh, 70rem);
+  min-height: round(down, min(92vh, 70rem), 1px);
+}
+.opening__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The corner the name stands in, then the foot of the frame. Both fade to
+   nothing: the rest of the photograph is not touched. */
+.opening__scrim {
+  position: absolute;
+  inset: auto 0 0;
+  height: 74%;
+  background-image:
+    radial-gradient(ellipse 62% 92% at 0% 100%, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.52) 48%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.24) 45%, rgba(0, 0, 0, 0) 85%);
+  pointer-events: none;
+}
+/* A bright photograph: the menu needs a little shade to rest on. */
+.opening__shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13rem;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+/* The portrait is white from edge to edge, so its foot goes deeper. */
+.about-hero .opening__scrim {
+  height: 100%;
+  background-image:
+    radial-gradient(ellipse 64% 78% at 0% 100%, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.72) 20%, rgba(0, 0, 0, 0.22) 46%, rgba(0, 0, 0, 0) 66%);
+}
+.opening__lockup { position: relative; z-index: 10; width: 100%; padding-bottom: 2rem; }
+.opening__lockup h1 { margin: 0 0 0.75rem; }
+.opening__foot { min-height: 6.4rem; line-height: 1.625; }
+.opening__foot p { margin: 0; max-width: 36rem; }
+.opening__foot .word { margin-top: 0.25rem; }
+@media (min-width: 640px) {
+  .opening__lockup { padding-bottom: 4.6rem; }
+  .opening__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; height: 1.625rem; min-height: 0; }
+  .opening__foot .word { margin: 0; flex: none; }
+}
