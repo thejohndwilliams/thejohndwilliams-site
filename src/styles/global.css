@@ -2255,6 +2255,8 @@ body:has([data-home]) #site-header:not(.scrolled) a:not(:focus-visible) > .site-
   color: var(--ink-1);
   text-decoration-color: currentColor;
 }
+/* Narrow columns: closer together, so the last choice is not left on its own. */
+:is(.vg-opt, .gov-tab):is(.vg-opt, .gov-tab):is(.vg-opt, .gov-tab) { margin-right: 0.3rem; }
 /* These do one thing rather than choose between several, so they stay lit. */
 :is(.ml-measure, .atlas-btn, .enf-action):is(.ml-measure, .atlas-btn, .enf-action) { color: var(--ink-1); }
 .enf-stepper__btn.enf-stepper__btn { border-color: transparent; color: var(--ink-2); }
