@@ -204,6 +204,24 @@ move from room to room. The frost stays Home's alone. A bright photograph gets
 shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
 line stands level with the last name and never moves.
 
+## Captions
+
+Owner, 2026-12-28: photograph titles must not read as AI. Checked against how
+photographers title their own work: Sugimoto ("Caribbean Sea, Jamaica, 1980"),
+Kenna ("Abandoned Mill, Hebden Bridge, West Yorkshire, England. 1983"), Soth
+("Cemetery, Fountain City, WI, 2002"). They name the thing, the place and the
+year, and stop. Luxury houses label a product the same way: its name, then its
+material. Their brochure copy ("a serene sanctuary") is not a model for us.
+
+- A title is a plain noun: what it is, and where if that is known for certain.
+  At most five words.
+- No verb of feeling given to weather or light: nothing breathes, bleeds,
+  drifts, smolders, thins or emerges. No "lone", "luminous", "ember".
+- A note adds a fact the title does not: the place, the date, what stands at
+  the edge of the frame. It never says what the picture means.
+- Places and dates come from John, a legible sign, or the camera record.
+  Otherwise leave them out.
+
 ## Hold a photograph
 
 Adopted 2026-12-28 (`src/scripts/hold-light.ts`). The site's one signature.

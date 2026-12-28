@@ -636,7 +636,7 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(main).not.toMatch(/<(canvas|video|button|input|template)\b/);
     expect((main.match(/<img\b/g) || []).length).toBe(6);
     expect((main.match(/class="way__name"/g) || []).length).toBe(5);
-    expect(main).toContain('Lone tree against a smoldering horizon');
+    expect(main).toContain('A tree on a ridge with the sun at the horizon');
     const words = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
     expect(words.length).toBeLessThanOrEqual(60);
     for (const href of ['/measured-light/', '/beyond/depth/', '/beyond/surface/', '/beyond/texture/', '/beyond/systems-atlas/']) {
@@ -1202,6 +1202,20 @@ describe('Every photograph has a note (owner 2026-11-24)', () => {
     expect(rows.length).toBeGreaterThan(80);
     for (const r of rows) expect(r, r.slice(0, 40)).toMatch(/note: '/);
     expect(src).not.toMatch(/note: '[^']*—/);
+  });
+
+  it('the front selection is captioned plainly (owner 2026-12-28)', () => {
+    const src = fs.readFileSync(path.join(process.cwd(), 'src/data/photography.ts'), 'utf8');
+    const front = ['7r52326', '7r52314', '7r52330', 'img-3058', 'img-6662', 'gv-3b61b429', '7r51848', 'dscf1941', '7r52268', '7r51018-enhanced-sr', 'img-0075', 'dscf1022', 'dscf0261', 'img-0132', 'dscf0671', 'dscf0331', 'dscf0530', 'dsc-0329', 'dsc-0014', '7r52035'];
+    const purple = /\b(lone|solitary|luminous|ember|adrift|drift\w*|breath\w*|bleed\w*|smolder\w*|bruised|swallowed|emerg\w*|thinning|suspended|glowing|raining|reduced|becomes?|against|reaching|darkness)\b/i;
+    for (const f of front) {
+      const row = src.split('\n').find((l) => l.includes(`{ file: '${f}'`)) ?? '';
+      const title = row.match(/alt: '((?:[^'\\]|\\.)*)'/)?.[1] ?? '';
+      const note = row.match(/note: '((?:[^'\\]|\\.)*)'/)?.[1] ?? '';
+      expect(title.length, f).toBeGreaterThan(0);
+      expect(title.split(' ').length, title).toBeLessThanOrEqual(5);
+      expect(`${title} ${note}`, f).not.toMatch(purple);
+    }
   });
 });
 

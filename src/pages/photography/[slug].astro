@@ -69,7 +69,7 @@ const taken = meta.captureDate ? new Date(meta.captureDate) : null;
 const facts = [
   [meta.camera, meta.lens].filter(Boolean).join(', '),
   [meta.focalLength, meta.aperture, meta.shutter, meta.iso && `ISO ${meta.iso}`].filter(Boolean).join(', '),
-  [meta.location, taken && !Number.isNaN(taken.getTime()) && taken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })].filter(Boolean).join(', '),
+  [meta.location, taken && !Number.isNaN(taken.getTime()) && taken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })].filter(Boolean).join(', '),
 ].filter(Boolean);
 
 // A tall print stands beside its words; a wide one stands over them.
