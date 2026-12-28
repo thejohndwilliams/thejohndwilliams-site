@@ -17,8 +17,15 @@
   --surface-8: #2e2e2e;
   --surface-9: #3d3d3d;
   --ink-1: #F4EADE;
-  --ink-2: #C6B498;
-  --ink-3: #868686;
+  --ink-2: #C4BBB0;
+  --ink-3: #8F877D;
+  /* Five sizes and a display. Do not write a sixth. */
+  --fs-small: 0.9375rem;
+  --fs-name: 1.25rem;
+  --fs-sub: clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem);
+  --fs-head: clamp(1.9rem, 1.5rem + 1.3vw, 2.75rem);
+  --fs-title: clamp(2.5rem, 1.9rem + 2vw, 3.75rem);
+  --fs-display: clamp(2.5rem, 1.55rem + 4.2vw, 5rem);
   --hairline: rgba(244, 234, 222, 0.12);
   --hairline-strong: rgba(244, 234, 222, 0.22);
   --bg-base: var(--surface-0);
@@ -48,6 +55,11 @@
   /* Quiet-luxury reveal curve. Shared by section load-in and stagger. */
   --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-disclose: cubic-bezier(0.2, 0, 0, 1);
+  /* What a hand touches answers in a fifth of a second, on one curve. What
+     changes place settles on the other. */
+  --t-touch: 0.2s;
+  --ease-touch: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --dither-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23F4EADE' fill-opacity='0.9'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23F4EADE' fill-opacity='0.45'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23F4EADE' fill-opacity='0.7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23F4EADE' fill-opacity='0.35'/%3E%3C/svg%3E");
   /* The seventh ingredient (study 2026-08-15): grain inside the glass.
      Defeats 8-bit banding on the onyx base; the strongest anti-clone
@@ -109,21 +121,21 @@
 
   h1 {
     /* Fluid: 36px at 320w → 56px at 1200w */
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    font-size: var(--fs-title);
     line-height: 1.1;
     letter-spacing: -0.025em;
   }
 
   h2 {
     /* Fluid: 24px at 320w → 32px at 1200w */
-    font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.5rem);
+    font-size: var(--fs-head);
     line-height: 1.25;
     letter-spacing: -0.015em;
   }
 
   h3 {
     /* Fluid: 20px at 320w → 24px at 1200w */
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+    font-size: var(--fs-name);
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
@@ -134,9 +146,9 @@
        Privacy links add hover:underline (text-decoration-line).
        The site focus ring sets outline and outline-offset. */
     transition:
-      color 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
-      text-decoration-color 0.3s var(--ease-smooth),
+      color var(--t-touch) var(--ease-touch),
+      border-color var(--t-touch) var(--ease-touch),
+      text-decoration-color var(--t-touch) var(--ease-touch),
       text-decoration-line 0.3s var(--ease-smooth);
   }
 
@@ -156,7 +168,7 @@
   }
 
   p {
-    color: rgba(244, 234, 222, 0.7);
+    color: var(--ink-2);
   }
 
   /* stacked opacity on p fell to 0.35-0.42 effective alpha (2.8-3.6:1); :not(.reveal) preserves scroll-reveal. */
@@ -185,10 +197,10 @@
   /* Fluid type scale - clamp() so headings resize on ANY screen (core site
      principle). Replaces fixed text-xl/2xl/3xl steps that capped at the md
      breakpoint and stopped growing on large monitors. */
-  .t-display { font-size: clamp(2.5rem, 1.55rem + 4.2vw, 5rem); line-height: 1.04; }
-  .t-title   { font-size: clamp(2rem, 1.45rem + 2.6vw, 3.75rem); line-height: 1.08; }
-  .t-section { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.15; }
-  .t-sub     { font-size: clamp(1.125rem, 0.98rem + 0.7vw, 1.6rem); line-height: 1.25; }
+  .t-display { font-size: var(--fs-display); line-height: 1.04; }
+  .t-title   { font-size: var(--fs-title); line-height: 1.08; }
+  .t-section { font-size: var(--fs-head); line-height: 1.15; }
+  .t-sub     { font-size: var(--fs-name); line-height: 1.25; }
 
   /* One left edge (John, 2026-12-26). Every page's headline, text and rules
      start on the same line as the monogram. --shell is the room, --gutter
@@ -410,7 +422,7 @@
     /* .glass-tag:hover changes these three. backdrop-filter stays put. */
     transition:
       background 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
+      border-color var(--t-touch) var(--ease-touch),
       box-shadow 0.3s var(--ease-smooth);
   }
 
@@ -579,7 +591,7 @@
        border-color, box-shadow, and backdrop-filter (fine pointer). */
     transition:
       transform 0.3s var(--ease-smooth),
-      border-color 0.3s var(--ease-smooth),
+      border-color var(--t-touch) var(--ease-touch),
       box-shadow 0.3s var(--ease-smooth),
       backdrop-filter 0.3s var(--ease-smooth),
       -webkit-backdrop-filter 0.3s var(--ease-smooth);
@@ -660,7 +672,7 @@
     line-height: 1.5;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(244, 234, 222, 0.5);
+    color: var(--ink-3);
     font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 500;
   }
@@ -671,7 +683,7 @@
   }
 
   .prose p {
-    color: rgba(244, 234, 222, 0.7);
+    color: var(--ink-2);
     line-height: 1.8;
     margin-bottom: 1.5rem;
   }
@@ -680,7 +692,7 @@
     color: #F4EADE;
     margin-top: 3rem;
     margin-bottom: 1rem;
-    font-size: 1.333rem;
+    font-size: var(--fs-name);
     font-family: 'EB Garamond', Georgia, serif;
     font-weight: 400;
   }
@@ -707,13 +719,13 @@
     padding-left: 1.5rem;
     margin: 2rem 0;
     font-style: italic;
-    color: rgba(244, 234, 222, 0.8);
+    color: var(--ink-2);
   }
 
   .prose ul, .prose ol {
     margin: 1.5rem 0;
     margin-left: 1.5rem;
-    color: rgba(244, 234, 222, 0.7);
+    color: var(--ink-2);
   }
 
   .prose li {
@@ -723,18 +735,13 @@
   .prose code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.833rem;
-    background-color: rgba(255, 255, 255, 0.08);
-    padding: 0.125rem 0.5rem;
-    border-radius: 0.25rem;
-    color: #C7C0AF;
+    color: var(--ink-1);
+    color: #C4BBB0;
   }
 
   .prose pre {
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
     overflow-x: auto;
+    line-height: 1.75;
     margin: 1.5rem 0;
   }
 
@@ -746,8 +753,9 @@
   /* ============================================================
      SECTION PACING - Apple-style alternating dark/light
      ============================================================ */
+  /* One black. Rooms are parted by space, not by a second grey (2026-12-27). */
   .section-light {
-    background-color: var(--bg-elevated);
+    background-color: var(--bg-base);
   }
 
   /* ============================================================
@@ -955,9 +963,13 @@ html.lenis body { height: auto; }
      not interpolated while content moves underneath. Border and shadow
      still ease on small screens, where those values actually change. */
   transition:
-    border-color 160ms linear,
+    translate 0.42s var(--ease-settle),
+    border-color var(--t-touch) var(--ease-touch),
     box-shadow 160ms linear;
 }
+/* Going down, the bar leaves the photographs alone. Any move up, or a key
+   press that reaches it, brings it back. */
+#site-header.is-away:not(:focus-within) { translate: 0 -101%; }
 #site-header::before {
   content: "";
   position: absolute;
@@ -988,8 +1000,7 @@ html.lenis body { height: auto; }
    ([data-hero-under] pulls the hero up by the header height) and the
    header goes solid once scrolled. Dropping the 44px backdrop blur at rest
    also removes a full-width blur repaint from every scroll frame.
-   --header-h is measured by Header.astro; these are the measured
-   fallbacks (phone 88, tablet 103, desktop 107). */
+   --header-h is measured by Header.astro; until then it is --bar. */
 /* The room and its margins. One definition for every page. */
 :root {
   --shell: clamp(72rem, 82vw, 88rem);
@@ -1009,9 +1020,13 @@ html.lenis body { height: auto; }
     --gutter-r: max(2rem, env(safe-area-inset-right, 0px));
   }
 }
-:root { --header-h: 88px; }
-@media (min-width: 640px) { :root { --header-h: 103px; } }
-@media (min-width: 768px) { :root { --header-h: 107px; } }
+/* The bar is a whole number of pixels tall. With a fraction the photograph
+   under it starts a hair off the edge: a dark line above it on some screens,
+   and Chrome then times Home's main image from the hour change, near four
+   seconds, instead of from the first paint (2026-12-27). */
+:root { --bar: calc(44px + 2.73rem); --bar: round(up, calc(44px + 2.73rem), 1px); --header-h: var(--bar); }
+@media (min-width: 768px) { :root { --bar: 5.91rem; --bar: round(up, 5.91rem, 1px); } }
+#site-header { min-height: var(--bar); }
 [data-hero-under] { margin-top: calc(-1 * var(--header-h)); }
 /* About centres its lockup with padding, so it gives back the header
    height on top (py-10 / sm:py-16 / md:py-24 on the 8pt scale). */
@@ -1019,7 +1034,7 @@ html.lenis body { height: auto; }
 @media (min-width: 640px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
 @media (min-width: 768px) { .about-hero[data-hero-under] { padding-top: calc(7.111rem + var(--header-h)); } }
 /* The name stands beside the face, never across it (2026-12-26). */
-.about-name { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem); line-height: 1.02; }
+.about-name { font-size: var(--fs-title); line-height: 1.02; }
 .about-name span { display: block; }
 /* About rows, 2026-11-24 second pass: one grammar for the three
    sections. Text and figure share a row from 1024px, centred on each other
@@ -1034,12 +1049,12 @@ html.lenis body { height: auto; }
 .about-caption {
   margin-top: 0.75rem;
   font-size: 1rem;
-  color: #868686;
+  color: #8F877D;
 }
 /* The fine print: words at a reading measure, tables a little wider. */
 .fine-print .prose > :not(.sec-table-wrap, pre) { max-width: 40rem; }
 /* The fine print is set like a study: the question left, the answer right. */
-.fine-print.fine-print .prose.prose h2.t-section { margin: 0; padding: 0; max-width: 11em; font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.1rem); line-height: 1.12; letter-spacing: -0.012em; }
+.fine-print.fine-print .prose.prose h2.t-section { margin: 0; padding: 0; max-width: 11em; font-size: var(--fs-sub); line-height: 1.12; letter-spacing: -0.012em; }
 @media screen and (min-width: 1000px) {
   .fine-print .prose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5.5rem); }
   .fine-print.fine-print .prose.prose > * { grid-column: 2; margin: 0 0 1.1rem; min-width: 0; }
@@ -1051,7 +1066,7 @@ html.lenis body { height: auto; }
 @media (max-width: 999.98px) { .fine-print.fine-print .prose.prose > h2:not(:first-child) { margin-top: 3rem; } }
 /* One room, not three bands: the sections breathe by one measure. */
 .about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
-.about-act .prose .home-h { margin: 0 0 1.25rem; font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem); font-weight: 400; line-height: 1.08; }
+.about-act .prose .home-h { margin: 0 0 1.25rem; font-size: var(--fs-head); font-weight: 400; line-height: 1.08; }
 /* Short screens (the Duo open is 669 points tall): less wall above the name. */
 @media (max-height: 720px) {
   .about-hero[data-hero-under] { padding-top: calc(4.444rem + var(--header-h)); }
@@ -1381,7 +1396,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   border-radius: 9999px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 4px 18px rgba(0,0,0,0.30);
   animation: glassBreath 5.5s ease-in-out infinite;
-  transition: transform 0.3s var(--ease-smooth), border-color 0.3s ease;
+  transition: transform 0.3s var(--ease-smooth), border-color var(--t-touch) var(--ease-touch);
 }
 .glass-disc::after {
   content: '';
@@ -1538,11 +1553,9 @@ footer.glass-footer:hover::after { opacity: 1; }
    tinted halo. Chips sit above the lens per the z-guard rule. */
 .cat-link { position: relative; z-index: 1; }
 .cat-link.cat-active {
-  color: #FDFCFA;
-  font-weight: 500;
-  text-shadow: 0 0 14px var(--cl-halo, rgba(244, 234, 222, 0.33));
+  color: var(--ink-1);
 }
-.cat-link.cat-active:hover { color: #FDFCFA; }
+.cat-link.cat-active:hover { color: var(--ink-1); }
 /* One-shot arrival effects, spawned and WAAPI-driven by the page script. */
 .cl-bloom {
   position: absolute;
@@ -1801,7 +1814,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-smooth), color 0.3s ease;
+  transition: background-size 0.4s var(--ease-smooth), color var(--t-touch) var(--ease-touch);
 }
 .link-draw:hover,
 .link-draw:focus-visible { background-size: 100% 1px; }
@@ -1898,7 +1911,7 @@ footer.glass-footer:hover::after { opacity: 1; }
       pose, not only in landscape. Text that runs edge to edge outside the
       .container-* classes takes the inset as a floor.
    ============================================================ */
-[data-hero-under]:not(.about-hero):not(.beyond-banner) {
+[data-hero-under]:not(.about-hero) {
   padding-top: calc(var(--header-h) + 1.333rem);
 }
 
@@ -1917,7 +1930,7 @@ footer.glass-footer:hover::after { opacity: 1; }
 
 /* One section heading for every room. */
 .home-h {
-  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  font-size: var(--fs-head);
   line-height: 1.08;
   letter-spacing: -0.015em;
 }
@@ -1928,7 +1941,7 @@ footer.glass-footer:hover::after { opacity: 1; }
 .eyebrow.verb {
   margin: 0 0 0.35rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  font-size: var(--fs-name);
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
@@ -1994,7 +2007,7 @@ footer.glass-footer:hover::after { opacity: 1; }
 }
 .specimen-plate__title {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.15rem;
+  font-size: var(--fs-name);
   color: var(--ink-1);
   text-transform: lowercase;
 }
@@ -2007,46 +2020,6 @@ footer.glass-footer:hover::after { opacity: 1; }
 }
 
 /* Case-study editorial rail. Horizontal scroll stays inside the rail. */
-.case-rail {
-  margin: 2.5rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
-}
-.case-rail__k {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
-  color: #A89F8C;
-  margin-bottom: 0.85rem;
-}
-.case-rail__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.case-rail__link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.35rem 0;
-  color: var(--ink-3);
-  text-decoration: none;
-}
-.case-rail__link.is-current,
-.case-rail__link:hover {
-  color: var(--ink-1);
-}
-.case-rail__n {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
-}
-.case-rail__title {
-  font-size: 0.875rem;
-}
 
 /* The close (John, 2026-12-26). Every page ends on a photograph, and the
    colophon stands on the photograph's own black ground, so nothing is laid
@@ -2064,6 +2037,21 @@ footer.glass-footer:hover::after { opacity: 1; }
   object-fit: cover;
   object-position: 80% 30%;
 }
+/* The picture opens from its sun: the last light first, then the sky it
+   lights. At rest nothing is laid over it. */
+@property --bloom { syntax: '<percentage>'; inherits: false; initial-value: 165%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .colophon__photo {
+      -webkit-mask-image: radial-gradient(circle farthest-corner at 51% var(--sun-y, 60%), #000 calc(var(--bloom) - 60%), transparent var(--bloom));
+      mask-image: radial-gradient(circle farthest-corner at 51% var(--sun-y, 60%), #000 calc(var(--bloom) - 60%), transparent var(--bloom));
+      animation: bloom linear both;
+      animation-timeline: view();
+      animation-range: entry 18% entry 90%;
+    }
+  }
+}
+@keyframes bloom { from { --bloom: 0%; } to { --bloom: 165%; } }
 .colophon__ground {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2078,7 +2066,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   min-height: 44px;
   font-family: 'EB Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 1.4rem;
+  font-size: var(--fs-name);
   color: var(--ink-1);
 }
 .colophon__copy { color: var(--ink-3); font-size: 0.9375rem; }
@@ -2095,18 +2083,20 @@ footer.glass-footer:hover::after { opacity: 1; }
 .colophon__contact { align-self: end; justify-self: start; }
 @media (min-width: 900px) {
   .colophon__photo {
+    --sun-y: 48%;
     height: min(75vw, max(100svh, 44rem));
     object-position: 50% 100%;
   }
   .colophon__ground {
     position: absolute;
     inset: auto 0 0;
-    grid-template-columns: 1fr repeat(4, auto);
+    grid-template-columns: 1fr repeat(3, auto);
     align-items: end;
     gap: clamp(1.75rem, 4vw, 4.5rem);
     padding-top: 0;
   }
   .colophon__sign { grid-column: auto; }
+  .colophon__list { align-self: start; }
 }
 @media (hover: hover) and (pointer: fine) {
   .colophon__list a { min-height: 2.05rem; }
@@ -2118,10 +2108,10 @@ footer.glass-footer:hover::after { opacity: 1; }
 /* Phase 2: tactile hover weight on header chrome. Nav stays bare. */
 #site-header a {
   transition:
-    color 0.35s var(--ease-smooth),
-    opacity 0.35s var(--ease-smooth),
-    border-color 0.35s var(--ease-smooth),
-    background-color 0.35s var(--ease-smooth);
+    color var(--t-touch) var(--ease-touch),
+    opacity var(--t-touch) var(--ease-touch),
+    border-color var(--t-touch) var(--ease-touch),
+    background-color var(--t-touch) var(--ease-touch);
 }
 #site-header:not(.scrolled) a {
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72), 0 0 3px rgba(0, 0, 0, 0.55);
@@ -2164,9 +2154,7 @@ footer.glass-footer:hover::after { opacity: 1; }
   position: relative;
   z-index: 1;
 }
-.page-beyond .beyond-banner,
 .page-measured-light .ml-hero,
-.page-beyond .beyond-banner::before,
 .page-measured-light .ml-hero::before {
   background-image: none;
 }
@@ -2190,6 +2178,58 @@ footer.glass-footer:hover::after { opacity: 1; }
   min-width: 44px;
   min-height: 44px;
   font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
-  transition: color 0.3s var(--ease-smooth);
+  transition: color var(--t-touch) var(--ease-touch);
 }
 .m-nav-item:last-child { justify-content: flex-end; }
+
+/* An action in a photograph is a word (2026-12-27). */
+.word { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-1); }
+/* Home already says the name, large. The header says it once that has gone. */
+.site-name { transition: opacity 0.35s linear; }
+body:has([data-home]) #site-header:not(.scrolled) a:not(:focus-visible) > .site-name { opacity: 0; }
+
+/* A choice inside a study is a word as well: quiet until it is the one in
+   use, then lit and underlined. No box, no fill. */
+:is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action) {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  min-width: 44px;
+  text-align: left;
+  margin-right: 0.9rem;
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--ink-3);
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.4em;
+  transition: color var(--t-touch) var(--ease-touch), text-decoration-color var(--t-touch) var(--ease-touch);
+}
+:is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):hover { color: var(--ink-1); }
+:is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-1);
+  text-decoration-color: currentColor;
+}
+/* Narrow columns: closer together, so the last choice is not left on its own. */
+.vg-opt.vg-opt.vg-opt { margin-right: 0.3rem; }
+/* These do one thing rather than choose between several, so they stay lit. */
+:is(.ml-measure, .atlas-btn, .enf-action):is(.ml-measure, .atlas-btn, .enf-action) { color: var(--ink-1); }
+.enf-stepper__btn.enf-stepper__btn { border-color: transparent; color: var(--ink-2); }
+.enf-stepper__btn.enf-stepper__btn:hover { color: var(--ink-1); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action):is(.vg-opt, .fp-opt, .sig-clause, .ml-range-btn, .ml-measure, .gov-filter, .gov-tab, .atlas-btn, .enf-action) { transition: none; }
+}
+/* The browser draws an unticked box in white on this page unless told. */
+input[type='checkbox'] { color-scheme: dark; accent-color: var(--ink-1); }
+/* An arrow on its own. The shadow is only for when a photograph is behind it. */
+.bare-control { color: var(--ink-2); filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.7)); }
+.bare-control:hover { color: var(--ink-1); }
+/* In running text what matters is lit, not heavier. */
+:is(.prose, .enf-page, .pl-page, .ml-col) :is(strong, b, th) { font-weight: 400; color: var(--ink-1); }
+/* The way on from a study in Beyond, the same as in Work: one name, large. */
+.onward { margin-top: clamp(4.5rem, 12vh, 7.5rem); }
+.onward a { display: inline-flex; flex-direction: column; gap: 0.5rem; min-height: 44px; min-width: 44px; color: var(--ink-1); }
+.onward span { color: var(--ink-3); font-size: 0.9375rem; }
+.onward b { font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-head); font-weight: 400; line-height: 1.1; letter-spacing: -0.012em; text-decoration: underline transparent 1px; text-underline-offset: 0.18em; transition: text-decoration-color var(--t-touch) var(--ease-touch); }
+.onward a:hover b { text-decoration-color: currentColor; }

@@ -78,6 +78,8 @@ export interface Finding {
   href: string;
   title: string;
   say: string;
+  /** The words in `say` that decide it. They are lit; the rest is quiet. */
+  lit: string;
   /** Under the small figure on Home. */
   source: string;
   /** Under the large figure on Work: what kind of work, on what data. */
@@ -90,6 +92,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/public-ledger/',
     title: 'The Public Ledger',
     say: `${records} vulnerabilities. ${kev} already exploited.`,
+    lit: `${kev} already exploited.`,
     source: 'NVD, CISA and FIRST records',
     meta: 'NVD, CISA and FIRST records. Each line is as tall as its exploit score',
   },
@@ -98,6 +101,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/enforcement-gates/',
     title: 'Precision-Gated Enforcement',
     say: `${test.auto_tp} of ${spam} spam messages caught without a person.`,
+    lit: `${test.auto_tp} of ${spam}`,
     source: `Public data. ${test.auto_fp} good messages caught with them`,
     meta: `Personal project, public data. ${test.auto_fp} good messages were caught with them`,
   },
@@ -106,6 +110,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/verification-gate/',
     title: 'Adversarial Verification for AI Claims',
     say: `${pairs.length} ways two reviews can end. ${passing === 1 ? 'One passes' : `${passing} pass`}.`,
+    lit: `${passing === 1 ? 'One passes' : `${passing} pass`}.`,
     source: 'Drawn by the rule itself',
     meta: 'Personal project, Python. Drawn by the rule itself',
   },
@@ -114,6 +119,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/figure-proof/',
     title: 'Figures That Carry Their Proof',
     say: `Right ${plain} times in ${READ_N}. Made to quote its source, ${quoted}.`,
+    lit: `Made to quote its source, ${quoted}.`,
     source: 'Synthetic requests',
     meta: 'Personal research, synthetic requests, one frontier model',
   },
@@ -122,6 +128,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/agent-governance/',
     title: 'Human Oversight for a Multi-Agent System',
     say: 'Five acts wait for a person.',
+    lit: 'a person.',
     source: 'Personal project',
     meta: 'Personal project, mapped to the NIST AI RMF',
   },
@@ -130,6 +137,7 @@ export const FINDINGS: Finding[] = [
     href: '/work/signal-triage/',
     title: 'Public-Signal Triage',
     say: `The warning came ${last.lead_minutes} minutes before the status page.`,
+    lit: `${last.lead_minutes} minutes`,
     source: 'Synthetic data',
     meta: 'Personal project, synthetic data',
   },

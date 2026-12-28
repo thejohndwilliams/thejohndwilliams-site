@@ -11,15 +11,14 @@
   margin: 0 0 2.5rem;
   max-width: 40rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  font-size: var(--fs-name);
   line-height: 1.6;
-  color: rgba(244, 234, 222, 0.86);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 
 .atlas-stage {
   margin: 0 0 1.5rem;
-  border: 1px solid var(--hairline);
   background: #000000;
 }
 
@@ -55,8 +54,7 @@
 
 .atlas-read div {
   margin: 0;
-  padding: 0.65rem 0 0;
-  border-top: 1px solid var(--hairline);
+  padding: 0;
 }
 
 .atlas-read dt {
@@ -70,7 +68,7 @@
   margin: 0;
   font-family: 'EB Garamond', Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
-  font-size: 1.625rem;
+  font-size: var(--fs-sub);
   color: var(--ink-1);
 }
 
@@ -91,7 +89,7 @@
   min-width: 44px;
   padding: 0.5rem 1.15rem;
   border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink-1);
   font-family: 'IBM Plex Sans', sans-serif;
@@ -200,30 +198,14 @@
   max-width: 40rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(244, 234, 222, 0.8);
+  color: var(--ink-2);
   text-wrap: pretty;
-}
-
-.atlas-return {
-  margin: 2rem 0 0;
-}
-
-.atlas-return a {
-  color: var(--ink-1);
 }
 
 .atlas-noscript {
   margin: 0 0 1.5rem;
   padding: 1rem 0;
   border-top: 1px solid var(--hairline);
-  color: var(--ink-2);
-}
-
-.atlas-probe {
-  margin: 0 0 1.5rem;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  font-size: 0.9375rem;
   color: var(--ink-2);
 }
 

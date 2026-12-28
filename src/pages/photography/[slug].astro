@@ -5,6 +5,7 @@ import LightPlace from '../../components/LightPlace.astro';
 import '../../styles/print-page.css';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
+import { roomLight, tint } from '../../utils/photo-light';
 import { frameClass, photoSrcset, photoTiers, plateSizes, RELATED_SIZES } from '../../utils/photo-src';
 
 export function getStaticPaths() {
@@ -27,18 +28,10 @@ const related = getRelatedImages(image.file, 4);
 
 const SITE = 'https://thejohndwilliams.com';
 
-// ─── Ambient Color Bleed: warm candle whisper (2026-11-26) ───
-// Aligned with photography-atmos.ts (2026-07-28 blue retirement): photo rooms
-// no longer wash the frame in blue, amber, or teal category hues. One warm
-// candle neutral everywhere; the photograph supplies the color.
-const categoryColors: Record<string, { glow: string; accent: string }> = {
-  sky:        { glow: 'rgba(216, 196, 168, 0.036)', accent: 'rgba(216, 196, 168, 0.018)' },
-  earth:      { glow: 'rgba(216, 196, 168, 0.036)', accent: 'rgba(216, 196, 168, 0.018)' },
-  water:      { glow: 'rgba(216, 196, 168, 0.036)', accent: 'rgba(216, 196, 168, 0.018)' },
-  structure:  { glow: 'rgba(216, 196, 168, 0.036)', accent: 'rgba(216, 196, 168, 0.018)' },
-  light:      { glow: 'rgba(244, 234, 222, 0.042)', accent: 'rgba(244, 234, 222, 0.021)' },
-};
-const bleed = categoryColors[category.id] || categoryColors.structure;
+// The room takes its light from the photograph on the wall: the strongest
+// color in its lit tones from the side it hangs on, its shadows opposite.
+const room = roomLight(image.file);
+const roomStyle = `background: radial-gradient(70% 78% at 26% 34%, ${tint(room.light, 0.2)}, ${tint(room.light, 0.07)} 46%, transparent 78%), radial-gradient(60% 60% at 96% 100%, ${tint(room.shadow, 0.26)}, transparent 72%);`;
 
 // ─── Keyboard navigation: prev/next in sequential order ───
 const allSlugs = getAllSlugsSequential();
@@ -95,12 +88,7 @@ const tall = ratio < 1;
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  {/* Ambient Color Bleed - subtle radial glow behind the hero, driven by category */}
-  <div
-    class="fixed inset-0 pointer-events-none z-0"
-    aria-hidden="true"
-    style={`background: radial-gradient(ellipse 80% 60% at 50% 30%, ${bleed.glow}, ${bleed.accent}, transparent 70%);`}
-  ></div>
+  <div class="room-light fixed inset-0 pointer-events-none z-0" aria-hidden="true" style={roomStyle}></div>
 
   {/* The photograph at its own aspect, capped at 80svh, on the same left edge
       as every other room. Words and measurements share one foot. */}
@@ -191,11 +179,12 @@ const tall = ratio < 1;
     <section class="print-more relative z-10">
       <div class="container-wide">
         <h2 class="home-h mb-6">More from {category.name.toLowerCase()}</h2>
-        <div class="stagger-children grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
+        <div class="stagger-children print-more__row">
           {related.map((rel) => (
             <a
               href={`/photography/${rel.file}/`}
-              class="group relative block min-w-0 overflow-hidden aspect-[4/3] focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
+              style={`--r:${(photoTiers(rel.file).hero.w / photoTiers(rel.file).hero.h).toFixed(4)}`}
+              class="group relative block min-w-0 overflow-hidden focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
             >
               <picture>
                 <source
@@ -211,7 +200,7 @@ const tall = ratio < 1;
                 <img
                   src={`/images/photography/gallery/${rel.file}.webp`}
                   alt={rel.alt}
-                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
+                  class="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />

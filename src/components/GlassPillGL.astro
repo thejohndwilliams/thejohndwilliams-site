@@ -43,7 +43,6 @@ const { label, variant, href = 'mailto:jndwcreative@gmail.com', class: cls = '',
   <canvas class="gpill-gl" aria-hidden="true"></canvas>
   <span class="gpill-label">
     {label}{srSuffix && <span class="sr-only">{srSuffix}</span>}
-    <svg class="gpill-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
   </span>
 </a>
 
@@ -108,11 +107,9 @@ const { label, variant, href = 'mailto:jndwcreative@gmail.com', class: cls = '',
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(244, 234, 222, 1);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-1);
     /* The halo is the contrast mechanism over refractive glass: a tight dark
        ring around each stroke, then two soft falls. */
     text-shadow:

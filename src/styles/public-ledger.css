@@ -14,7 +14,7 @@
 .pl-stamp {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .pl-hero {
@@ -26,7 +26,7 @@
   margin: 0.75rem 0 1rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+  font-size: var(--fs-head);
   line-height: 1.15;
   color: #f4eade;
 }
@@ -35,7 +35,7 @@
   max-width: 38rem;
   margin: 0 0 1.25rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  font-size: var(--fs-name);
   line-height: 1.4;
   color: #f4eade;
 }
@@ -72,7 +72,7 @@
 .pl-note,
 .pl-prov {
   margin: 0.75rem 0 0;
-  color: #868686;
+  color: #8F877D;
   font-size: max(16px, 0.9375rem);
   line-height: 1.55;
 }
@@ -134,7 +134,7 @@
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
   font-weight: 400;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .pl-table td.pl-num,
@@ -156,7 +156,7 @@
 
 .pl-scroll-hint {
   margin: 0 0 0.75rem;
-  color: #868686;
+  color: #8F877D;
   font-size: max(16px, 0.9375rem);
 }
 
@@ -165,11 +165,11 @@
 }
 
 .pl-band--elevated {
-  color: #c7c0af;
+  color: #C4BBB0;
 }
 
 .pl-band--watch {
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .pl-filter {
@@ -229,7 +229,7 @@
   margin: 0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .pl-dl dd {
@@ -241,14 +241,14 @@
 .pl-hash {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.8125rem;
-  color: #c7c0af;
+  color: #C4BBB0;
 }
 
 .pl-page h2 {
   margin: 0 0 1rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  font-size: var(--fs-sub);
   color: #f4eade;
 }
 
@@ -279,7 +279,7 @@
   margin: 0.4rem 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-size: var(--fs-head);
   color: #f4eade;
 }
 

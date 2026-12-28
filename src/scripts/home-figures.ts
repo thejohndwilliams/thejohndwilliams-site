@@ -125,7 +125,7 @@ function initArchive(signal: AbortSignal, still: boolean): void {
   whenSeen(canvas, 0.45, () => {
     const stops = (root.dataset.stops || '').split(',').filter(Boolean).map(Number);
     const t0 = performance.now();
-    place(stops[0] ?? home);
+    if (!root.classList.contains('is-held')) place(stops[0] ?? home);
     const tick = (t: number) => {
       if (signal.aborted) return;
       grown = Math.min(1, (t - t0) / 1500);

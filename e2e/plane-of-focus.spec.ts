@@ -87,7 +87,7 @@ for (const vp of WIDTHS) {
       await expect(page.getByRole('slider', { name: 'Subject distance' })).toBeVisible();
 
       const labelColor = await page.locator('.pof-readout dt').first().evaluate((el) => getComputedStyle(el).color);
-      expect(labelColor.replace(/\s/g, '')).toBe('rgb(140,140,140)');
+      expect(labelColor.replace(/\s/g, '')).toBe('rgb(143,135,125)');
 
       for (const id of ['aperture', 'focal', 'distance']) {
         const h = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().height);

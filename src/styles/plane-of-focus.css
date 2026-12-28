@@ -1,7 +1,7 @@
 /* /plane-of-focus/. The photograph is the header. The study sits in a
    column, never full-screen. Controls are quiet tools. The nav Contact
    link stays the only ivory call to action. Labels are at least 12px
-   and use #8C8C8C so they clear AA on midnight. */
+   and use #8F877D so they clear AA on midnight. */
 
 .pof-hero {
   min-height: 42vh;
@@ -24,7 +24,7 @@
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #c7c0af;
+  color: #C4BBB0;
 }
 
 .pof-hero .pof-ph {
@@ -46,9 +46,9 @@
 .pof-copy {
   margin: 0 0 1.5rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.0625rem;
+  font-size: var(--fs-name);
   line-height: 1.5;
-  color: rgba(244, 234, 222, 0.85);
+  color: var(--ink-2);
 }
 
 .pof-stage {
@@ -76,7 +76,7 @@
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.4;
-  color: #c7c0af;
+  color: #C4BBB0;
 }
 
 @media (min-width: 560px) {
@@ -87,7 +87,7 @@
 
 .pof-readout dt {
   margin: 0;
-  color: #8c8c8c;
+  color: #8F877D;
   font-size: 0.9375rem;
 }
 
@@ -101,7 +101,7 @@
   margin: 0 0 6px;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 12px;
-  color: #8c8c8c;
+  color: #8F877D;
 }
 
 .pof-bar {
@@ -151,7 +151,7 @@
   top: -3px;
   left: var(--pof-hyper);
   height: 8px;
-  background: #c7c0af;
+  background: #C4BBB0;
 }
 
 .pof-chips {
@@ -203,7 +203,7 @@
 .pof-sensors legend {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 13px;
-  color: rgba(244, 234, 222, 0.9);
+  color: var(--ink-1);
 }
 
 .pof-ctrl .pof-val {
@@ -300,16 +300,16 @@
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
-  color: #8c8c8c;
+  color: #8F877D;
 }
 
 .pof-filter-note {
   margin: 10px 0 0;
-  color: rgba(244, 234, 222, 0.9);
+  color: var(--ink-1);
 }
 
 .pof-credit a {
-  color: #c7c0af;
+  color: #C4BBB0;
 }
 
 .pof-noscript img {
@@ -342,9 +342,9 @@
 .pof-sentence {
   margin: 0 0 12px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: var(--fs-name);
   line-height: 1.45;
-  color: rgba(244, 234, 222, 0.88);
+  color: var(--ink-1);
 }
 
 .pof-spin {
@@ -355,14 +355,14 @@
   border-bottom: 1px solid rgba(244, 234, 222, 0.45);
   color: #f4eade;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   cursor: ew-resize;
   touch-action: none;
 }
 
 .pof-equiv {
   display: block;
-  color: #8c8c8c;
+  color: #8F877D;
   font-size: 12px;
   text-align: right;
 }
@@ -382,7 +382,7 @@
   margin: 0 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: var(--fs-sub);
   line-height: 1.15;
   color: #f4eade;
 }
@@ -417,7 +417,7 @@
 .pof-svg__plane { stroke: rgba(244, 234, 222, 0.4); stroke-width: 1; }
 .pof-svg__disc { stroke: #f4eade; stroke-width: 4; stroke-linecap: round; }
 .pof-svg__dim { stroke: rgba(244, 234, 222, 0.22); stroke-width: 3; }
-.pof-svg__axis { stroke: #8c8c8c; stroke-width: 1; }
+.pof-svg__axis { stroke: #8F877D; stroke-width: 1; }
 .pof-svg__curve { fill: none; stroke: #f4eade; stroke-width: 1.75; }
 
 .pof-photo__stage {

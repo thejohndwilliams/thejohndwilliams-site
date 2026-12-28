@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceRecord from '../components/ExperienceRecord.astro';
-import GlassPillGL from '../components/GlassPillGL.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
 import { bleedSizes, heroCapClass, photoSrcset } from '../utils/photo-src';
+import Say from '../components/figures/Say.astro';
 import { FINDINGS } from '../utils/findings';
 
 
@@ -57,7 +57,7 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
 >
   <!-- HERO. Full-bleed lockup. dscf0331 is a 1349px portrait; the position
        class keeps the lanterns and the car in the wide crop. -->
-  <section class="relative min-h-[65vh] sm:min-h-[75vh] md:min-h-[80vh] flex items-end overflow-hidden" data-glass-bench data-hero-under>
+  <section class="relative min-h-[65vh] sm:min-h-[75vh] md:min-h-[80vh] flex items-end overflow-hidden" data-hero-under>
     <picture>
       <source type="image/avif" srcset={photoSrcset('dscf0331', 'avif')} sizes="100vw" />
       <source type="image/webp" srcset={photoSrcset('dscf0331', 'webp')} sizes="100vw" />
@@ -81,7 +81,7 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
         <!-- Résumé restored 2026-11-24 (owner ruling 2026-10-25: back only
              with a new PDF in the cleared framing; owner approved the draft). -->
         <div class="reveal reveal-delay-2 work-print-hide flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none">
-          <GlassPillGL label="Résumé (PDF)" href="/files/John-D-Williams-Resume.pdf" variant="c" class="justify-center" />
+          <a class="word" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
         </div>
       </div>
     </div>
@@ -93,13 +93,11 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
       <div class="exhibits" id="case-studies">
         {[flagship, ...parts].map((f, i) => (
           <Fragment>
-            {i === 1 && <p class="exhibits__note" id="the-parts">The parts it is built from, five studies of their own.</p>}
             <a class="exhibit" data-finding href={f.href} id={i === 0 ? 'public-ledger' : undefined}>
               <div class="exhibit__text">
                 <h2>{f.title}</h2>
-                <p class="exhibit__say">{f.say}</p>
+                <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
                 <small>{f.meta}</small>
-                <span class="exhibit__go"><span class="link-draw">Read the study</span></span>
               </div>
               <div class="exhibit__fig"><FindingFigure id={f.id} labels /></div>
             </a>
@@ -140,9 +138,6 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
       {/* 2026-11-24 (owner): the expertise chip cloud read as filler. Its
           terms moved into the record below the ram, as chips on the roles
           they came from and a Tools line. */}
-      <p class="reveal work-print-hide mt-8 sm:mt-12 text-base text-mute">
-        The photography experiments, from depth studies to a photograph cut as a surface, live in <a href="/beyond/" class="link-draw text-cream/85 hover:text-cream">Beyond</a>.
-      </p>
     </div>
   </section>
 

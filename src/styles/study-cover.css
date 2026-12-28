@@ -1,10 +1,8 @@
-/* StudyCover.astro. The photograph is the page; the scrims only hold the
-   masthead and the foot, and both fade to nothing. */
+/* StudyCover.astro. The photograph is the page; the scrim only holds the
+   masthead, and it fades to nothing. */
 .cover { display: flex; min-height: min(94vh, 64rem); min-height: min(94svh, 64rem); }
 .cover__scrim {
-  background-image:
-    linear-gradient(to bottom, rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.6) 26%, rgba(5, 5, 5, 0.26) 46%, rgba(5, 5, 5, 0) 64%),
-    linear-gradient(to top, rgba(5, 5, 5, 0.86), rgba(5, 5, 5, 0.46) 18%, rgba(5, 5, 5, 0) 44%);
+  background-image: linear-gradient(to bottom, rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.56) 26%, rgba(5, 5, 5, 0.22) 46%, rgba(5, 5, 5, 0) 64%);
 }
 .cover__lockup {
   display: flex;
@@ -24,17 +22,6 @@
   letter-spacing: -0.028em;
   text-wrap: balance;
 }
-.cover__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; }
-.cover .enf-deck { max-width: 31rem; }
-.cover__kind { color: var(--ink-2); font-size: 1rem; }
-@media print { .cover__scrim, .cover__kind { display: none; } .cover__mast { max-width: none; letter-spacing: 0; } }
-/* On a phone the foot stands higher, so its scrim does too, and the storm
-   turns to where it has something in it. */
-@media (max-width: 640px) {
-  .cover__scrim {
-    background-image:
-      linear-gradient(to bottom, rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.58) 26%, rgba(5, 5, 5, 0) 54%),
-      linear-gradient(to top, rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.74) 24%, rgba(5, 5, 5, 0) 52%);
-  }
-  .cover .enf-hero__img { object-position: 7% 72%; }
-}
+@media print { .cover__scrim { display: none; } .cover__mast { max-width: none; letter-spacing: 0; } }
+/* On a phone the storm turns to where it has something in it. */
+@media (max-width: 640px) { .cover .enf-hero__img { object-position: 7% 72%; } }

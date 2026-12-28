@@ -12,9 +12,9 @@
   margin: 0;
   max-width: 34rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-size: var(--fs-name);
   line-height: 1.4;
-  color: rgba(244, 234, 222, 0.86);
+  color: var(--ink-2);
   font-variant-numeric: lining-nums;
 }
 
@@ -36,8 +36,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 2rem;
   margin: 0 0 4rem;
-  padding: 0 0 1.5rem;
-  border-bottom: 1px solid rgba(244, 234, 222, 0.1);
+  padding: 0;
 }
 
 @media (min-width: 768px) {
@@ -55,7 +54,7 @@
 .enf-key {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: rgba(244, 234, 222, 0.55);
+  color: var(--ink-3);
 }
 
 /* Small labels: opaque stone, 7.5:1 on midnight. Translucent cream at
@@ -63,12 +62,12 @@
 .enf-stat__k,
 .enf-flow__k,
 .enf-stepper__k {
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .enf-meta dd {
   margin: 0.4rem 0 0;
-  color: rgba(244, 234, 222, 0.88);
+  color: var(--ink-1);
   font-size: 0.9375rem;
 }
 
@@ -77,7 +76,7 @@
   max-width: 40rem;
   margin: 0 0 3rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-size: var(--fs-sub);
   line-height: 1.35;
   color: #f4eade;
   font-variant-numeric: lining-nums;
@@ -113,7 +112,7 @@
 .enf-stat__v {
   margin-top: 0.5rem !important;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  font-size: var(--fs-head);
   line-height: 1;
   color: #f4eade;
   font-variant-numeric: lining-nums tabular-nums;
@@ -124,7 +123,7 @@
   margin-top: 0.5rem !important;
   font-size: 0.8125rem;
   line-height: 1.4 !important;
-  color: #868686;
+  color: #8F877D;
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,7 +140,7 @@
   top: 0;
   white-space: nowrap;
   transform: translateX(-50%);
-  color: rgba(244, 234, 222, 0.7);
+  color: var(--ink-2);
 }
 
 .enf-band-label[data-band='allow'] { --lf: 22%; }
@@ -245,7 +244,7 @@
 .enf-tick {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 13px;
-  fill: #868686;
+  fill: #8F877D;
 }
 
 .enf-tick-mark {
@@ -264,7 +263,7 @@
 
 .d.h {
   fill: none;
-  stroke: #868686;
+  stroke: #8F877D;
   stroke-opacity: 0.75;
   stroke-width: 1;
 }
@@ -350,7 +349,7 @@
   font-family: 'EB Garamond', Georgia, serif;
   font-style: italic;
   font-size: 0.9375rem;
-  color: #868686;
+  color: #8F877D;
   font-variant-numeric: lining-nums;
 }
 
@@ -360,12 +359,12 @@
   padding: 0 1.1rem;
   background: transparent;
   border: 1px solid rgba(244, 234, 222, 0.32);
-  color: rgba(244, 234, 222, 0.75);
+  color: var(--ink-2);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-style: normal;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: border-color 160ms linear, color 160ms linear;
+  transition: border-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch);
 }
 
 .enf-action:hover {
@@ -383,7 +382,6 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
   margin: 0.75rem 0 0;
-  letter-spacing: 0.08em;
 }
 
 .enf-key__item {
@@ -400,7 +398,7 @@
 }
 
 .enf-swatch--spam { background: rgba(244, 234, 222, 0.55); }
-.enf-swatch--ham { box-shadow: inset 0 0 0 1px #868686; }
+.enf-swatch--ham { box-shadow: inset 0 0 0 1px #8F877D; }
 .enf-swatch--wrong { box-shadow: inset 0 0 0 2px #f4eade; }
 
 /* Sections */
@@ -423,14 +421,14 @@
   margin: 0 0 1.5rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: 1.75rem;
+  font-size: var(--fs-sub);
   line-height: 1.15;
   letter-spacing: -0.005em;
 }
 
 .enf-block p {
   margin: 0 0 1.25rem;
-  color: rgba(244, 234, 222, 0.82);
+  color: var(--ink-2);
 }
 
 /* Interval figure */
@@ -460,7 +458,7 @@
 .enf-ci__n {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 13px;
-  fill: #868686;
+  fill: #8F877D;
 }
 
 .enf-ci__tick--target {
@@ -533,7 +531,7 @@
   list-style: none;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .enf-qa__legend li {
@@ -567,7 +565,7 @@
   border: 1px solid #6f6a64;
   color: #f4eade;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 1.125rem;
+  font-size: var(--fs-name);
   line-height: 1;
   cursor: pointer;
 }
@@ -607,7 +605,7 @@
 
 .enf-flow__v {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 2.125rem;
+  font-size: var(--fs-sub);
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
   color: #f4eade;
@@ -655,7 +653,7 @@
 }
 
 .enf-req-list strong {
-  font-weight: 500;
+  font-weight: 400;
   color: #f4eade;
 }
 
@@ -665,7 +663,7 @@
   margin: 0 0 2rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .enf-table th,
@@ -689,12 +687,12 @@
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
   font-weight: 400;
-  color: #868686;
+  color: #8F877D;
 }
 
 .enf-table tbody th {
   font-weight: 400;
-  color: rgba(244, 234, 222, 0.82);
+  color: var(--ink-2);
 }
 
 .enf-code a,
@@ -707,76 +705,34 @@
 .enf-return a {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #868686;
+  color: #8F877D;
 }
 
 .enf-return a:hover {
   color: #f4eade;
 }
 
-/* Case-study continuity handoff (2026-11-26): quiet architectural card
-   leading through the four studies in /work/ order. */
-.enf-next {
-  margin-top: 2.5rem;
-  border-top: 1px solid rgba(244, 234, 222, 0.14);
-  border-bottom: 1px solid rgba(244, 234, 222, 0.14);
-}
-
-.enf-next__link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 1.5rem 0;
-  text-decoration: none;
-  color: inherit;
-}
-
-.enf-next__link:focus-visible {
-  outline: 1px solid #f4eade;
-  outline-offset: 4px;
-}
-
-.enf-next__k {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
-  color: #a89f8c;
-}
-
+/* The way on: one name, large, after a pause. */
+.enf-next { margin-top: clamp(4.5rem, 12vh, 7.5rem); }
+.enf-next__link { display: inline-flex; flex-direction: column; gap: 0.5rem; min-height: 44px; color: var(--ink-1); }
+.enf-next__link:focus-visible { outline: 1px solid var(--ink-1); outline-offset: 6px; }
+.enf-next__k { color: var(--ink-3); font-size: 0.9375rem; }
 .enf-next__title {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  line-height: 1.25;
-  color: #f4eade;
+  font-size: var(--fs-head);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--t-touch) var(--ease-touch);
 }
-
-.enf-next__arrow {
-  display: inline-block;
-  margin-left: 0.25rem;
-  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.enf-next__link:hover .enf-next__arrow {
-  transform: translateX(4px);
-}
-
-.enf-next__line {
-  font-size: max(16px, 0.9375rem);
-  line-height: 1.55;
-  color: rgba(244, 234, 222, 0.72);
-  max-width: 38rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .enf-next__arrow {
-    transition: none;
-  }
-}
+.enf-next__link:hover .enf-next__title { text-decoration-color: currentColor; }
 
 /* Use-and-credit line on every case study (2026-11-26). Body size: phones keep 16px. */
 .enf-license {
   margin-top: 2rem;
-  color: #a89f8c;
+  color: #C4BBB0;
   font-size: max(16px, 0.9375rem);
   line-height: 1.6;
 }
@@ -798,30 +754,28 @@
 
 /* 2026-11-24 (owner: "graphics and animations that help get the point
    across with less words"). Section 01's two paragraphs became the three
-   rule cards; the appeal path gained a picture of who appeals. */
+   rules; the appeal path gained a picture of who appeals. */
 .enf-rules {
   display: grid;
-  gap: 1px;
-  margin: 2rem 0 0;
-  background: rgba(244, 234, 222, 0.1);
-  border: 1px solid rgba(244, 234, 222, 0.1);
+  gap: 2.5rem clamp(2rem, 5vw, 5.5rem);
+  margin: 2.5rem 0 0;
 }
 @media (min-width: 768px) { .enf-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.enf-rule { margin: 0; padding: 1.5rem 1.4rem; background: #0a0a0a; }
+.enf-rule { margin: 0; }
 .enf-rule__k {
   margin: 0 0 0.75rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem; color: #a89f8c;
+  font-size: 0.9375rem; color: #C4BBB0;
 }
-.enf-rule__v { margin: 0 0 1rem; font-family: 'EB Garamond', Georgia, serif; font-size: 1.25rem; line-height: 1.35; color: #f4eade; }
+.enf-rule__v { margin: 0 0 1rem; font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); line-height: 1.35; color: #f4eade; }
 .enf-rule__n { margin: 0; font-variant-numeric: tabular-nums lining-nums; color: #f4eade; font-size: 0.9375rem; }
-.enf-rule--quiet .enf-rule__v { color: rgba(244, 234, 222, 0.6); }
+.enf-rule--quiet .enf-rule__v { color: var(--ink-2); }
 
 .enf-appeal { margin: 2rem 0 2.25rem; display: grid; gap: 1.25rem; }
 .enf-appeal__k {
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem; color: #a89f8c;
+  font-size: 0.9375rem; color: #C4BBB0;
 }
 .enf-appeal__cells { display: flex; flex-wrap: wrap; gap: 4px; }
 .enf-appeal__cell {
@@ -832,7 +786,7 @@
 /* Wins = solid ivory; loses = an ivory outline over the ground. */
 .enf-appeal__cell.is-appeal { background: transparent; box-shadow: inset 0 0 0 1.5px #f4eade; }
 .enf-appeal__cell.is-wrong.is-appeal { background: #f4eade; box-shadow: none; }
-.enf-appeal__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: rgba(244, 234, 222, 0.8); font-size: 0.875rem; }
+.enf-appeal__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: var(--ink-2); font-size: 0.9375rem; }
 .enf-appeal__legend li { display: inline-flex; align-items: center; gap: 0.6rem; }
 
 /* Wide figures inside a measured block: the article is an inline-size
@@ -844,9 +798,9 @@
 .enf-prov {
   margin-top: 1.25rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: max(16px, 0.875rem);
+  font-size: max(16px, 0.9375rem);
   line-height: 1.6;
-  color: #a89f8c;
+  color: #C4BBB0;
   overflow-wrap: anywhere;
 }
 

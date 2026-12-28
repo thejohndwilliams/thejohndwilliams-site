@@ -9,10 +9,8 @@ test.describe('phase 2 motion and dither', () => {
   });
 
   test('beyond and measured-light carry dither seams, heroes stay clean', async ({ page }) => {
-    await page.goto('/beyond/');
+    await page.goto('/beyond/depth/');
     await expect(page.locator('body')).toHaveClass(/page-beyond/);
-    const bannerBefore = await page.locator('.beyond-banner').evaluate((el) => getComputedStyle(el, '::before').content);
-    expect(bannerBefore === 'none' || bannerBefore === '').toBeTruthy();
     const sectionBefore = await page.locator('.beyond-section').first().evaluate((el) => {
       const style = getComputedStyle(el, '::before');
       return { content: style.content, opacity: style.opacity, pointer: style.pointerEvents };
@@ -31,7 +29,7 @@ test.describe('phase 2 motion and dither', () => {
 
   test('dither stands down under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/beyond/');
+    await page.goto('/beyond/depth/');
     const content = await page.locator('.beyond-section').first().evaluate((el) => getComputedStyle(el, '::before').content);
     expect(content === 'none' || content === '').toBeTruthy();
   });

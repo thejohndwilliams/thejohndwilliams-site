@@ -29,7 +29,7 @@ export default {
           DEFAULT: '#F4EADE',
           100: '#EADFCF',
           200: '#DBCDB6',
-          300: '#C6B498',
+          300: '#C4BBB0',
           600: '#9A8D76',
           700: '#776B57',
         },
@@ -46,13 +46,13 @@ export default {
           700: '#3D3D3D',
           900: '#0a0a0a',
         },
-        /* Muted text, WCAG AA: 5.44:1 on #0a0a0a, 5.06:1 on #141414. Use for prose and functional text. Never opacity below 60 on prose. */
-        mute: '#868686',
+        /* Muted text, WCAG AA: above 4.5:1 on every surface. Use for prose and functional text. Never opacity below 60 on prose. */
+        mute: '#8F877D',
         /* Secondary accent — warm stone. Use for secondary actions,
            hover states, and subtle highlights. */
         stone: {
-          DEFAULT: '#A89F8C',
-          light: '#C7C0AF',
+          DEFAULT: '#C4BBB0',
+          light: '#C4BBB0',
           dark: '#7A7366',
         },
       },
@@ -62,6 +62,7 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       fontSize: {
+        'sm': ['0.9375rem', { lineHeight: '1.5' }],
         /* 8pt-grid aligned type scale on 18px base */
         'display': ['4rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],     /* 72px */
         'headline': ['3.111rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }], /* 56px */

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudyHead from '../../components/StudyHead.astro';
+import ReliefStudies from '../../components/ReliefStudies.astro';
+import '../../styles/beyond.css';
+---
+
+<BaseLayout
+  title="Surface"
+  description="A photograph cut as relief a few millimeters deep, and lit from the side. A study of surface by John D. Williams."
+  ogImage="/og/photography/img-7576-enhanced.jpg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  bodyClass="page-beyond"
+>
+  <StudyHead title="Surface">
+    A print without ink. The photograph is a landscape a few millimeters
+    deep, invisible in ordinary room light until something crosses it at a
+    grazing angle.
+  </StudyHead>
+
+  <ReliefStudies />
+
+  <section id="method" class="beyond-section beyond-anchor">
+    <div class="beyond-col">
+      <nav class="onward" aria-label="Next study"><a href="/beyond/texture/"><span>Next</span><b>Texture</b></a></nav>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/beyond-study';
+  </script>
+</BaseLayout>

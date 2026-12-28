@@ -22,7 +22,7 @@ function restoreScroll(y: number): void {
   if (lenis && typeof lenis.scrollTo === 'function') {
     lenis.scrollTo(y, { immediate: true });
   }
-  window.scrollTo(0, y);
+  window.scrollTo({ top: y, behavior: 'instant' });
 }
 
 function asMode(value: string | null): Mode {

@@ -24,14 +24,14 @@
     "contactCta": {
       "label": "Contact",
       "count": 1,
-      "tone": "ivory",
+      "tone": "word",
       "resumePill": false
     }
   },
   "ink": {
     "primary": "#F4EADE",
-    "secondary": "#C6B498",
-    "mute": "#868686",
+    "secondary": "#C4BBB0",
+    "mute": "#8F877D",
     "stone": "#A89F8C"
   },
   "photography": {
@@ -51,16 +51,23 @@
     "ui": "IBM Plex Sans",
     "figures": "EB Garamond",
     "tabularNums": true,
-    "fontLightBanned": true
+    "fontLightBanned": true,
+    "weight": 400,
+    "steps": ["--fs-small", "--fs-name", "--fs-sub", "--fs-head", "--fs-title", "--fs-display"],
+    "actionsAreWords": true
   },
   "motion": {
     "module": "src/lib/motion.ts",
     "easeReveal": "cubic-bezier(0.22, 0.61, 0.36, 1)",
     "staggerMs": 70,
+    "touch": "0.2s cubic-bezier(0.23, 1, 0.32, 1)",
+    "settle": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "photographsAreCarried": true,
     "reducedMotionStatic": true,
     "teardownOnBeforeSwap": true
   },
   "glass": {
+    "piecesPerPage": 1,
     "blurMaxPx": 44,
     "saturateMax": 1.85,
     "neverBackdropFilterUrl": true,

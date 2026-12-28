@@ -64,7 +64,6 @@
   a[href='#content'],
   .enf-hero picture,
   .enf-hero .cover__scrim,
-  .enf-hero .cover__kind,
   .enf-story-rail,
   .enf-steppers,
   .enf-handle,
@@ -74,7 +73,6 @@
   [data-sig-prox-live],
   [data-sig-gate-live],
   .enf-next,
-  .case-rail,
   .enf-return,
   [data-gov-fallback],
   .gov-tabs,
@@ -115,13 +113,6 @@
     margin: 0 0 5pt !important;
   }
 
-  .enf-deck {
-    color: #222 !important;
-    font-size: 11pt !important;
-    line-height: 1.38 !important;
-    max-width: 44rem !important;
-  }
-
   /* Article container */
   .enf-page,
   .sig-page {
@@ -148,7 +139,6 @@
 
   .enf-meta dt,
   .enf-stat__k,
-  .enf-step,
   .enf-band-label,
   .enf-flow__k,
   .enf-key,

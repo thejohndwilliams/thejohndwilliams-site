@@ -67,36 +67,40 @@
   display: grid;
   gap: 1.5rem clamp(2rem, 6vw, 6.5rem);
   align-items: center;
-  padding: clamp(2.5rem, 7vh, 4.75rem) 0;
-  border-top: 1px solid var(--hairline);
+  padding: clamp(3rem, 9vh, 6rem) 0;
   color: var(--ink-1);
 }
-.exhibit:first-child { border-top: 0; padding-top: 0; }
+.exhibit:first-child { padding-top: 0; }
 @media (min-width: 900px) { .exhibit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .exhibit__fig { min-width: 0; }
 @media (max-width: 899.98px) { .exhibit__fig { order: -1; } }
-.exhibit h2 { font-family: inherit; font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); }
+.exhibit h2 { font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); }
 .exhibit__say {
   margin-top: 0.7rem;
   max-width: 16em;
+  text-wrap: balance;
   color: var(--ink-1);
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
+  font-size: var(--fs-head);
   line-height: 1.14;
   letter-spacing: -0.012em;
   font-variant-numeric: lining-nums;
 }
+.exhibit h2 { text-decoration: underline transparent 1px; text-underline-offset: 0.35em; transition: text-decoration-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch); }
+.exhibit:is(:hover, :focus-visible) h2 { color: var(--ink-1); text-decoration-color: currentColor; }
 .exhibit small { display: block; margin-top: 1rem; max-width: 26rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
-.exhibit__go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: var(--ink-1); }
-.exhibits__note { padding: 0 0 clamp(2.5rem, 7vh, 4.75rem); color: var(--ink-2); }
 
 /* Coursework: plain rows. */
-.course { display: grid; gap: 0.4rem clamp(2rem, 6vw, 6.5rem); padding: 1.6rem 0; border-top: 1px solid var(--hairline); color: var(--ink-1); }
+.course { display: grid; gap: 0.4rem clamp(2rem, 6vw, 6.5rem); padding: 1.4rem 0; color: var(--ink-1); }
 @media (min-width: 900px) { .course { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.course h3 { font-size: 1.45rem; line-height: 1.25; }
+.course h3 { font-size: var(--fs-name); line-height: 1.25; }
 .course p { max-width: 38rem; color: var(--ink-2); }
 .course small { display: block; margin-top: 0.4rem; color: var(--ink-3); font-size: 0.9375rem; }
 
 /* The head of a study: the finding, before anything is explained. */
 .study-figure { width: min(100%, 46rem); margin: 0 0 3.5rem; }
 .study-figure figcaption { margin-top: 0.9rem; color: var(--ink-3); font-size: 0.9375rem; }
+
+/* A sentence lights the words that decide it. */
+.say { color: var(--ink-3) !important; }
+.say .lit { color: var(--ink-1); font-weight: inherit; }

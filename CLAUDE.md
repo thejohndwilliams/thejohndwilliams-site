@@ -61,7 +61,7 @@ npm run test:e2e             # Playwright
   foreground family (steps 100-700); there is no separate `ivory` token, and
   #FDFCFA survives only as raw literals in the kinetic dot color. The cream
   family replaced gold everywhere, including the JW mark.
-- `stone` #A89F8C secondary. `mute` #868686 muted prose (AA on OLED and on #141414).
+- `stone` #A89F8C secondary. `mute` #8F877D muted prose (AA on OLED and on #141414).
   `charcoal` #1A1A1A separators.
 - Zero toggles. It just works. No display, theme, OLED, or density switch
   in primary chrome. See docs/DESIGN.md.

@@ -1,10 +1,10 @@
 ---
-/* ReliefStudies: the surface act on /beyond.
- * /relief 301s here. The sweep still loads only when it is on screen.
+/* ReliefStudies: the figures on /beyond/surface/.
+ * /relief 301s to that page. The sweep still loads only when it is on screen.
  *
- * Rebuilt 2026-10-28 (owner order: one grammar for the whole page). One act
- * header, then three figures in the page's figure grammar (media, then tag,
- * caption, controls, notes beside or below it). The seven static depth
+ * Rebuilt 2026-10-28 (owner order: one grammar for the whole page). The page
+ * carries the heading (StudyHead); here are three figures in one grammar
+ * (media, then tag, caption, controls, notes beside or below it). The seven static depth
  * thumbnails became one scrubbed figure, DepthScrub. */
 import DepthScrub from './DepthScrub.astro';
 
@@ -24,18 +24,6 @@ const EDITIONS = [
 
 <section id="relief" class="beyond-section beyond-anchor">
   <div class="beyond-flow">
-    <div class="beyond-col">
-      <div class="beyond-text beyond-head">
-        <p class="eyebrow">Surface</p>
-        <h2 class="t-sub font-serif">A photograph you could hold</h2>
-        <p class="beyond-copy">
-          A print without ink. The photograph is a landscape a few millimetres deep,
-          invisible in ordinary room light until something crosses it at a
-          grazing angle.
-        </p>
-      </div>
-    </div>
-
     <div class="beyond-col">
       <figure class="sweep bfig bfig--portrait">
         <div class="bfig__media">
@@ -70,7 +58,7 @@ const EDITIONS = [
           <p class="bfig__cap">The light does the work.</p>
           <div class="bfig__notes">
             <p class="beyond-copy">
-              Nothing here is printed. The image is a surface four millimetres deep,
+              Nothing here is printed. The image is a surface four millimeters deep,
               lit from eleven degrees above the plane. One turn of the light takes
               six seconds.
             </p>
@@ -250,14 +238,14 @@ const EDITIONS = [
   }
   .edition__size {
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.2rem;
+    font-size: var(--fs-name);
     font-variant-numeric: lining-nums;
     font-variant-numeric: tabular-nums;
-    color: rgba(244, 234, 222, 0.75);
+    color: var(--ink-2);
   }
   .edition__read {
     font-size: 0.9375rem;
-    color: #868686;
+    color: #8F877D;
   }
 
   @media (prefers-reduced-motion: reduce) {

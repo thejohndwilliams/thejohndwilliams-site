@@ -57,8 +57,8 @@ describe('systems atlas isolation', () => {
     expect(page).toContain('width="960"');
     expect(page).toContain('height="540"');
     expect(page).not.toContain('\u2014');
-    const beyond = readFileSync(join(ROOT, 'src/pages/beyond.astro'), 'utf8');
-    expect(beyond).toContain('href="/beyond/systems-atlas/"');
+    const beyond = readFileSync(join(ROOT, 'src/data/beyond.ts'), 'utf8');
+    expect(beyond).toContain("href: '/beyond/systems-atlas/'");
     for (const rel of [
       'src/pages/index.astro',
       'src/pages/work.astro',

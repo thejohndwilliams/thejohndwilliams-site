@@ -211,7 +211,9 @@ async function hydrate() {
   if (!data || !data.finishedAt || !data.evalRunId) return;
   if (!Array.isArray(data.models) || data.models.length === 0) return;
 
-  // A finished run opens the scorecard; until then it stays folded away.
+  // Nothing unfinished is on show: the scorecard and its gates arrive with
+  // the first finished run, open.
+  root.querySelectorAll('#scorecard, #trace, [data-eval-label]').forEach((el) => el.removeAttribute('hidden'));
   const card = root.querySelector<HTMLButtonElement>('[data-scorecard][aria-expanded="false"]');
   if (card) {
     text(card.querySelector('.eval-trace__closed'), 'Open the scorecard');

@@ -7,6 +7,7 @@ import '../styles/series-wall.css';
 import { getPhotoBySlug } from '../data/photography';
 import { ONE_LIGHT, TWO_LIGHTS, lightShare } from '../data/series';
 import zoneData from '../data/zones.json';
+import { roomLight } from '../utils/photo-light';
 import { photoSrcset, photoTiers } from '../utils/photo-src';
 
 interface Props { series: 'one-light' | 'two-lights' }
@@ -36,6 +37,7 @@ const rows = wall.hung.map(({ file, title }) => {
     file, title, alt: photo.alt, note: photo.note, w: gallery.w, h: gallery.h,
     share: (lightShare(zone.shares) * 100).toFixed(1),
     split: zone.split,
+    glow: zone.split?.light && series === 'two-lights' ? [zone.split.shadow, zone.split.light] : [roomLight(file).light],
     tones: zone.shares.map((s, z) => ({ s, c: zone.colours[z] })).filter((t) => t.c && t.s >= 0.002),
     sizes: `calc(min(64vh, 640px) * ${(gallery.w / gallery.h).toFixed(4)})`,
   };
@@ -85,6 +87,11 @@ const rows = wall.hung.map(({ file, title }) => {
       </li>
     ))}
   </ul>
+  {/* The wall in miniature: one stroke per print, as wide as the print and in
+      its own light. The strokes in view are lit. */}
+  <div class="shell"><div class="wall-map" data-wall-map aria-hidden="true">
+    {rows.map((r) => <i style={`flex-grow:${(r.w / r.h).toFixed(3)}`}>{r.glow.map((c) => <b style={`background:${c}`}></b>)}</i>)}
+  </div></div>
 </section>
 
 <script>

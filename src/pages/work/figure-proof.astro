@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import FindingFigure from '../../components/figures/FindingFigure.astro';
 import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
@@ -78,7 +77,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <StudyCover file={HERO} alt="Towering cloud in a darkening sky" title={pageTitle} kind="Case study · AI assurance" imgClass="fp-hero__img">A model draws a dashboard from live data. Every figure it shows is bound to its source, carries a state that code derives, and is never final.</StudyCover>
+  <StudyCover file={HERO} alt="Towering cloud in a darkening sky" title={pageTitle} imgClass="fp-hero__img" />
 
   <article class="enf-page fp-page" data-fp-page>
     <p class="enf-lede">Ask a model for a dashboard and it will draw one. The question is which of its figures you can act on, and how the page itself can tell you.</p>
@@ -89,7 +88,6 @@ const jsonLd = {
     </figure>
 
     <CaseStudyMeta
-      index="Study 04"
       items={[
         { label: 'Scope', value: 'Personal research' },
         { label: 'Data', value: 'Synthetic only' },
@@ -99,14 +97,12 @@ const jsonLd = {
     />
 
     <section class="enf-block" id="problem">
-      <p class="enf-step">01</p>
       <h2>Fluent, and quietly wrong</h2>
       <p>A model that builds dashboards on request reads a sentence, picks the data streams and the period, and draws. Its visible failures are the wrong period and a missing stream. Its quiet failures are worse: a page of results that was cut off, a source that stopped updating, a total the source will not disclose, a correction that arrives after someone took a screenshot.</p>
       <p>Live data is never final. Late rows keep arriving and sources correct themselves. So the useful question is not whether a figure is right, but what it is entitled to claim right now, and who decides that. In this design, code decides. The model never does.</p>
     </section>
 
     <section class="enf-block" id="reading">
-      <p class="enf-step">02</p>
       <h2>Code first, model second, quote always</h2>
       <p>The two visible failures turned out to be failures of reading, not of intelligence. So the request is turned into a contract before anything is fetched: the period, the comparison, the streams. Code reads whatever it can, and wins when it can. A model answers only what code cannot, and its answer counts only if it quotes words that are really in the request.</p>
       <p>I tested that rule on 96 synthetic requests, assembled from a specification so the answer key is the specification. A quarter of the periods were worded on purpose outside what code can read. Two models read them: a small model that runs on a laptop, and a frontier model reached over an API. A request counts as right only if every stream, the period and the comparison are all right.</p>
@@ -133,7 +129,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="states">
-      <p class="enf-step">03</p>
       <h2>The state comes from the envelope</h2>
       <p>Every call to a source returns an envelope beside its rows: how many rows came back, the total the source claims, how fresh its data is, and the filters it actually applied. The state of a figure is derived from that envelope by code, and a figure takes the worst state of its sources. The model is not asked.</p>
 
@@ -180,7 +175,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="counts">
-      <p class="enf-step">04</p>
       <h2>A change is never computed from an incomplete count</h2>
       <p>The commonest quiet error is arithmetic on a cut-off page. A source returns its first {returned.toLocaleString('en-US')} rows and discloses a total of {total.toLocaleString('en-US')}. Last period held {prior.toLocaleString('en-US')}.</p>
       <dl class="fp-count">
@@ -201,14 +195,12 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="revisions">
-      <p class="enf-step">05</p>
       <h2>No figure is final</h2>
       <p>A correction is a new source call and a new revision. Old values and old bindings stay, and no role, not even the service that writes them, can edit history. Live updates carry no values: the database announces a figure's id and revision, each viewer's rights are checked, and the page then reads the figure under those rights. A viewer without clearance is told how many figures are withheld, and nothing else.</p>
       <p>A seal answers the screenshot. It names which revision of which figures one viewer was shown, under a keyed hash. Looked up later, it says current or superseded, and lists each earlier and current value. A page that loses its connection says its figures may be out of date, reads everything again when it reconnects, and picks up the corrections it missed.</p>
     </section>
 
     <section class="enf-block" id="picture">
-      <p class="enf-step">06</p>
       <h2>The picture checks itself</h2>
       <p>The table is the source of truth; the chart is drawn over it. After every draw, the page reads its own pixels back and compares each bar with the figure it stands for. The chart below is live. Draw one bar wrong and the check names it.</p>
 
@@ -230,14 +222,12 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="limits">
-      <p class="enf-step">07</p>
       <h2>What it does not show</h2>
       <p>The request set has hit its ceiling: two readers at 96 of 96 cannot be told apart, so it cannot rank strong models any further. The next set needs requests that are genuinely ambiguous, follow-ups that change one thing, wording meant to mislead, and requests the system should refuse.</p>
       <p>Everything ran on synthetic data. Sign-in, load testing and the layer that turns public text into measures of what people decide and feel are designed but not built. The pixel check proves the chart matches the record; it says nothing about whether the record is right. That is the envelope's job, and the envelope can only report what a source discloses.</p>
     </section>
 
     <section class="enf-block enf-reqs" id="requirements">
-      <p class="enf-step">08</p>
       <h2>Requirements I would set</h2>
       <ol class="enf-req-list">
         <li><span class="enf-req__n">1</span><p><strong>No figure without a source.</strong> A value bound to no logged call never reaches the screen, and the database enforces it.</p></li>
@@ -249,21 +239,17 @@ const jsonLd = {
     </section>
 
     <section class="enf-block enf-method" id="method">
-      <p class="enf-step">09</p>
       <h2>Method</h2>
       <p>The research build is Python over PostgreSQL, with a browser page that draws the dashboard. It carries 105 automated tests, two of them driving a real browser against a real database; three defects were found by tests that failed for reasons nobody had predicted. All data is synthetic. The code is personal and not public; the state rule, the count rule and the pixel check on this page are tested ports of it.</p>
-      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
       <p class="enf-return"><a href="/work/public-ledger/#run">Used in The Public Ledger: figures bound to a run and stamped with its ID.</a></p>
       <p class="enf-return"><a href="/work/public-ledger/evals/">See the rule running on nightly evals.</a></p>
       <nav class="enf-next" aria-label="Next case study">
         <a href="/work/agent-governance/" class="enf-next__link">
-          <span class="enf-next__k">Next case study</span>
-          <span class="enf-next__title">Human Oversight for a Multi-Agent System<span class="enf-next__arrow" aria-hidden="true">→</span></span>
-          <span class="enf-next__line">Approval gates, role boundaries and an evidence trail that let one person govern a group of AI agents.</span>
+          <span class="enf-next__k">Next</span>
+          <span class="enf-next__title">Human Oversight for a Multi-Agent System</span>
         </a>
       </nav>
-      <CaseStudyRail current="figure-proof" />
-      <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>
 

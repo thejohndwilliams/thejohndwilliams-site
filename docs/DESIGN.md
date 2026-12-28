@@ -39,18 +39,18 @@ The canvas is true OLED black.
 | `--surface-9` | `#3d3d3d` | Strongest dark step, never a hue |
 
 `--bg-base` aliases `--surface-0`. `--bg-elevated` aliases `--surface-2`.
-`.section-light` uses `--bg-elevated` so rooms still alternate without
-leaving the OLED family.
+`.section-light` is the same black as everything else (2026-12-27).
 
 ## Ink
 
-Three warm cream steps. No fourth hue.
+Three steps of one ivory. The two quieter ones are the first with less light in
+it, not a tan and a grey beside it (2026-12-27). No fourth hue.
 
 | Token | Value | Role |
 | --- | --- | --- |
 | `--ink-1` | `#F4EADE` | Primary cream, titles, lit nav |
-| `--ink-2` | `#C6B498` | Secondary cream |
-| `--ink-3` | `#868686` | Mute prose, WCAG AA on OLED and on `#141414` |
+| `--ink-2` | `#C4BBB0` | Secondary cream |
+| `--ink-3` | `#8F877D` | Mute prose, WCAG AA on OLED and on `#141414` |
 
 Stone `#A89F8C` remains a warm secondary for captions, never a new accent.
 
@@ -65,7 +65,11 @@ Rules are 1px. No drop shadows used as decoration.
 
 ## Typography
 
-- Display: EB Garamond, weight 400. No font-light.
+- Display: EB Garamond, weight 400. No font-light. No bold: what matters is
+  lit, not heavier.
+- Six steps and no others: `--fs-small`, `--fs-name`, `--fs-sub`, `--fs-head`,
+  `--fs-title`, `--fs-display`. A page uses as few of them as it can. Drawings
+  and code keep their own.
 - UI: IBM Plex Sans.
 - Labels are quiet sentences: IBM Plex Sans, 15px, sentence case, ink-3. No
   small capitals, no tracked mono (round two, 2026-12-26).
@@ -90,7 +94,9 @@ hung on OLED black with generous negative space.
 
 ## Liquid Glass ceiling
 
-- At most one glass surface competing for attention on a screen.
+- One piece of glass on a page: Contact, at the close, over the last photograph.
+  Rare is what makes it worth touching. The header takes its glass only when
+  it is over something.
 - Blur `<= 44px`. Saturate `<= 1.85`.
 - Never `backdrop-filter: url()`. Never CSS `mask-image: url()`.
 - Children of glass need `position: relative` and a z-index.
@@ -130,8 +136,10 @@ light, the work as findings, In Service. Say it with the picture first.
   caption's share ("5.0% light") lifts the light out of the frame to prove it.
 - The archive is 86 columns of measured tones. Its reading walks once and rests
   on the violet sunset, which left the plates for this place.
-- Each finding is a figure drawn at build time from the study's own data or
-  code, one sentence, and its source. No tags, no description.
+- The work is six names and one figure. Point at a name and its finding is
+  drawn beside it, from the study's own data or code; the last one stays. A
+  phone shows the six names with their sentences.
+- In Service is four names and what each one does. No pictures.
 - `tests/home-one-light.test.ts` holds every number to its data.
 
 ## Showing before saying
@@ -143,7 +151,7 @@ it, and the words beside it say what the drawing says.
   and one figure per study, computed at build. Small on Home, large with the
   names in the drawing on `/work/`, and at the head of a study. No image cards.
 - **Study covers** (`StudyCover.astro`): a serif masthead over one photograph,
-  small words low in the frame, nothing between them. All six studies. The body
+  and nothing else. All six studies. The body
   keeps its heading in the left column and its words in the right; a wide
   figure takes both (`study-layout.css`).
 - **Series** (`src/data/series.ts`, `SeriesWall.astro`): a series is a claim
@@ -156,15 +164,84 @@ it, and the words beside it say what the drawing says.
   then one foot of words and measurements. A tall print stands beside its
   words. Camera facts are three plain lines.
 
-## The pane
+## Less, and better
 
-`/beyond/` opens on frosted glass over a photograph the visitor chooses. It
-clears under the hand and frosts over again. The frost is the photograph's own
-light, never a tint. One slow stroke shows what it does; nothing explains it.
-Live glass needs a fine pointer and a real graphics card. Everywhere else two
-stills under 4 KB and a moving mask do the same. It draws only while something
-changes. Reduced motion: a clear circle that stands where the hand puts it.
-Reduced transparency: the photograph.
+Adopted 2026-12-27, after John asked for quiet luxury and "more with less". We
+measured the first screens of houses, galleries and architects who do it (The
+Row, Phoebe Philo, David Zwirner, John Pawson, Axel Vervoordt, Aman): one or two
+inks, one to five sizes, a name spelled out in full, words where others put
+buttons, and nothing said twice. So:
+
+- **An action is a word** (`.word`). No box, no pill, no arrow. A choice inside a
+  study is a word too: quiet until chosen, then lit and underlined.
+- **Say it once.** If the drawing says it, the caption does not. If the header
+  links to it, the footer does not.
+- **One thing at a time.** Home shows six names and one figure, not six figures.
+- **The name in full.** John D. Williams in the header; JW only where a phone has
+  no room for it.
+- **One black.** No grey bands, no panels, no boxes round a figure or a list.
+  Rooms are parted by space. A hairline is for a table and nothing else.
+- **A cover is one photograph and one title.** The first sentence of the study
+  says what it found. No category, no number, no deck.
+- **End on one name.** A study closes with the next study, large (`.enf-next`,
+  `.onward`). Not a card, a rail and a link back.
+- **The wall has no captions.** A photograph's words are on its own page and in
+  the viewer. The alternative text stays.
+- **Nothing unfinished is on show.** An empty table waits, hidden, until it has
+  something to say.
+- **Marks wait.** On Work, a company's mark comes when its entry is touched.
+- American spelling. No section numbers.
+- Before adding, take something away. If a page is better without a thing, the
+  thing was the problem.
+
+## Beyond is a list
+
+`/beyond/` is one photograph and five names (`src/data/beyond.ts`). Point at a
+name and its photograph takes the wall; go to it and the study opens on a page
+of its own. No canvas, no video, no control, sixty words at most (locked in
+`tests/build.test.ts`). On a phone the five photographs hang one under another,
+in the open.
+
+Why: the version before it had a turning field of points, three kinds of glass
+and a title lit into the sky. John, 2026-12-27: "ostentatious and loud". The
+same day we read the sites of sixteen working photographers (Kawauchi, van der
+Molen, Wu, Kenna, Sugimoto, Harvey, Schutmaat, Carter and others). None used a
+canvas or an effect. What they share is the rule here:
+
+- One photograph at a time, whole, at its own shape, and still.
+- Names, not descriptions. Half of the front pages say fewer than sixty words.
+- The making has a room of its own, one step in, for whoever asks.
+- The skill is in the photograph. If a visitor notices the page, take
+  something away.
+
+An effect may stay in a study when it is the subject of the study. It never
+opens a page.
+
+## How it feels
+
+Round three, 2026-12-27, from a frame-by-frame reading of John's bookmarks.
+
+- **A photograph is carried, never swapped.** Follow a link to a photograph and
+  the frame on screen travels to its place on the next page; go back and it
+  lands on the wall it came from. `src/scripts/photo-carry.ts`. Reduced motion
+  and older browsers change pages as before.
+- **The room takes the photograph's light.** A print page is lit by the
+  strongest color in that frame's own measured tones (`photo-light.ts`), from
+  the side it hangs on. Never a category hue.
+- **The others step back.** With one print open, its neighbours fall to 22% and
+  stay where they are. Under each wall, the wall in miniature: one stroke per
+  print, as wide as the print, in its own light; the strokes in view are lit.
+- **A sentence lights the words that decide it.** `say` and `lit` in
+  `findings.ts`. Quiet is ink-3, lit is ink-1. No bold, no color.
+- **The close opens from its sun.** The lone tree is revealed outward from the
+  last light as the reader arrives. At rest nothing is laid over it.
+- **The chrome leaves the work alone.** The bar steps aside going down and
+  returns on any move up or a key press. Back to top offers itself only on the
+  way up, and never over the close.
+- **One response.** What a hand touches answers in 0.2s on `--ease-touch`. What
+  changes place settles on `--ease-settle`. Do not write a new pair.
+- **No trim.** Photographs hang square, without a ring. Actions are words with
+  an underline, not boxes; the one in use is lit.
 
 ## Zero toggles. It just works.
 
@@ -253,8 +330,8 @@ motion runtime.
   a timeline. Hashes and addresses sit in a disclosure per source.
 - Each photograph's page shows its place in the archive by light, with the
   darker and the lighter frame either side.
-- The six `/work/*` studies share metadata plates, gate strips, and the
-  body-of-work rail. Cleared copy stays.
+- The six `/work/*` studies share metadata plates and one way on. Cleared copy
+  stays.
 - `/photography/` and `/measured-light/` hang optical plates, keep tiles
   clean, and walk with ArrowLeft, ArrowRight and Escape.
 

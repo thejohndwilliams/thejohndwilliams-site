@@ -23,7 +23,7 @@ test.describe('Design-system invariants', () => {
   test('photography and measured light heroes keep explicit dimensions and full opacity', async ({ page }) => {
     for (const path of ['/photography/', '/measured-light/']) {
       await page.goto(path);
-      const hero = page.locator('[data-hero-under] img, .ml-hero__img, .beyond-banner__img').first();
+      const hero = page.locator('[data-hero-under] img, .ml-hero__img, .ways__rest img').first();
       await expect(hero).toBeVisible();
       await expect(hero).toHaveAttribute('width', /\d+/);
       await expect(hero).toHaveAttribute('height', /\d+/);

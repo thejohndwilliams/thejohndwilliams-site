@@ -20,10 +20,13 @@
   display: grid;
   grid-template-columns: auto 0fr;
   scroll-snap-align: start;
-  transition: grid-template-columns 0.7s var(--ease-reveal);
+  transition: grid-template-columns 0.55s var(--ease-settle);
 }
 .piece.is-open { grid-template-columns: auto 1fr; }
-.piece__print { width: min-content; }
+.piece__print { width: min-content; transition: opacity 0.35s linear; }
+/* One print open: the others step back, and stay where they are. */
+.wall:has(.is-open) .piece:not(.is-open) .piece__print { opacity: 0.22; }
+.wall:has(.is-open) .piece:not(.is-open) .piece__print:is(:hover, :focus-within) { opacity: 0.7; }
 .piece__hang {
   position: relative;
   display: block;
@@ -31,7 +34,9 @@
   border: 0;
   background: #000;
   cursor: pointer;
+  transition: scale var(--t-touch) var(--ease-touch);
 }
+.piece__hang:active { scale: 0.988; }
 .piece__photo, .piece__light {
   display: block;
   width: auto;
@@ -65,7 +70,7 @@
   min-height: 44px;
   min-width: 44px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: var(--fs-name);
   color: var(--ink-1);
 }
 .piece__share {
@@ -77,7 +82,7 @@
   font-size: 0.9375rem;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.3s var(--ease-smooth);
+  transition: color var(--t-touch) var(--ease-touch);
 }
 .piece__share:hover, .piece__share[aria-pressed='true'] { color: var(--ink-1); }
 
@@ -86,7 +91,7 @@
 .piece__note > div { width: min(20rem, 78vw); padding-left: clamp(1.1rem, 2.2vw, 2rem); }
 .piece__note p {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: var(--fs-name);
   line-height: 1.45;
   color: var(--ink-1);
 }
@@ -114,3 +119,9 @@
 .piece__share--pair { display: inline-flex; align-items: center; }
 .piece__share--pair span { width: 1.5rem; height: 1.1rem; transition: width 0.4s var(--ease-smooth); }
 .piece__share--pair:hover span, .piece__share--pair[aria-pressed='true'] span { width: 2.1rem; }
+
+/* The wall in miniature. */
+.wall-map { display: flex; gap: 5px; width: min(100%, 17rem); height: 28px; margin-top: 0.4rem; cursor: pointer; }
+.wall-map i { display: flex; flex-basis: 0; align-items: center; opacity: calc(0.26 + 0.74 * var(--seen, 0)); transition: opacity 0.2s linear; }
+.wall-map b { flex: 1; height: 3px; transition: height var(--t-touch) var(--ease-touch); }
+.wall-map:hover b { height: 7px; }

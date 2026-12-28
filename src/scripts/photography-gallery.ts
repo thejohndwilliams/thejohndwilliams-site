@@ -125,7 +125,9 @@
       document.body.style.left = '';
       document.body.style.right = '';
       document.body.style.width = '';
-      window.scrollTo(0, savedScrollY);
+      // Instant, by name: the page's own scroll-behavior is smooth, so a bare
+      // scrollTo sent the reader to the top and flew them back down.
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       lenis()?.start?.();
     }
 
@@ -251,12 +253,13 @@
         // Name handoff: only ONE element may carry lb-photo per snapshot.
         // Old snapshot: the tile. New snapshot: the lightbox image.
         src.style.viewTransitionName = 'lb-photo';
+        document.documentElement.classList.add('lb-morph');
         const t = (document as any).startViewTransition(() => {
           src.style.viewTransitionName = '';
           lightboxImg.style.viewTransitionName = 'lb-photo';
           reveal();
         });
-        t.finished.finally(() => { src.style.viewTransitionName = ''; lightboxImg.style.viewTransitionName = ''; });
+        t.finished.finally(() => { document.documentElement.classList.remove('lb-morph'); src.style.viewTransitionName = ''; lightboxImg.style.viewTransitionName = ''; });
       } else reveal();
     }
 
@@ -272,16 +275,18 @@
         lightbox.classList.remove('active');
         document.documentElement.classList.remove('lb-open');
         unlockScroll();
-        lastFocused?.focus();
+        lastFocused?.focus({ preventScroll: true });
+        document.dispatchEvent(new CustomEvent('viewer:closed'));
       };
       if (canVT() && src) {
         lightboxImg.style.viewTransitionName = 'lb-photo';
+        document.documentElement.classList.add('lb-morph');
         const t = (document as any).startViewTransition(() => {
           lightboxImg.style.viewTransitionName = '';
           src.style.viewTransitionName = 'lb-photo';
           hide();
         });
-        t.finished.finally(() => { lightboxImg.style.viewTransitionName = ''; src.style.viewTransitionName = ''; });
+        t.finished.finally(() => { document.documentElement.classList.remove('lb-morph'); lightboxImg.style.viewTransitionName = ''; src.style.viewTransitionName = ''; });
       } else hide();
     }
 
@@ -494,7 +499,7 @@
         if (idx >= 0) {
           const r = deepTarget.getBoundingClientRect();
           const y = Math.max(0, Math.round(window.scrollY + r.top - Math.max(96, (window.innerHeight - r.height) / 2)));
-          window.scrollTo(0, y);
+          window.scrollTo({ top: y, behavior: 'instant' });
           lastFocused = deepTarget;
           openLightbox(idx, true);
           lastFocused = deepTarget;
@@ -521,9 +526,12 @@
           target.closest('.gallery-section')?.removeAttribute('data-hidden');
           const r = target.getBoundingClientRect();
           const y = Math.max(0, Math.round(window.scrollY + r.top - Math.max(96, (window.innerHeight - r.height) / 2)));
+          // Lenis still holds the length of the page just left, and clamps to
+          // it: a photograph deep in the archive was never reached.
           const l = lenis();
-          if (l?.scrollTo) l.scrollTo(y, { immediate: true });
-          else window.scrollTo(0, y);
+          l?.resize?.();
+          if (l?.scrollTo) l.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo({ top: y, behavior: 'instant' });
           target.focus({ preventScroll: true });
         });
       }

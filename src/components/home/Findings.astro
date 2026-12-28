@@ -1,23 +1,27 @@
 ---
-// Six studies, six findings, in the order of /work/. The numbers and the
-// drawings come from src/utils/findings.ts.
+// Six studies. The names stand at the left; the finding of the one under the
+// hand is drawn at the right, as on /beyond/. /work/ shows all six large. The
+// numbers and the drawings come from src/utils/findings.ts.
 import FindingFigure from '../figures/FindingFigure.astro';
+import Say from '../figures/Say.astro';
 import { FINDINGS } from '../../utils/findings';
 ---
 
 <section class="shell findings" aria-labelledby="work-h">
-  <div class="reveal">
-    <h2 class="home-h" id="work-h">Work</h2>
-  </div>
-  <div class="findings__grid">
-    {FINDINGS.map((f) => (
-      <a class="finding" data-finding href={f.href}>
-        <FindingFigure id={f.id} />
-        <h3>{f.title}</h3>
-        <p>{f.say}</p>
-        <small>{f.source}</small>
-      </a>
+  <h2 class="home-h reveal" id="work-h">Work</h2>
+  <ul class="names" data-ways data-keep>
+    {FINDINGS.map((f, i) => (
+      <li class:list={['names__item', i === 0 && 'is-on']} data-way={f.id} data-finding>
+        <a class="finding" href={f.href}>
+          <span class="way__name names__name">{f.title}</span>
+          <span class="names__plate">
+            <FindingFigure id={f.id} />
+            <span class="names__say say"><Say say={f.say} lit={f.lit} /></span>
+            <small>{f.source}</small>
+          </span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
   <p class="home-next reveal"><a class="link-draw" href="/work/">All of the work</a></p>
 </section>

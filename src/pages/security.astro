@@ -23,7 +23,7 @@ const PENDING = ['DNSSEC at the registrar', 'the HSTS preload list', 'branch pro
       </div>
       <p class="text-base text-mute mb-8">Still to do: {PENDING.slice(0, -1).join(', ')} and {PENDING[PENDING.length - 1]}. Every line below can be <a href="#verify" class="link-draw">checked with a command</a>. Last updated {formatDate(lastUpdated)}.</p>
 
-      <div class="prose max-w-none space-y-6 text-base sm:text-lg opacity-90 leading-relaxed">
+      <div class="prose max-w-none space-y-6 text-base leading-relaxed">
         <h2 class="t-section font-serif pt-4" id="architecture">Static architecture</h2>
         <p>
           The site is a static Astro build served by Cloudflare Pages. Public

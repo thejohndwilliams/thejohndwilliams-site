@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import data from '../../data/enforcement-sample.json';
@@ -89,7 +88,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <StudyCover file={HERO} alt="Storm front massing over rooftops" title={pageTitle} kind="Case study · Trust and safety" imgClass="enf-hero__img">Where a classifier may act alone, where a person decides, and what a sample of decisions can certify.</StudyCover>
+  <StudyCover file={HERO} alt="Storm front massing over rooftops" title={pageTitle} imgClass="enf-hero__img" />
 
   <article class="enf-page" data-enf-page>
     <p class="enf-lede" data-enf-lede>
@@ -97,7 +96,6 @@ const jsonLd = {
     </p>
 
     <CaseStudyMeta
-      index="Study 02"
       items={[
         { label: 'Data', value: meta.dataset },
         { label: 'Messages', value: `${fmt(meta.messages_unique)} unique` },
@@ -193,7 +191,6 @@ const jsonLd = {
     </figure>
 
     <section class="enf-block" id="bands">
-      <p class="enf-step">01</p>
       <h2>Three bands, two lines</h2>
       <p>The score decides nothing. Two lines decide what it is allowed to do, and both were set on one split and checked on another the model never saw.</p>
       <div class="enf-rules enf-wide" data-enf-rules>
@@ -216,7 +213,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="intervals">
-      <p class="enf-step">02</p>
       <h2>The gate held where it was set</h2>
       <p>On calibration, {cal.auto_tp} of {calN} automatic removals were spam: {pct(calP)}. On the test split, {test.auto_tp} of {testN} were: {pct(testP)}. The rule was met where it was written and missed where it was checked, and the intervals say why.</p>
       <figure class="enf-ci" data-enf-ci>
@@ -260,7 +256,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="qa">
-      <p class="enf-step">03</p>
       <h2>What a reviewer would find</h2>
       <p>Every automatic removal on the test split, one square each. These are the {test.auto_fp} a reviewer would overturn.</p>
       <figure class="enf-qa">
@@ -276,7 +271,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="appeals">
-      <p class="enf-step">04</p>
       <h2>The appeal path</h2>
       <p>Every automatic action needs a way back. This part is simulated, with the assumptions stated: {pct(APPEAL_WRONG, 0)} of wrongly removed senders appeal, {pct(APPEAL_RIGHT, 0)} of rightly removed ones do, and review reverses every wrongful removal it sees.</p>
       <figure class="enf-appeal reveal" data-enf-appeal>
@@ -308,7 +302,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block enf-reqs" id="requirements">
-      <p class="enf-step">05</p>
       <h2>Requirements I would set</h2>
       <ol class="enf-req-list">
         <li><span class="enf-req__n">1</span><p><strong>Certify the gate on a sample sized to the claim.</strong> A 99% precision gate needs at least {certify99} audited actions per review cycle, drawn at random from the auto-action band.</p></li>
@@ -320,7 +313,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block enf-method" id="method">
-      <p class="enf-step">06</p>
       <h2>Method and data</h2>
       <table class="enf-table">
         <caption class="sr-only">Results by band at the published gates</caption>
@@ -334,20 +326,17 @@ const jsonLd = {
           <tr><th scope="row">Allow</th><td>{cal.allow_spam}</td><td>{cal.allow_ham}</td><td>{test.allow_spam}</td><td>{test.allow_ham}</td></tr>
         </tbody>
       </table>
-      <p>The {meta.dataset} ({meta.citation}, {meta.license}) holds {fmt(meta.messages_raw)} labelled text messages. Exact duplicates were removed first, leaving {fmt(meta.messages_unique)}, because copies of the same spam across splits would flatter every number. The rest was split 60 / 20 / 20 into training, calibration and test, stratified by label. The model is {meta.model.toLowerCase()}. Gate scores: auto-action at {gates.auto.toFixed(3)}, review floor at {gates.review.toFixed(3)}.</p>
-      <p class="enf-prov">Artifact: src/data/enforcement-sample.json · seed {meta.seed} · sha256 4a2f6a88e31e2af7966d0d7818f1a61441e4cc279c859452fcb19e210ea9535d</p>
+      <p>The {meta.dataset} ({meta.citation}, {meta.license}) holds {fmt(meta.messages_raw)} labeled text messages. Exact duplicates were removed first, leaving {fmt(meta.messages_unique)}, because copies of the same spam across splits would flatter every number. The rest was split 60 / 20 / 20 into training, calibration and test, stratified by label. The model is {meta.model.toLowerCase()}. Gate scores: auto-action at {gates.auto.toFixed(3)}, review floor at {gates.review.toFixed(3)}.</p>
+      <p class="enf-prov" title="sha256 4a2f6a88e31e2af7966d0d7818f1a61441e4cc279c859452fcb19e210ea9535d">src/data/enforcement-sample.json · seed {meta.seed} · sha256 4a2f6a88</p>
       <p class="enf-code"><a href="https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/enforcement/train.py" class="link-draw" rel="noopener noreferrer" target="_blank">Training and measurement script</a></p>
-      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
       <p class="enf-return"><a href="/work/public-ledger/#triage">Used in The Public Ledger: priority bands in triage.</a></p>
       <nav class="enf-next" aria-label="Next case study">
         <a href="/work/verification-gate/" class="enf-next__link">
-          <span class="enf-next__k">Next case study</span>
-          <span class="enf-next__title">Adversarial Verification for AI Claims<span class="enf-next__arrow" aria-hidden="true">→</span></span>
-          <span class="enf-next__line">Two independent models pass a claim only when raw evidence supports it, and the gate blocks the rest.</span>
+          <span class="enf-next__k">Next</span>
+          <span class="enf-next__title">Adversarial Verification for AI Claims</span>
         </a>
       </nav>
-      <CaseStudyRail current="enforcement-gates" />
-      <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>
 

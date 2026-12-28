@@ -205,12 +205,12 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
     {/* Back to top - desktop only; mobile uses active-tab-tap convention */}
     <button
       id="back-to-top"
-      class="hidden md:flex fixed bottom-8 right-4 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-control items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-[opacity,transform,pointer-events] duration-300 ease-smooth"
+      class="hidden md:flex fixed bottom-8 right-4 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 bare-control items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-[opacity,transform,pointer-events] duration-300 ease-smooth"
       aria-label="Back to top"
       tabindex="-1"
       aria-hidden="true"
     >
-      <svg class="w-4 h-4 sm:w-5 sm:h-5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7" />
       </svg>
     </button>
@@ -311,6 +311,9 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
       document.addEventListener('astro:after-transition', () => {
         document.documentElement.classList.remove('nav-back');
       });
+    </script>
+    <script>
+      import '../scripts/photo-carry';
     </script>
     {/* Lenis: patient smooth scroll (Reverent Dark "slowness is the brand").
          Desktop wheel; touch stays native. Off under reduced-motion, including

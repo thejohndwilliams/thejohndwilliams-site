@@ -20,9 +20,9 @@
   margin: 0 0 3.5rem;
   max-width: 40rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  font-size: var(--fs-name);
   line-height: 1.4;
-  color: rgba(244, 234, 222, 0.86);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 
@@ -31,7 +31,7 @@
 .ml-h {
   margin: 0 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  font-size: var(--fs-head);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -43,7 +43,7 @@
   max-width: 40rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(244, 234, 222, 0.8);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 
@@ -62,12 +62,12 @@
   height: 48px;
   padding: 0;
   border: 1px solid rgba(244, 234, 222, 0.14);
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   background: #0a0a0a;
   cursor: pointer;
   opacity: 0.55;
-  transition: opacity 0.3s ease, border-color 0.3s ease;
+  transition: opacity 0.3s ease, border-color var(--t-touch) var(--ease-touch);
 }
 .ml-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ml-pick:hover { opacity: 0.85; }
@@ -104,7 +104,7 @@
   padding: 0 0 0.25rem;
   border: 0;
   background: transparent;
-  color: rgba(244, 234, 222, 0.72);
+  color: var(--ink-2);
   cursor: pointer;
   font: inherit;
 }
@@ -112,7 +112,7 @@
   /* Two rows on phones so every step clears the 44px touch target. */
   .ml-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 0.75rem; }
 }
-.ml-step:disabled { cursor: default; color: rgba(244, 234, 222, 0.4); }
+.ml-step:disabled { cursor: default; color: var(--ink-3); }
 
 .ml-step__sw {
   display: block;
@@ -146,7 +146,7 @@
   min-height: 3.2em;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: rgba(244, 234, 222, 0.8);
+  color: var(--ink-2);
 }
 
 /* The archive band */
@@ -197,19 +197,19 @@
   width: 72px;
   height: 72px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0;
   flex: none;
 }
 .ml-band__txt { display: grid; gap: 0.2rem; }
 .ml-band__t {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.125rem;
+  font-size: var(--fs-name);
   color: #f4eade;
 }
 .ml-band__photo:hover .ml-band__t { text-decoration: underline; text-underline-offset: 3px; }
 .ml-band__m {
-  font-size: 0.875rem;
-  color: rgba(244, 234, 222, 0.7);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -232,7 +232,7 @@
 .ml-ledger dt {
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgba(244, 234, 222, 0.75);
+  color: var(--ink-2);
 }
 .ml-ledger dd {
   margin: 0;
@@ -249,21 +249,25 @@
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid rgba(244, 234, 222, 0.16);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
-  color: rgba(244, 234, 222, 0.75);
+  color: var(--ink-2);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch);
 }
 .ml-range-btn:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.34); }
 .ml-range-btn[aria-pressed='true'] { color: #f4eade; border-color: #f4eade; }
 .ml-range-btn:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
 
-.ml-method .ml-copy { font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
-.ml-return { margin: 1.5rem 0 0; font-size: 0.9375rem; color: rgba(244, 234, 222, 0.72); }
-.ml-return a { color: #f4eade; }
+.ml-method .ml-copy { font-size: 0.9375rem; color: var(--ink-2); }
+.ml-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
+.ml-more summary::-webkit-details-marker { display: none; }
+.ml-more summary .ml-h { margin: 0; color: var(--ink-3); text-decoration: underline transparent 1px; text-underline-offset: 0.2em; transition: color var(--t-touch) var(--ease-touch), text-decoration-color var(--t-touch) var(--ease-touch); }
+.ml-more summary:hover .ml-h, .ml-more[open] .ml-h { color: var(--ink-1); }
+.ml-more summary:hover .ml-h { text-decoration-color: currentColor; }
+.ml-more[open] summary { margin-bottom: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .ml-pick, .ml-step__sw, .ml-measure { transition: none; }
@@ -291,13 +295,13 @@
   margin: 0.75rem 0 0;
   padding: 0 1.1rem;
   border: 1px solid rgba(244, 234, 222, 0.2);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
-  color: rgba(244, 234, 222, 0.85);
+  color: var(--ink-2);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition: border-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch);
 }
 .ml-measure:hover { color: #f4eade; border-color: rgba(244, 234, 222, 0.45); }
 .ml-measure:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
@@ -309,5 +313,5 @@
 .ml-pair { display: grid; gap: 2rem clamp(2rem, 6vw, 6.5rem); margin-top: 1.75rem; }
 @media (min-width: 900px) { .ml-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
 .ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.875rem; color: rgba(244, 234, 222, 0.7); }
+.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
 

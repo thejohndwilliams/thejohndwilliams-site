@@ -13,11 +13,11 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
 <header id="site-header" class="py-3 sticky top-0 z-40" transition:persist>
   <div class="nav-shell">
     <nav class="flex items-center justify-between" aria-label="Primary">
-      {/* The monogram stays the mark. Keep "JW" at the front of aria-label so
-          WCAG 2.5.3 label-in-name (axe 4.10) matches the visible letters for
-          voice-control users while screen readers still announce full name + home. */}
+      {/* The name, spelled out (John, 2026-12-27). A phone has room for the
+          letters only. Both are in the label, so voice control matches either. */}
       <a href="/" class="text-xl font-serif tracking-tight hover:opacity-80 transition-opacity duration-300 ease-smooth text-cream min-h-[44px] min-w-[44px] flex items-center" aria-label="JW, John D. Williams, home">
-        <span aria-hidden="true">JW</span>
+        <span class="site-name hidden md:inline" aria-hidden="true">John D. Williams</span>
+        <span class="md:hidden" aria-hidden="true">JW</span>
       </a>
 
       {/* Desktop navigation + Contact CTA. Phones get the same words
@@ -44,10 +44,9 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
         {inquire && (
           <a
             href="mailto:jndwcreative@gmail.com"
-            class="inline-flex items-center justify-center gap-1.5 text-xs tracking-[0.15em] uppercase font-medium px-4 py-2 min-h-[44px] min-w-[44px] rounded-full border border-cream/25 text-cream hover:border-cream/55 hover:bg-cream/10 active:bg-cream/15 transition-[background-color,border-color,outline,outline-offset,transform] duration-300 ease-smooth"
+            class="text-sm text-cream inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
           >
             Contact
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </a>
         )}
       </div>
@@ -113,21 +112,41 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
     if (!glassHeaderBound) {
       glassHeaderBound = true;
       let ticking = false;
+      // The bar follows intent, not every pixel: eight in one direction.
+      let turn = window.scrollY;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
       window.addEventListener('scroll', () => {
         if (!ticking) {
           window.requestAnimationFrame(() => {
-            if (window.scrollY > 40) {
-              header.classList.add('scrolled');
-            } else {
-              header.classList.remove('scrolled');
+            const y = window.scrollY;
+            header.classList.toggle('scrolled', y > 40);
+            // The viewer pins the page while a photograph is open, so the
+            // scroll position reads zero. That is not the reader moving.
+            if (document.documentElement.classList.contains('lb-open')) {
+              ticking = false;
+              return;
+            }
+            if (still.matches || y < 240) {
+              header.classList.remove('is-away');
+              turn = y;
+            } else if (Math.abs(y - turn) > 8) {
+              header.classList.toggle('is-away', y > turn);
+              turn = y;
             }
             ticking = false;
           });
           ticking = true;
         }
       }, { passive: true });
+      // Closing a photograph puts the page back where it was. The bar comes
+      // back with it, and the jump does not count as scrolling down.
+      document.addEventListener('viewer:closed', () => {
+        header.classList.remove('is-away');
+        turn = window.scrollY;
+      });
     }
 
+    header.classList.remove('is-away');
     if (window.scrollY > 40) header.classList.add('scrolled');
 
     // Publish the real header height so [data-hero-under] heroes slide

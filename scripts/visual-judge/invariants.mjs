@@ -41,7 +41,7 @@ export function collectInvariantFacts() {
     ? [...header.querySelectorAll('a')].filter((a) => /resume|résumé/i.test(a.textContent || '') || /\.pdf$/i.test(a.getAttribute('href') || ''))
     : [];
 
-  const heroes = [...document.querySelectorAll('[data-hero-under] img, .beyond-banner__img, .hero-bleed img, #hero-img')];
+  const heroes = [...document.querySelectorAll('[data-hero-under] img, .ways__rest img, .hero-bleed img, #hero-img')];
   const washed = [];
   const missingDims = [];
   for (const img of heroes) {

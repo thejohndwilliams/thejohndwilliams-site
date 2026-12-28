@@ -338,14 +338,11 @@ describe('hazard locks: /beyond is reachable (the experiments wing, 2026-07-31)'
     expect(archive).toMatch(/href="\/beyond\/"/);
   });
 
-  it('/work hands off to Beyond by name', () => {
-    expect(work).toMatch(/href="\/beyond\/"/);
-  });
-
-  it('/photography links the object axis with a photograph, not a 12px line', () => {
-    const idx = gallery.indexOf('href="/beyond/#relief"');
-    expect(idx).toBeGreaterThan(-1);
-    expect(gallery.slice(idx, idx + 900)).toContain('/images/relief/');
+  it('every room reaches Beyond from the header, and Beyond reaches the object axis (2026-12-27)', () => {
+    // Said once: the closing doors on Work and Photography repeated the header.
+    const nav = readFileSync(join(SRC, 'utils/date.ts'), 'utf8');
+    expect(nav).toMatch(/href: '\/beyond\/'/);
+    expect(readFileSync(join(SRC, 'data/beyond.ts'), 'utf8')).toContain('/beyond/surface/');
   });
 
   it('/relief bio links survive the fold: real 301s to /beyond ship', () => {
@@ -354,8 +351,8 @@ describe('hazard locks: /beyond is reachable (the experiments wing, 2026-07-31)'
     // public/_redirects gives Cloudflare Pages a server-side 301. Targets
     // include the trailing slash so the hop lands on the canonical URL.
     const redirects = readFileSync(join(SRC, '../public/_redirects'), 'utf8');
-    expect(redirects).toMatch(/^\/relief\s+\/beyond\/#relief\s+301$/m);
-    expect(redirects).toMatch(/^\/relief\/\s+\/beyond\/#relief\s+301$/m);
+    expect(redirects).toMatch(/^\/relief\s+\/beyond\/surface\/\s+301$/m);
+    expect(redirects).toMatch(/^\/relief\/\s+\/beyond\/surface\/\s+301$/m);
     expect(redirects).toMatch(/^\/labs\s+\/beyond\/\s+301$/m);
     expect(redirects).toMatch(/^\/labs\/\s+\/beyond\/\s+301$/m);
   });
@@ -504,11 +501,12 @@ describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped
     expect(galleryStyles).toContain(':global(#lightbox.idle .glass-plate-lb)');
   });
 
-  it('photo rooms use warm candle atmosphere and carry no orphaned print-frame code', () => {
+  it('photo rooms take their light from the photograph, never a category hue, and carry no orphaned print-frame code', () => {
     expect(slugPage).not.toContain('70, 100, 160');
     expect(slugPage).not.toContain('160, 120, 60');
     expect(slugPage).not.toContain('50, 130, 140');
-    expect(slugPage).toContain('rgba(216, 196, 168');
+    expect(slugPage).not.toContain('categoryColors');
+    expect(slugPage).toContain('const room = roomLight(image.file);');
     expect(slugPage).not.toContain('id="print-frame"');
     expect(slugPage).not.toContain('initPrintPreview');
   });
@@ -613,11 +611,11 @@ describe('hazard locks: phase 4 whitepaper print, RSS syndication, viewer deep l
   it('Privacy disclosure, Links AVIF parity, 404 wayfinding and LHCI error gates stay locked', () => {
     expect(privacy).toMatch(/const lastUpdated = '\d{4}-\d{2}-\d{2}'/);
     expect(privacy).toContain('href="/use-and-credit/"');
-    expect(linksPage).toContain('item.thumbAvif');
     for (const name of ['linkedin', 'github', 'instagram', 'behance']) {
       expect(existsSync(join(ROOT, 'public', 'images', 'links', `${name}-240.avif`)), `${name}-240.avif`).toBe(true);
     }
-    expect(notFound).toContain('aria-label="Primary rooms"');
+    // The way on from a missing page is home; the rooms are in the header.
+    expect(notFound).toContain('Return home');
     const urls: string[] = lhci.ci.collect.url;
     expect(urls).toContain('http://localhost/work/enforcement-gates/index.html');
     expect(urls).toContain('http://localhost/work/signal-triage/index.html');

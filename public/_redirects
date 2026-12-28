@@ -1,8 +1,8 @@
 # Legacy routes for the experiments wing (owner naming ruling 2026-07-31:
 # the wing is Beyond). Real 301s so printed bio links and any shared preview
 # links keep resolving.
-/relief /beyond/#relief 301
-/relief/ /beyond/#relief 301
+/relief /beyond/surface/ 301
+/relief/ /beyond/surface/ 301
 /labs /beyond/ 301
 /labs/ /beyond/ 301
 
@@ -53,3 +53,6 @@ https://www.thejohndwilliams.com/* https://thejohndwilliams.com/:splat 301
 /photography/7r52355/ /photography/ 301
 /photography/7r52352 /photography/ 301
 /photography/7r52352/ /photography/ 301
+# 2026-12-27: the fern was exported again without the Lens Blur damage, under a new name.
+/photography/dsc-0009-2-enhanced-sr /photography/dsc-0009-2-fern/ 301
+/photography/dsc-0009-2-enhanced-sr/ /photography/dsc-0009-2-fern/ 301

@@ -22,13 +22,11 @@ const rows = [
       height="630"
       decoding="async"
     />
-    <p class="gov-label">ILLUSTRATIVE · SYNTHETIC DATA</p>
-    <p class="gov-note">Illustrative only. Entries are invented to show the record format, not taken from any real log.</p>
+    <p class="gov-note">Invented entries, to show the form of the record.</p>
   </div>
   <div class="gov-live" data-gov-live hidden>
     <h3>Audit trail sample</h3>
-    <p class="gov-label">ILLUSTRATIVE · SYNTHETIC DATA</p>
-    <p class="gov-note">Illustrative only. Entries are invented to show the record format, not taken from any real log.</p>
+    <p class="gov-note">Invented entries, to show the form of the record.</p>
     <div class="gov-tabs" role="tablist" aria-label="Illustrative synthetic audit trail">
       {rows.map((row, index) => (
         <button
@@ -40,7 +38,7 @@ const rows = [
           aria-selected={index === 0 ? 'true' : 'false'}
           tabindex={index === 0 ? 0 : -1}
         >
-          <span class="gov-mono">{row.time}</span>
+          <span>{row.time.slice(11)}</span>
           <span class="gov-tab-sub">{row.event}</span>
         </button>
       ))}
@@ -63,11 +61,7 @@ const rows = [
             <dd>{row.actor}</dd>
           </div>
           <div>
-            <dt>Event</dt>
-            <dd>{row.event}</dd>
-          </div>
-          <div>
-            <dt>Gate / outcome</dt>
+            <dt>Outcome</dt>
             <dd>{row.outcome}</dd>
           </div>
           <div>
