@@ -347,12 +347,11 @@ describe('Generated HTML Content', () => {
     it('links and locks the agent governance case study', () => {
       expect(workHtml).toContain('href="/work/agent-governance/"');
       const html = fs.readFileSync(path.join(distDir, 'work', 'agent-governance', 'index.html'), 'utf8');
-      // 2026-11-24: rebuilt in the case-study grammar. Short title in the h1,
-      // the rest of the old colon title in the deck; no glass summary card.
+      // 2026-11-24: rebuilt in the case-study grammar. Short title in the h1;
+      // no glass summary card.
       expect(html).toContain('<title>Human Oversight for a Multi-Agent System | John D. Williams</title>');
       expect(html).toMatch(/<meta name="description" content="How one person stays in control of a group of AI agents[^"]{60,}">/);
       expect(html).toMatch(/<h1[^>]*>Human Oversight for a Multi-Agent System<\/h1>/);
-      expect(html).toContain('Approval gates, evidence and separation of duties: how one person stays in control of a group of AI agents.');
       expect(html).toContain('class="enf-meta"');
       expect(html).not.toContain('gov-summary');
       expect(html).not.toContain('\u2014');
@@ -361,8 +360,7 @@ describe('Generated HTML Content', () => {
       expect(html).toContain('/figures/gate-flow.svg');
       expect(html).toContain('/figures/audit-trail.svg');
       expect(html).toContain('/figures/controls-mapping.svg');
-      expect(html).toContain('ILLUSTRATIVE');
-      expect(html).toContain('SYNTHETIC');
+      expect(html).toContain('Invented entries, to show the form of the record.');
       expect(html).not.toMatch(/<style[\s\S]*?<\/style>/);
       expect(html).not.toMatch(/\sstyle="/);
       expect(html).not.toContain('#7E9CB8');
@@ -742,7 +740,6 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     const photo = fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8');
     // Unlinked 2026-12-26: it prints placeholder notes until John supplies the photograph and the words.
     expect(photo).not.toContain('href="/plane-of-focus/"');
-    expect(photo).toContain('Photographs cut as relief');
     expect(photo).toContain('href="/beyond/"');
   });
 
@@ -1096,9 +1093,9 @@ describe('Measured Light study (2026-12-16)', () => {
     const beyond = fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8');
     expect(beyond).toMatch(/<li class="way" id="light"[^>]*>\s*<a class="way__link" href="\/measured-light\/"/);
   });
-  it('is reachable from Beyond and Photography, and listed in the sitemap', () => {
+  it('is reachable from Beyond and Home, and listed in the sitemap', () => {
     expect(fs.readFileSync(path.join(distDir, 'beyond/index.html'), 'utf8')).toContain('href="/measured-light/"');
-    expect(fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf8')).toContain('href="/measured-light/"');
+    expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
     const sitemap = fs.readdirSync(distDir).filter((f) => f.startsWith('sitemap') && f.endsWith('.xml')).map((f) => fs.readFileSync(path.join(distDir, f), 'utf8')).join('');
     expect(sitemap).toContain('/measured-light/');
   });
@@ -1315,13 +1312,12 @@ describe('Web performance pass (2026-11-25)', () => {
     }
     expect(read('photography/index.html')).toContain('/images/photography/mid/');
   });
-  it('Links serves small social thumbnails', () => {
+  it('Links is names beside one photograph', () => {
     const links = read('links/index.html');
-    expect(links).toContain('/images/links/linkedin-240.avif');
-    expect(links).toContain('/images/links/linkedin-240.webp');
     expect(links).not.toContain('/images/linkedin-hero.webp');
     const main = links.slice(links.indexOf('<main'), links.indexOf('</main>'));
-    expect((main.match(/type="image\/avif"/g) || []).length).toBe(9); // eight rows and the photograph beside them
+    expect((main.match(/type="image\/avif"/g) || []).length).toBe(1);
+    expect((main.match(/class="links-row"/g) || []).length).toBe(8);
   });
   it('emits valid OPSEC-clean /rss.xml covering all five case studies', () => {
     const rssPath = path.join(distDir, 'rss.xml');

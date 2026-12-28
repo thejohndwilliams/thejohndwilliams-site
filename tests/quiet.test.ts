@@ -38,4 +38,31 @@ describe('quiet luxury: less, and better', () => {
     expect((home.match(/class="names__item/g) || []).length).toBe(6);
     expect(home).toContain('data-keep');
   });
+
+  it('a cover is one photograph and one title', () => {
+    for (const r of ['public-ledger', 'enforcement-gates', 'verification-gate', 'figure-proof', 'agent-governance', 'signal-triage']) {
+      const cover = page(`work/${r}`).match(/<section class="cover[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(cover, r).toContain('<h1');
+      expect(cover, r).not.toMatch(/<p\b/);
+      expect(page(`work/${r}`), r).not.toMatch(/class="enf-step"|Case study ·|→/);
+    }
+  });
+
+  it('there is one black, and the wall carries no captions', () => {
+    const global = readFileSync(join(ROOT, 'src/styles/global.css'), 'utf8');
+    expect(global).toMatch(/\.section-light \{\s*background-color: var\(--bg-base\)/);
+    expect(page('photography')).not.toContain('gallery-caption');
+  });
+
+  it('the evals page shows nothing unfinished', () => {
+    const evals = page('work/public-ledger/evals');
+    for (const id of ['scorecard', 'trace']) expect(evals, id).toMatch(new RegExp(`id="${id}"[^>]*hidden`));
+  });
+
+  it('the site is spelled the American way', () => {
+    for (const r of [...ROOMS, 'beyond/surface', 'work/public-ledger', 'work/signal-triage', 'work/enforcement-gates']) {
+      const text = page(r).replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+      expect(text, r || 'home').not.toMatch(/\b(colours?|grey|centre|catalogue|labelled|licence|millimetres?|rumour)\b/i);
+    }
+  });
 });

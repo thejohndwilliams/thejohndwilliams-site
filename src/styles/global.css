@@ -735,18 +735,13 @@
   .prose code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.833rem;
-    background-color: rgba(255, 255, 255, 0.08);
-    padding: 0.125rem 0.5rem;
-    border-radius: 0.25rem;
+    color: var(--ink-1);
     color: #C4BBB0;
   }
 
   .prose pre {
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
     overflow-x: auto;
+    line-height: 1.75;
     margin: 1.5rem 0;
   }
 
@@ -758,8 +753,9 @@
   /* ============================================================
      SECTION PACING - Apple-style alternating dark/light
      ============================================================ */
+  /* One black. Rooms are parted by space, not by a second grey (2026-12-27). */
   .section-light {
-    background-color: var(--bg-elevated);
+    background-color: var(--bg-base);
   }
 
   /* ============================================================
@@ -2024,46 +2020,6 @@ footer.glass-footer:hover::after { opacity: 1; }
 }
 
 /* Case-study editorial rail. Horizontal scroll stays inside the rail. */
-.case-rail {
-  margin: 2.5rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
-}
-.case-rail__k {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
-  color: #C4BBB0;
-  margin-bottom: 0.85rem;
-}
-.case-rail__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.case-rail__link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.35rem 0;
-  color: var(--ink-3);
-  text-decoration: none;
-}
-.case-rail__link.is-current,
-.case-rail__link:hover {
-  color: var(--ink-1);
-}
-.case-rail__n {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
-}
-.case-rail__title {
-  font-size: 0.9375rem;
-}
 
 /* The close (John, 2026-12-26). Every page ends on a photograph, and the
    colophon stands on the photograph's own black ground, so nothing is laid
@@ -2256,7 +2212,7 @@ body:has([data-home]) #site-header:not(.scrolled) a:not(:focus-visible) > .site-
   text-decoration-color: currentColor;
 }
 /* Narrow columns: closer together, so the last choice is not left on its own. */
-:is(.vg-opt, .gov-tab):is(.vg-opt, .gov-tab):is(.vg-opt, .gov-tab) { margin-right: 0.3rem; }
+.vg-opt.vg-opt.vg-opt { margin-right: 0.3rem; }
 /* These do one thing rather than choose between several, so they stay lit. */
 :is(.ml-measure, .atlas-btn, .enf-action):is(.ml-measure, .atlas-btn, .enf-action) { color: var(--ink-1); }
 .enf-stepper__btn.enf-stepper__btn { border-color: transparent; color: var(--ink-2); }
@@ -2270,4 +2226,10 @@ input[type='checkbox'] { color-scheme: dark; accent-color: var(--ink-1); }
 .bare-control { color: var(--ink-2); filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.7)); }
 .bare-control:hover { color: var(--ink-1); }
 /* In running text what matters is lit, not heavier. */
-.prose :is(strong, b, th) { font-weight: 400; color: var(--ink-1); }
+:is(.prose, .enf-page, .pl-page, .ml-col) :is(strong, b, th) { font-weight: 400; color: var(--ink-1); }
+/* The way on from a study in Beyond, the same as in Work: one name, large. */
+.onward { margin-top: clamp(4.5rem, 12vh, 7.5rem); }
+.onward a { display: inline-flex; flex-direction: column; gap: 0.5rem; min-height: 44px; min-width: 44px; color: var(--ink-1); }
+.onward span { color: var(--ink-3); font-size: 0.9375rem; }
+.onward b { font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-head); font-weight: 400; line-height: 1.1; letter-spacing: -0.012em; text-decoration: underline transparent 1px; text-underline-offset: 0.18em; transition: text-decoration-color var(--t-touch) var(--ease-touch); }
+.onward a:hover b { text-decoration-color: currentColor; }

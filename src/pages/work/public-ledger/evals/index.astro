@@ -58,7 +58,7 @@ const jsonLd = {
     <header class="pl-hero reveal">
       <h1>{taskSet.tasks.length} questions with known answers</h1>
       <p class="pl-lede">A test for AI models that read vulnerability records. Code marks it, never another model.</p>
-      <p class="pl-note" data-eval-label>{latest.label}</p>
+      <p class="pl-note" data-eval-label hidden={!latest.evalRunId}>{latest.label}</p>
     </header>
 
     <section class="pl-block" id="questions">
@@ -81,7 +81,7 @@ const jsonLd = {
       <p class="pl-note">One question of each kind, with its answer. Each circle is a question no model has answered yet. All {taskSet.tasks.length} keys are public, so anyone can mark a run again. <a href="/work/public-ledger/evals/method/" class="link-draw">How a run is marked</a></p>
     </section>
 
-    <section class="pl-block" id="scorecard">
+    <section class="pl-block" id="scorecard" hidden={!latest.evalRunId}>
       <h2>The scorecard</h2>
       <p>No live eval run yet, so every cell is empty. It fills on the first night a run finishes.</p>
       <div class="eval-trace">
@@ -394,7 +394,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="pl-block" id="trace">
+    <section class="pl-block" id="trace" hidden={!latest.evalRunId}>
       <h2>Five gates before a score is published</h2>
       <p>The nightly job stays off until it is switched on by hand.</p>
       <div class="eval-trace">
@@ -454,7 +454,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
     <p class="enf-return"><a href="/work/public-ledger/">Back to the ledger</a></p>
   </article>
   <script src="../../../../scripts/public-ledger.ts"></script>

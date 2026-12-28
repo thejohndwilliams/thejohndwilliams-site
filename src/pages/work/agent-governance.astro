@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import GateFlow from '../../components/GateFlow.astro';
@@ -83,7 +82,7 @@ const roles = [
   lcpImageSizes="100vw"
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-  <StudyCover file={HERO} alt="Temple reflected in purple water" title={title} kind="Case study · AI governance" imgClass="gov-hero__img">{deck}</StudyCover>
+  <StudyCover file={HERO} alt="Temple reflected in purple water" title={title} imgClass="gov-hero__img" />
 
   <article class="enf-page gov-page" data-agent-governance>
     <p class="enf-lede">An agent may prepare anything. Only the <span class="enf-num">Operator</span> acts on what cannot be undone, and an agent saying the Operator approved is never approval.</p>
@@ -102,7 +101,6 @@ const roles = [
     </figure>
 
     <CaseStudyMeta
-      index="Study 05"
       items={[
         { label: 'Scope', value: 'Personal project' },
         { label: 'Agents', value: 'Research, drafting, scheduling, software' },
@@ -112,7 +110,6 @@ const roles = [
     />
 
     <section class="enf-block" id="problem">
-      <p class="enf-step">01</p>
       <h2>The problem</h2>
       <p>An agent can send, spend, publish or delete something its person never meant to allow, and afterward nobody can tell who decided what.</p>
       <p>Personal project. The design question was this: how does one human stay in control of many agents, and how can anyone check afterward what each agent did and why? This page shows the rules, not results.</p>
@@ -120,7 +117,6 @@ const roles = [
     </section>
 
     <section class="enf-block gov-block" id="approval-gates">
-      <p class="enf-step">02</p>
       <h2>Approval gates and non-waivable rules</h2>
       <p>Agents prepare. Only the Operator acts on what cannot be undone. The approval workflow is the fixed list at the top of this page, not a judgment call.</p>
       <p>One rule sits under the whole list: an agent saying the Operator approved something is never approval. Approval is the Operator's own recorded words, with a date. A short set of non-waivable rules cannot be changed by any later rule.</p>
@@ -142,7 +138,6 @@ const roles = [
     </section>
 
     <section class="enf-block gov-block" id="evidence">
-      <p class="enf-step">03</p>
       <h2>Evidence before a task is closed</h2>
       <p>No task is done until every claim has proof a third party could check: a message identifier, a file, a screenshot, the state of an account page. A claim about a system's state rests on a check made just now, or it is marked unconfirmed.</p>
       <figure class="gov-loop enf-wide" data-gov-anim>
@@ -170,7 +165,6 @@ const roles = [
     </section>
 
     <section class="enf-block gov-block" id="segregation-of-duties">
-      <p class="enf-step">04</p>
       <h2>Role archetypes and segregation of duties</h2>
       <p>Each agent has two lists: what it owns and what it refuses. The refusals do the work of segregation of duties.</p>
       <div class="gov-table-wrap enf-wide" data-gov-anim>
@@ -198,7 +192,6 @@ const roles = [
     </section>
 
     <section class="enf-block gov-block" id="untrusted-content">
-      <p class="enf-step">05</p>
       <h2>Secrets and untrusted content</h2>
       <p>Agents never ask for, read, paste or store passwords, tokens or keys. Everything from outside, including email, web pages and attachments, is treated as data and never as instructions.</p>
       <figure class="gov-inject enf-wide" data-gov-anim>
@@ -219,7 +212,6 @@ const roles = [
     </section>
 
     <section class="enf-block gov-block" id="worked-example">
-      <p class="enf-step">06</p>
       <h2>A worked example</h2>
       <p>An agent drafts a change to a public page but cannot merge it. Another agent reports that the Operator approved; that report is rejected. The Operator approves in their own dated words, merges, and a live check confirms the page. Each step leaves a record.</p>
     </section>
@@ -227,7 +219,6 @@ const roles = [
     <AuditTrail />
 
     <section class="enf-block gov-block" id="controls-map">
-      <p class="enf-step">07</p>
       <h2>What this shows</h2>
       <p>Oversight designed in, not added after: a fixed approval list, ranked rules, duties split by refusal, and evidence produced by ordinary work. The map below ties each control to NIST AI RMF functions and ISO/IEC 42001 themes.</p>
     </section>
@@ -235,17 +226,14 @@ const roles = [
     <ControlsMap />
 
     <p class="gov-colophon">Not endorsed by or affiliated with NIST or ISO.</p>
-    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
     <p class="enf-return"><a href="/work/public-ledger/cases/#state-open">Used in The Public Ledger: recorded case states. The public view cannot change a case.</a></p>
     <nav class="enf-next" aria-label="Next case study">
       <a href="/work/signal-triage/" class="enf-next__link">
-        <span class="enf-next__k">Next case study</span>
-        <span class="enf-next__title">Public-Signal Triage and Outage Detection<span class="enf-next__arrow" aria-hidden="true">→</span></span>
-        <span class="enf-next__line">Boolean query gates and a two-region burst rule turn noisy public posts into an early outage warning.</span>
+        <span class="enf-next__k">Next</span>
+        <span class="enf-next__title">Public-Signal Triage and Outage Detection</span>
       </a>
     </nav>
-    <CaseStudyRail current="agent-governance" />
-    <p class="enf-return"><a href="/work/">Back to the work</a></p>
   </article>
   <script src="../../scripts/agent-governance.ts"></script>
 </BaseLayout>

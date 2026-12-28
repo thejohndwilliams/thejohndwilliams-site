@@ -283,16 +283,7 @@
 
 /* Structured brief: reporting apart from judgment */
 .sig-brief {
-  margin: 2rem 0;
-  padding: 1.5rem 1.25rem;
-  border: 1px solid rgba(244, 234, 222, 0.16);
-  background: rgba(244, 234, 222, 0.02);
-}
-
-@media (min-width: 640px) {
-  .sig-brief {
-    padding: 2rem 2.25rem;
-  }
+  margin: 2.5rem 0;
 }
 
 .sig-brief__head {
@@ -538,8 +529,6 @@
   display: grid;
   align-content: start;
   gap: 0.35rem;
-  padding: 1rem 1rem 1.1rem;
-  border: 1px solid rgba(244, 234, 222, 0.12);
 }
 
 .sig-loop__step strong {
@@ -553,11 +542,6 @@
   color: var(--ink-2);
   font-size: max(16px, 0.9375rem);
   line-height: 1.5;
-}
-
-.sig-loop__step--person {
-  border-color: #f4eade;
-  border-width: 2px;
 }
 
 .sig-loop__step--person .sig-loop__n {

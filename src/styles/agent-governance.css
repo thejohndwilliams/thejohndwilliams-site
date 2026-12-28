@@ -30,10 +30,6 @@
   max-width: 40rem;
 }
 
-.gov-block > h2:first-child {
-  margin-top: 48px;
-}
-
 .gov-summary {
   max-width: 40rem;
   margin: 48px 0;
@@ -99,7 +95,6 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  border: 1px solid #1A1A1A;
 }
 
 .gov-label {
@@ -460,7 +455,6 @@
 /* 05 · untrusted content */
 .gov-inject { margin: 2rem 0 2.5rem; display: grid; gap: 1.25rem; align-items: center; }
 @media (min-width: 768px) { .gov-inject { grid-template-columns: minmax(0, 1.2fr) 3rem minmax(0, 1fr); } .gov-inject .enf-cap { grid-column: 1 / -1; } }
-.gov-inject__mail, .gov-inject__reply { padding: 1.25rem 1.4rem; border: 1px solid rgba(244, 234, 222, 0.12); }
 .gov-inject__k { margin: 0 0 0.75rem; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 0.9375rem; color: #C4BBB0; }
 .gov-inject__line { margin: 0 0 0.4rem; font-size: 0.9375rem; color: var(--ink-2); }
 .gov-inject__bad { color: #f4eade; text-decoration: underline; text-decoration-color: #f4eade; text-decoration-thickness: 1px; text-underline-offset: 4px; }

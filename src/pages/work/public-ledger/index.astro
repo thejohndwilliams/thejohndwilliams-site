@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import CaseStudyRail from '../../../components/CaseStudyRail.astro';
 import StudyCover from '../../../components/StudyCover.astro';
-import CaseStudyMeta from '../../../components/CaseStudyMeta.astro';
 import FindingFigure from '../../../components/figures/FindingFigure.astro';
 import LedgerRows from '../../../components/LedgerRows.astro';
 import {
@@ -50,7 +48,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <StudyCover file={HERO} alt="A wall combed into vertical ribs of light and shadow" title={pageTitle} kind="Case study · Public data">Public vulnerability records, joined and banded by rule, held as a static snapshot.</StudyCover>
+  <StudyCover file={HERO} alt="A wall combed into vertical ribs of light and shadow" title={pageTitle} />
 
   <article class="pl-page pl-sheet">
     <header class="pl-hero">
@@ -65,18 +63,9 @@ const jsonLd = {
 
     <figure class="study-figure" id="run" data-finding data-run-id={snap.runId}>
       <FindingFigure id="ledger" labels />
-      <figcaption>One line per record, as tall as its exploit score percentile. Bright lines are in CISA's catalogue of vulnerabilities known to be exploited.</figcaption>
+      <figcaption>One line per record, as tall as its exploit score percentile. Bright lines are in CISA's catalog of vulnerabilities known to be exploited.</figcaption>
     </figure>
 
-    <CaseStudyMeta
-      index="Study 01"
-      items={[
-        { label: 'Run', value: snap.runId },
-        { label: 'Snapshot', value: dateLabel },
-        { label: 'Records', value: String(snap.counts.records) },
-        { label: 'Status', value: snap.runStatus },
-      ]}
-    />
 
     <section class="pl-block pl-split" id="signals">
       <div class="pl-side">
@@ -105,9 +94,13 @@ const jsonLd = {
       </ul>
     </section>
 
-    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
-    <CaseStudyRail current="public-ledger" />
-    <p class="enf-return"><a href="/work/">Back to the work</a></p>
+    <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+    <nav class="enf-next" aria-label="Next case study">
+      <a href="/work/enforcement-gates/" class="enf-next__link">
+        <span class="enf-next__k">Next</span>
+        <span class="enf-next__title">Precision-Gated Enforcement</span>
+      </a>
+    </nav>
   </article>
   <script src="../../../scripts/public-ledger.ts"></script>
 </BaseLayout>

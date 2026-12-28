@@ -3,6 +3,10 @@ import { test, expect } from '@playwright/test';
 test.describe('Phase 3 surfaces', () => {
   test('eval dashboard shows answer-first KPIs and a keyboard heatmap', async ({ page }) => {
     await page.goto('/work/public-ledger/evals/');
+    // Hidden until a run finishes; shown here to check it still works.
+    await expect(page.locator('#scorecard')).toBeHidden();
+    await expect(page.locator('#trace')).toBeHidden();
+    await page.evaluate(() => document.querySelectorAll('#scorecard, #trace').forEach((el) => el.removeAttribute('hidden')));
     await expect(page.locator('#eval-scorecard')).toBeHidden();
     await page.locator('[data-scorecard]').click();
     await expect(page.locator('[data-kpi-pass]')).toHaveText('n/a');

@@ -34,7 +34,6 @@ const entries = RECORD.map((e) => ({
 <section class="xp section-light" id="record" data-xp aria-labelledby="xp-title">
   <div class="container-wide">
     <div class="reveal max-w-2xl">
-      <p class="eyebrow mb-2">Experience</p>
       <h2 id="xp-title" class="xp__title font-serif">Film, then business, then operations.</h2>
     </div>
 
@@ -74,16 +73,16 @@ const entries = RECORD.map((e) => ({
         <li class="xp-item" data-xp-item={e.id}>
           <details class="xp-entry">
             <summary class="xp-entry__head">
+              <span class="xp-entry__who">
+                <span class="xp-entry__role">{e.role}</span>
+                <span class="xp-entry__org">{e.org}</span>
+              </span>
               <span class="xp-mark" aria-hidden="true">
                 {e.mark === 'monogram' ? (
                   <span class="xp-mark__mono">{e.monogram}</span>
                 ) : (
                   <svg viewBox="0 0 24 24" class:list={['xp-mark__svg', `xp-mark__svg--${e.mark}`]} focusable="false"><path d={PATHS[e.mark]} /></svg>
                 )}
-              </span>
-              <span class="xp-entry__who">
-                <span class="xp-entry__role">{e.role}</span>
-                <span class="xp-entry__org">{e.org}</span>
               </span>
               <span class="xp-entry__years">{e.years}</span>
               <span class="xp-entry__toggle" aria-hidden="true"></span>

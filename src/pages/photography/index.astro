@@ -122,7 +122,7 @@ const jsonLd = {
       center"). Bare text, left-aligned to the section grid - the same law the
       top nav lives by (2026-06-06: nav items stay bare). The lit word IS the
       selection; no vessel, no chrome, no container. */}
-  <nav class="photo-rooms border-y border-white/5 py-4 sm:py-5" aria-label="Browse by category">
+  <nav class="photo-rooms" aria-label="Browse by category">
     <div class="container-narrow">
         <ul id="cat-list" class="nav-index flex items-center max-w-full overflow-x-auto">
         {categories.map((cat) => (
@@ -143,7 +143,7 @@ const jsonLd = {
   {/* GALLERY SECTIONS */}
   {categories.map((cat, catIndex) => (
     <section
-      class={`gallery-section scroll-mt-[84px] md:scroll-mt-[120px] py-6 sm:py-8 md:py-12 ${catIndex % 2 === 0 ? '' : 'section-light'}`}
+      class={`gallery-section scroll-mt-[84px] md:scroll-mt-[120px] py-6 sm:py-8 md:py-12`}
       data-category={cat.id}
       id={`gallery-${cat.id}`}
     >
@@ -206,7 +206,6 @@ const jsonLd = {
                   />
                 </picture>
               </a>
-              <p class="gallery-caption" aria-hidden="true">{img.alt}</p>
               </div>
             );
           })}
@@ -262,37 +261,11 @@ const jsonLd = {
     </div>
   </div>
 
-  {/* How it is made, and two studies that start from a photograph. The print
-      offer was removed 2026-11-14: prints are not for sale yet (owner). The
-      plane-of-focus study is unlinked until John supplies its photograph and
-      words (round two, 2026-12-26). */}
+  {/* The close: one sentence, then the verse. What the photographs become is
+      in Beyond, and says so in the header (2026-12-27). */}
   <section class="gfoot">
     <div class="shell reveal">
       <p class="gfoot__say font-serif">A thunderhead and a rain-wet leaf carry the same weight. Scale is not the subject; attention is.</p>
-      <ul class="gfoot__facts">
-        <li><b>{totalImages}</b> chosen from more than 3,000</li>
-        <li><b>Sony Alpha 7R V</b> landscape, macro and fine art</li>
-        <li><b>Fujifilm X100VI</b> street, travel and night</li>
-      </ul>
-      <div class="gfoot__doors">
-        <a href="/beyond/surface/">
-          <picture>
-            <source type="image/avif" srcset="/images/relief/edition-16x20.avif" />
-            <source type="image/webp" srcset="/images/relief/edition-16x20.webp" />
-            <img src="/images/relief/edition-16x20.webp" alt="A bas-relief panel of the Shanghai Tower, its facade raised out of a shallow surface and lit from one side" width="620" height="775" loading="lazy" decoding="async" />
-          </picture>
-          <span class="font-serif">Photographs cut as relief</span>
-          <small>No ink. It appears when light crosses it.</small>
-        </a>
-        <a href="/measured-light/">
-          <picture>
-            <source type="image/avif" srcset="/images/measured-light/band-2.avif" />
-            <img src="/images/measured-light/band-2.webp" alt="Narrow slices of many photographs side by side, ordered from dark to light" width="2752" height="480" loading="lazy" decoding="async" />
-          </picture>
-          <span class="font-serif">Measured light</span>
-          <small>Eleven values, black to paper white, measured in every frame.</small>
-        </a>
-      </div>
     </div>
   </section>
 

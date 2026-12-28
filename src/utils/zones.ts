@@ -21,7 +21,7 @@ export const ZONE_NAME = [
   'First texture in the shadows',
   'Shadow with full detail',
   'Deep midtone',
-  'Middle grey',
+  'Middle gray',
   'Light midtone',
   'Highlight with full texture',
   'Last trace of texture',

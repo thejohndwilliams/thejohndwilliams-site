@@ -19,14 +19,13 @@
   }
   .enf-page > .enf-block > * { grid-column: 2; min-width: 0; }
   .enf-page > .enf-block > :is(p, ul, ol, dl) { max-width: var(--measure); }
-  .enf-page > .enf-block > .enf-step { grid-column: 1; grid-row: 1; align-self: start; }
   /* Spanning rows that stay empty costs nothing: there is no row gap. */
   .enf-page > .enf-block > h2 {
     grid-column: 1;
     grid-row: 1 / span 24;
     align-self: start;
+    margin-top: 0;
     max-width: 11em;
-    padding-top: 1.7rem;
   }
   /* It keeps its place beside the words, but never slides over a wide figure. */
   .enf-page > .enf-block:not(:has(> .enf-wide)) > h2 { position: sticky; top: calc(var(--header-h) + 1.5rem); }

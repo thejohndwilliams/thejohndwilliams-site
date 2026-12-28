@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { navItems } from '../utils/date';
 import { bleedSizes, photoSrcset } from '../utils/photo-src';
 
 // 2026-11-24 cohesion pass: the 404 was the one page with no photograph.
@@ -24,20 +23,8 @@ const FILE = 'dsc-0329';
     <div class="hero-scrim-left absolute inset-0"></div>
     <div class="hero-lockup relative z-10 w-full px-6 sm:px-10 lg:px-20 pb-12 sm:pb-16 md:pb-24">
       <div class="reveal max-w-2xl">
-        <p class="eyebrow mb-3 sm:mb-4">404</p>
         <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Nothing here</h1>
-        <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">This page does not exist.</p>
         <a class="word" href="/"><span class="link-draw">Return home</span></a>
-        <nav aria-label="Primary rooms" class="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
-          {navItems.map((room) => (
-            <a
-              href={room.href}
-              class="inline-flex items-center min-h-[44px] min-w-[44px] text-base text-stone-light hover:text-cream transition-colors duration-300"
-            >
-              {room.name}
-            </a>
-          ))}
-        </nav>
       </div>
     </div>
   </section>

@@ -219,13 +219,6 @@
   color: #C4BBB0;
 }
 
-.gallery-caption {
-  margin: 0.45rem 0 0.85rem;
-  color: #8F877D;
-  font-size: max(14px, 0.875rem);
-  line-height: 1.4;
-}
-
 .specimen-plate[class*='pf-'] {
   aspect-ratio: auto;
   height: auto;
@@ -240,16 +233,16 @@
 
 /* The rooms hang in rows of one height (src/utils/hang.ts). */
 .photo-grid {
-  --g: 0.5rem;
+  --g: 0.6rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   column-gap: var(--g);
-  row-gap: 0.35rem;
+  row-gap: var(--g);
 }
 .gallery-card { width: calc((100% - (var(--n) - 1) * var(--g)) * var(--s) - 0.03px); }
 @media (min-width: 768px) {
-  .photo-grid { --g: 1.15rem; row-gap: 0.75rem; }
+  .photo-grid { --g: clamp(1.5rem, 2.4vw, 2.75rem); }
   .gallery-card { width: calc((100% - (var(--wn) - 1) * var(--g)) * var(--ws) - 0.03px); }
 }
 
@@ -263,18 +256,6 @@
 /* The foot of Photography. */
 .gfoot { padding: clamp(4rem, 12vh, 8rem) 0; }
 .gfoot__say { max-width: 20em; font-size: var(--fs-head); line-height: 1.16; letter-spacing: -0.012em; color: var(--ink-1); text-wrap: balance; }
-.gfoot__facts { display: grid; gap: 1.1rem 2.5rem; margin: clamp(2.25rem, 6vh, 3.5rem) 0; padding: 0; list-style: none; color: var(--ink-3); }
-.gfoot__facts b { display: block; color: var(--ink-1); font: 400 1.35rem/1.35 'EB Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
-.gfoot__doors { display: grid; gap: 2rem 2.5rem; }
-.gfoot__doors a { display: block; min-width: 0; color: var(--ink-1); }
-.gfoot__doors img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; transition: filter 0.6s var(--ease-smooth); filter: brightness(0.86); }
-.gfoot__doors a:is(:hover, :focus-visible) img { filter: brightness(1); }
-.gfoot__doors span { display: block; margin-top: 0.9rem; font-size: var(--fs-name); line-height: 1.25; }
-.gfoot__doors small { display: block; margin-top: 0.2rem; color: var(--ink-3); font-size: 0.9375rem; }
-@media (min-width: 768px) {
-  .gfoot__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gfoot__doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 /* Half a pixel is square to the eye. It is here for Safari: with no radius at
    all, WebKit paints all 86 clipped tiles again for every view transition and

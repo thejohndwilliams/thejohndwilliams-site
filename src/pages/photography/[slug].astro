@@ -179,11 +179,12 @@ const tall = ratio < 1;
     <section class="print-more relative z-10">
       <div class="container-wide">
         <h2 class="home-h mb-6">More from {category.name.toLowerCase()}</h2>
-        <div class="stagger-children grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
+        <div class="stagger-children print-more__row">
           {related.map((rel) => (
             <a
               href={`/photography/${rel.file}/`}
-              class="group relative block min-w-0 overflow-hidden aspect-[4/3] focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
+              style={`--r:${(photoTiers(rel.file).hero.w / photoTiers(rel.file).hero.h).toFixed(4)}`}
+              class="group relative block min-w-0 overflow-hidden focus-visible:ring-2 focus-visible:ring-cream/70 focus-visible:outline-none transition-[box-shadow,outline,outline-offset] duration-500 ease-smooth"
             >
               <picture>
                 <source
@@ -199,7 +200,7 @@ const tall = ratio < 1;
                 <img
                   src={`/images/photography/gallery/${rel.file}.webp`}
                   alt={rel.alt}
-                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105 group-focus-visible:scale-105"
+                  class="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />

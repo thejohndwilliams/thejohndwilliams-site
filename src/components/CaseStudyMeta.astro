@@ -5,15 +5,13 @@ interface Item {
 }
 
 interface Props {
-  index: string;
   items: Item[];
 }
 
-const { index, items } = Astro.props;
+const { items } = Astro.props;
 ---
 
 <div class="case-meta">
-  <p class="case-meta__idx eyebrow tabular-nums">{index}</p>
   <dl class="enf-meta">
     {items.map((item) => (
       <div>

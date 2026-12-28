@@ -67,11 +67,10 @@
   display: grid;
   gap: 1.5rem clamp(2rem, 6vw, 6.5rem);
   align-items: center;
-  padding: clamp(2.5rem, 7vh, 4.75rem) 0;
-  border-top: 1px solid var(--hairline);
+  padding: clamp(3rem, 9vh, 6rem) 0;
   color: var(--ink-1);
 }
-.exhibit:first-child { border-top: 0; padding-top: 0; }
+.exhibit:first-child { padding-top: 0; }
 @media (min-width: 900px) { .exhibit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .exhibit__fig { min-width: 0; }
 @media (max-width: 899.98px) { .exhibit__fig { order: -1; } }
@@ -92,7 +91,7 @@
 .exhibit small { display: block; margin-top: 1rem; max-width: 26rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
 
 /* Coursework: plain rows. */
-.course { display: grid; gap: 0.4rem clamp(2rem, 6vw, 6.5rem); padding: 1.6rem 0; border-top: 1px solid var(--hairline); color: var(--ink-1); }
+.course { display: grid; gap: 0.4rem clamp(2rem, 6vw, 6.5rem); padding: 1.4rem 0; color: var(--ink-1); }
 @media (min-width: 900px) { .course { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .course h3 { font-size: var(--fs-name); line-height: 1.25; }
 .course p { max-width: 38rem; color: var(--ink-2); }

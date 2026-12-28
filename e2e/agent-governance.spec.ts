@@ -39,11 +39,10 @@ test.describe('Agent governance case study', () => {
     await page.goto(PATH);
     const audit = page.locator('[data-gov="audit"]');
     const live = audit.locator('[data-gov-live]');
-    await expect(live.getByText('ILLUSTRATIVE · SYNTHETIC DATA')).toBeVisible();
-    await expect(live.getByText('Entries are invented to show the record format, not taken from any real log.')).toBeVisible();
-    await audit.getByRole('tab', { name: /2026-03-02 09:14/ }).focus();
+    await expect(live.getByText('Invented entries, to show the form of the record.')).toBeVisible();
+    await audit.getByRole('tab', { name: /09:14/ }).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(audit.getByRole('tab', { name: /2026-03-02 10:05/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(audit.getByRole('tab', { name: /10:05/ })).toHaveAttribute('aria-selected', 'true');
     await expect(audit.getByRole('tabpanel')).toContainText('No merge: gate requires dated approval');
     await expect(audit.getByRole('tabpanel')).toContainText('2026-03-02 10:05');
   });
@@ -87,7 +86,7 @@ test.describe('Agent governance case study', () => {
       await expect(page.locator('[data-gov="audit"] img')).toBeVisible();
       await expect(page.locator('[data-gov="map"] img')).toBeVisible();
       await expect(page.getByRole('tab')).toHaveCount(0);
-      await expect(page.locator('[data-gov="audit"] [data-gov-fallback]').getByText('ILLUSTRATIVE · SYNTHETIC DATA')).toBeVisible();
+      await expect(page.locator('[data-gov="audit"] [data-gov-fallback]').getByText('Invented entries, to show the form of the record.')).toBeVisible();
       await expect(page.locator('[data-gov="map"] [data-gov-fallback]').getByText('Mapped by theme, not certified')).toBeVisible();
       expect(await overflowPx(page)).toBeLessThanOrEqual(0);
     } finally {

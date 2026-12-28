@@ -39,8 +39,7 @@ The canvas is true OLED black.
 | `--surface-9` | `#3d3d3d` | Strongest dark step, never a hue |
 
 `--bg-base` aliases `--surface-0`. `--bg-elevated` aliases `--surface-2`.
-`.section-light` uses `--bg-elevated` so rooms still alternate without
-leaving the OLED family.
+`.section-light` is the same black as everything else (2026-12-27).
 
 ## Ink
 
@@ -152,7 +151,7 @@ it, and the words beside it say what the drawing says.
   and one figure per study, computed at build. Small on Home, large with the
   names in the drawing on `/work/`, and at the head of a study. No image cards.
 - **Study covers** (`StudyCover.astro`): a serif masthead over one photograph,
-  small words low in the frame, nothing between them. All six studies. The body
+  and nothing else. All six studies. The body
   keeps its heading in the left column and its words in the right; a wide
   figure takes both (`study-layout.css`).
 - **Series** (`src/data/series.ts`, `SeriesWall.astro`): a series is a claim
@@ -180,6 +179,18 @@ buttons, and nothing said twice. So:
 - **One thing at a time.** Home shows six names and one figure, not six figures.
 - **The name in full.** John D. Williams in the header; JW only where a phone has
   no room for it.
+- **One black.** No grey bands, no panels, no boxes round a figure or a list.
+  Rooms are parted by space. A hairline is for a table and nothing else.
+- **A cover is one photograph and one title.** The first sentence of the study
+  says what it found. No category, no number, no deck.
+- **End on one name.** A study closes with the next study, large (`.enf-next`,
+  `.onward`). Not a card, a rail and a link back.
+- **The wall has no captions.** A photograph's words are on its own page and in
+  the viewer. The alternative text stays.
+- **Nothing unfinished is on show.** An empty table waits, hidden, until it has
+  something to say.
+- **Marks wait.** On Work, a company's mark comes when its entry is touched.
+- American spelling. No section numbers.
 - Before adding, take something away. If a page is better without a thing, the
   thing was the problem.
 
@@ -319,8 +330,8 @@ motion runtime.
   a timeline. Hashes and addresses sit in a disclosure per source.
 - Each photograph's page shows its place in the archive by light, with the
   darker and the lighter frame either side.
-- The six `/work/*` studies share metadata plates, gate strips, and the
-  body-of-work rail. Cleared copy stays.
+- The six `/work/*` studies share metadata plates and one way on. Cleared copy
+  stays.
 - `/photography/` and `/measured-light/` hang optical plates, keep tiles
   clean, and walk with ArrowLeft, ArrowRight and Escape.
 

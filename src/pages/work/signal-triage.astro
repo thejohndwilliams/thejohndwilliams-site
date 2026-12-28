@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseStudyRail from '../../components/CaseStudyRail.astro';
 import StudyCover from '../../components/StudyCover.astro';
 import CaseStudyMeta from '../../components/CaseStudyMeta.astro';
 import benchmark from '../../data/signal-triage.json';
@@ -98,7 +97,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <StudyCover file={HERO} alt="Glass tower rising into the night" title={pageTitle} kind="Case study · Public signals" imgClass="sig-hero__img">Boolean gates without a NEAR operator, a person approving every change, and a brief that checks its own citations: turning noisy public posts into an early outage warning.</StudyCover>
+  <StudyCover file={HERO} alt="Glass tower rising into the night" title={pageTitle} imgClass="sig-hero__img" />
 
   <article class="enf-page sig-page" data-sig-page>
     <p class="enf-lede">
@@ -106,7 +105,6 @@ const jsonLd = {
     </p>
 
     <CaseStudyMeta
-      index="Study 06"
       items={[
         { label: 'Scope', value: 'Personal project, synthetic benchmark' },
         { label: 'Stream', value: `${fmt(meta.posts_total)} posts, ${meta.windows} windows` },
@@ -116,10 +114,9 @@ const jsonLd = {
     />
 
     <section class="enf-block" id="query-gates">
-      <p class="enf-step">01</p>
       <h2>Query gates before a rule ships</h2>
       <p>Monitoring public posts fails in the opposite direction of a lab classifier: an analyst writes a broad keyword rule to avoid missing an event, and the feed drowns in casual idioms, scheduled maintenance notices, commentary reshares and copy-pasted spam. Once an alert channel cries wolf twice in a shift, people mute it.</p>
-      <p>Every collection query here is treated as code with a release gate. On this benchmark a candidate must clear {pct(meta.precision_gate, 0)} precision and {pct(meta.recall_gate, 0)} recall on a labelled stream, with zero pre-fault false pages. Clearing the gate is not shipping: a person approves each change, and the live query is a dated version.</p>
+      <p>Every collection query here is treated as code with a release gate. On this benchmark a candidate must clear {pct(meta.precision_gate, 0)} precision and {pct(meta.recall_gate, 0)} recall on a labeled stream, with zero pre-fault false pages. Clearing the gate is not shipping: a person approves each change, and the live query is a dated version.</p>
 
       <figure class="sig-console enf-wide" data-sig-console data-sig-state="ships">
         <div class="sig-console__live" data-sig-live hidden>
@@ -213,7 +210,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="proximity">
-      <p class="enf-step">02</p>
       <h2>Proximity without a NEAR operator</h2>
       <p>Without word distance, the tightening comes from requiring three kinds of word in the same post: the product, a first-person word and a symptom. The first-person group does the work proximity did, and keeps the customer's own voice. It is necessary, not sufficient: an offer can say "my" too, so a relevance pass after the pull still removes what passes every word test.</p>
 
@@ -254,7 +250,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="approval-loop">
-      <p class="enf-step">03</p>
       <h2>A person approves every change</h2>
       <p>Wording drifts and promotions borrow symptom words, so a query that cleared the gate goes stale. The answer is a loop, not a rewrite. Nothing edits the live query on its own.</p>
 
@@ -266,7 +261,6 @@ const jsonLd = {
           <li class="sig-loop__step"><span class="sig-loop__n">4</span><strong>Version</strong><span>An approved change becomes a dated version. The old one stays on record.</span></li>
           <li class="sig-loop__step"><span class="sig-loop__n">5</span><strong>Check</strong><span>A regular check confirms the query actually running matches the current version.</span></li>
         </ol>
-        <span class="sig-loop__return" aria-hidden="true">Back to 1</span>
         <span class="sig-k">Illustrative version record, newest first</span>
         <dl class="sig-care sig-registry">
           <div><dt>v3</dt><dd>Add the phrase "payments time out"</dd><dd class="sig-registry__d">Approved</dd></div>
@@ -278,7 +272,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="burst-detection">
-      <p class="enf-step">04</p>
       <h2>Indications and warning before status confirmation</h2>
       <p>Volume alone is a brittle trigger. This benchmark's burst rule, the design under test rather than any live threshold, requires at least {meta.burst_min_count} distinct corroborated reports in each of two consecutive {meta.window_minutes}-minute windows across at least {meta.burst_min_regions} regions. In the benchmark, a regional outage starts at {meta.fault_utc} UTC, crosses the multi-region burst gate at {gated.detectTime} UTC, and precedes the simulated status-page update at {meta.status_ack_utc} UTC by {gated.leadMinutes} minutes.</p>
 
@@ -337,7 +330,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="pre-send-gate">
-      <p class="enf-step">05</p>
       <h2>Before the brief goes out</h2>
       <p>Public posts get edited and deleted after collection. A brief is only as good as the citations it still has, so every send passes a check, and a failure is logged rather than papered over.</p>
 
@@ -373,18 +365,17 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="analytic-brief">
-      <p class="enf-step">06</p>
       <h2>Separating reporting from judgment</h2>
       <p>Detection is half the job; the other half is briefing decision-makers without overstating noisy public reporting. The alert roll-up separates what people reported from the assessment, pairs likelihood with an explicit confidence level, and names the collection gaps that could overturn the call.</p>
 
       <figure class="sig-brief enf-wide">
         <div class="sig-brief__head">
-          <span class="sig-brief__stamp">ILLUSTRATIVE · SYNTHETIC BENCHMARK</span>
-          <span class="sig-brief__stamp">ISSUED 02:26 UTC · T+11 MIN</span>
+          <span class="sig-brief__stamp">Illustrative, from the synthetic benchmark</span>
+          <span class="sig-brief__stamp">Issued 02:26 UTC, eleven minutes in</span>
         </div>
         <div class="sig-brief__grid">
           <div class="sig-brief__cell sig-brief__full">
-            <span class="sig-k">Bottom line up front (BLUF)</span>
+            <span class="sig-k">Bottom line</span>
             <p>We assess it is <strong>likely</strong> that a checkout and login failure is affecting customers in the Central and Coast regions as of 02:15 UTC, based on corroborated first-hand public reports.</p>
           </div>
           <div class="sig-brief__cell">
@@ -409,7 +400,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block" id="distress-routing">
-      <p class="enf-step">07</p>
       <h2>First-person reports of distress</h2>
       <p>A search for first-person posts will also find people describing a personal crisis. Those posts are collected so a person can help, never to be shown.</p>
       <dl class="sig-care enf-wide">
@@ -421,7 +411,6 @@ const jsonLd = {
     </section>
 
     <section class="enf-block enf-reqs" id="requirements">
-      <p class="enf-step">08</p>
       <h2>Requirements I would set</h2>
       <ol class="enf-req-list">
         <li><span class="enf-req__n">1</span><p><strong>Gate every query on precision and recall, then let a person approve it.</strong> A collection query is production logic: no rule alerts before it clears held-out thresholds, and nothing rewrites a live query without a person approving a dated version.</p></li>
@@ -436,23 +425,19 @@ const jsonLd = {
     </section>
 
     <section class="enf-block enf-method" id="method">
-      <p class="enf-step">09</p>
       <h2>Method and provenance</h2>
       <p>The benchmark stream holds {fmt(meta.posts_total)} synthetic posts ({meta.signal_total} true disruption reports and {fmt(meta.posts_total - meta.signal_total)} background idioms, planned-maintenance notices, commentary echoes and coordinated copy-paste bursts) generated deterministically in Python at seed {meta.seed}. Every figure and table on this page computes directly from that JSON file; no employer, customer or third-party platform records are used.</p>
       <p>Computed from that file or its specimen posts: the stream, the gates, the chart and the proximity marks. Illustrative: the version record, the pre-send scenarios and the brief. No live query, threshold or source list appears on this page.</p>
-      <p class="sig-prov">Artifact: src/data/signal-triage.json · seed {meta.seed} · sha256 {BENCHMARK_SHA256}</p>
+      <p class="sig-prov" title={`sha256 ${BENCHMARK_SHA256}`}>src/data/signal-triage.json · seed {meta.seed} · sha256 {BENCHMARK_SHA256.slice(0, 8)}</p>
       <p class="enf-code"><a href="https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/signals/evaluate.py" class="link-draw" rel="noopener noreferrer" target="_blank">Benchmark generator and gate evaluator</a></p>
-      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>, credit John D. Williams, thejohndwilliams.com. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
+      <p class="enf-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" class="link-draw" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a>. Photographs: all rights reserved. <a href="/use-and-credit/" class="link-draw">Use and credit</a></p>
       <p class="enf-return"><a href="/work/public-ledger/method/#pipeline">Used in The Public Ledger: change detection and release-gated rules.</a></p>
       <nav class="enf-next" aria-label="Next case study">
         <a href="/work/enforcement-gates/" class="enf-next__link">
-          <span class="enf-next__k">Next case study</span>
-          <span class="enf-next__title">Precision-Gated Enforcement<span class="enf-next__arrow" aria-hidden="true">→</span></span>
-          <span class="enf-next__line">A classifier run as an enforcement system: an auto-action gate, a review band, appeals and audit sampling.</span>
+          <span class="enf-next__k">Next</span>
+          <span class="enf-next__title">Precision-Gated Enforcement</span>
         </a>
       </nav>
-      <CaseStudyRail current="signal-triage" />
-      <p class="enf-return"><a href="/work/">Back to the work</a></p>
     </section>
   </article>
 

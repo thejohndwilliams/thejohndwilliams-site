@@ -49,7 +49,7 @@ const jsonLd = {
       ></canvas>
     </figure>
 
-    <p class="atlas-probe" data-atlas-probe>Probe 0.50 0.50. No packet under the mark.</p>
+    <p class="sr-only" data-atlas-probe>Probe 0.50 0.50. No packet under the mark.</p>
 
     <dl class="atlas-read">
       <div>
@@ -68,19 +68,19 @@ const jsonLd = {
         <dt>In flight</dt>
         <dd class="tabular-nums" data-atlas-flight>00</dd>
       </div>
-      <div>
+      <div hidden>
         <dt>Gate</dt>
         <dd class="tabular-nums" data-atlas-gate>01</dd>
       </div>
-      <div>
+      <div hidden>
         <dt>Threshold</dt>
         <dd class="tabular-nums" data-atlas-threshold>0.35</dd>
       </div>
-      <div>
+      <div hidden>
         <dt>Step</dt>
         <dd class="tabular-nums" data-atlas-tick>00</dd>
       </div>
-      <div>
+      <div hidden>
         <dt>Gates cleared, on average</dt>
         <dd class="tabular-nums" data-atlas-hops>0.00</dd>
       </div>
@@ -114,7 +114,7 @@ const jsonLd = {
       />
     </div>
 
-    <p class="atlas-copy" id="atlas-howto">
+    <p class="sr-only" id="atlas-howto">
       Drag anywhere on the field. From the keyboard: arrows move the mark,
       space steps, 1 to 4 pick a gate, brackets move it, R resets.
     </p>
@@ -128,9 +128,7 @@ const jsonLd = {
       </div>
     </noscript>
 
-    <p class="atlas-return">
-      <a href="/beyond/" class="link-draw">Back to Beyond</a>
-    </p>
+    <nav class="onward" aria-label="Next study"><a href="/measured-light/"><span>Next</span><b>Light</b></a></nav>
   </article>
 
   <script src="../../scripts/systems-atlas.ts"></script>

@@ -262,8 +262,12 @@
 .ml-range-btn:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
 
 .ml-method .ml-copy { font-size: 0.9375rem; color: var(--ink-2); }
-.ml-return { margin: 1.5rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
-.ml-return a { color: #f4eade; }
+.ml-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
+.ml-more summary::-webkit-details-marker { display: none; }
+.ml-more summary .ml-h { margin: 0; color: var(--ink-3); text-decoration: underline transparent 1px; text-underline-offset: 0.2em; transition: color var(--t-touch) var(--ease-touch), text-decoration-color var(--t-touch) var(--ease-touch); }
+.ml-more summary:hover .ml-h, .ml-more[open] .ml-h { color: var(--ink-1); }
+.ml-more summary:hover .ml-h { text-decoration-color: currentColor; }
+.ml-more[open] summary { margin-bottom: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .ml-pick, .ml-step__sw, .ml-measure { transition: none; }
