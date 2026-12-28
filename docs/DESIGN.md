@@ -250,7 +250,8 @@ let go, and the photograph returns.
 
 Adopted 2026-12-28 (`/photography/`, `src/data/front-room.ts`). Twelve to twenty
 photographs, most of them alone on black, tall ones in pairs, with a title and
-nothing else. They dissolve in over 1.6 seconds; words and links stay quick. The
+nothing else. Each arrives over two seconds by its own light, highlights first and
+shadows last (`src/scripts/arrive.ts`); words and links stay quick. The
 archive (`/photography/archive/`) is one step behind, and its door is a strip of
 it. Old addresses (`?photo=`, `#gallery-`) are passed on.
 

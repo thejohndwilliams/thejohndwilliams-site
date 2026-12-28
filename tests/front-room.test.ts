@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { FRONT_ROOM } from '../src/data/front-room';
+import { arrivalTones } from '../src/scripts/arrive';
 import { getPhotoBySlug } from '../src/data/photography';
 import { photoTiers } from '../src/utils/photo-src';
 
@@ -31,5 +32,20 @@ describe('the front room', () => {
     const all = [...closes, ...opens, 'gv-3b61b429'];
     expect(new Set(all).size).toBe(all.length);
     for (const c of closes) expect(files).not.toContain(c);
+  });
+});
+
+describe('a photograph arrives by its own light', () => {
+  const alpha = (t: Uint32Array, L: number) => (t[L * 2] >>> 24) / 255;
+  it('starts black, ends clear, and the highlights are always ahead of the shadows', () => {
+    expect(alpha(arrivalTones(0), 100)).toBe(1);
+    expect(Math.max(...arrivalTones(1))).toBe(0);
+    for (const t of [0.2, 0.4, 0.6, 0.8]) {
+      const v = arrivalTones(t);
+      expect(alpha(v, 90)).toBeLessThanOrEqual(alpha(v, 50));
+      expect(alpha(v, 50)).toBeLessThanOrEqual(alpha(v, 10));
+    }
+    expect(alpha(arrivalTones(0.4), 90)).toBeLessThan(0.3);
+    expect(alpha(arrivalTones(0.4), 10)).toBe(1);
   });
 });

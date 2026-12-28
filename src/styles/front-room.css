@@ -4,7 +4,8 @@
 .front__row.is-small { --tall: 58svh; }
 .front__row.is-pair { --tall: 80svh; --n: 2; }
 .front__print { flex: var(--r) 1 0; min-width: 0; margin: 0; }
-.front__print a { display: block; aspect-ratio: var(--r); outline-offset: 5px; }
+.front__print a { position: relative; display: block; aspect-ratio: var(--r); outline-offset: 5px; }
+.arrival { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .front__print img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .front__print figcaption { margin-top: 0.85rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: 1.125rem; line-height: 1.3; }
 @media (min-width: 768px) {
@@ -18,9 +19,10 @@
   .front__print figcaption { padding-inline: var(--gutter); }
 }
 
-/* A photograph arrives slowly. Words and links do not. */
+/* A photograph arrives slowly, its light first (src/scripts/arrive.ts); where
+   that cannot be drawn it dissolves. Words and links do not wait. */
 .front__print.is-waiting a { opacity: 0; }
-.front__print a { transition: opacity 1.6s cubic-bezier(0.33, 0, 0.3, 1); }
+.front__print.by-fade a { transition: opacity 1.6s cubic-bezier(0.33, 0, 0.3, 1); }
 .front__print.is-waiting figcaption { opacity: 0; }
 .front__print figcaption { transition: opacity 0.6s 0.7s linear; }
 @media (prefers-reduced-motion: reduce) { .front__print a, .front__print figcaption { transition: none; } }

@@ -1,5 +1,6 @@
-// The front room. Photographs below the fold wait and then dissolve in; an old
-// address that belongs to the archive is passed on to it.
+// The front room. Photographs below the fold wait, and then arrive by their own
+// light (arrive.ts); an old address that belongs to the archive is passed on.
+import { veil } from './arrive';
 import { prefersReducedMotion } from '../lib/motion';
 
 let watch: IntersectionObserver | null = null;
@@ -20,7 +21,12 @@ function init(): void {
       if (!e.isIntersecting) continue;
       watch?.unobserve(e.target);
       const img = e.target.querySelector('img');
-      const show = () => e.target.classList.remove('is-waiting');
+      const show = () => {
+        const lift = img ? veil(img) : null;
+        e.target.classList.add(lift ? 'by-light' : 'by-fade');
+        e.target.classList.remove('is-waiting');
+        void lift?.();
+      };
       if (img && !img.complete) { img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true }); } else show();
     }
   }, { rootMargin: '0px 0px -12% 0px' });
