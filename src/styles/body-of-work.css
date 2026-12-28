@@ -1,18 +1,17 @@
 /* A body of work (/photography/black-sky/ and the others). */
-@property --light { syntax: '<color>'; inherits: true; initial-value: #000; }
-@property --shade { syntax: '<color>'; inherits: true; initial-value: #000; }
-
 /* The room's own light: two very quiet pools of the photograph's color, the
    light above and the shadow below. It changes slowly, and never lies over a
    photograph. */
-.ground {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
-  background:
-    radial-gradient(62% 70% at 50% 42%, color-mix(in srgb, var(--light) 14%, transparent), color-mix(in srgb, var(--light) 6%, transparent) 48%, transparent 80%),
-    radial-gradient(70% 55% at 88% 104%, color-mix(in srgb, var(--shade) 34%, transparent), transparent 74%);
-  transition: --light 2s linear, --shade 2s linear, opacity 1.2s linear;
-}
+.ground { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s linear; }
 .ground.is-lit { opacity: 1; }
+/* Two layers, so a change of color is only a change of opacity. */
+.ground i {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 2s linear;
+  background:
+    radial-gradient(62% 70% at 50% 42%, color-mix(in srgb, var(--light, #000) 14%, transparent), color-mix(in srgb, var(--light, #000) 6%, transparent) 48%, transparent 80%),
+    radial-gradient(70% 55% at 88% 104%, color-mix(in srgb, var(--shade, #000) 34%, transparent), transparent 74%);
+}
+.ground i.is-on { opacity: 1; }
 .front, .sky-proof, .body-all, .body-words { position: relative; z-index: 1; }
 
 .body-words { padding-block: clamp(5rem, 20vh, 12rem) 0; }

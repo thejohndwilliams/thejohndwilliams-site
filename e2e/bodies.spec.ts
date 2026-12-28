@@ -7,10 +7,11 @@ test('the room takes its color, and the hours their mark, from the photograph in
   await page.evaluate(centre(0));
   const ground = page.locator('[data-ground]');
   await expect(ground).toHaveClass(/is-lit/);
-  const first = await ground.evaluate((el) => el.style.getPropertyValue('--light'));
+  const color = () => ground.locator('.is-on').evaluate((el) => (el as HTMLElement).style.getPropertyValue('--light'));
+  const first = await color();
   expect(first).toMatch(/^rgb\(/);
   await page.evaluate(centre(6));
-  await expect.poll(() => ground.evaluate((el) => el.style.getPropertyValue('--light'))).not.toBe(first);
+  await expect.poll(color).not.toBe(first);
   const files = await page.locator('[data-body] [data-row]').nth(6).getAttribute('data-row');
   await expect.poll(() => page.locator('[data-hours] .is-now').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.file).join(' '))).toBe(files);
 });

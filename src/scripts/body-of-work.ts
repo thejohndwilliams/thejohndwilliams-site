@@ -27,8 +27,13 @@ function init(): void {
     at = i;
     const { row = '', light, shadow } = rows[i].dataset;
     const files = row.split(' ');
-    ground?.style.setProperty('--light', `rgb(${light})`);
-    ground?.style.setProperty('--shade', `rgb(${shadow})`);
+    const next = ground?.querySelector<HTMLElement>('i:not(.is-on)');
+    if (next) {
+      next.style.setProperty('--light', `rgb(${light})`);
+      next.style.setProperty('--shade', `rgb(${shadow})`);
+      ground!.querySelector('.is-on')?.classList.remove('is-on');
+      next.classList.add('is-on');
+    }
     marks.forEach((m) => m.classList.toggle('is-now', files.includes(m.dataset.file!)));
   };
 
