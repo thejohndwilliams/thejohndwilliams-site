@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { FRONT_ROOM } from '../src/data/front-room';
+import { bodyOf } from '../src/data/bodies';
 import { arrivalTones } from '../src/scripts/arrive';
 import { getPhotoBySlug } from '../src/data/photography';
 import { photoTiers } from '../src/utils/photo-src';
@@ -8,11 +9,11 @@ import { photoTiers } from '../src/utils/photo-src';
 // The front room and its one step back (owner roadmap, 2026-12-28).
 describe('the front room', () => {
   const files = FRONT_ROOM.flatMap((r) => r.files);
-  it('hangs 12 to 20 photographs, each once, all from the archive', () => {
-    expect(files.length).toBeGreaterThanOrEqual(12);
-    expect(files.length).toBeLessThanOrEqual(20);
+  it('hangs 8 to 14 photographs that stand alone, each once, none from a body of work', () => {
+    expect(files.length).toBeGreaterThanOrEqual(8);
+    expect(files.length).toBeLessThanOrEqual(14);
     expect(new Set(files).size).toBe(files.length);
-    for (const f of files) expect(getPhotoBySlug(f), f).toBeTruthy();
+    for (const f of files) { expect(getPhotoBySlug(f), f).toBeTruthy(); expect(bodyOf(f), f).toBeUndefined(); }
   });
   it('pairs only tall photographs, and gives every other one its own screen', () => {
     for (const row of FRONT_ROOM) {

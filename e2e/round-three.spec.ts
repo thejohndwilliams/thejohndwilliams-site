@@ -65,12 +65,19 @@ test('the bar stays put under reduced motion', async ({ page }) => {
 
 test('Gallery returns to the photograph, however deep it hangs', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/photography/dscf0671/');
+  await page.goto('/photography/dscf1022/');
   await page.locator('.print__back').click();
   await page.waitForURL(/\/photography\/archive\/$/);
-  const tile = page.locator('.gallery-item[data-file="dscf0671"]');
+  const tile = page.locator('.gallery-item[data-file="dscf1022"]');
   await expect(tile).toBeFocused({ timeout: 5000 });
   await expect(tile).toBeInViewport({ ratio: 0.6 });
+});
+
+test('a photograph in a body of work returns to its place on that wall', async ({ page }) => {
+  await page.goto('/photography/dscf0671/');
+  await page.locator('.print__back').click();
+  await expect(page).toHaveURL(/\/photography\/after-dark\/#dscf0671$/);
+  await expect(page.locator('#dscf0671')).toBeInViewport({ ratio: 0.5 });
 });
 
 test('a carried photograph leaves nothing behind', async ({ page }) => {

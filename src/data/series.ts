@@ -24,12 +24,11 @@ export const ONE_LIGHT_CEILING = 0.1;
 export const TWO_LIGHTS: Hung[] = [
   { file: 'img-6552', title: 'ridge' },
   { file: 'dscf0074', title: 'drift' },
-  { file: '7r52330', title: 'cloud' },
-  { file: 'img-0061', title: 'rooftop' },
+  { file: 'dscf0077', title: 'rooftops' },
+  { file: 'dsc-0378', title: 'streaks' },
   { file: 'img-3094', title: 'thunderhead' },
   { file: 'img-0078', title: 'violet' },
   { file: 'dsc-0101', title: 'harbor' },
-  { file: 'img-7055-enhanced-enhanced-sr', title: 'wildflowers' },
 ];
 /** CIELAB b*: at or below this the shadows are blue, by this much the light is warmer. */
 export const TWO_LIGHTS_SHADOW = -15;

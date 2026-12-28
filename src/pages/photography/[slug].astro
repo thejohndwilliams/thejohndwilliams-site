@@ -6,6 +6,7 @@ import '../../styles/print-page.css';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
 import { roomLight, tint } from '../../utils/photo-light';
+import { bodyOf, clock } from '../../data/bodies';
 import { frameClass, photoSrcset, photoTiers, plateSizes } from '../../utils/photo-src';
 
 export function getStaticPaths() {
@@ -24,7 +25,13 @@ const heroDim = photoTiers(image.file).hero;
 const meta = getPhotoMeta(image.file);
 // Still used for the meta description; no longer printed under the title.
 const metaLine = formatMetaLine(meta);
-const related = getRelatedImages(image.file, 4);
+// A photograph in a body of work stays among its own: the arrows, the row at
+// the foot and the way back all keep to the body.
+const body = bodyOf(image.file);
+const order = body?.plates.map((p) => p.file);
+const related = order
+  ? [1, 2, 3, 4].map((n) => order[(order.indexOf(image.file) + n) % order.length]).map((file) => ({ file, alt: getPhotoBySlug(file)!.image.alt }))
+  : getRelatedImages(image.file, 4);
 // The row is as wide as its photographs are; a phone shows the first two.
 const relatedR = related.map((r) => { const { hero } = photoTiers(r.file); return hero.w / hero.h; });
 const share = (i: number, of: number[]) => (relatedR[i] / of.reduce((a, b) => a + b, 0));
@@ -43,7 +50,7 @@ const room = roomLight(image.file);
 const roomStyle = `background: radial-gradient(70% 78% at 26% 34%, ${tint(room.light, 0.2)}, ${tint(room.light, 0.07)} 46%, transparent 78%), radial-gradient(60% 60% at 96% 100%, ${tint(room.shadow, 0.26)}, transparent 72%);`;
 
 // ─── Keyboard navigation: prev/next in sequential order ───
-const allSlugs = getAllSlugsSequential();
+const allSlugs = order ?? getAllSlugsSequential();
 const currentIdx = allSlugs.indexOf(image.file);
 const prevSlug = currentIdx > 0 ? allSlugs[currentIdx - 1] : null;
 const nextSlug = currentIdx < allSlugs.length - 1 ? allSlugs[currentIdx + 1] : null;
@@ -74,11 +81,13 @@ const jsonLd = {
 
 // What the camera recorded, in three plain lines. Each line is dropped when
 // the file does not carry it.
+// In a body of work, the minute too.
+const minute = body && clock(body.plates.find((p) => p.file === image.file)!.taken);
 const taken = meta.captureDate ? new Date(meta.captureDate) : null;
 const facts = [
   [meta.camera, meta.lens].filter(Boolean).join(', '),
   [meta.focalLength, meta.aperture, meta.shutter, meta.iso && `ISO ${meta.iso}`].filter(Boolean).join(', '),
-  [meta.location, taken && !Number.isNaN(taken.getTime()) && taken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })].filter(Boolean).join(', '),
+  [meta.location, taken && !Number.isNaN(taken.getTime()) && taken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }), minute].filter(Boolean).join(', '),
 ].filter(Boolean);
 
 // A tall print stands beside its words; a wide one stands over them.
@@ -104,12 +113,13 @@ const tall = ratio < 1;
   <section class="print shell relative z-10">
     <div class="print__top">
     <a
-      href="/photography/archive/"
-      data-photo-return={image.file}
+      href={body ? `/photography/${body.slug}/${image.file === body.opens ? '' : `#${image.file}`}` : '/photography/archive/'}
+      data-photo-return={body ? '' : image.file}
+      data-file={image.file}
       class="print__back"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-      Archive
+      <span data-return-name>{body ? body.title : 'Archive'}</span>
     </a>
     {/* What the photograph says while it is held (hold-light.ts). */}
     <p class="print__says" data-hold-says></p>
@@ -193,7 +203,7 @@ const tall = ratio < 1;
   {related.length > 0 && (
     <section class="print-more relative z-10">
       <div class="container-wide">
-        <h2 class="home-h mb-6">More from {category.name.toLowerCase()}</h2>
+        <h2 class="home-h mb-6">More from {body ? body.title : category.name.toLowerCase()}</h2>
         <div class="stagger-children print-more__row">
           {related.map((rel, i) => (
             <a

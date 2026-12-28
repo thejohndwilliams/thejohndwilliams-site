@@ -9,6 +9,8 @@ import { promisify } from 'util';
 import * as fs from 'fs';
 import * as path from 'path';
 import sharp from 'sharp';
+import { totalImages } from '../src/data/photography';
+import { BODIES, clock } from '../src/data/bodies';
 
 const execAsync = promisify(exec);
 const distDir = path.join(process.cwd(), 'dist');
@@ -111,7 +113,7 @@ describe('Astro Build', () => {
       '7r51025-enhanced-sr.jpg',          // earth featured
       '7r50674-enhanced-sr.jpg',          // water featured
       'img-7576-enhanced.jpg',            // structure featured
-      'burningcold-enhanced.jpg',         // light-only canonical
+      'img-0132.jpg',                     // light-only canonical
     ];
     for (const f of spotChecks) {
       expect(fs.existsSync(path.join(ogDir, f))).toBe(true);
@@ -124,6 +126,21 @@ describe('Astro Build', () => {
       const size = fs.statSync(path.join(ogDir, f)).size;
       expect(size).toBeGreaterThan(5_000);
       expect(size).toBeLessThan(500_000);
+    }
+  });
+
+  it('each body of work is a page with every photograph on it, and its photographs lead back', () => {
+    const front = fs.readFileSync(path.join(distDir, 'photography/index.html'), 'utf-8');
+    for (const b of BODIES) {
+      expect(front).toContain(`href="/photography/${b.slug}/"`);
+      const page = fs.readFileSync(path.join(distDir, 'photography', b.slug, 'index.html'), 'utf-8');
+      expect(fs.existsSync(path.join(distDir, 'og/pages', `${b.slug}.jpg`))).toBe(true);
+      for (const p of b.plates) {
+        expect(page).toContain(`href="/photography/${p.file}/"`);
+        const own = fs.readFileSync(path.join(distDir, 'photography', p.file, 'index.html'), 'utf-8');
+        expect(own).toContain(`href="/photography/${b.slug}/${p.file === b.opens ? '' : `#${p.file}`}"`);
+        expect(own).toContain(clock(p.taken));
+      }
     }
   });
 
@@ -1052,12 +1069,12 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = html();
     expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
     expect(page).toContain('data-ml-canvas');
-    expect(page).toContain('/images/measured-light/band-2.webp');
+    expect(page).toContain('/images/measured-light/band-3.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
-    expect(page).toMatch(/\d+ of 86<\/dd>/);
+    expect(page).toMatch(new RegExp(`\\d+ of ${totalImages}</dd>`));
     expect(page).toContain('class="ml-ledger"');
     expect(page).not.toContain('ml-facts');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-2.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-3.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
     const page = html();
@@ -1070,11 +1087,11 @@ describe('Measured Light study (2026-12-16)', () => {
     expect(page).toContain('href="/measured-light/?p=img-6552#instrument"');
     // Its place in the archive is drawn, not counted out in words as well.
     expect(page).toContain('class="mlp-');
-    expect(page).not.toMatch(/Number \d+ of 86 in the archive/);
+    expect(page).not.toMatch(/Number \d+ of \d+ in the archive/);
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/split-2.webp');
+    expect(page).toContain('/images/measured-light/split-3.webp');
     expect(page).toContain('data-kind="split"');
     expect(page).toContain('data-zones="1,2,3"');
     expect(page).toContain('Lineage, stated plainly');
@@ -1083,10 +1100,10 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the light map and the spot meter ship', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/lightmap-2.webp');
+    expect(page).toContain('/images/measured-light/lightmap-3.webp');
     expect(page).toContain('data-ml-reticle');
     expect(page).toContain('data-ml-archive');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-2.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-3.avif'))).toBe(true);
   });
   it('is findable: one line on the home page and a name of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');

@@ -13,7 +13,10 @@ This is a canonical, self-authored brief for AI agents summarizing John D. Willi
 
 ## Pages
 - [Home](https://thejohndwilliams.com/): overview of the work.
-- [Photography](https://thejohndwilliams.com/photography/): twelve photographs, chosen.
+- [Photography](https://thejohndwilliams.com/photography/): three bodies of work, and a few photographs that stand alone.
+  - [Black Sky](https://thejohndwilliams.com/photography/black-sky/): thirteen photographs of clouds, Texas, July to October 2025. Taken in daylight; the sky is printed black.
+  - [After Dark](https://thejohndwilliams.com/photography/after-dark/): twenty-four photographs, Tokyo and Kyoto, October 2025, in the order of the clock.
+  - [Noon, Saga](https://thejohndwilliams.com/photography/noon-saga/): six photographs, a temple in Kyoto, October 11, 2025, 12:23 to 1:01 pm.
 - [The archive](https://thejohndwilliams.com/photography/archive/): every photograph on the site, by color, by light and by subject.
 - [Work](https://thejohndwilliams.com/work): case studies in controls, evidence and automated decisions; MBA coursework; the experience record.
   - [The Public Ledger](https://thejohndwilliams.com/work/public-ledger/): a clean-room ledger of public vulnerability signals from NVD, CISA KEV and FIRST EPSS, held as a static snapshot.

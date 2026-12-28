@@ -17,7 +17,7 @@ const srcDir = join(root, 'public/images/photography/hero');
 const outDir = join(root, 'public/images/photography/portrait');
 mkdirSync(outDir, { recursive: true });
 
-const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr'];
+const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr', 'dscf0655', 'dscf0829'];
 /** Where the crop starts, as a share of the width, when the eye chose better
  *  than the attention strategy: the arch and its peak, not the bright sky. */
 const LEFT = { '7r50674-enhanced-sr': 0.03 };

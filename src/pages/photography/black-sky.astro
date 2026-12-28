@@ -1,0 +1,29 @@
+---
+import BodyOfWork from '../../components/BodyOfWork.astro';
+import { BODIES, clock } from '../../data/bodies';
+
+// The proof, last: the opening photograph as the camera recorded it, then as
+// printed. The first is Lightroom's own copy of the untouched file, laid over
+// the print by its own detail (scripts/align-recorded.py). Nothing is redrawn.
+const at = clock(BODIES[0].plates.find((p) => p.file === BODIES[0].opens)!.taken);
+const sets = [
+  { id: 'recorded', dir: '/images/black-sky/recorded', alt: 'The same clouds in a blue sky, as the camera recorded them', say: 'As the camera recorded it' },
+  { id: 'printed', dir: '/images/black-sky/printed', alt: 'The same clouds, with the sky printed black', say: 'As printed' },
+];
+---
+
+<BodyOfWork slug="black-sky">
+  <section class="sky-proof" data-sky-proof aria-label="One photograph, before and after printing">
+    <div class="sky-proof__stage">
+      {sets.map((s) => (
+        <figure class={`sky-proof__${s.id}`}>
+          <picture>
+            <source type="image/avif" srcset={`${s.dir}-1200.avif 1200w, ${s.dir}-2400.avif 2400w`} sizes="(max-width: 767px) 104vh, min(100vw, 166vh)" />
+            <img src={`${s.dir}-1200.webp`} srcset={`${s.dir}-1200.webp 1200w, ${s.dir}-2400.webp 2400w`} sizes="(max-width: 767px) 104vh, min(100vw, 166vh)" alt={s.alt} width="2400" height="1445" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption><span>{at}</span><small>{s.say}</small></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</BodyOfWork>

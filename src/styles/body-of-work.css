@@ -1,0 +1,62 @@
+/* A body of work (/photography/black-sky/ and the others). */
+@property --light { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --shade { syntax: '<color>'; inherits: true; initial-value: #000; }
+
+/* The room's own light: two very quiet pools of the photograph's color, the
+   light above and the shadow below. It changes slowly, and never lies over a
+   photograph. */
+.ground {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(62% 70% at 50% 42%, color-mix(in srgb, var(--light) 14%, transparent), color-mix(in srgb, var(--light) 6%, transparent) 48%, transparent 80%),
+    radial-gradient(70% 55% at 88% 104%, color-mix(in srgb, var(--shade) 34%, transparent), transparent 74%);
+  transition: --light 2s linear, --shade 2s linear, opacity 1.2s linear;
+}
+.ground.is-lit { opacity: 1; }
+.front, .sky-proof, .body-all, .body-words { position: relative; z-index: 1; }
+
+.body-words { padding-block: clamp(5rem, 20vh, 12rem) 0; }
+.body-words p { max-width: 21em; margin: 0; color: var(--ink-2); font-size: var(--fs-head); line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; }
+
+.eyebrow.verb.is-place { text-transform: none; }
+
+/* The hours: a hairline from the first minute to the last, with a mark where
+   each photograph falls. The wall keeps clear of it. */
+.hours { display: none; }
+@media (min-width: 1100px) {
+  [data-body] .front__row { width: min(100vw - var(--edge) - 10rem, calc(var(--tall) * var(--sum) + (var(--n, 1) - 1) * clamp(1.25rem, 5vw, 6rem))); }
+  .hours { position: fixed; z-index: 2; top: 24vh; bottom: 20vh; right: calc(var(--edge) * 0.5); display: block; width: 1px; background: rgba(244, 234, 222, 0.16); opacity: 0; transition: opacity 0.6s linear; pointer-events: none; }
+  .hours.is-lit { opacity: 1; }
+  .hours i { position: absolute; right: 0; width: 6px; height: 1px; background: var(--ink-3); opacity: 0.6; transition: width 0.7s var(--ease-smooth), opacity 0.7s linear, background-color 0.7s linear; }
+  .hours i.is-now { width: 22px; background: var(--ink-1); opacity: 1; }
+  .hours b { position: absolute; right: 0; bottom: calc(100% + 0.7rem); color: var(--ink-3); font: 400 0.9375rem/1 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .hours b:last-child { top: calc(100% + 0.7rem); bottom: auto; }
+}
+
+/* The proof. Two photographs, one under the other; where the page can move
+   them they stand in one place and the sky goes black between them. */
+.sky-proof { padding-bottom: clamp(5rem, 20vh, 12rem); }
+.sky-proof__stage { display: grid; gap: 4rem; }
+.sky-proof figure { width: min(100vw, calc(100svh * 2400 / 1445)); margin: 0 auto; }
+.sky-proof img { display: block; width: 100%; height: auto; }
+.sky-proof figcaption { padding: 0.85rem var(--gutter) 0; }
+.sky-proof.is-live { height: 260vh; padding: 0; margin-bottom: clamp(5rem, 20vh, 12rem); }
+.is-live .sky-proof__stage { position: sticky; top: 0; height: 100vh; height: 100svh; place-items: center; overflow: hidden; }
+.is-live figure { grid-area: 1 / 1; position: relative; }
+.is-live figcaption { position: absolute; left: 0; bottom: 0; padding: 0 var(--gutter) 1.5rem; }
+.is-live .sky-proof__printed { opacity: var(--k, 0); }
+.sky-proof.is-live figcaption, .sky-proof.is-live figcaption span { color: #fff; text-shadow: 0 0 2px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 0, 0, 0.75); }
+.is-live .sky-proof__recorded figcaption { opacity: calc(1 - 4 * var(--k, 0)); }
+.is-live .sky-proof__printed figcaption { opacity: calc(4 * var(--k, 0) - 3); }
+@media (max-width: 767px) { .is-live figure { width: 100vw; } .is-live figure img { height: 62svh; object-fit: cover; object-position: 62% 50%; } .is-live figcaption { bottom: auto; top: 100%; padding-top: 0.85rem; } }
+
+/* All of them, small. */
+.body-all { padding-bottom: clamp(5rem, 18vh, 10rem); }
+.body-all ul { display: flex; gap: 0.4rem; max-width: calc(12vh * var(--sum)); margin: 0; padding: 0; list-style: none; }
+.body-all li { flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); }
+.body-all a, .body-all picture { display: block; height: 100%; outline-offset: 3px; }
+@media (max-width: 767px) { .body-all ul { flex-wrap: wrap; max-width: none; } .body-all ul::after { content: ''; flex: 30 1 0; } .body-all li { flex: calc(var(--r) * 10) 1 calc(76px * var(--r)); } }
+.body-all img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; transition: opacity 0.6s var(--ease-touch); }
+.body-all a:focus-visible img { opacity: 1; }
+@media (hover: hover) { .body-all a:hover img { opacity: 1; } }
+.front.body-next { padding-top: 0; }

@@ -31,6 +31,7 @@
     (window as any).__lenis?.start?.();
     const lightbox = document.getElementById('lightbox');
     if (!lightbox) return; // other pages: bind nothing, leak nothing
+    try { sessionStorage.setItem('jw-photo-from', 'archive'); } catch {}
     galleryAbort = new AbortController();
     const { signal } = galleryAbort;
 

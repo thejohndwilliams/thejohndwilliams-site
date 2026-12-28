@@ -1,8 +1,10 @@
 ---
-// The front room (John, 2026-12-28): a few photographs, most of them alone on
-// black. The archive stands one step behind. The order and the choice are in
-// src/data/front-room.ts.
+// The front room (John, 2026-12-28): three bodies of work, then the few
+// photographs that stand alone, on black. The archive is one step behind. The
+// choices are in src/data/bodies.ts and src/data/front-room.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hang from '../../components/Hang.astro';
+import { BODIES } from '../../data/bodies';
 import { FRONT_ROOM } from '../../data/front-room';
 import { getPhotoBySlug, totalImages } from '../../data/photography';
 import zones from '../../data/zones.json';
@@ -14,16 +16,8 @@ const SITE = 'https://thejohndwilliams.com';
 const HERO = 'img-1066';
 const hero = photoTiers(HERO).hero;
 
-const rows = FRONT_ROOM.map((row) => {
-  const prints = row.files.map((file) => {
-    const image = getPhotoBySlug(file)?.image;
-    if (!image) throw new Error(`Front room: ${file} is not in the archive`);
-    const { hero: dims } = photoTiers(file);
-    return { file, title: image.alt, w: dims.w, h: dims.h, r: dims.w / dims.h };
-  });
-  return { ...row, prints, sum: prints.reduce((a, p) => a + p.r, 0) };
-});
-const tall = { full: 84, small: 58, pair: 80 } as const;
+const single = FRONT_ROOM.flatMap((row) => row.files).map((file) => ({ file, title: getPhotoBySlug(file)!.image.alt }));
+const bodyAt = (file: string) => BODIES.find((b) => b.opens === file)!;
 // Every other photograph of the darker half, darkest first.
 const door = (zones.photos as { file: string }[]).slice(0, 48).filter((_, i) => i % 2 === 0);
 
@@ -34,7 +28,8 @@ const jsonLd = {
   description: 'Photographs by John D. Williams.',
   url: `${SITE}/photography/`,
   author: { '@type': 'Person', name: 'John D. Williams', url: SITE },
-  image: rows.flatMap((row) => row.prints).map((p) => ({
+  hasPart: BODIES.map((b) => ({ '@type': 'ImageGallery', name: b.title, url: `${SITE}/photography/${b.slug}/` })),
+  image: single.map((p) => ({
     '@type': 'ImageObject',
     contentUrl: `${SITE}/images/photography/hero/${p.file}.webp`,
     name: p.title,
@@ -50,7 +45,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Photography"
-  description="Photographs by John D. Williams: a short selection, with the full archive one step behind it."
+  description="Photographs by John D. Williams: three bodies of work, a few photographs that stand alone, and the archive behind them."
   ogImage="/og/pages/photography.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
@@ -89,26 +84,13 @@ const jsonLd = {
   </section>
 
   <div class="front" data-front>
-    {rows.map((row) => (
-      <div class:list={['front__row', `is-${row.hang}`, row.side && `at-${row.side}`]} style={`--sum:${row.sum.toFixed(4)}`}>
-        {row.prints.map((p) => {
-          const vh = tall[row.hang];
-          const sizes = `(max-width: 767px) 100vw, min(${Math.round((94 * p.r) / row.sum)}vw, ${Math.round(vh * p.r)}vh)`;
-          return (
-            <figure class="front__print" style={`--r:${p.r.toFixed(4)}`}>
-              <a href={`/photography/${p.file}/`} data-astro-prefetch="false" aria-label={p.title}>
-                <picture>
-                  <source type="image/avif" srcset={photoSrcset(p.file, 'avif')} sizes={sizes} />
-                  <source type="image/webp" srcset={photoSrcset(p.file, 'webp')} sizes={sizes} />
-                  <img src={`/images/photography/gallery/${p.file}.webp`} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
-                </picture>
-              </a>
-              <figcaption>{p.title}</figcaption>
-            </figure>
-          );
-        })}
-      </div>
-    ))}
+    <Hang
+      doors
+      rows={BODIES.map((b) => ({ hang: 'full', files: [b.opens] }))}
+      caption={(file) => { const b = bodyAt(file); return { name: b.title, sub: `${b.place}, 2025`, count: b.plates.length }; }}
+      link={(file) => { const b = bodyAt(file); return { href: `/photography/${b.slug}/`, label: `${b.title}, ${b.plates.length} photographs` }; }}
+    />
+    <Hang rows={FRONT_ROOM} />
   </div>
 
   {/* The door to the archive is a strip of it. */}
