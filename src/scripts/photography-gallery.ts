@@ -441,6 +441,8 @@
 
     lightbox.addEventListener('touchmove', (e) => {
       if (dragMode === 'idle' || e.touches.length > 1) return;
+      // Held for its light (hold-light.ts): the finger moves the light.
+      if ('held' in lightboxImg.dataset) { dragMode = 'idle'; return; }
       const dx = e.touches[0].clientX - startX;
       const dy = e.touches[0].clientY - startY;
       if (dragMode === 'pending') {

@@ -93,6 +93,7 @@ const tall = ratio < 1;
   {/* The photograph at its own aspect, capped at 80svh, on the same left edge
       as every other room. Words and measurements share one foot. */}
   <section class="print shell relative z-10">
+    <div class="print__top">
     <a
       href="/photography/"
       data-photo-return={image.file}
@@ -101,6 +102,9 @@ const tall = ratio < 1;
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
       Gallery
     </a>
+    {/* What the photograph says while it is held (hold-light.ts). */}
+    <p class="print__says" data-hold-says>Press and hold for its light</p>
+    </div>
     <div class:list={['print__body', tall ? 'is-tall' : 'is-wide']} style={`--r:${ratio.toFixed(4)}`}>
     <div
       class={`${frameClass(image.file)} min-w-0`}
@@ -123,6 +127,8 @@ const tall = ratio < 1;
       <img
         src={`/images/photography/hero/${image.file}.webp`}
         alt={image.alt}
+        data-hold-light
+        draggable="false"
         fetchpriority="high"
         decoding="async"
         width={heroDim.w}
@@ -213,5 +219,6 @@ const tall = ratio < 1;
   )}
 
   <script src="../../scripts/photo-detail.ts"></script>
+  <script src="../../scripts/hold-light.ts"></script>
 
 </BaseLayout>

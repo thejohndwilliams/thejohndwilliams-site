@@ -2233,3 +2233,17 @@ input[type='checkbox'] { color-scheme: dark; accent-color: var(--ink-1); }
 .onward span { color: var(--ink-3); font-size: 0.9375rem; }
 .onward b { font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-head); font-weight: 400; line-height: 1.1; letter-spacing: -0.012em; text-decoration: underline transparent 1px; text-underline-offset: 0.18em; transition: text-decoration-color var(--t-touch) var(--ease-touch); }
 .onward a:hover b { text-decoration-color: currentColor; }
+
+/* Hold a photograph and its light separates inside the frame
+   (src/scripts/hold-light.ts, 2026-12-28). The veil is laid over the
+   photograph only while it is held; at rest there is nothing here. */
+.hold-veil { position: absolute; pointer-events: none; }
+img[data-hold-light] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+#lightbox img[data-hold-light] { touch-action: none; }
+#lightbox:has(img[data-held]) :is(#lightbox-prev, #lightbox-next, #lightbox-close) { visibility: hidden; }

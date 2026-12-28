@@ -33,9 +33,9 @@ const summary = row
 
 {row && (
   <div class="mlp">
-    <div class="mlp-bar" role="img" aria-label={summary}>
+    <div class="mlp-bar" role="img" aria-label={summary} data-hold-bar>
       {segments.map((x) => (
-        <span class="mlp-seg" style={`flex-grow:${x.s};background:${x.c}`} title={`Zone ${ROMAN[x.z]}: ${pct(x.s, 1)}`}></span>
+        <span class="mlp-seg" data-zone={x.z} data-share={x.s} style={`flex-grow:${x.s};background:${x.c}`}></span>
       ))}
     </div>
     {split && (
@@ -52,7 +52,9 @@ const summary = row
 
 <style>
   .mlp-bar { display: flex; height: 3.25rem; }
-  .mlp-seg { display: block; min-width: 1px; flex-basis: 0; }
+  .mlp-bar:focus-visible { outline: 1px solid var(--ink-1); outline-offset: 6px; }
+  .mlp-seg { display: block; min-width: 1px; flex-basis: 0; transition: opacity var(--t-touch) var(--ease-touch); }
+  .mlp-bar:global(.is-held) .mlp-seg:not(:global(.is-lit)) { opacity: 0.16; }
   .mlp-line, .mlp-split { margin-top: 0.8rem; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
   .mlp-split { margin-top: 0.3rem; }
   .mlp-sw { display: inline-block; width: 1.1rem; height: 0.8rem; margin-right: 0.45rem; box-shadow: 0 0 0 1px var(--hairline); }
