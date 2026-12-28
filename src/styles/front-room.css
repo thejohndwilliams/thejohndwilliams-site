@@ -3,11 +3,18 @@
 .front__row { display: flex; justify-content: center; gap: clamp(1.25rem, 5vw, 6rem); width: min(94vw, calc(var(--tall) * var(--sum) + (var(--n, 1) - 1) * clamp(1.25rem, 5vw, 6rem))); margin-inline: auto; --tall: 84svh; }
 .front__row.is-small { --tall: 58svh; }
 .front__row.is-pair { --tall: 80svh; --n: 2; }
-.front__print { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+.front__print { flex: calc(var(--r) * 10) 1 0; min-width: 0; margin: 0; scroll-margin-top: 8svh; }
 .front__print a { position: relative; display: block; aspect-ratio: var(--r); outline-offset: 5px; }
 .arrival { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .front__print img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.front__print figcaption { margin-top: 0.85rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: 1.125rem; line-height: 1.3; }
+.front__print figcaption, .sky-proof figcaption { display: flex; align-items: baseline; gap: 0.75rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: 1.125rem; line-height: 1.3; font-variant-numeric: lining-nums; }
+.front__print figcaption { margin-top: 0.85rem; }
+:is(.front__print, .sky-proof) figcaption:has(small) span { color: var(--ink-2); }
+:is(.front__print, .sky-proof) figcaption small { font: 400 0.9375rem/1.3 'IBM Plex Sans', system-ui, sans-serif; }
+/* A body of work, from outside: its first photograph, and its name. */
+.is-door .front__print figcaption { gap: 1rem; margin-top: 1.1rem; }
+.is-door .front__print figcaption span { color: var(--ink-1); font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.01em; }
+.is-door .front__count { margin-left: auto; }
 @media (min-width: 768px) {
   .front__row.at-right { margin-right: var(--edge); }
   .front__row.at-left { margin-left: var(--edge); }
@@ -25,6 +32,9 @@
 .front__print.by-fade a { transition: opacity 1.6s cubic-bezier(0.33, 0, 0.3, 1); }
 .front__print.is-waiting figcaption { opacity: 0; }
 .front__print figcaption { transition: opacity 0.6s 0.7s linear; }
+/* Through a door the photograph itself crosses over and becomes the opening. */
+::view-transition-group(body-door) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+::view-transition-old(body-door), ::view-transition-new(body-door) { height: 100%; object-fit: cover; mix-blend-mode: normal; animation-duration: 0.6s; }
 @media (prefers-reduced-motion: reduce) { .front__print a, .front__print figcaption { transition: none; } }
 
 /* The door: a strip of the archive, and its name. */

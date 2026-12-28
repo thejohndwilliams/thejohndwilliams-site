@@ -1,0 +1,57 @@
+---
+// Photographs on black, a screen to each, tall ones in pairs. The front room
+// and the bodies of work hang the same way; only the captions differ.
+import type { FrontRow } from '../data/front-room';
+import { getPhotoBySlug } from '../data/photography';
+import { roomLight } from '../utils/photo-light';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
+
+interface Caption { name: string; sub?: string; count?: number }
+interface Props {
+  rows: FrontRow[];
+  /** What stands under a photograph. Its title, unless said otherwise. */
+  caption?: (file: string) => Caption;
+  /** Where it leads, and what that link is called. Its own page, unless said otherwise. */
+  link?: (file: string) => { href: string; label: string };
+  /** Doors carry their names larger. */
+  doors?: boolean;
+}
+const { rows, caption, link, doors = false } = Astro.props;
+const tall = { full: 84, small: 58, pair: 80 } as const;
+const hung = rows.map((row) => {
+  const prints = row.files.map((file) => {
+    const image = getPhotoBySlug(file)?.image;
+    if (!image) throw new Error(`Hang: ${file} is not in the archive`);
+    const { hero } = photoTiers(file);
+    return {
+      file, w: hero.w, h: hero.h, r: hero.w / hero.h, alt: image.alt,
+      cap: caption?.(file) ?? { name: image.alt },
+      to: link?.(file) ?? { href: `/photography/${file}/`, label: image.alt },
+    };
+  });
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+  const room = roomLight(row.files[0]);
+  return { ...row, prints, sum: prints.reduce((a, p) => a + p.r, 0), light: rgb(room.light), shadow: rgb(room.shadow) };
+});
+---
+
+{hung.map((row) => (
+  <div class:list={['front__row', `is-${row.hang}`, row.side && `at-${row.side}`, doors && 'is-door']} style={`--sum:${row.sum.toFixed(4)}`} data-row={row.files.join(' ')} data-light={row.light} data-shadow={row.shadow}>
+    {row.prints.map((p) => {
+      const vh = tall[row.hang];
+      const sizes = `(max-width: 767px) 100vw, min(${Math.round((94 * p.r) / row.sum)}vw, ${Math.round(vh * p.r)}vh)`;
+      return (
+        <figure class="front__print" id={doors ? undefined : p.file} style={`--r:${p.r.toFixed(4)}`}>
+          <a href={p.to.href} data-astro-prefetch={doors ? 'hover' : 'false'} aria-label={p.to.label}>
+            <picture>
+              <source type="image/avif" srcset={photoSrcset(p.file, 'avif')} sizes={sizes} />
+              <source type="image/webp" srcset={photoSrcset(p.file, 'webp')} sizes={sizes} />
+              <img src={`/images/photography/gallery/${p.file}.webp`} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <figcaption><span>{p.cap.name}</span>{p.cap.sub && <small>{p.cap.sub}</small>}{p.cap.count && <small class="front__count">{p.cap.count}</small>}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+))}

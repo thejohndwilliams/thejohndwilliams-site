@@ -1,0 +1,140 @@
+---
+// One body of work (roadmap 2, 2026-12-28): the opening every room has, a few
+// plain words, then the photographs in the order of the clock. The room takes
+// its color from the photograph in it, and the hour runs down the right edge.
+// The list, the times and the words are in src/data/bodies.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hang from './Hang.astro';
+import { BODIES, clock, day, minute, wallOf } from '../data/bodies';
+import { getPhotoBySlug } from '../data/photography';
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
+import { getPhotoMeta } from '../utils/photo-meta';
+import '../styles/front-room.css';
+import '../styles/body-of-work.css';
+
+interface Props { slug: string }
+const at = BODIES.findIndex((b) => b.slug === Astro.props.slug);
+const body = BODIES[at];
+if (!body) throw new Error(`No body of work called ${Astro.props.slug}`);
+const next = BODIES[(at + 1) % BODIES.length];
+const HERO = body.opens;
+const hero = photoTiers(HERO).hero;
+const plate = new Map(body.plates.map((p) => [p.file, p]));
+const allR = body.plates.reduce((a, p) => { const { thumb } = photoTiers(p.file); return a + thumb.w / thumb.h; }, 0);
+const altOf = (file: string) => getPhotoBySlug(file)!.image.alt;
+
+const SITE = 'https://thejohndwilliams.com';
+const url = `${SITE}/photography/${body.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: `${body.title} · John D. Williams`,
+  description: `${body.place}, ${body.when}. ${body.words}`,
+  url,
+  author: { '@type': 'Person', name: 'John D. Williams', url: SITE },
+  image: body.plates.map(({ file, taken }) => ({
+    '@type': 'ImageObject',
+    contentUrl: `${SITE}/images/photography/hero/${file}.webp`,
+    name: altOf(file),
+    creator: { '@type': 'Person', name: 'John D. Williams' },
+    creditText: 'John D. Williams',
+    copyrightNotice: '© John D. Williams',
+    license: `${SITE}/use-and-credit/#photographs`,
+    acquireLicensePage: `${SITE}/use-and-credit/#photographs`,
+    datePublished: getPhotoMeta(file).captureDate ?? taken.slice(0, 10),
+  })),
+};
+
+// The hours: a hairline from the first minute to the last, a mark for each photograph.
+const [h0, m0] = body.plates[0].taken.slice(11).split(':').map(Number);
+const from = h0 * 60 + m0;
+const last = minute(body.plates.at(-1)!.taken, from);
+const marks = body.plates.filter((p) => p.file !== HERO).map((p) => ({ file: p.file, at: ((minute(p.taken, from) / last) * 100).toFixed(2) }));
+---
+
+<BaseLayout
+  title={`${body.title} · Photography`}
+  description={`${body.title}: ${body.plates.length} photographs by John D. Williams. ${body.place}, ${body.when}. ${body.words}`}
+  ogImage={`/og/pages/${body.slug}.jpg`}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  lcpImage={HERO}
+  lcpImagePortrait={HERO}
+  lcpImageSizes={bleedSizes(HERO)}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <div class="ground" data-ground aria-hidden="true"><i></i><i></i></div>
+
+  <section class:list={['hero-bleed', heroCapClass(HERO), 'opening']} data-hero-under>
+    <picture>
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset(HERO, 'avif')} sizes={portraitSizes(HERO)} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset(HERO, 'webp')} sizes={portraitSizes(HERO)} />
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes={bleedSizes(HERO)} />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes={bleedSizes(HERO)} />
+      <img src={`/images/photography/hero/${HERO}.webp`} data-bleed-short data-hold-light data-body-hero draggable="false" alt={altOf(HERO)} class="opening__img" width={hero.w} height={hero.h} fetchpriority="high" />
+    </picture>
+    <div class="opening__scrim"></div>
+    <div class="hero-lockup opening__lockup">
+      <div class="reveal">
+        <p class="eyebrow verb is-place">{body.place}</p>
+        <h1 class="t-title font-serif tracking-tight">{body.title}</h1>
+        <div class="opening__foot"><p>{body.when}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="body-words shell">
+    <p class="font-serif reveal">{body.words}</p>
+  </section>
+
+  <div class="front" data-front data-body>
+    <Hang
+      rows={wallOf(body)}
+      caption={(file) => {
+        const p = plate.get(file)!;
+        return { name: clock(p.taken), sub: p.place ?? (body.dated ? day(p.taken) : undefined) };
+      }}
+      link={(file) => ({ href: `/photography/${file}/`, label: `${altOf(file)}, ${clock(plate.get(file)!.taken)}` })}
+    />
+  </div>
+
+  <div class="hours" data-hours aria-hidden="true">
+    <b>{clock(body.plates[0].taken)}</b>
+    {marks.map((m) => <i data-file={m.file} style={`top:${m.at}%`}></i>)}
+    <b>{clock(body.plates.at(-1)!.taken)}</b>
+  </div>
+
+  <slot />
+
+  <section class="body-all shell" aria-labelledby="body-all">
+    <h2 class="sr-only" id="body-all">All {body.plates.length} photographs</h2>
+    <ul style={`--sum:${allR.toFixed(3)}`}>
+      {body.plates.map(({ file, taken }) => {
+        const { thumb } = photoTiers(file);
+        return (
+          <li style={`--r:${(thumb.w / thumb.h).toFixed(4)}`}><a href={`/photography/${file}/`} data-astro-prefetch="false" aria-label={`${altOf(file)}, ${clock(taken)}`}>
+            <picture>
+              <source type="image/avif" srcset={`/images/photography/thumb/${file}.avif`} />
+              <img src={`/images/photography/thumb/${file}.webp`} alt="" width={thumb.w} height={thumb.h} loading="lazy" decoding="async" />
+            </picture>
+          </a></li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <div class="front body-next" data-front>
+    <Hang
+      doors
+      rows={[{ hang: 'small', files: [next.opens] }]}
+      caption={() => ({ name: next.title, sub: next.place, count: next.plates.length })}
+      link={() => ({ href: `/photography/${next.slug}/`, label: `${next.title}, ${next.plates.length} photographs` })}
+    />
+  </div>
+
+  <script>
+    import '../scripts/front-room';
+    import '../scripts/body-of-work';
+  </script>
+</BaseLayout>

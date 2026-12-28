@@ -30,7 +30,7 @@ export const ROUTES = [
   '/work/signal-triage/',
   '/about/',
   '/photography/',
-  '/photography/7r50580-enhanced-sr/',
+  '/photography/7r51505-enhanced-sr/',
   '/beyond/',
   '/beyond/depth/',
   '/beyond/surface/',

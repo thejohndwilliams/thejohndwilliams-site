@@ -53,18 +53,11 @@ describe('Slug lookup invariants', () => {
     expect(new Set(seq).size).toBe(seq.length);
   });
 
-  it('first-seen wins: duplicated files resolve to their home (non-showcase) category', () => {
-    // These two images are listed in both a home category (earth/water) AND the
-    // `light` showcase. Home must win so canonical URLs stay semantically correct.
-    const dupes: Array<{ file: string; expectedHome: string }> = [
-      { file: 'img-7055-enhanced-enhanced-sr', expectedHome: 'earth' },
-      { file: '7r50971-enhanced-sr',          expectedHome: 'water' },
-    ];
-    for (const { file, expectedHome } of dupes) {
-      const entry = getPhotoBySlug(file);
-      expect(entry, `slug ${file} not found`).toBeDefined();
-      expect(entry!.category.id, `${file} should resolve to home '${expectedHome}', got '${entry!.category.id}'`).toBe(expectedHome);
-    }
+  // Until 2026-12-28 the `light` room re-listed two photographs from other
+  // rooms. Both left the archive; every photograph now has one room.
+  it('no photograph is listed in two rooms', () => {
+    const files = categories.flatMap((c) => c.images.map((i) => i.file));
+    expect(new Set(files).size).toBe(files.length);
   });
 
   it('every slug resolves to a valid PhotoLookup', () => {

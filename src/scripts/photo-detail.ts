@@ -13,6 +13,17 @@ function initKeyboardNav() {
   kbAbort = new AbortController();
   const { signal } = kbAbort;
 
+  // A photograph in a body of work leads back to it, unless the visitor came
+  // out of the archive: then the way back is the way they came.
+  let from = '';
+  try { from = sessionStorage.getItem('jw-photo-from') || ''; } catch {}
+  if (from === 'archive') returnLinks.forEach((a) => {
+    if (!a.dataset.file || a.dataset.photoReturn) return;
+    a.href = '/photography/archive/';
+    a.dataset.photoReturn = a.dataset.file;
+    a.querySelector('[data-return-name]')!.textContent = 'Archive';
+  });
+
   returnLinks.forEach((a) => {
     a.addEventListener('click', () => {
       const file = a.dataset.photoReturn || '';

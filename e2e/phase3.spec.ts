@@ -27,6 +27,12 @@ test.describe('Phase 3 surfaces', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page).not.toHaveURL(/7r52326/);
     await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/\/photography\/black-sky\/#7r5\d+$/);
+  });
+
+  test('a photograph that stands alone returns to the archive on Escape', async ({ page }) => {
+    await page.goto('/photography/img-6662/');
+    await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/photography\/archive\/?$/);
   });
 

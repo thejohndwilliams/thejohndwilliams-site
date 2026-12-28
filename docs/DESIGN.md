@@ -248,8 +248,8 @@ let go, and the photograph returns.
 
 ## The front room
 
-Adopted 2026-12-28 (`/photography/`, `src/data/front-room.ts`). Twelve to twenty
-photographs, most of them alone on black, tall ones in pairs, with a title and
+Adopted 2026-12-28 (`/photography/`, `src/data/front-room.ts`). Three bodies of
+work first, then eight to fourteen photographs that stand alone on black, tall ones in pairs, with a title and
 nothing else. Each arrives over two seconds by its own light, highlights first and
 shadows last (`src/scripts/arrive.ts`); words and links stay quick. The
 archive (`/photography/archive/`) is one step behind, and its door is a strip of
@@ -257,6 +257,32 @@ it. Old addresses (`?photo=`, `#gallery-`) are passed on.
 
 Each main room closes on its own photograph (`CLOSES` in `Footer.astro`). No
 photograph opens or closes two rooms.
+
+## A body of work
+
+Adopted 2026-12-28 (roadmap 2; `src/data/bodies.ts`, `BodyOfWork.astro`). The
+photographers John measures himself against show their work as named, dated,
+finite sets: Kander numbers every work "of N", Van der Molen shows seventeen one
+at a time, Hido's House Hunting is complete at twenty-six. A mixed room of good pictures is a
+portfolio; a set with a name is a position.
+
+- A name, a place, a date, and one to three plain sentences. Six to about
+  twenty-four photographs, one subject, one light.
+- The minute is the title. Every photograph carries the time it was taken, and
+  a body hangs in the order of the clock, whatever the day. (On Kawara titled a
+  life's work this way.) Its page has the plain title.
+- The opening photograph is not hung a second time.
+- The room takes its color from the photograph in it: two very quiet pools on
+  the ground, never over a photograph, changing over two seconds. This is the
+  only gradient the photographs are given, and it is always their own.
+- The hours stand at the right edge on a wide screen: a hairline from the first
+  minute to the last, a mark where each photograph falls. Not on a phone.
+- The arrow keys walk. A door's photograph crosses over and becomes the opening
+  behind it.
+- Black Sky ends on its proof: the untouched recording and the print, laid over
+  one another exactly, the sky going from blue to black as the page moves.
+- Nothing upscaled or altered by a generator, no photograph of another artist's
+  work, no friend's face without their leave.
 
 ## Beyond is a list
 

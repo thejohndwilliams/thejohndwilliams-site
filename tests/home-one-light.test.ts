@@ -43,8 +43,8 @@ describe('One light', () => {
 });
 
 describe('Two lights', () => {
-  it('is eight photographs with blue shadows and a warmer light, as the page says', () => {
-    expect(TWO_LIGHTS).toHaveLength(8);
+  it('is seven photographs with blue shadows and a warmer light, as the page says', () => {
+    expect(TWO_LIGHTS).toHaveLength(7);
     for (const { file, title } of TWO_LIGHTS) {
       const split = zones.photos.find((p) => p.file === file)?.split;
       expect(split, file).toBeTruthy();

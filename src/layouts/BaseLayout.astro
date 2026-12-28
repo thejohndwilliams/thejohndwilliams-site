@@ -260,6 +260,7 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
         const clean = path.replace(/\/$/, '') || '/';
         if (clean === '/') return 0;
         if (clean === '/photography') return 1;
+        if (/^\/photography\/(black-sky|after-dark|noon-saga)$/.test(clean)) return 1.02;
         if (clean === '/photography/archive') return 1.05;
         if (clean.startsWith('/photography/')) return 1.1;
         if (clean === '/work') return 2;

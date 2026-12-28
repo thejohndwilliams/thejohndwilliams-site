@@ -17,7 +17,7 @@ const VIEWPORTS = [
   { w: 1114, h: 720, dpr: 2.5 },
 ] as const;
 
-const PAGES = ['/', '/work/', '/photography/', '/photography/archive/', '/photography/7r50580-enhanced-sr/', '/about/'];
+const PAGES = ['/', '/work/', '/photography/', '/photography/archive/', '/photography/7r51505-enhanced-sr/', '/about/'];
 
 type Row = {
   src: string;

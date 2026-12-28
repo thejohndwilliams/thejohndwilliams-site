@@ -1,6 +1,10 @@
 // Home, 2026-12-26: the opening lifts once, a print opens in place, its share
 // of light proves itself, and the archive reads from the keyboard.
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+// Darkest to lightest, as measured (scripts/build-zone-data.mjs).
+const measured = (JSON.parse(readFileSync('src/data/zones.json', 'utf8')) as { photos: { file: string }[] }).photos;
 
 test('the frost opens and is gone, and does not return on a later visit', async ({ page }) => {
   await page.goto('/');
@@ -58,9 +62,9 @@ test('the archive reads from the keyboard', async ({ page }) => {
   await expect(hand).toHaveAttribute('aria-valuenow', '1');
   await page.keyboard.press('ArrowRight');
   await expect(hand).toHaveAttribute('aria-valuenow', '2');
-  await expect(page.locator('[data-plate]')).toHaveAttribute('href', '/photography/7r51025-enhanced-sr/');
+  await expect(page.locator('[data-plate]')).toHaveAttribute('href', `/photography/${measured[1].file}/`);
   await page.keyboard.press('End');
-  await expect(hand).toHaveAttribute('aria-valuenow', '86');
+  await expect(hand).toHaveAttribute('aria-valuenow', String(measured.length));
 });
 
 test('the work is six names and one figure, and the last one chosen stays', async ({ page, isMobile }) => {
