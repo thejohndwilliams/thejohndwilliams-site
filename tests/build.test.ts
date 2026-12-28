@@ -1069,12 +1069,12 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = html();
     expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
     expect(page).toContain('data-ml-canvas');
-    expect(page).toContain('/images/measured-light/band-3.webp');
+    expect(page).toContain('/images/measured-light/band-4.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
     expect(page).toMatch(new RegExp(`\\d+ of ${totalImages}</dd>`));
     expect(page).toContain('class="ml-ledger"');
     expect(page).not.toContain('ml-facts');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-3.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-4.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
     const page = html();
@@ -1091,7 +1091,7 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/split-3.webp');
+    expect(page).toContain('/images/measured-light/split-4.webp');
     expect(page).toContain('data-kind="split"');
     expect(page).toContain('data-zones="1,2,3"');
     expect(page).toContain('Lineage, stated plainly');
@@ -1100,10 +1100,10 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the light map and the spot meter ship', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/lightmap-3.webp');
+    expect(page).toContain('/images/measured-light/lightmap-4.webp');
     expect(page).toContain('data-ml-reticle');
     expect(page).toContain('data-ml-archive');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-3.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-4.avif'))).toBe(true);
   });
   it('is findable: one line on the home page and a name of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');

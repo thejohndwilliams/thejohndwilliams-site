@@ -258,6 +258,29 @@ it. Old addresses (`?photo=`, `#gallery-`) are passed on.
 Each main room closes on its own photograph (`CLOSES` in `Footer.astro`). No
 photograph opens or closes two rooms.
 
+## The hour
+
+Adopted 2026-12-28 (roadmap 2, stage 2; `src/data/hours.ts`). Home opens on the
+photograph taken nearest the visitor's own minute, whatever the day, and says so
+in one line at the foot of the frame: "5:24 pm, Kyoto". The line leads to the
+photograph. Fourteen photographs hold the day; nobody is ever more than three
+and a half hours from one. (Marclay's *The Clock* keeps the viewer's own time
+for twenty-four hours; Uta Barth photographed one wall at the Getty every five
+minutes from daybreak to dusk.)
+
+- 7r52326, 1:35 pm, is in the markup: the first paint, and the page without
+  script, with reduced motion, and for a visitor who asked to save data.
+- The hour changes behind the frost, once per page life, phones included. If
+  the photograph cannot be fetched the first one stays and keeps its own hour.
+- Only a trusted clock may hang here. The Fuji kept Texas summer time through
+  the winter of 2025 and 2026, so an hour comes off those files; exported files
+  carry the date of the export and are not used.
+- Two upright photographs show their middle in a wide window. Never a crop on
+  the photograph's own page or on a wall.
+- Each photograph gets only the shade its own text needs (`home.css`), measured
+  at 4.5:1. Adding one means measuring it.
+- Not explained anywhere on the page. A visitor who notices, notices.
+
 ## A body of work
 
 Adopted 2026-12-28 (roadmap 2; `src/data/bodies.ts`, `BodyOfWork.astro`). The
@@ -274,7 +297,9 @@ portfolio; a set with a name is a position.
 - The opening photograph is not hung a second time.
 - The room takes its color from the photograph in it: two very quiet pools on
   the ground, never over a photograph, changing over two seconds. This is the
-  only gradient the photographs are given, and it is always their own.
+  only gradient the photographs are given, and it is always their own. A grain
+  of a level or two lies in the pools and nowhere else, so they do not break
+  into rings.
 - The hours stand at the right edge on a wide screen: a hairline from the first
   minute to the last, a mark where each photograph falls. Not on a phone.
 - The arrow keys walk. A door's photograph crosses over and becomes the opening
@@ -393,8 +418,8 @@ Phase 2, Draft PR. Shared choreography lives in `src/lib/motion.ts`.
 - `astro:before-swap` disconnects observers and aborts listeners.
 - `prefers-reduced-motion: reduce` is a static path: content is shown, travel
   and decorative motion stop, Lenis stays off.
-- The home time-of-day hero still crossfades once after decode, now behind the
-  frost. Reduced motion keeps the midday frame. The banner is never removed.
+- Home crossfades once to the visitor's hour after decode, behind the frost.
+  Reduced motion keeps the first photograph. The banner is never removed.
 - Home's figures play once, as they are reached (`src/scripts/home-figures.ts`).
 - Gallery rooms hang in rows of one height, flush at both ends, in list order
   (`src/utils/hang.ts`).

@@ -151,3 +151,15 @@
 .service-row__item { display: block; color: var(--ink-1); }
 .service-row__item h3 { font-size: var(--fs-name); }
 .service-row__item p { max-width: 17rem; text-wrap: balance; margin-top: 0.3rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
+
+/* The hour: the photograph's own minute and place. It waits for the photograph. */
+#hero-hour { font-variant-numeric: lining-nums tabular-nums; transition: opacity 0.6s linear; }
+.home-hero:has(#hero-img[data-hour='pending']) #hero-hour { opacity: 0; }
+/* The menu and the name are read over fourteen photographs. Each gets only the
+   shade it needs, measured (4.5:1, and 3:1 for the name). */
+.home-hero .opening__shade { height: 9rem; opacity: 0.5; transition: opacity 1.4s linear; }
+.home-hero:is([data-on='7r51789'], [data-on='dscf1088']) .opening__shade { opacity: 0.85; }
+.home-hero[data-on='dscf1192'] .opening__shade { opacity: 1; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.62) 50%, rgba(0, 0, 0, 0)); }
+@media (max-width: 1023px) {
+  .home-hero[data-on='dscf0829'] .opening__scrim { background-image: linear-gradient(to top, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.72) 40%, rgba(0, 0, 0, 0.3) 58%, rgba(0, 0, 0, 0) 76%); }
+}

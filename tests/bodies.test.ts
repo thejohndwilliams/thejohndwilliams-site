@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { BODIES, bodyOf, clock, day, minute, wallOf } from '../src/data/bodies';
+import { BODIES, bodyOf, clock, day, minute, wallOf, years } from '../src/data/bodies';
 import { getPhotoBySlug } from '../src/data/photography';
 import { photoTiers } from '../src/utils/photo-src';
 import exif from '../src/data/photo-exif.json';
@@ -44,6 +44,7 @@ describe('the bodies of work', () => {
     expect([clock('2025-08-02T13:35'), clock('2025-10-13T07:48'), clock('2025-07-27T12:05'), clock('2025-07-27T00:05')]).toEqual(['1:35 pm', '7:48 am', '12:05 pm', '12:05 am']);
     expect(day('2025-08-02T13:35')).toBe('August 2');
     expect(bodyOf('dscf0671')?.slug).toBe('after-dark');
+    expect(BODIES.map(years)).toEqual(['2025', '2025', '2025', '2023 to 2026']);
   });
   it('show the sky as it was recorded beside the print', () => {
     for (const n of ['recorded', 'printed']) for (const w of [1200, 2400]) for (const e of ['avif', 'webp']) expect(existsSync(`public/images/black-sky/${n}-${w}.${e}`)).toBe(true);

@@ -5,7 +5,7 @@
 // The list, the times and the words are in src/data/bodies.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hang from './Hang.astro';
-import { BODIES, clock, day, minute, wallOf } from '../data/bodies';
+import { BODIES, clock, day, minute, wallOf, years } from '../data/bodies';
 import { getPhotoBySlug } from '../data/photography';
 import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import { getPhotoMeta } from '../utils/photo-meta';
@@ -18,6 +18,7 @@ const body = BODIES[at];
 if (!body) throw new Error(`No body of work called ${Astro.props.slug}`);
 const next = BODIES[(at + 1) % BODIES.length];
 const HERO = body.opens;
+const manyYears = years(body).length > 4;
 const hero = photoTiers(HERO).hero;
 const plate = new Map(body.plates.map((p) => [p.file, p]));
 const allR = body.plates.reduce((a, p) => { const { thumb } = photoTiers(p.file); return a + thumb.w / thumb.h; }, 0);
@@ -93,7 +94,7 @@ const marks = body.plates.filter((p) => p.file !== HERO).map((p) => ({ file: p.f
       rows={wallOf(body)}
       caption={(file) => {
         const p = plate.get(file)!;
-        return { name: clock(p.taken), sub: p.place ?? (body.dated ? day(p.taken) : undefined) };
+        return { name: clock(p.taken), sub: p.place ?? (body.dated ? (manyYears ? `${day(p.taken)}, ${p.taken.slice(0, 4)}` : day(p.taken)) : undefined) };
       }}
       link={(file) => ({ href: `/photography/${file}/`, label: `${altOf(file)}, ${clock(plate.get(file)!.taken)}` })}
     />

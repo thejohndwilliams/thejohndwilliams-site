@@ -19,6 +19,6 @@ export const FRONT_ROOM: FrontRow[] = [
   { hang: 'pair', files: ['img-0132', 'dscf0674'] },
   { hang: 'small', files: ['7r51848'] },
   { hang: 'pair', files: ['dscf1032', 'dscf1022'] },
-  { hang: 'full', files: ['7r51018-enhanced-sr'] },
+  { hang: 'full', files: ['7r51155'] },
   { hang: 'full', files: ['dsc-0014'] },
 ];
