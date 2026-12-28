@@ -70,7 +70,7 @@
   min-height: 44px;
   min-width: 44px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: var(--fs-name);
   color: var(--ink-1);
 }
 .piece__share {
@@ -91,7 +91,7 @@
 .piece__note > div { width: min(20rem, 78vw); padding-left: clamp(1.1rem, 2.2vw, 2rem); }
 .piece__note p {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: var(--fs-name);
   line-height: 1.45;
   color: var(--ink-1);
 }

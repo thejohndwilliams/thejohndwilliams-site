@@ -44,13 +44,14 @@ leaving the OLED family.
 
 ## Ink
 
-Three warm cream steps. No fourth hue.
+Three steps of one ivory. The two quieter ones are the first with less light in
+it, not a tan and a grey beside it (2026-12-27). No fourth hue.
 
 | Token | Value | Role |
 | --- | --- | --- |
 | `--ink-1` | `#F4EADE` | Primary cream, titles, lit nav |
-| `--ink-2` | `#C6B498` | Secondary cream |
-| `--ink-3` | `#868686` | Mute prose, WCAG AA on OLED and on `#141414` |
+| `--ink-2` | `#C4BBB0` | Secondary cream |
+| `--ink-3` | `#8F877D` | Mute prose, WCAG AA on OLED and on `#141414` |
 
 Stone `#A89F8C` remains a warm secondary for captions, never a new accent.
 
@@ -65,7 +66,11 @@ Rules are 1px. No drop shadows used as decoration.
 
 ## Typography
 
-- Display: EB Garamond, weight 400. No font-light.
+- Display: EB Garamond, weight 400. No font-light. No bold: what matters is
+  lit, not heavier.
+- Six steps and no others: `--fs-small`, `--fs-name`, `--fs-sub`, `--fs-head`,
+  `--fs-title`, `--fs-display`. A page uses as few of them as it can. Drawings
+  and code keep their own.
 - UI: IBM Plex Sans.
 - Labels are quiet sentences: IBM Plex Sans, 15px, sentence case, ink-3. No
   small capitals, no tracked mono (round two, 2026-12-26).
@@ -90,7 +95,9 @@ hung on OLED black with generous negative space.
 
 ## Liquid Glass ceiling
 
-- At most one glass surface competing for attention on a screen.
+- One piece of glass on a page: Contact, at the close, over the last photograph.
+  Rare is what makes it worth touching. The header takes its glass only when
+  it is over something.
 - Blur `<= 44px`. Saturate `<= 1.85`.
 - Never `backdrop-filter: url()`. Never CSS `mask-image: url()`.
 - Children of glass need `position: relative` and a z-index.
@@ -130,8 +137,10 @@ light, the work as findings, In Service. Say it with the picture first.
   caption's share ("5.0% light") lifts the light out of the frame to prove it.
 - The archive is 86 columns of measured tones. Its reading walks once and rests
   on the violet sunset, which left the plates for this place.
-- Each finding is a figure drawn at build time from the study's own data or
-  code, one sentence, and its source. No tags, no description.
+- The work is six names and one figure. Point at a name and its finding is
+  drawn beside it, from the study's own data or code; the last one stays. A
+  phone shows the six names with their sentences.
+- In Service is four names and what each one does. No pictures.
 - `tests/home-one-light.test.ts` holds every number to its data.
 
 ## Showing before saying
@@ -155,6 +164,24 @@ it, and the words beside it say what the drawing says.
 - **Print pages** (`print-page.css`): the photograph on the shared left edge,
   then one foot of words and measurements. A tall print stands beside its
   words. Camera facts are three plain lines.
+
+## Less, and better
+
+Adopted 2026-12-27, after John asked for quiet luxury and "more with less". We
+measured the first screens of houses, galleries and architects who do it (The
+Row, Phoebe Philo, David Zwirner, John Pawson, Axel Vervoordt, Aman): one or two
+inks, one to five sizes, a name spelled out in full, words where others put
+buttons, and nothing said twice. So:
+
+- **An action is a word** (`.word`). No box, no pill, no arrow. A choice inside a
+  study is a word too: quiet until chosen, then lit and underlined.
+- **Say it once.** If the drawing says it, the caption does not. If the header
+  links to it, the footer does not.
+- **One thing at a time.** Home shows six names and one figure, not six figures.
+- **The name in full.** John D. Williams in the header; JW only where a phone has
+  no room for it.
+- Before adding, take something away. If a page is better without a thing, the
+  thing was the problem.
 
 ## Beyond is a list
 

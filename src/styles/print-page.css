@@ -15,7 +15,7 @@
 .print__foot { display: grid; gap: 2.25rem clamp(2rem, 6vw, 6.5rem); margin-top: 1.75rem; }
 .print__room a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-3); transition: color var(--t-touch) var(--ease-touch); }
 .print__room a:hover { color: var(--ink-1); }
-.print__words h1 { max-width: 15em; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.9rem); line-height: 1.1; letter-spacing: -0.015em; }
+.print__words h1 { max-width: 15em; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.015em; }
 .print__words .photo-note { max-width: 32rem; margin-top: 1rem; color: var(--ink-2); line-height: 1.65; }
 .print__facts { margin: 1.1rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--hairline); list-style: none; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.7; }
 .print-more { padding-bottom: clamp(3rem, 9vh, 6rem); }

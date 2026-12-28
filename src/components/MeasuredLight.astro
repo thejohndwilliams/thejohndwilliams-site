@@ -38,7 +38,6 @@ const summary = row
         <span class="mlp-seg" style={`flex-grow:${x.s};background:${x.c}`} title={`Zone ${ROMAN[x.z]}: ${pct(x.s, 1)}`}></span>
       ))}
     </div>
-    <p class="mlp-line">Number {index + 1} of {photos.length} in the archive, darkest to lightest.</p>
     {split && (
       <p class="mlp-split">
         <span class="mlp-sw" style={`background:${split.shadow}`}></span>Its shadows {lean(split.shadowB).replace('leans', 'lean').replace('is close', 'are close')}.

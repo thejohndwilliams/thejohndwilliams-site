@@ -130,8 +130,8 @@ const hero = tier('hero', 'webp');
   .liquid-plate.is-fine.is-warping .liquid-plate__img[data-fid="lq-dsc0014"] { filter: url(#lq-dsc0014); }
   .liquid-plate.is-fine.is-warping .liquid-plate__img[data-fid="lq-dscf1022"] { filter: url(#lq-dscf1022); }
 
-  .lp-atelier__label { font-family: var(--font-serif, Georgia, serif); font-size: 1.5rem; color: #fdfcfa; margin: 0 0 0.4rem; }
-  .lp-atelier__note { font-size: 1rem; line-height: 1.6; color: #868686; margin: 0 0 1.4rem; max-width: 62ch; }
+  .lp-atelier__label { font-family: var(--font-serif, Georgia, serif); font-size: var(--fs-name); color: #fdfcfa; margin: 0 0 0.4rem; }
+  .lp-atelier__note { font-size: 1rem; line-height: 1.6; color: #8F877D; margin: 0 0 1.4rem; max-width: 62ch; }
   .lp-grp { display: flex; align-items: flex-start; gap: 16px; padding: 12px 0; border-top: 0.5px solid rgba(168,159,140,0.18); }
   .lp-grp__k { flex: 0 0 78px; font-size: 0.9375rem; color: var(--ink-3); padding-top: 3px; }
   .lp-grp__v { flex: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; position: relative; min-width: 0; }
@@ -149,7 +149,7 @@ const hero = tier('hero', 'webp');
   .lp-sw[data-hex="#424541"] { background: #424541; }
   .lp-sw[data-hex="#50574F"] { background: #50574F; }
   .lp-sw[data-hex="#626262"] { background: #626262; }
-  .lp-sw[data-hex="#787878"] { background: #787878; }
+  .lp-sw[data-hex="#8F877D"] { background: #8F877D; }
   .lp-sw[data-hex="#919191"] { background: #919191; }
   .lp-sw[data-hex="#C1C1C1"] { background: #C1C1C1; }
   .lp-sw[data-hex="#E4E4E4"] { background: #E4E4E4; }
@@ -164,7 +164,7 @@ const hero = tier('hero', 'webp');
   .lp-sw[data-hex="#826A46"] { background: #826A46; }
   .lp-sw[data-hex="#D1BA8E"] { background: #D1BA8E; }
   .lp-sw:hover { transform: translateY(-2px); }
-  .lp-ctl { color: #a89f8c;
+  .lp-ctl { color: #C4BBB0;
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
     border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; padding: 5px 10px; cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.22);
@@ -173,7 +173,7 @@ const hero = tier('hero', 'webp');
   .lp-ctl:hover { color: #fdfcfa; border-color: rgba(253,252,250,0.4); }
   .lp-ctl:disabled { opacity: 0.45; cursor: default; }
   .lp-fitgroup { display: inline-flex; border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; overflow: hidden; }
-  .lp-fit { color: #a89f8c;
+  .lp-fit { color: #C4BBB0;
     background: transparent; border: 0; padding: 5px 10px; cursor: pointer;
     transition: color var(--t-touch) var(--ease-touch), background 0.2s ease, transform 0.2s cubic-bezier(0.3,0.6,0.3,1.2); }
   .lp-fit:active { transform: scale(1.04, 0.9); }
@@ -182,7 +182,7 @@ const hero = tier('hero', 'webp');
     background: linear-gradient(180deg, #bdb5a3 0%, #a89f8c 55%, #998f7b 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 2px rgba(0,0,0,0.18), 0 0 8px rgba(168,159,140,0.30); }
   .lp-devs { display: inline-flex; gap: 4px; }
-  .lp-dev { display: inline-flex; align-items: center; justify-content: center; color: #a89f8c;
+  .lp-dev { display: inline-flex; align-items: center; justify-content: center; color: #C4BBB0;
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
     border: 0.5px solid rgba(168,159,140,0.4); border-radius: 5px; padding: 5px 8px; cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.22);
@@ -215,7 +215,7 @@ const hero = tier('hero', 'webp');
      Pointing at one lights it; the fit in use stays lit and underlined. */
   .lp-ctl, .lp-dev, .lp-fit {
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    font-size: 0.9375rem; font-weight: 500;
+    font-size: 0.9375rem; font-weight: 400;
     color: var(--ink-3);
     background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
     border: 0; box-shadow: none; border-radius: 0; padding: 0;
@@ -233,7 +233,7 @@ const hero = tier('hero', 'webp');
     outline: 1px solid #f4eade; outline-offset: 3px;
   }
   .lp-sw { width: 32px; height: 28px; border-radius: 0; }
-  .lp-msg { font-size: 0.875rem; }
+  .lp-msg { font-size: 0.9375rem; }
   .lp-dev { justify-content: flex-start; }
   @media (pointer: coarse) {
     .lp-sw { width: 44px; height: 44px; }

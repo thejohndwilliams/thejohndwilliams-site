@@ -213,7 +213,7 @@ img.depth-stack__plate:not([src]) {
   top: var(--ly, 0px);
   transform: translateY(-50%);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 0.9375rem;
   line-height: 1;
   color: var(--ink);
@@ -258,7 +258,7 @@ img.depth-stack__plate:not([src]) {
   max-width: 36rem;
   text-align: center;
   font-family: "EB Garamond", Georgia, serif;
-  font-size: 1.0625rem;
+  font-size: var(--fs-name);
   line-height: 1.35;
   font-weight: 400;
   color: #f4eade;
@@ -326,7 +326,7 @@ img.depth-stack__plate:not([src]) {
   border: 0;
   color: #f4eade;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 0.9375rem;
   line-height: 1;
   cursor: pointer;

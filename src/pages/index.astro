@@ -5,38 +5,28 @@ import ArchiveTones from '../components/home/ArchiveTones.astro';
 import Findings from '../components/home/Findings.astro';
 import SeriesWall from '../components/SeriesWall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GlassPillGL from '../components/GlassPillGL.astro';
-import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
+import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
 
-// Four houses, four photographs. Swap a tile by changing `image` and `alt`.
 const charities = [
   {
     name: 'Global Christian Relief',
     mission: 'Support for the persecuted Church.',
-    url: 'https://www.globalchristianrelief.org/',
-    image: 'img-7029-hdr-enhanced',
-    alt: 'Clouds parting over a deep blue sky, light breaking through'
+    url: 'https://www.globalchristianrelief.org/'
   },
   {
     name: 'Restoring Faith',
     mission: 'Emergency aid for persecuted and refugee families.',
-    url: 'https://www.restoringfaithinc.org/',
-    image: '7r51108-enhanced-sr',
-    alt: 'Sunlight filtering through a tree canopy'
+    url: 'https://www.restoringfaithinc.org/'
   },
   {
     name: 'STCH Ministries',
     mission: 'Refuge and care for children in need.',
-    url: 'https://www.stchm.org/',
-    image: 'dscf0783',
-    alt: 'Looking up through a bamboo canopy'
+    url: 'https://www.stchm.org/'
   },
   {
     name: 'St. Jude',
     mission: 'Treatment and research; no family ever billed.',
-    url: 'https://www.stjude.org/',
-    image: '7r51505-enhanced-sr',
-    alt: 'A bee tending a lemon blossom in dark leaves'
+    url: 'https://www.stjude.org/'
   }
 ];
 
@@ -49,7 +39,7 @@ const charities = [
       exception to the unwashed-hero rule, on Home only). The frost is a still
       of the photograph's own light until src/scripts/hero-frost.ts takes over.
       Phone art direction keeps its own crop. */}
-  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero relative flex items-end overflow-hidden']} data-glass-bench data-hero-under data-frost data-home>
+  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero relative flex items-end overflow-hidden']} data-hero-under data-frost data-home>
     <picture>
       <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('7r52326', 'avif')} sizes={portraitSizes('7r52326')} />
       <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('7r52326', 'webp')} sizes={portraitSizes('7r52326')} />
@@ -89,20 +79,11 @@ const charities = [
       <div class="reveal max-w-2xl">
         <p class="eyebrow verb">making visible</p>
         <h1 class="t-display mb-3 font-serif tracking-tight">John D. Williams</h1>
-        <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">
+        <p class="text-base leading-relaxed max-w-xl">
           Operations, risk and controls. Fine-art photographer.
         </p>
       </div>
 
-      {/* Glass Build B promotion (owner verdict 2026-08-01: variant C).
-          The cloud complications become true refractive glass - the pills
-          bend the hero photograph behind them, per the June ruling. Both are
-          secondaries; the nav's ivory key keeps the single flame. On touch
-          or low tiers the component leaves the token CSS pill. */}
-      <div class="reveal reveal-delay-2 flex flex-wrap gap-2 sm:gap-3">
-        <GlassPillGL label="Photography" variant="c" href="/photography/" class="justify-center" />
-        <GlassPillGL label="Work" variant="c" href="/work/" class="justify-center" />
-      </div>
     </div>
   </section>
 
@@ -110,27 +91,18 @@ const charities = [
   <ArchiveTones />
   <Findings />
 
-  {/* IN SERVICE: four organizations, four photographs, one row (owner ruling
-      2026-12-26). No logos, no badges, no donation chrome. */}
+  {/* IN SERVICE: four organizations, said plainly. No logos, no badges, no
+      donation chrome, and no borrowed pictures (2026-12-27). */}
   <section class="shell service-row" aria-labelledby="service-h">
     <h2 class="home-h reveal" id="service-h">In Service</h2>
-    <div class="service-row__grid reveal">
-      {charities.map((org) => {
-        const { gallery } = photoTiers(org.image);
-        const sizes = '(max-width: 767px) 50vw, 24vw';
-        return (
-          <a class="service-row__item" href={org.url} target="_blank" rel="noopener noreferrer">
-            <picture>
-              <source type="image/avif" srcset={photoSrcset(org.image, 'avif')} sizes={sizes} />
-              <source type="image/webp" srcset={photoSrcset(org.image, 'webp')} sizes={sizes} />
-              <img src={`/images/photography/gallery/${org.image}.webp`} alt={org.alt} width={gallery.w} height={gallery.h} loading="lazy" decoding="async" />
-            </picture>
-            <h3>{org.name}</h3>
-            <p>{org.mission}</p>
-          </a>
-        );
-      })}
-    </div>
+    <ul class="service-row__list reveal">
+      {charities.map((org) => (
+        <li><a class="service-row__item" href={org.url} target="_blank" rel="noopener noreferrer">
+          <h3>{org.name}</h3>
+          <p>{org.mission}</p>
+        </a></li>
+      ))}
+    </ul>
   </section>
 
   <script>
@@ -138,6 +110,7 @@ const charities = [
     import { prefersReducedMotion } from '../lib/motion';
     import { closeHeroFrost, initHeroFrost } from '../scripts/hero-frost';
     import { closeHomeFigures, initHomeFigures } from '../scripts/home-figures';
+    import '../scripts/beyond-index';
 
     // Time-aware hero. The static midday photograph (7r52326) is the LCP
     // image and stays in the markup. After load, a wide viewport may dissolve

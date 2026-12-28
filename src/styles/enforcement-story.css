@@ -14,7 +14,7 @@
   max-width: var(--measure, 38rem);
   margin: 0 0 3rem;
   padding-left: 1.25rem;
-  color: rgba(244, 234, 222, 0.82);
+  color: var(--ink-2);
 }
 
 .enf-story li {
@@ -85,7 +85,7 @@
   grid-area: 1 / 1;
   margin: 0;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  font-size: var(--fs-sub);
   line-height: 1.35;
   color: #f4eade;
   font-variant-numeric: lining-nums;
@@ -124,7 +124,7 @@
   }
 
   .enf-fig.is-scrolly .enf-stat__v {
-    font-size: 1.5rem;
+    font-size: var(--fs-name);
   }
 }
 
@@ -202,7 +202,7 @@
 /* Harms stay quiet until the story names them. */
 .enf-fig.is-scrolly[data-neutral='false'][data-harms='none'] .d.h.is-wrong {
   fill: none;
-  stroke: #868686;
+  stroke: #8F877D;
   stroke-opacity: calc(0.75 * var(--k));
   stroke-width: 1;
 }
@@ -271,12 +271,12 @@
 .enf-run__k {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .enf-run__v {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  font-size: var(--fs-head);
   line-height: 1;
   color: #f4eade;
   font-variant-numeric: lining-nums tabular-nums;
@@ -298,7 +298,7 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #868686;
+  background: #8F877D;
 }
 
 .enf-run__cell.is-cal {
@@ -319,7 +319,7 @@
   list-style: none;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .enf-run__legend li {

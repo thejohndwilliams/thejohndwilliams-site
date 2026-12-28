@@ -10,13 +10,6 @@ interface Props {
 const { inquire = true } = Astro.props;
 const currentYear = getCurrentYear();
 
-const wings = [
-  { href: '/photography/', label: 'Photography' },
-  { href: '/work/', label: 'Work' },
-  { href: '/beyond/', label: 'Beyond' },
-  { href: '/about/', label: 'About' },
-];
-
 const finePrint = [
   { href: '/privacy/', label: 'Privacy' },
   { href: '/security/', label: 'Security' },
@@ -29,8 +22,9 @@ const close = photoTiers(CLOSE).gallery;
 ---
 
 {/* The close, 2026-12-26 (John). Every page ends on the lone tree at last
-    light; the colophon stands on its black foreground. Verse, wings,
-    elsewhere, fine print, and the one inquiry. Zero display toggles. */}
+    light; the colophon stands on its black foreground. Verse,
+    elsewhere, fine print, and the one inquiry, which is the one piece of
+    glass on the page. The rooms are in the header; they are not said twice. Zero display toggles. */}
 <footer class="colophon" transition:persist>
   <picture>
     <source type="image/avif" srcset={photoSrcset(CLOSE, 'avif')} sizes="100vw" />
@@ -49,9 +43,6 @@ const close = photoTiers(CLOSE).gallery;
       </p>
       <p class="colophon__copy">&copy; {currentYear} John D. Williams</p>
     </div>
-    <nav class="colophon__list" aria-label="Core wings">
-      <ul>{wings.map((item) => <li><a href={item.href} class="tap-44">{item.label}</a></li>)}</ul>
-    </nav>
     <nav class="colophon__list" aria-label="Elsewhere">
       <ul>{socialLinks.map((item) => <li><a href={item.url} class="tap-44" target="_blank" rel="noopener noreferrer">{item.name}</a></li>)}</ul>
     </nav>

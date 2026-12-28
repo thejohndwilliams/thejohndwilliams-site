@@ -64,7 +64,7 @@ const steps = [
           data-gov-step={step.id}
         >
           {step.name}
-          {step.checkpoint && <span class="gov-check">HUMAN CHECKPOINT</span>}
+          {step.checkpoint && <span class="gov-check">Human checkpoint</span>}
         </button>
       ))}
     </div>
@@ -78,7 +78,7 @@ const steps = [
         hidden={index === 0 ? undefined : true}
       >
         <p>{step.body}</p>
-        {step.checkpoint && <p class="gov-check">HUMAN CHECKPOINT</p>}
+        {step.checkpoint && <p class="gov-check">Human checkpoint</p>}
       </div>
     ))}
     <p class="gov-escalate" data-gov-escalate>Escalation: ties, rule conflicts and blocked actions go to the Operator. Silence is never approval for an irreversible act.</p>

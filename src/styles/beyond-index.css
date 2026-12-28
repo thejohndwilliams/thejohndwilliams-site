@@ -13,7 +13,7 @@
 .way__link { color: var(--ink-1); }
 .way__name {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+  font-size: var(--fs-sub);
   line-height: 1.2;
 }
 

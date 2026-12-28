@@ -21,7 +21,7 @@
    the first figure 2rem (.beyond-col .beyond-text + * below). */
 .beyond-text h1 {
   margin: 0.5rem 0 1.5rem;
-  font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  font-size: var(--fs-head);
   line-height: 1.08;
   letter-spacing: -0.015em;
 }
@@ -123,7 +123,7 @@
   max-width: 65ch;
   font-size: 1rem;
   line-height: 1.7;
-  color: #868686;
+  color: #8F877D;
   text-wrap: pretty;
 }
 
@@ -180,7 +180,7 @@
   align-items: center;
   min-height: 44px;
   font-size: 1rem;
-  color: #868686;
+  color: #8F877D;
 }
 
 .beyond-return a:hover {
@@ -293,14 +293,14 @@ main > .beyond-section:last-child {
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: rgba(244, 234, 222, 0.62);
+  color: var(--ink-2);
 }
 
 .bfig__cap {
   margin: 0;
   max-width: 36rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.0625rem;
+  font-size: var(--fs-name);
   line-height: 1.35;
   font-weight: 400;
   color: #f4eade;
@@ -335,7 +335,7 @@ main > .beyond-section:last-child {
   border-radius: 0;
   color: var(--ink-1);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 0.9375rem;
   line-height: 1;
   cursor: pointer;
@@ -423,7 +423,7 @@ main > .beyond-section:last-child {
   font-size: 0.9375rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: rgba(244, 234, 222, 0.45);
+  color: var(--ink-3);
   transition: color var(--t-touch) var(--ease-touch);
 }
 
@@ -433,7 +433,7 @@ main > .beyond-section:last-child {
 
 .bfig__readout {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 0.9375rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;

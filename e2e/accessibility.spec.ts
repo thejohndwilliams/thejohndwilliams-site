@@ -22,21 +22,11 @@ test.describe('Accessibility', () => {
   test.describe('Images', () => {
     test('all images have alt text or are decorative', async ({ page }) => {
       await page.goto('/');
-      const images = page.locator('img');
-      const count = await images.count();
-
-      for (let i = 0; i < count; i++) {
-        const img = images.nth(i);
-        const alt = await img.getAttribute('alt');
-        const ariaHidden = await img.getAttribute('aria-hidden');
-        const role = await img.getAttribute('role');
-
-        // Image should have alt text, or be marked as decorative
-        const hasAltText = alt !== null;
-        const isDecorative = ariaHidden === 'true' || role === 'presentation' || alt === '';
-
-        expect(hasAltText || isDecorative).toBe(true);
-      }
+      // Read in one pass: the opening's stills leave the page while it runs.
+      const bare = await page.locator('img').evaluateAll((all) => all
+        .filter((img) => !img.hasAttribute('alt') && img.getAttribute('aria-hidden') !== 'true' && img.getAttribute('role') !== 'presentation')
+        .map((img) => (img as HTMLImageElement).src));
+      expect(bare).toEqual([]);
     });
   });
 

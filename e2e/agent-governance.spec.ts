@@ -31,7 +31,7 @@ test.describe('Agent governance case study', () => {
     await page.keyboard.press('ArrowRight');
     const approval = gate.getByRole('tab', { name: /3 Approval authority/ });
     await expect(approval).toHaveAttribute('aria-selected', 'true');
-    await expect(gate.getByRole('tabpanel')).toContainText('HUMAN CHECKPOINT');
+    await expect(gate.getByRole('tabpanel')).toContainText('Human checkpoint');
     await expect(gate.locator('[data-gov-escalate]')).toContainText('ties, rule conflicts and blocked actions go to the Operator');
   });
 

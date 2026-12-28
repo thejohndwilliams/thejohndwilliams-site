@@ -25,7 +25,7 @@
   margin: 0 0 0.6rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .vg-sev,
@@ -42,10 +42,10 @@
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid rgba(244, 234, 222, 0.16);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
-  color: rgba(244, 234, 222, 0.72);
-  font-size: 0.875rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch), background-color var(--t-touch) var(--ease-touch);
 }
@@ -85,25 +85,25 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 44px;
-  color: rgba(244, 234, 222, 0.8);
+  color: var(--ink-2);
   font-size: 0.9375rem;
   cursor: pointer;
 }
 
 .vg-check input { width: 1.1rem; height: 1.1rem; accent-color: #f4eade; }
-.vg-check input:disabled + span { color: rgba(244, 234, 222, 0.4); }
+.vg-check input:disabled + span { color: var(--ink-3); }
 
 .vg-out__k {
   margin: 0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .vg-out__v {
   margin: 0.25rem 0 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-size: var(--fs-head);
   line-height: 1.1;
   color: #f4eade;
   transition: color var(--t-touch) var(--ease-touch);
@@ -118,15 +118,15 @@
   display: grid;
   gap: 0.4rem;
   max-width: 40rem;
-  color: rgba(244, 234, 222, 0.78);
+  color: var(--ink-2);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
 .vg-cases { margin-top: 0; }
 .vg-cases__cap { caption-side: bottom; text-align: left; padding-top: 0.75rem; }
-.vg-cases__d { color: rgba(244, 234, 222, 0.9); }
-.vg-cases__d.is-blocked { color: #f4eade; font-weight: 600; }
+.vg-cases__d { color: var(--ink-2); }
+.vg-cases__d.is-blocked { color: #f4eade; font-weight: 400; }
 
 .vg-fields { margin-top: 1.5rem; }
 

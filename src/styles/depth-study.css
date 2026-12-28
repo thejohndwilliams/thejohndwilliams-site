@@ -58,7 +58,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(244, 234, 222, 0.62);
+  color: var(--ink-2);
   cursor: pointer;
   min-width: 0;
   min-height: 44px;
@@ -216,7 +216,7 @@
   margin: 0 0 0.85rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: rgba(244, 234, 222, 0.62);
+  color: var(--ink-2);
 }
 
 @media (prefers-reduced-motion: reduce) {

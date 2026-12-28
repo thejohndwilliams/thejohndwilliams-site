@@ -16,7 +16,7 @@
 .xp__title {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  font-size: var(--fs-head);
   line-height: 1.12;
   letter-spacing: -0.01em;
   color: #f4eade;
@@ -45,7 +45,7 @@
 }
 
 .xp-ribbon__name {
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .xp-ribbon__track {
@@ -124,7 +124,6 @@
   gap: 0.45rem;
   padding: 0.3rem 0.6rem 0.3rem 0.4rem;
   border: 1px solid rgba(244, 234, 222, 0.22);
-  border-radius: 999px;
   background: #0f0f0f;
   white-space: nowrap;
   color: #f4eade;
@@ -160,14 +159,14 @@
 
 .xp-flag__mono {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1;
 }
 
 .xp-flag__text {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.9375rem;
-  color: rgba(244, 234, 222, 0.8);
+  color: var(--ink-2);
 }
 
 .xp-ribbon {
@@ -189,10 +188,10 @@
   transform: translateX(-50%);
   font-size: 0.625rem;
   letter-spacing: 0.06em;
-  /* The line passing a year brightens it. Unplayed years stay at #868686
+  /* The line passing a year brightens it. Unplayed years stay at #8F877D
      (5:1 on the page), never faded out: small type keeps AA in every state. */
-  color: #868686;
-  color: color-mix(in srgb, #d8cfbf calc(clamp(0, (var(--play, 1) - var(--x0)) * 40 + 1, 1) * 100%), #868686);
+  color: #8F877D;
+  color: color-mix(in srgb, #d8cfbf calc(clamp(0, (var(--play, 1) - var(--x0)) * 40 + 1, 1) * 100%), #8F877D);
 }
 
 .xp-ribbon__year::before {
@@ -269,15 +268,13 @@
   outline-offset: 4px;
 }
 
-/* Mark tile: hairline square, the company mark inside. */
+/* The company's mark, without a tile round it. */
 .xp-mark {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid rgba(244, 234, 222, 0.14);
-  border-radius: 10px;
-  color: rgba(244, 234, 222, 0.82);
+  color: var(--ink-2);
   transition:
     border-color 220ms linear,
     color 220ms linear,
@@ -306,7 +303,7 @@
 
 .xp-mark__mono {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.25rem;
+  font-size: var(--fs-name);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -320,17 +317,17 @@
 
 .xp-entry__role {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-size: var(--fs-name);
   line-height: 1.2;
   color: #f4eade;
 }
 
 .xp-entry__org {
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 .xp-entry__years {
-  color: #868686;
+  color: #8F877D;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -382,7 +379,7 @@
   max-width: 38rem;
   margin: 0 0 1rem;
   line-height: 1.6;
-  color: rgba(244, 234, 222, 0.82);
+  color: var(--ink-2);
 }
 
 .xp-chips {
@@ -395,12 +392,9 @@
 }
 
 .xp-chip {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(244, 234, 222, 0.16);
-  border-radius: 999px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.2;
-  color: rgba(244, 234, 222, 0.78);
+  color: var(--ink-2);
 }
 
 @media (max-width: 639px) {
@@ -431,13 +425,13 @@
 
 .xp-tools {
   margin: 2rem 0 0;
-  color: rgba(244, 234, 222, 0.7);
+  color: var(--ink-2);
   font-size: 0.9375rem;
 }
 
 .xp-tools__k {
   margin-right: 1rem;
-  color: #a89f8c;
+  color: #C4BBB0;
 }
 
 @media (prefers-reduced-motion: reduce) {

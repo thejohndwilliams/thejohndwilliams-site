@@ -3,7 +3,7 @@
    its single column (case-study-print.css). 2026-12-26. */
 @media screen {
   .enf-block h2, .pl-page .pl-block > h2, .pl-page .pl-plate > h2 {
-    font-size: clamp(1.75rem, 1.4rem + 1.25vw, 2.6rem);
+    font-size: var(--fs-head);
     line-height: 1.08;
     letter-spacing: -0.014em;
     text-wrap: balance;

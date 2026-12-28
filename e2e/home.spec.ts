@@ -16,7 +16,7 @@ test('reduced motion: no frost, every figure finished', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('.hero-frost')).toHaveCount(0);
-  await expect(page.locator('.finding.is-in')).toHaveCount(6);
+  await expect(page.locator('.names__item')).toHaveCount(6);
   await expect(page.locator('.piece__light').first()).toHaveCSS('opacity', '0');
   await context.close();
 });
@@ -61,4 +61,22 @@ test('the archive reads from the keyboard', async ({ page }) => {
   await expect(page.locator('[data-plate]')).toHaveAttribute('href', '/photography/7r51025-enhanced-sr/');
   await page.keyboard.press('End');
   await expect(hand).toHaveAttribute('aria-valuenow', '86');
+});
+
+test('the work is six names and one figure, and the last one chosen stays', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone reads all six in the open');
+  await page.goto('/');
+  const items = page.locator('.names__item');
+  // Put the list mid-screen and let the page come to rest: a name that slides
+  // under a still hand is chosen too, as it should be.
+  await items.nth(3).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'instant' }));
+  await page.waitForFunction(() => new Promise((done) => { const y = scrollY; setTimeout(() => done(scrollY === y), 400); }));
+  await expect(items.nth(0)).toHaveClass(/is-on/);
+  await items.nth(3).locator('.way__name').hover();
+  await expect(items.nth(3)).toHaveClass(/is-on/);
+  await expect(page.locator('.names__item.is-on')).toHaveCount(1);
+  await page.mouse.move(4, 4);
+  await expect(items.nth(3)).toHaveClass(/is-on/);
+  await items.nth(5).locator('a').first().focus();
+  await expect(items.nth(5)).toHaveClass(/is-on/);
 });

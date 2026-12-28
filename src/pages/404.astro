@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GlassPillGL from '../components/GlassPillGL.astro';
 import { navItems } from '../utils/date';
 import { bleedSizes, photoSrcset } from '../utils/photo-src';
 
@@ -10,7 +9,7 @@ const FILE = 'dsc-0329';
 ---
 
 <BaseLayout title="Not Found" noindex={true} description="This page does not exist.">
-  <section class="relative min-h-[70vh] sm:min-h-[75vh] flex items-end overflow-hidden" data-glass-bench data-hero-under>
+  <section class="relative min-h-[70vh] sm:min-h-[75vh] flex items-end overflow-hidden" data-hero-under>
     <picture>
       <source type="image/avif" srcset={photoSrcset(FILE, 'avif')} sizes={bleedSizes(FILE)} />
       <source type="image/webp" srcset={photoSrcset(FILE, 'webp')} sizes={bleedSizes(FILE)} />
@@ -28,7 +27,7 @@ const FILE = 'dsc-0329';
         <p class="eyebrow mb-3 sm:mb-4">404</p>
         <h1 class="t-title mb-4 sm:mb-5 font-serif tracking-tight">Nothing here</h1>
         <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">This page does not exist.</p>
-        <GlassPillGL label="Return home" href="/" variant="c" />
+        <a class="word" href="/"><span class="link-draw">Return home</span></a>
         <nav aria-label="Primary rooms" class="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
           {navItems.map((room) => (
             <a

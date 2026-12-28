@@ -543,12 +543,12 @@ describe('Glass lab bench (Glass Build B v1)', () => {
   });
 });
 
-describe('Glass Build B promotion: hero complications are refractive C', () => {
-  it('home hero carries the bench and both glass pills', () => {
+describe('One piece of glass on a page (2026-12-27)', () => {
+  it('home keeps it for the close: the opening is the photograph and three lines', () => {
     const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    expect(html).toContain('data-glass-bench');
-    expect((html.match(/data-gpill/g) || []).length).toBe(3); // hero pair + footer
-    expect((html.match(/data-variant="c"/g) || []).length).toBe(3);
+    expect((html.match(/data-gpill/g) || []).length).toBe(1); // footer Contact
+    expect((html.match(/data-variant="c"/g) || []).length).toBe(1);
+    expect(html.indexOf('data-gpill')).toBeGreaterThan(html.indexOf('<footer'));
   });
 });
 
@@ -612,14 +612,13 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(work).toContain('Process Controls');
     expect(work).not.toContain('Forecasting tool for enterprise support operations');
   });
-  it('about: the consulting card is retired; one pill under the name', () => {
+  it('about: the consulting card is retired; the way on is a word', () => {
     const about = fs.readFileSync(path.join(distDir, 'about/index.html'), 'utf8');
     expect(about).not.toContain('I take on select consulting work');
     expect(about).not.toContain('Resume (PDF)');
     expect(about).not.toContain('/files/Williams-John-D-Resume.pdf');
-    // Page-level pill removed. Footer Contact remains, so the count
-    // is More + footer. Header Contact is a plain link, not a glass pill.
-    expect((about.match(/data-gpill/g) || []).length).toBe(2);
+    // Only the footer's Contact is glass; More and the header's Contact are words.
+    expect((about.match(/data-gpill/g) || []).length).toBe(1);
     expect(about).toContain('/data/kinetic/earth.json');
     expect(about).not.toContain('/data/kinetic/structure.json');
     expect(about).not.toContain('/data/kinetic/sky.json');
@@ -1072,7 +1071,9 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = fs.readFileSync(path.join(distDir, 'photography/img-6552/index.html'), 'utf8');
     expect(page).toContain('class="mlp-bar"');
     expect(page).toContain('href="/measured-light/?p=img-6552#instrument"');
-    expect(page).toMatch(/Number \d+ of 86 in the archive/);
+    // Its place in the archive is drawn, not counted out in words as well.
+    expect(page).toContain('class="mlp-');
+    expect(page).not.toMatch(/Number \d+ of 86 in the archive/);
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
