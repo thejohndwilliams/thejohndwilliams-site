@@ -22,9 +22,9 @@ async function openViewer(page: Page) {
   } catch {
     // If the controller had not bound yet, the tile's anchor NAVIGATED to
     // the photo detail page (WebKit binds late on CI hardware). Recover.
-    if (!/\/photography\/?$/.test(new URL(page.url()).pathname)) {
+    if (!/\/photography\/archive\/?$/.test(new URL(page.url()).pathname)) {
       await page.goBack();
-      await expect(page).toHaveURL(/\/photography\/?$/);
+      await expect(page).toHaveURL(/\/photography\/archive\/?$/);
       await page.waitForTimeout(1200);
     }
     // force: skip actionability — post-recovery pages keep long-running
@@ -94,7 +94,7 @@ async function assertComposed(page: Page) {
 
 test.describe('Photography lightbox composition (2026-07-02 incident locks)', () => {
   test('composes correctly on direct load', async ({ page }) => {
-    await page.goto('/photography/');
+    await page.goto('/photography/archive/');
     await openViewer(page);
     await assertComposed(page);
   });
@@ -103,6 +103,11 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
     await page.goto('/');
     await page.locator('header a[href="/photography/"]:visible').first().click();
     await expect(page).toHaveURL(/\/photography\/?$/);
+    await page.waitForTimeout(800);
+    await page.locator('.front-door').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await page.locator('.front-door').click();
+    await expect(page).toHaveURL(/\/photography\/archive\/?$/);
     // Let the head swap (and any aborted-transition fallout) settle.
     await page.waitForTimeout(800);
     await openViewer(page);
@@ -116,7 +121,7 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
     // (stale frames; decode pile-ups that killed iOS). Lock the fixed
     // behavior: a settled navigation shows a NEW, fully decoded, untransformed
     // frame, and a rapid burst coalesces to a stable settled frame.
-    await page.goto('/photography/');
+    await page.goto('/photography/archive/');
     await openViewer(page);
     const settled = () =>
       page.evaluate(() => {
@@ -142,7 +147,7 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
   });
 
   test('Escape closes the viewer and restores the chrome', async ({ page }) => {
-    await page.goto('/photography/');
+    await page.goto('/photography/archive/');
     await openViewer(page);
     await page.keyboard.press('Escape');
     await expect(page.locator('#lightbox')).not.toHaveClass(/active/, { timeout: 10000 });
@@ -156,7 +161,7 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
   });
 
   test('Notes action in the placard meets 44px target and opens the photograph room cleanly', async ({ page }) => {
-    await page.goto('/photography/');
+    await page.goto('/photography/archive/');
     await openViewer(page);
     const detail = page.locator('#lightbox-detail');
     const href1 = await detail.getAttribute('href');
@@ -171,13 +176,13 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
     await expect(page.locator('.photo-note')).toBeVisible();
 
     await page.locator('a[data-photo-return]').first().click();
-    await expect(page).toHaveURL(/\/photography\/?$/);
+    await expect(page).toHaveURL(/\/photography\/archive\/?$/);
     const slug = href1!.replace(/^\/photography\/|\/$/g, '');
     await expect(page.locator(`.gallery-item[data-file="${slug}"]`)).toBeFocused({ timeout: 5000 });
   });
 
   test('deep link ?photo=<slug> opens viewer directly, updates frame counter, and clears on Escape', async ({ page }) => {
-    await page.goto('/photography/?photo=7r52326');
+    await page.goto('/photography/archive/?photo=7r52326');
     await expect(page.locator('#lightbox')).toHaveClass(/active/, { timeout: 6000 });
     await expect(page.locator('#lightbox-detail')).toHaveAttribute('href', '/photography/7r52326/');
     await expect(page.locator('#lightbox-count')).toHaveText(/^\d+\s*\/\s*\d+$/);
@@ -185,10 +190,10 @@ test.describe('Photography lightbox composition (2026-07-02 incident locks)', ()
 
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => page.locator('#lightbox-count').textContent(), { timeout: 5000 }).not.toBe(countBefore);
-    await expect(page).toHaveURL(/\/photography\/\?photo=[^&]+$/);
+    await expect(page).toHaveURL(/\/photography\/archive\/\?photo=[^&]+$/);
 
     await page.keyboard.press('Escape');
     await expect(page.locator('#lightbox')).not.toHaveClass(/active/, { timeout: 8000 });
-    await expect(page).toHaveURL(/\/photography\/?$/);
+    await expect(page).toHaveURL(/\/photography\/archive\/?$/);
   });
 });

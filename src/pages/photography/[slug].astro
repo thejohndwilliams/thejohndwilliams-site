@@ -6,7 +6,7 @@ import '../../styles/print-page.css';
 import { getPhotoMeta, formatMetaLine } from '../../utils/photo-meta';
 import { categories, getAllSlugs, getAllSlugsSequential, getPhotoBySlug, getRelatedImages, getPlaceholder } from '../../data/photography';
 import { roomLight, tint } from '../../utils/photo-light';
-import { frameClass, photoSrcset, photoTiers, plateSizes, RELATED_SIZES } from '../../utils/photo-src';
+import { frameClass, photoSrcset, photoTiers, plateSizes } from '../../utils/photo-src';
 
 export function getStaticPaths() {
   return getAllSlugs().map(slug => ({ params: { slug } }));
@@ -25,6 +25,15 @@ const meta = getPhotoMeta(image.file);
 // Still used for the meta description; no longer printed under the title.
 const metaLine = formatMetaLine(meta);
 const related = getRelatedImages(image.file, 4);
+// The row is as wide as its photographs are; a phone shows the first two.
+const relatedR = related.map((r) => { const { hero } = photoTiers(r.file); return hero.w / hero.h; });
+const share = (i: number, of: number[]) => (relatedR[i] / of.reduce((a, b) => a + b, 0));
+const relatedSizes = (i: number) => {
+  const wide = share(i, relatedR);
+  const two = relatedR.slice(0, 2);
+  const phone = i < 2 ? `${Math.ceil(share(i, two) * 100)}vw` : '50vw';
+  return `(max-width: 767px) ${phone}, min(${Math.ceil(wide * 97)}vw, ${Math.ceil(wide * 88)}rem)`;
+};
 
 const SITE = 'https://thejohndwilliams.com';
 
@@ -59,7 +68,7 @@ const jsonLd = {
   isPartOf: {
     '@type': 'ImageGallery',
     name: `${category.name} · Photography by John D. Williams`,
-    url: `${SITE}/photography/#gallery-${category.id}`,
+    url: `${SITE}/photography/archive/#gallery-${category.id}`,
   },
 };
 
@@ -95,15 +104,15 @@ const tall = ratio < 1;
   <section class="print shell relative z-10">
     <div class="print__top">
     <a
-      href="/photography/"
+      href="/photography/archive/"
       data-photo-return={image.file}
       class="print__back"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-      Gallery
+      Archive
     </a>
     {/* What the photograph says while it is held (hold-light.ts). */}
-    <p class="print__says" data-hold-says>Press and hold for its light</p>
+    <p class="print__says" data-hold-says></p>
     </div>
     <div class:list={['print__body', tall ? 'is-tall' : 'is-wide']} style={`--r:${ratio.toFixed(4)}`}>
     <div
@@ -161,7 +170,7 @@ const tall = ratio < 1;
     </div>
     <div class="print__foot">
       <div class="print__words">
-        <p class="print__room"><a href={`/photography/#gallery-${category.id}`}>{category.name}</a></p>
+        <p class="print__room"><a href={`/photography/archive/#gallery-${category.id}`}>{category.name}</a></p>
         <h1 class="font-serif">{image.alt}</h1>
         {image.note && <p class="photo-note">{image.note}</p>}
       </div>
@@ -186,7 +195,7 @@ const tall = ratio < 1;
       <div class="container-wide">
         <h2 class="home-h mb-6">More from {category.name.toLowerCase()}</h2>
         <div class="stagger-children print-more__row">
-          {related.map((rel) => (
+          {related.map((rel, i) => (
             <a
               href={`/photography/${rel.file}/`}
               style={`--r:${(photoTiers(rel.file).hero.w / photoTiers(rel.file).hero.h).toFixed(4)}`}
@@ -196,12 +205,12 @@ const tall = ratio < 1;
                 <source
                   type="image/avif"
                   srcset={photoSrcset(rel.file, 'avif')}
-                  sizes={RELATED_SIZES}
+                  sizes={relatedSizes(i)}
                 />
                 <source
                   type="image/webp"
                   srcset={photoSrcset(rel.file, 'webp')}
-                  sizes={RELATED_SIZES}
+                  sizes={relatedSizes(i)}
                 />
                 <img
                   src={`/images/photography/gallery/${rel.file}.webp`}
@@ -219,6 +228,5 @@ const tall = ratio < 1;
   )}
 
   <script src="../../scripts/photo-detail.ts"></script>
-  <script src="../../scripts/hold-light.ts"></script>
 
 </BaseLayout>

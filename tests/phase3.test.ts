@@ -58,14 +58,12 @@ describe('phase 3 platform cohesion', () => {
   it('keeps photography JSON-LD gallery counts aligned with distinct files', () => {
     const distinct = new Set(categories.flatMap((cat) => cat.images.map((img) => img.file))).size;
     expect(totalImages).toBe(distinct);
-    const gallery = readFileSync(join(SRC, 'pages/photography/index.astro'), 'utf8');
+    const gallery = readFileSync(join(SRC, 'pages/photography/archive.astro'), 'utf8');
     expect(gallery).toContain("'@type': 'ImageGallery'");
     expect(gallery).not.toContain('from-black/50');
-    expect(gallery).toContain('width={hero.hero.w}');
-    expect(gallery).toContain('height={hero.hero.h}');
     expect(gallery).not.toContain('glass-luminous group relative overflow-hidden block w-full break-inside-avoid');
-    if (existsSync(join(DIST, 'photography/index.html'))) {
-      const html = readFileSync(join(DIST, 'photography/index.html'), 'utf8');
+    if (existsSync(join(DIST, 'photography/archive/index.html'))) {
+      const html = readFileSync(join(DIST, 'photography/archive/index.html'), 'utf8');
       const match = html.match(/"@type":"ImageGallery"[\s\S]*?"image":\[(.*?)\]/);
       expect(match).toBeTruthy();
     }

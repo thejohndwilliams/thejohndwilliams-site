@@ -27,7 +27,7 @@ test.describe('Phase 3 surfaces', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page).not.toHaveURL(/7r52326/);
     await page.keyboard.press('Escape');
-    await expect(page).toHaveURL(/\/photography\/?$/);
+    await expect(page).toHaveURL(/\/photography\/archive\/?$/);
   });
 
   test('measured light cycles study photographs from the keyboard', async ({ page }) => {

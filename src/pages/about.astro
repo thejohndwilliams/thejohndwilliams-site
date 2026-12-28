@@ -17,7 +17,6 @@ const waterStill = getPhotoBySlug('7r50680-enhanced-sr');
 if (!lightStill || !waterStill) {
   throw new Error('About stills are missing from photography.ts');
 }
-const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0).toLowerCase()}${alt.slice(1)}`;
 ---
 
 <BaseLayout
@@ -75,25 +74,17 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
           <h2 class="home-h">Background</h2>
           <p>
             A BA in Film and Digital Media from Baylor in 2015, then an MBA in
-            Cybersecurity from Baylor in 2024. Film taught composition,
-            narrative structure and visual communication. I use all three daily.
+            Cybersecurity from Baylor in 2024.
           </p>
           <p>
             I work in operations, risk and controls: process design, escalation
-            discipline and analytics, where reliability is not abstract. The
-            discipline is the point.
-          </p>
-          <p>
-            Film takes raw material and organizes it so someone else can see
-            what you see. Data engineering is the same problem with different
-            inputs. Security makes the invisible visible before it causes damage.
-            Photography notices what is already there.
+            discipline and analytics.
           </p>
         </div>
         <aside class="reveal about-figure lg:order-2">
           <KineticPlate3D category="earth" />
           <KineticPlate category="earth" class="plate-fallback" />
-          <p class="about-caption">Earth · rain-wet leaf</p>
+          <p class="about-caption">Earth</p>
         </aside>
       </div>
     </div>
@@ -111,8 +102,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
             project.
           </p>
           <p>
-            The name comes from a conviction: most of what matters is already in
-            front of us. The work is learning to see it.
+            Most of what matters is already in front of us.
           </p>
         </div>
         <aside class="reveal about-figure lg:order-1">
@@ -122,7 +112,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
             class="block w-full h-auto"
             fallbackTier="gallery"
           />
-          <p class="about-caption">{caption('Light', lightStill.image.alt)}</p>
+          <p class="about-caption">Light</p>
         </aside>
       </div>
     </div>
@@ -135,12 +125,8 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
         <div class="reveal prose max-w-2xl lg:flex-1">
           <h2 class="home-h">Practice</h2>
           <p>
-            I am an Eagle Scout, a nature photographer and a person of faith.
-            I believe in service, in showing up when it is hard, and in doing
-            the work in front of you without waiting for applause.
-          </p>
-          <p>
-            Made things, made visible, in service. That is the whole of it.
+            I am an Eagle Scout and a person of faith. I believe in service, and
+            in showing up when it is hard.
           </p>
         </div>
         <aside class="reveal about-figure lg:order-2">
@@ -150,7 +136,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
             class="block w-full h-auto"
             fallbackTier="gallery"
           />
-          <p class="about-caption">{caption('Water', waterStill.image.alt)}</p>
+          <p class="about-caption">Water</p>
         </aside>
       </div>
     </div>

@@ -1,0 +1,44 @@
+/* The front room (/photography/): one photograph to a screen, on black. */
+.front { display: grid; gap: clamp(5rem, 22vh, 14rem); padding: clamp(5rem, 24vh, 15rem) 0 clamp(6rem, 26vh, 16rem); }
+.front__row { display: flex; justify-content: center; gap: clamp(1.25rem, 5vw, 6rem); width: min(94vw, calc(var(--tall) * var(--sum) + (var(--n, 1) - 1) * clamp(1.25rem, 5vw, 6rem))); margin-inline: auto; --tall: 84svh; }
+.front__row.is-small { --tall: 58svh; }
+.front__row.is-pair { --tall: 80svh; --n: 2; }
+.front__print { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+.front__print a { display: block; aspect-ratio: var(--r); outline-offset: 5px; }
+.front__print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.front__print figcaption { margin-top: 0.85rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: 1.125rem; line-height: 1.3; }
+@media (min-width: 768px) {
+  .front__row.at-right { margin-right: var(--edge); }
+  .front__row.at-left { margin-left: var(--edge); }
+}
+@media (max-width: 767px) {
+  .front { gap: 6rem; padding: 6rem 0; }
+  .front__row, .front__row.is-pair { flex-direction: column; gap: 6rem; width: 100%; }
+  .front__print { flex: none; width: 100%; }
+  .front__print figcaption { padding-inline: var(--gutter); }
+}
+
+/* A photograph arrives slowly. Words and links do not. */
+.front__print.is-waiting a { opacity: 0; }
+.front__print a { transition: opacity 1.6s cubic-bezier(0.33, 0, 0.3, 1); }
+.front__print.is-waiting figcaption { opacity: 0; }
+.front__print figcaption { transition: opacity 0.6s 0.7s linear; }
+@media (prefers-reduced-motion: reduce) { .front__print a, .front__print figcaption { transition: none; } }
+
+/* The door: a strip of the archive, and its name. */
+.front-door { display: block; color: var(--ink-1); outline-offset: -4px; }
+.front-door__strip { display: flex; gap: 0.4rem; height: clamp(84px, 15vh, 150px); overflow: hidden; }
+.front-door__strip picture { flex: none; height: 100%; }
+.front-door__strip img { display: block; width: auto; height: 100%; opacity: 0.5; transition: opacity 0.6s var(--ease-touch); }
+.front-door__name { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 1.5rem; font-size: var(--fs-head); line-height: 1.1; }
+.front-door__name small { color: var(--ink-3); font-size: 1rem; font-variant-numeric: lining-nums; }
+.front-door:focus-visible .front-door__strip img { opacity: 1; }
+@media (hover: hover) { .front-door:hover .front-door__strip img { opacity: 1; } }
+
+.front-verse { padding: clamp(5rem, 18vh, 11rem) 0 0; }
+.front-verse p { max-width: 24em; margin: 0; color: var(--ink-2); font-size: var(--fs-head); line-height: 1.3; text-wrap: balance; }
+
+/* The archive opens on its name. */
+.archive-head { padding-top: calc(var(--header-h, 107px) + clamp(3rem, 9vh, 6rem)); }
+.archive-head h1 { margin: 0; }
+.archive-head + .tone-wall { padding-top: clamp(2.5rem, 6vh, 4.5rem); }

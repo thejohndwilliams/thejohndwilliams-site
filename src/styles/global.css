@@ -2081,7 +2081,10 @@ footer.glass-footer:hover::after { opacity: 1; }
     grid-template-columns: 1fr repeat(3, auto);
     align-items: end;
     gap: clamp(1.75rem, 4vw, 4.5rem);
-    padding-top: 0;
+    padding-top: clamp(9rem, 26vh, 16rem);
+    max-width: none;
+    padding-inline: var(--edge);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.62) 42%, rgba(0, 0, 0, 0));
   }
   .colophon__sign { grid-column: auto; }
   .colophon__list { align-self: start; }
@@ -2226,6 +2229,39 @@ input[type='checkbox'] { color-scheme: dark; accent-color: var(--ink-1); }
    (src/scripts/hold-light.ts, 2026-12-28). The veil is laid over the
    photograph only while it is held; at rest there is nothing here. */
 .hold-veil { position: absolute; pointer-events: none; }
+/* The ring: a spot meter's mark, standing where the light is. It is a button
+   for the keyboard; the hand presses the photograph through it. */
+.light-ring {
+  position: absolute;
+  z-index: 6;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #F4EADE;
+  pointer-events: none;
+  animation: ring-in 1.2s var(--ease-reveal) both;
+  transition: opacity 0.6s linear;
+}
+.light-ring { --halo: rgba(0, 0, 0, 0.34); }
+.light-ring.is-dark { color: #0a0a0a; --halo: rgba(255, 255, 255, 0.3); }
+.light-ring::before, .light-ring::after { content: ''; position: absolute; border-radius: 50%; }
+.light-ring::before { inset: 4px; border: 1.5px solid currentColor; box-shadow: 0 0 0 1.5px var(--halo), inset 0 0 0 1.5px var(--halo); transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); animation: ring-call 4.2s 2.6s ease-in-out 3; }
+.light-ring::after { inset: 23px; background: currentColor; box-shadow: 0 0 0 1.5px var(--halo); }
+.light-ring.is-pressed::before { animation: none; transform: scale(0.46); }
+.light-ring.is-pressed { color: #F4EADE; --halo: rgba(0, 0, 0, 0.34); }
+.light-ring.is-done { opacity: 0; }
+.light-ring:focus-visible { outline: 2px solid #F4EADE; outline-offset: 2px; }
+@keyframes ring-in { from { opacity: 0; scale: 1.7; } }
+@keyframes ring-call { 0%, 60%, 100% { transform: none; } 24% { transform: scale(0.62); } }
+@media (prefers-reduced-motion: reduce) { .light-ring, .light-ring::before { animation: none; } }
+@media (hover: hover) and (pointer: fine) {
+  img[data-hold-light] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none'%3E%3Ccircle cx='18' cy='18' r='15.5' stroke='%23000' stroke-opacity='.45' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='15.5' stroke='%23F4EADE' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%23F4EADE'/%3E%3C/svg%3E") 18 18, pointer; }
+  img[data-hold-light][data-held] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none'%3E%3Ccircle cx='18' cy='18' r='7.5' stroke='%23000' stroke-opacity='.45' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='7.5' stroke='%23F4EADE' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%23F4EADE'/%3E%3C/svg%3E") 18 18, pointer; }
+}
 img[data-hold-light] {
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -2277,7 +2313,8 @@ img[data-hold-light] {
     radial-gradient(ellipse 64% 78% at 0% 100%, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0) 100%),
     linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.72) 20%, rgba(0, 0, 0, 0.22) 46%, rgba(0, 0, 0, 0) 66%);
 }
-.opening__lockup { position: relative; z-index: 10; width: 100%; padding-bottom: 2rem; }
+.opening__lockup { position: relative; z-index: 10; width: 100%; padding-bottom: 2rem; pointer-events: none; }
+.opening__lockup :is(a, button) { pointer-events: auto; }
 .opening__lockup h1 { margin: 0 0 0.75rem; }
 .opening__foot { min-height: 6.4rem; line-height: 1.625; }
 .opening__foot p { margin: 0; max-width: 36rem; }

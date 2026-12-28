@@ -15,13 +15,13 @@ const { series } = Astro.props;
 const wall = {
   'one-light': {
     title: 'One light',
-    line: 'Eight photographs. In each, less than a tenth of the frame is light.',
+    line: 'Less than a tenth of each frame is light.',
     hung: ONE_LIGHT,
     plates: 'light',
   },
   'two-lights': {
     title: 'Two lights',
-    line: 'Eight photographs. In each, the shadows are blue and the light is warmer.',
+    line: 'The shadows are blue and the light is warmer.',
     hung: TWO_LIGHTS,
     plates: 'split',
   },
@@ -81,7 +81,6 @@ const rows = wall.hung.map(({ file, title }) => {
             <a class="piece__tones" href={`/measured-light/?p=${r.file}#instrument`} aria-label={`Measure the tones of ${r.title}`}>
               {r.tones.map((t) => <span style={`flex-grow:${t.s};background:${t.c}`}></span>)}
             </a>
-            <small>Its tones, black to white</small>
           </div>
         </div>
       </li>

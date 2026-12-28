@@ -96,6 +96,8 @@ const jsonLd = {
         height={hero.hero.h}
         alt={alt.get(HERO)}
         class="ml-hero__img opening__img"
+        data-hold-light
+        draggable="false"
         data-bleed-short
         fetchpriority="high"
         decoding="async"
@@ -114,12 +116,11 @@ const jsonLd = {
 
   <article class="ml-col" data-ml-page>
     <p class="ml-lede">
-      Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white. Here every pixel of the finished photographs is measured against them.
+      Ansel Adams and Fred Archer divided a photograph's tones into eleven zones, from total black to paper white. Here they are measured in my own.
     </p>
 
     <section class="ml-block" id="instrument" aria-labelledby="instrument-h">
       <h2 class="ml-h" id="instrument-h">One zone at a time</h2>
-      <p class="ml-copy">Choose a value and the photograph keeps only the pixels that live there. Point anywhere in the frame to read it; press to lift that zone out.</p>
 
       <figure class="ml-instrument" data-ml-instrument>
         <div class="ml-picks" role="group" aria-label="Photograph to measure" data-ml-picks hidden>
@@ -166,7 +167,7 @@ const jsonLd = {
 
     <section class="ml-block" id="archive" aria-labelledby="archive-h">
       <h2 class="ml-h" id="archive-h">The archive, darkest to lightest</h2>
-      <p class="ml-copy">All {N} photographs on this site, one slice of each, by average lightness.</p>
+      <p class="ml-copy">One slice of each photograph on this site.</p>
 
       <figure class="ml-band" data-ml-band data-kind="light">
         <div class="ml-band__strip">
@@ -194,7 +195,7 @@ const jsonLd = {
 
     <section class="ml-block" id="light-map" aria-labelledby="light-map-h">
       <h2 class="ml-h" id="light-map-h">Where the light falls</h2>
-      <p class="ml-copy">The brightest part of every photograph, Zone VII and above, laid over one another. Not a picture anyone made. It is where this archive keeps its light.</p>
+      <p class="ml-copy">The brightest part of every photograph, laid over one another.</p>
       <div class="ml-pair">
       <figure class="ml-map">
         <picture>
@@ -215,7 +216,7 @@ const jsonLd = {
 
     <section class="ml-block" id="split" aria-labelledby="split-h">
       <h2 class="ml-h" id="split-h">The color of the dark and the light</h2>
-      <p class="ml-copy">Each photograph's light above its shadows, from the coolest light over warm shadows to the warmest light over cool ones.</p>
+      <p class="ml-copy">Each photograph's light, above its shadows.</p>
 
       <figure class="ml-band ml-band--split" data-ml-band data-kind="split" data-order={JSON.stringify(sp.order)}>
         <div class="ml-band__strip">
@@ -243,7 +244,7 @@ const jsonLd = {
         <div><dt>Shadows that lean blue</dt><dd>{sp.shadowsBlue} of {sp.measured}</dd></div>
         <div><dt>Light that leans warm</dt><dd>{sp.lightWarm} of {sp.measured}</dd></div>
       </dl>
-      <p class="ml-copy">Some of that is the world: low sun is warm and open shade is blue. Some of it is the grade. The measurement cannot separate the two, but it shows the pairing holds across most of the archive.</p>
+      <p class="ml-copy">Low sun is warm and open shade is blue, so some of this is the world and some is the grade. The measurement cannot separate the two.</p>
     </section>
 
     <section class="ml-block" id="reading" aria-labelledby="reading-h">
@@ -253,7 +254,6 @@ const jsonLd = {
         <div><dt>Pixels at Zone IX or X, about one in {inN(top)}</dt><dd>{pct(top, 1)}</dd></div>
         <div><dt>Photographs with the median pixel at Zone II or darker</dt><dd>{keyLowCount} of {N}</dd></div>
       </dl>
-      <p class="ml-copy">The archive lives in the lower third of the scale. Light is rationed, and most of each frame is given to the dark around it.</p>
     </section>
 
     <section class="ml-block ml-method" id="method" aria-labelledby="method-h">

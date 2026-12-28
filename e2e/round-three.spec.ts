@@ -23,7 +23,7 @@ test('the bar steps aside going down and comes back going up', async ({ page }) 
 });
 
 test('closing a photograph deep in the gallery returns to the same place, with the bar', async ({ page }) => {
-  await page.goto('/photography/');
+  await page.goto('/photography/archive/');
   const tile = page.locator('.gallery-item').nth(24);
   await tile.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy({ top: 60, behavior: 'instant' }));
@@ -45,7 +45,7 @@ test('closing a photograph deep in the gallery returns to the same place, with t
 });
 
 test('a shared link to one photograph closes onto that photograph', async ({ page }) => {
-  await page.goto('/photography/?photo=dscf0671');
+  await page.goto('/photography/archive/?photo=dscf0671');
   await expect(page.locator('#lightbox')).toHaveClass(/active/, { timeout: 10000 });
   await page.waitForTimeout(300);
   await page.keyboard.press('Escape');
@@ -67,14 +67,14 @@ test('Gallery returns to the photograph, however deep it hangs', async ({ page }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/photography/dscf0671/');
   await page.locator('.print__back').click();
-  await page.waitForURL(/\/photography\/$/);
+  await page.waitForURL(/\/photography\/archive\/$/);
   const tile = page.locator('.gallery-item[data-file="dscf0671"]');
   await expect(tile).toBeFocused({ timeout: 5000 });
   await expect(tile).toBeInViewport({ ratio: 0.6 });
 });
 
 test('a carried photograph leaves nothing behind', async ({ page }) => {
-  await page.goto('/photography/');
+  await page.goto('/photography/archive/');
   const link = page.locator('#one-light .piece__title').first();
   await link.scrollIntoViewIfNeeded();
   await link.click();
@@ -88,7 +88,7 @@ test('a carried photograph leaves nothing behind', async ({ page }) => {
 
 test('an open print keeps its light while the others step back', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/photography/');
+  await page.goto('/photography/archive/');
   const wall = page.locator('#one-light');
   await wall.scrollIntoViewIfNeeded();
   await expect.poll(() => wall.locator('.wall-map i').first().evaluate((el) => getComputedStyle(el).getPropertyValue('--seen'))).toBe('1.00');
