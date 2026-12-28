@@ -194,6 +194,51 @@ buttons, and nothing said twice. So:
 - Before adding, take something away. If a page is better without a thing, the
   thing was the problem.
 
+## One opening
+
+Adopted 2026-12-28 (`.opening` in `global.css`). Home, Photography, Work, About
+and Measured Light open the same way: the photograph runs to the top edge, the
+menu rests on it, and the title stands in one place, one height, one foot. The
+foot keeps its room where a page has nothing to say there, so the title does not
+move from room to room. The frost stays Home's alone. A bright photograph gets
+shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
+line stands level with the last name and never moves.
+
+## Captions
+
+Owner, 2026-12-28: photograph titles must not read as AI. Checked against how
+photographers title their own work: Sugimoto ("Caribbean Sea, Jamaica, 1980"),
+Kenna ("Abandoned Mill, Hebden Bridge, West Yorkshire, England. 1983"), Soth
+("Cemetery, Fountain City, WI, 2002"). They name the thing, the place and the
+year, and stop. Luxury houses label a product the same way: its name, then its
+material. Their brochure copy ("a serene sanctuary") is not a model for us.
+
+- A title is a plain noun: what it is, and where if that is known for certain.
+  At most five words.
+- No verb of feeling given to weather or light: nothing breathes, bleeds,
+  drifts, smolders, thins or emerges. No "lone", "luminous", "ember".
+- A note adds a fact the title does not: the place, the date, what stands at
+  the edge of the frame. It never says what the picture means.
+- Places and dates come from John, a legible sign, or the camera record.
+  Otherwise leave them out.
+
+## Hold a photograph
+
+Adopted 2026-12-28 (`src/scripts/hold-light.ts`). The site's one signature.
+Press and hold a photograph on its own page or in the viewer and the light under
+the hand stays; the rest falls to a trace of itself; move, and the light moves;
+let go, and the photograph returns.
+
+- The photograph is never redrawn, filtered or dimmed. A veil of black with
+  holes in it is laid over it, only while it is held.
+- Nothing shows at rest except one line of words above the print. No button, no
+  badge, no panel, no autoplay.
+- A hand on black is given the brightest light the frame has.
+- The measured bar beneath a print is the same control: point at a tone, or walk
+  it with the arrow keys.
+- A finger that moves within 200ms is scrolling. Reduced motion changes at once.
+- Do not add it to a photograph that is a link or an opening.
+
 ## Beyond is a list
 
 `/beyond/` is one photograph and five names (`src/data/beyond.ts`). Point at a

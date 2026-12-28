@@ -8,7 +8,7 @@
 // invent pixels. Where this still falls short of a phone DPR slot, the photo
 // is listed for re-export from the master rather than upscaled here.
 import sharp from 'sharp';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -17,16 +17,24 @@ const srcDir = join(root, 'public/images/photography/hero');
 const outDir = join(root, 'public/images/photography/portrait');
 mkdirSync(outDir, { recursive: true });
 
-const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066'];
+const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr'];
+/** Where the crop starts, as a share of the width, when the eye chose better
+ *  than the attention strategy: the arch and its peak, not the bright sky. */
+const LEFT = { '7r50674-enhanced-sr': 0.03 };
 
 for (const f of HEROES) {
+  // A crop that is already on the site is never encoded again (/images is
+  // immutable). Delete the pair and give it a new name to change one.
+  if (existsSync(join(outDir, `${f}.avif`))) continue;
   const src = join(srcDir, `${f}.webp`);
   const meta = await sharp(src).metadata();
   const srcW = meta.width || 0;
   const srcH = meta.height || 0;
   const maxW = Math.floor(Math.min(srcW, srcH * 3 / 4));
   const maxH = Math.floor(maxW * 4 / 3);
-  const cropped = sharp(src).resize(maxW, maxH, {
+  const cropped = f in LEFT
+    ? sharp(src).extract({ left: Math.round(srcW * LEFT[f]), top: Math.round((srcH - maxH) / 2), width: maxW, height: maxH })
+    : sharp(src).resize(maxW, maxH, {
     fit: 'cover',
     position: sharp.strategy.attention,
     withoutEnlargement: true,

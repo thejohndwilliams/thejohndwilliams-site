@@ -67,7 +67,18 @@
     transition: opacity 0.6s linear;
   }
   .way__plate picture { width: auto; }
-  .way__plate .ways__line { margin-top: 0.8rem; }
+  /* The photographs keep their own shapes, so the line does not hang from
+     them: it stands level with the last name and never moves. */
+  .ways__rest, .way__plate { height: calc(var(--wall-h) + 2.6rem); }
+  .ways__line, .way__plate .ways__line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0.42rem 0;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
   .way__plate { opacity: 0; pointer-events: none; }
   .way.is-on .way__plate { opacity: 1; pointer-events: auto; }
   .ways:has(.way.is-on) .ways__rest { opacity: 0; }

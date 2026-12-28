@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import zoneData from '../data/zones.json';
 import { categories } from '../data/photography';
 import { ROMAN, ZONE_NAME, pooledShares, pct, zoneOf, lean } from '../utils/zones';
-import { photoSrcset, photoTiers } from '../utils/photo-src';
+import { photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import '../styles/measured-light.css';
 
 // /measured-light/. The Zone System measured in the archive itself. Every
@@ -78,13 +78,16 @@ const jsonLd = {
   ogImageWidth={1200}
   ogImageHeight={630}
   lcpImage={HERO}
+  lcpImagePortrait={HERO}
   lcpImageSizes="100vw"
   bodyClass="page-measured-light"
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <section class="ml-hero hero-bleed relative overflow-hidden" data-hero-under>
+  <section class="ml-hero hero-bleed opening" data-hero-under>
     <picture>
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset(HERO, 'avif')} sizes={portraitSizes(HERO)} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset(HERO, 'webp')} sizes={portraitSizes(HERO)} />
       <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes="100vw" />
       <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes="100vw" />
       <img
@@ -92,17 +95,22 @@ const jsonLd = {
         width={hero.hero.w}
         height={hero.hero.h}
         alt={alt.get(HERO)}
-        class="ml-hero__img block w-full h-auto"
+        class="ml-hero__img opening__img"
         data-bleed-short
         fetchpriority="high"
         decoding="async"
       />
     </picture>
+    <div class="opening__shade"></div>
+    <div class="opening__scrim"></div>
+    <div class="hero-lockup opening__lockup">
+      <div class="reveal">
+        <p class="eyebrow verb">A study in eleven values</p>
+        <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
+        <div class="opening__foot"></div>
+      </div>
+    </div>
   </section>
-  <div class="photo-hero-lockup">
-    <p class="eyebrow mb-3 sm:mb-4">A study in eleven values</p>
-    <h1 class="t-title font-serif tracking-tight">{pageTitle}</h1>
-  </div>
 
   <article class="ml-col" data-ml-page>
     <p class="ml-lede">

@@ -31,7 +31,7 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
   lcpImageSizes={bleedSizes('john-portrait-bw')}
 >
   <!-- HERO - Portrait with full-bleed image. Width stops at the bitmap. -->
-  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero relative py-10 sm:py-16 md:py-24 overflow-hidden']} data-hero-under>
+  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero opening']} data-hero-under>
     <picture>
       <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('john-portrait-bw', 'avif')} sizes={portraitSizes('john-portrait-bw')} />
       <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('john-portrait-bw', 'webp')} sizes={portraitSizes('john-portrait-bw')} />
@@ -53,23 +53,16 @@ const caption = (element: string, alt: string) => `${element} · ${alt.charAt(0)
         fetchpriority="high"
       />
     </picture>
-    <div class="hero-scrim-left absolute inset-0"></div>
-    {/* Phones: the portrait crop puts the white ground behind the name and
-        the More pill, where the side scrim cannot reach. A second scrim,
-        phone only, darkens the top and fades to nothing (attenuation law:
-        no opacity on the image, no solid start). */}
-    <div class="absolute inset-0 sm:hidden" style="background-image: linear-gradient(to bottom, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.5) 45%, rgba(10,10,10,0.18) 75%, rgba(10,10,10,0) 100%);"></div>
-    <!-- (removed) duplicate hero grain: global body::before already supplies film grain across the whole site -->
-    <div class="relative z-10 container-narrow">
-      <div class="reveal max-w-2xl">
+    <div class="opening__shade"></div>
+    <div class="opening__scrim"></div>
+    <div class="hero-lockup opening__lockup">
+      <div class="reveal">
         <p class="eyebrow verb">Rising</p>
-        <h1 class="about-name mb-3 font-serif tracking-tight">John D. <span>Williams</span></h1>
-        <p class="text-base leading-relaxed max-w-xl mb-6 sm:mb-8">Film, then business, then operations.</p>
-      </div>
-      {/* More stays under the name. The page-level pill is gone:
-          the footer Contact is on this page. */}
-      <div class="reveal reveal-delay-2 flex">
-        <a class="word" href="/"><span class="link-draw">More<span class="sr-only"> from John D. Williams</span></span></a>
+        <h1 class="t-title font-serif tracking-tight">John D. Williams</h1>
+        <div class="opening__foot">
+          <p>Film, then business, then operations.</p>
+          <a class="word" href="/"><span class="link-draw">More<span class="sr-only"> from John D. Williams</span></span></a>
+        </div>
       </div>
     </div>
   </section>

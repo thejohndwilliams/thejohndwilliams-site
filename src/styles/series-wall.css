@@ -112,7 +112,6 @@
 /* Mostly landscapes: a little lower, so two hang in view. */
 .wall.is-wide { --print: min(54vh, 540px); }
 /* The first series starts under the title, not a section away from it. */
-.photo-hero-lockup + .series { padding-top: 1.5rem; }
 .photo-rooms { margin-top: clamp(4rem, 11vh, 7rem); }
 
 /* The proof as two swatches: the shadows of this frame and its light. */

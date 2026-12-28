@@ -156,12 +156,28 @@ describe('Rows hung flush', () => {
   });
 });
 
+describe('One opening for every room', () => {
+  const pages = ['index', 'photography/index', 'work', 'about', 'measured-light'];
+  it('hangs the photograph, the scrim and the title the same way on each', () => {
+    for (const p of pages) {
+      const src = read(`src/pages/${p}.astro`);
+      for (const part of ['data-hero-under', 'opening__scrim', 'hero-lockup opening__lockup', 'opening__foot']) {
+        expect(src.split(part).length - 1, `${p}: ${part}`).toBe(1);
+      }
+    }
+  });
+  it('takes its height from one rule', () => {
+    const css = read('src/styles/global.css') + read('src/styles/home.css') + read('src/styles/measured-light.css');
+    expect(css.match(/min\(92vh, 70rem\)/g)?.length).toBe(2);
+    expect(css).not.toMatch(/\.(home-hero|about-hero|ml-hero)\b[^{]*\{[^}]*min-height/);
+  });
+});
+
 describe('One left edge', () => {
   it('every lockup, container and the header share the same shell', () => {
     const css = read('src/styles/global.css');
     expect(css).toMatch(/--edge: calc\(max\(0px, \(100vw - var\(--shell\)\) \/ 2\) \+ var\(--gutter\)\)/);
     expect(css).toMatch(/\.nav-shell \{[^}]*max-width: var\(--shell\)/);
     expect(css).toMatch(/\[class\]\.hero-lockup \{[^}]*max-width: var\(--shell\)/);
-    expect(read('src/styles/phase3.css')).toMatch(/\.photo-hero-lockup \{[^}]*max-width: var\(--shell\)/);
   });
 });

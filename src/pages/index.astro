@@ -39,7 +39,7 @@ const charities = [
       exception to the unwashed-hero rule, on Home only). The frost is a still
       of the photograph's own light until src/scripts/hero-frost.ts takes over.
       Phone art direction keeps its own crop. */}
-  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero relative flex items-end overflow-hidden']} data-hero-under data-frost data-home>
+  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero opening']} data-hero-under data-frost data-home>
     <picture>
       <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('7r52326', 'avif')} sizes={portraitSizes('7r52326')} />
       <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('7r52326', 'webp')} sizes={portraitSizes('7r52326')} />
@@ -74,14 +74,12 @@ const charities = [
         </picture>
       ))}
     </div>
-    <div class="home-hero__scrim"></div>
-    <div class="hero-lockup relative z-10 w-full pb-10 sm:pb-12">
-      <div class="reveal max-w-2xl">
+    <div class="opening__scrim"></div>
+    <div class="hero-lockup opening__lockup">
+      <div class="reveal">
         <p class="eyebrow verb">making visible</p>
-        <h1 class="t-display mb-3 font-serif tracking-tight">John D. Williams</h1>
-        <p class="text-base leading-relaxed max-w-xl">
-          Operations, risk and controls. Fine-art photographer.
-        </p>
+        <h1 class="t-display font-serif tracking-tight">John D. Williams</h1>
+        <div class="opening__foot"><p>Operations, risk and controls. Fine-art photographer.</p></div>
       </div>
 
     </div>
