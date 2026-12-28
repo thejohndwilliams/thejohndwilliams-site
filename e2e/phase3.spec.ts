@@ -38,4 +38,20 @@ test.describe('Phase 3 surfaces', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('.ml-pick').nth(1)).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('a photograph chosen before the first has drawn keeps its place', async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((r) => { release = r; });
+    await page.route('**/images/photography/gallery/*.webp', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/measured-light/', { waitUntil: 'commit' });
+    await expect(page.locator('[data-ml-picks]')).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await page.locator('[data-ml-instrument]').scrollIntoViewIfNeeded();
+    release();
+    await expect(page.locator('.ml-pick').nth(2)).toHaveAttribute('aria-pressed', 'true');
+  });
 });

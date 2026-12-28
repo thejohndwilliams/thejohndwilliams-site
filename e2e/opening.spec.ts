@@ -7,6 +7,12 @@ test('the title stands in one place from room to room', async ({ page }) => {
   const seen: { path: string; height: number; foot: number; left: number }[] = [];
   for (const path of ['/', '/photography/', '/work/', '/about/', '/measured-light/']) {
     await page.goto(path);
+    // Reduced motion turns every change into a 0.01ms transition, the fluid root
+    // size included, so a reading in the same frame can still be the old one.
+    await page.evaluate(async () => {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await Promise.allSettled(document.documentElement.getAnimations().map((a) => a.finished));
+    });
     seen.push({
       path,
       ...(await page.evaluate(() => {
@@ -18,9 +24,7 @@ test('the title stands in one place from room to room', async ({ page }) => {
   }
   for (const s of seen) {
     expect(Math.abs(s.height - seen[0].height), s.path).toBeLessThan(1);
-    // Home's name is set larger, so its line box rounds a pixel or so apart
-    // (1.5156px on Linux Chromium). Two pixels is still one place.
-    expect(Math.abs(s.foot - seen[0].foot), s.path).toBeLessThan(2);
+    expect(Math.abs(s.foot - seen[0].foot), s.path).toBeLessThan(1.5);
     expect(Math.abs(s.left - seen[0].left), s.path).toBeLessThan(1);
   }
 });
