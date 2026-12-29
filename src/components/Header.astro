@@ -164,6 +164,16 @@ const withSlash = (href: string) => (href.endsWith('/') ? href : `${href}/`);
     }
   }
 
+  // A menu item that was clicked does not keep the keyboard's focus square on
+  // the next page (John's screenshot, 2026-12-29). detail is 0 for a key press,
+  // so a keyboard reader keeps the ring and the place.
+  let clicked = false;
+  document.addEventListener('click', (e) => { clicked = e.detail > 0; }, { capture: true });
+  document.addEventListener('astro:after-swap', () => {
+    const at = document.activeElement;
+    if (clicked && at instanceof HTMLElement && at.closest('#site-header')) at.blur();
+  });
+
   updateActiveNav();
   initGlassHeader();
   document.addEventListener('astro:after-swap', () => {

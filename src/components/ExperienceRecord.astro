@@ -7,7 +7,12 @@
 // Simple Icons (CC0 paths); Pennies to Dollars from its own logo file; all
 // monochrome. Baylor is a Garamond monogram in the same tile.
 import { RECORD, TOOLS, RIBBON_START, monthIndex, yearsLabel } from '../data/experience';
+import { photoSrcset } from '../utils/photo-src';
 import '../styles/experience.css';
+
+// The passage: one photograph held still while the verse gives way to the title
+// of the record, in the same place (John, 2026-12-29).
+const PASSAGE = 'dscf0985-wide';
 
 const now = new Date();
 const nowIdx = (now.getUTCFullYear() - RIBBON_START) * 12 + now.getUTCMonth();
@@ -32,12 +37,27 @@ const entries = RECORD.map((e) => ({
 ---
 
 <section class="xp section-light" id="record" data-xp aria-labelledby="xp-title">
-  <div class="container-wide">
-    <div class="xp__head reveal">
-      <h2 id="xp-title" class="xp__title font-serif">Film, then business, then operations.</h2>
-      <a class="word work-print-hide" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
+  <div class="passage" data-passage>
+    <div class="passage__stage">
+      <picture class="passage__pic">
+        <source type="image/avif" srcset={photoSrcset(PASSAGE, 'avif')} sizes="max(100vw, 160vh)" />
+        <source type="image/webp" srcset={photoSrcset(PASSAGE, 'webp')} sizes="max(100vw, 160vh)" />
+        <img src={`/images/photography/hero/${PASSAGE}.webp`} alt="One rider on a crossing, alone on the road at night" data-bleed-short loading="lazy" decoding="async" />
+      </picture>
+      <div class="passage__words container-wide">
+        <div class="passage__verse">
+          <p class="font-serif">Here am I. Send me.</p>
+          <small>Isaiah 6:8</small>
+        </div>
+        <div class="passage__title xp__head">
+          <h2 id="xp-title" class="xp__title font-serif">Film, then business, then operations.</h2>
+          <a class="word work-print-hide" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
+        </div>
+      </div>
     </div>
+  </div>
 
+  <div class="container-wide xp__body">
     <figure class="xp-ribbon" data-xp-ribbon aria-hidden="true">
       {(['work', 'study'] as const).map((lane) => (
         <div class="xp-ribbon__lane" data-lane={lane}>
@@ -86,6 +106,13 @@ const entries = RECORD.map((e) => ({
           <div class="xp-item__what">
             <p class="xp-item__line">{e.line}</p>
             <p class="xp-item__areas">{e.chips.join(', ')}</p>
+            {e.works && (
+              <p class="xp-item__works">
+                {e.works.map((w) => (
+                  <a class="link-draw" href={w.href} target="_blank" rel="noopener noreferrer">{w.title}</a>
+                ))}
+              </p>
+            )}
           </div>
           <p class="xp-item__years">{e.years}</p>
         </li>

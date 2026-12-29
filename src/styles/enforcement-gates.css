@@ -53,7 +53,7 @@
 .enf-stepper__k,
 .enf-key {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-3);
 }
 
@@ -68,7 +68,7 @@
 .enf-meta dd {
   margin: 0.4rem 0 0;
   color: var(--ink-1);
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 /* Lede: one quantified sentence, bound to the figure. */
@@ -121,7 +121,7 @@
 
 .enf-stat__sub {
   margin-top: 0.5rem !important;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   line-height: 1.4 !important;
   color: #8F877D;
   font-variant-numeric: tabular-nums;
@@ -348,7 +348,7 @@
   margin-top: 0.75rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #8F877D;
   font-variant-numeric: lining-nums;
 }
@@ -362,7 +362,7 @@
   color: var(--ink-2);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-style: normal;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   cursor: pointer;
   transition: border-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch);
 }
@@ -530,7 +530,7 @@
   padding: 0;
   list-style: none;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -636,7 +636,7 @@
   left: 0;
   top: -0.3rem;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 2.25rem;
+  font-size: var(--fs-head);
   line-height: 1;
   color: #f4eade;
   font-variant-numeric: lining-nums;
@@ -663,7 +663,7 @@
   margin: 0 0 2rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .enf-table th,
@@ -685,7 +685,7 @@
 
 .enf-table thead th {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: #8F877D;
 }
@@ -704,7 +704,7 @@
 
 .enf-return a {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #8F877D;
 }
 
@@ -716,7 +716,7 @@
 .enf-next { margin-top: clamp(4.5rem, 12vh, 7.5rem); }
 .enf-next__link { display: inline-flex; flex-direction: column; gap: 0.5rem; min-height: 44px; color: var(--ink-1); }
 .enf-next__link:focus-visible { outline: 1px solid var(--ink-1); outline-offset: 6px; }
-.enf-next__k { color: var(--ink-3); font-size: 0.9375rem; }
+.enf-next__k { color: var(--ink-3); font-size: var(--fs-small); }
 .enf-next__title {
   font-family: 'EB Garamond', Georgia, serif;
   font-size: var(--fs-head);
@@ -733,7 +733,7 @@
 .enf-license {
   margin-top: 2rem;
   color: #C4BBB0;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.6;
 }
 
@@ -765,17 +765,17 @@
 .enf-rule__k {
   margin: 0 0 0.75rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem; color: #C4BBB0;
+  font-size: var(--fs-small); color: #C4BBB0;
 }
 .enf-rule__v { margin: 0 0 1rem; font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); line-height: 1.35; color: #f4eade; }
-.enf-rule__n { margin: 0; font-variant-numeric: tabular-nums lining-nums; color: #f4eade; font-size: 0.9375rem; }
+.enf-rule__n { margin: 0; font-variant-numeric: tabular-nums lining-nums; color: #f4eade; font-size: var(--fs-small); }
 .enf-rule--quiet .enf-rule__v { color: var(--ink-2); }
 
 .enf-appeal { margin: 2rem 0 2.25rem; display: grid; gap: 1.25rem; }
 .enf-appeal__k {
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem; color: #C4BBB0;
+  font-size: var(--fs-small); color: #C4BBB0;
 }
 .enf-appeal__cells { display: flex; flex-wrap: wrap; gap: 4px; }
 .enf-appeal__cell {
@@ -786,7 +786,7 @@
 /* Wins = solid ivory; loses = an ivory outline over the ground. */
 .enf-appeal__cell.is-appeal { background: transparent; box-shadow: inset 0 0 0 1.5px #f4eade; }
 .enf-appeal__cell.is-wrong.is-appeal { background: #f4eade; box-shadow: none; }
-.enf-appeal__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: var(--ink-2); font-size: 0.9375rem; }
+.enf-appeal__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: var(--ink-2); font-size: var(--fs-small); }
 .enf-appeal__legend li { display: inline-flex; align-items: center; gap: 0.6rem; }
 
 /* Wide figures inside a measured block: the article is an inline-size
@@ -798,7 +798,7 @@
 .enf-prov {
   margin-top: 1.25rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.6;
   color: #C4BBB0;
   overflow-wrap: anywhere;

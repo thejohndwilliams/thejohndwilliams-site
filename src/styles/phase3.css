@@ -8,7 +8,7 @@
 .case-meta__idx {
   margin: 0 0 0.85rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -39,7 +39,7 @@
 .eval-kpi__k {
   margin: 0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -70,7 +70,7 @@
 
 .eval-heat th {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
   font-weight: 400;
 }
@@ -86,7 +86,7 @@
   background: #0a0a0a;
   color: #8F877D;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   cursor: pointer;
 }
 
@@ -114,7 +114,7 @@
   min-height: 1.5rem;
   margin: 0.75rem 0 0;
   color: #8F877D;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .eval-trend {
@@ -158,7 +158,7 @@
   background: transparent;
   color: #f4eade;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .eval-trace {
@@ -215,7 +215,7 @@
 
 .eval-trace__k {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 

@@ -158,7 +158,7 @@
 .grown-again-msg,
 .grown-fail p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #f4eade;
 }
 
@@ -211,13 +211,13 @@
   margin-left: auto;
   color: #8F877D;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
 }
 
 .grown-switch-label {
   margin-right: 4px;
   color: #8F877D;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .grown-inside {
@@ -239,7 +239,7 @@
 .grown-legend {
   margin: 8px 0 0;
   color: #C4BBB0;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
 
@@ -253,7 +253,7 @@
 .grown-hint {
   margin-top: 8px;
   color: #8F877D;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 
@@ -291,7 +291,7 @@
   border-radius: 50%;
   color: #C4BBB0;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
 }
 
 .grown-step.is-current::before {
@@ -328,7 +328,7 @@
 
 .grown-facts-list dt {
   color: #C4BBB0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .grown-facts-list dd {
@@ -336,7 +336,7 @@
   margin: 0;
   color: #f4eade;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -344,7 +344,7 @@
 .grown-colophon {
   margin-top: 16px;
   color: #8F877D;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.55;
 }
 

@@ -24,3 +24,18 @@ test('an old address for the gallery lands in the archive', async ({ page }) => 
   await expect(page).toHaveURL(/\/photography\/archive\/\?photo=dscf0671$/);
   await expect(page.locator('#lightbox')).toHaveClass(/active/, { timeout: 10000 });
 });
+
+test('on a wide screen the verse is written on the closing photograph', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'a phone sets it above the photograph');
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto('/photography/');
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  const on = await page.evaluate(() => {
+    const words = document.querySelector<HTMLElement>('.front-verse p')!;
+    const main = words.closest('main')!;
+    const w = words.getBoundingClientRect();
+    const f = document.querySelector('.colophon__photo')!.getBoundingClientRect();
+    return { inside: w.top > f.top && w.bottom < f.bottom, layer: getComputedStyle(main).zIndex, clipped: getComputedStyle(words.closest('section')!).contentVisibility };
+  });
+  expect(on).toEqual({ inside: true, layer: '1', clipped: 'visible' });
+});

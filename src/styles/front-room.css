@@ -7,10 +7,10 @@
 .front__print a { position: relative; display: block; aspect-ratio: var(--r); outline-offset: 5px; }
 .arrival { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .front__print img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.front__print figcaption, .sky-proof figcaption { display: flex; align-items: baseline; gap: 0.75rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: 1.125rem; line-height: 1.3; font-variant-numeric: lining-nums; }
+.front__print figcaption, .sky-proof figcaption { display: flex; align-items: baseline; gap: 0.75rem; color: var(--ink-3); font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); line-height: 1.3; font-variant-numeric: lining-nums; }
 .front__print figcaption { margin-top: 0.85rem; }
 :is(.front__print, .sky-proof) figcaption:has(small) span { color: var(--ink-2); }
-:is(.front__print, .sky-proof) figcaption small { font: 400 0.9375rem/1.3 'IBM Plex Sans', system-ui, sans-serif; }
+:is(.front__print, .sky-proof) figcaption small { font: 400 var(--fs-small)/1.3 'IBM Plex Sans', system-ui, sans-serif; }
 /* A body of work, from outside: its first photograph, and its name. */
 .is-door .front__print figcaption { gap: 1rem; margin-top: 1.1rem; }
 .is-door .front__print figcaption span { color: var(--ink-1); font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.01em; }
@@ -47,8 +47,16 @@
 .front-door:focus-visible .front-door__strip img { opacity: 1; }
 @media (hover: hover) { .front-door:hover .front-door__strip img { opacity: 1; } }
 
-.front-verse { padding: clamp(5rem, 18vh, 11rem) 0 0; }
-.front-verse p { max-width: 24em; margin: 0; color: var(--ink-2); font-size: var(--fs-head); line-height: 1.3; text-wrap: balance; }
+.front-verse { padding: clamp(4rem, 12vh, 8rem) 0 0; }
+.front-verse p { max-width: 19em; margin: 0; color: var(--ink-1); font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.014em; text-wrap: balance; }
+/* On a wide screen the words are written on the photograph, not over a gap. */
+@media (min-width: 900px) {
+  /* main carries a view-transition name, so it is its own layer: it has to
+     stand above the footer for the words to be seen on the footer's picture. */
+  main:has(.front-verse) { position: relative; z-index: 1; }
+  .front-verse { position: relative; height: 0; padding: 0; pointer-events: none; }
+  .front-verse .shell { position: absolute; inset-inline: 0; top: calc(var(--close-gap) + clamp(6rem, 17vh, 12rem)); }
+}
 
 /* The archive opens on its name. */
 .archive-head { padding-top: calc(var(--header-h, 107px) + clamp(3rem, 9vh, 6rem)); }

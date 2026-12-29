@@ -60,7 +60,7 @@
 .atlas-read dt {
   margin: 0 0 0.2rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-3);
 }
 
@@ -93,7 +93,7 @@
   background: transparent;
   color: var(--ink-1);
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   cursor: pointer;
 }
 
@@ -126,7 +126,7 @@
 .atlas-range label {
   display: block;
   margin: 0 0 0.4rem;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 

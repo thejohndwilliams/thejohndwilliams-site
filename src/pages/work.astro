@@ -13,23 +13,14 @@ import { FINDINGS } from '../utils/findings';
 // become three lists with a gap down the middle of each. Now: six drawings hung
 // like a wall of photographs, one across, two pairs, one across, each with its
 // words directly under it; what each one shows I can do is said there, so the
-// skills table is gone; then the verse on its street, then the record.
+// skills table is gone; then the record.
+// 2026-12-29 (John: "still painfully awkward moving from the work to my work
+// history... its just the transition between each item"). One light now carries
+// the page: every drawing comes up as it reaches the reader and goes down as it
+// leaves (scripts/passing-light.ts), and the verse, the record's title and the
+// record are one movement on one photograph (ExperienceRecord.astro). The two
+// coursework pieces moved into the degree they belong to.
 const WIDE = ['ledger', 'triage'];
-
-const coursework = [
-  {
-    title: 'Government Sector Breach Assessment',
-    say: 'Three public breaches, 2009 to 2018, read against NIST SP 800-30. Most turned on process failures, not technical sophistication.',
-    meta: 'Baylor MBA coursework. Privacy Rights Clearinghouse records',
-    href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment',
-  },
-  {
-    title: 'Healthcare Security Strategy',
-    say: 'A policy suite for a fictional medical technology company, aligned to the NIST CSF, then raised to NIST SP 800-53 Rev. 5 High.',
-    meta: 'Baylor MBA capstone, 2024',
-    href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha',
-  },
-];
 ---
 
 <BaseLayout
@@ -80,7 +71,7 @@ const coursework = [
   <!-- THE WORK. Each drawing is a study; its words stand under it. -->
   <section class="works shell" id="case-studies">
     {FINDINGS.map((f) => (
-      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding href={f.href}>
+      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding data-light href={f.href}>
         <div class="exhibit__fig">
           <FindingFigure id={f.id} labels />
           {(f.id === 'ledger' || f.id === 'triage') && <FindingWide id={f.id} />}
@@ -95,33 +86,13 @@ const coursework = [
         </div>
       </a>
     ))}
-    {coursework.map((c) => (
-      <a class="course" href={c.href} target="_blank" rel="noopener noreferrer">
-        <h3>{c.title}</h3>
-        <p>{c.say}</p>
-        <small>{c.meta}</small>
-      </a>
-    ))}
   </section>
 
-  <!-- The verse, on a street before sunrise. -->
-  <section class="verse">
-    <picture>
-      <source type="image/avif" srcset={photoSrcset('dscf0458', 'avif')} sizes="max(100vw, 125vh)" />
-      <source type="image/webp" srcset={photoSrcset('dscf0458', 'webp')} sizes="max(100vw, 125vh)" />
-      <img src="/images/photography/hero/dscf0458.webp" alt="A narrow street in Tokyo before sunrise, its lamps still lit" data-bleed-short loading="lazy" decoding="async" />
-    </picture>
-    <div class="verse__words shell">
-      <p class="font-serif">Here am I. Send me.</p>
-      <small>Isaiah 6:8</small>
-    </div>
-  </section>
-
+  <!-- THE RECORD. The verse hands to it on one photograph. -->
   <ExperienceRecord />
-
-  
 </BaseLayout>
 
 <script>
   import '../scripts/rise.ts';
+  import '../scripts/passing-light.ts';
 </script>

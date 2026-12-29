@@ -66,16 +66,20 @@ Rules are 1px. No drop shadows used as decoration.
 
 - Display: EB Garamond, weight 400. No font-light. No bold: what matters is
   lit, not heavier.
-- Six steps and no others: `--fs-small`, `--fs-name`, `--fs-sub`, `--fs-head`,
-  `--fs-title`, `--fs-display`. A page uses as few of them as it can. Drawings
-  and code keep their own.
+- One set of sizes for the whole site, and no page sets its own (John,
+  2026-12-29): `--fs-title` names the page, once; `--fs-head` a section, or words
+  on a photograph; `--fs-sub` a title inside a section; `--fs-name` the menu and
+  a caption's title; 1rem text; `--fs-small` notes. Two faces: EB Garamond and
+  IBM Plex Sans. A study's title is the same size as any page's. Type inside a
+  drawing is set per width. `tests/type-scale.test.ts` holds this.
 - UI: IBM Plex Sans.
 - Labels are quiet sentences: IBM Plex Sans, 15px, sentence case, ink-3. No
   small capitals, no tracked mono (round two, 2026-12-26).
 - Large figures: EB Garamond with `lining-nums tabular-nums`.
 - JetBrains Mono is for things that are code: IDs, hashes, commands.
 - Type inside a scaled drawing is set per width, so it reads on a phone.
-- Fluid root size already scales from 16px to 18px. Keep it.
+- The root scales from 16px to 18px, and past a 2250px window with the window,
+  so every size grows together. No rule carries its own `vw`.
 - Captions stay under eight words, declarative.
 
 ## Gallery-plate grammar

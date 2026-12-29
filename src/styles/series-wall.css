@@ -79,7 +79,7 @@
   border: 0;
   background: none;
   color: var(--ink-3);
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch);
@@ -96,7 +96,7 @@
   color: var(--ink-1);
 }
 .piece__tones { display: flex; height: 3.25rem; margin-top: 1.6rem; }
-.piece__note small { display: block; margin-top: 0.7rem; color: var(--ink-3); font-size: 0.9375rem; }
+.piece__note small { display: block; margin-top: 0.7rem; color: var(--ink-3); font-size: var(--fs-small); }
 .piece__tones span { min-width: 1px; transform-origin: bottom; }
 
 @media (max-width: 767.98px) {

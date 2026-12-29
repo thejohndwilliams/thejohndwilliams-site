@@ -574,13 +574,11 @@ describe('One piece of glass on a page (2026-12-27)', () => {
 describe('Work: the record under the ram (owner order 2026-11-24)', () => {
   const work = () => fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
 
-  it('sits after the Isaiah 6:8 divider and replaces the chip cloud', () => {
+  it('opens on the verse, which hands to its title on one photograph (2026-12-29)', () => {
     const page = work();
-    const ram = page.indexOf('Isaiah 6:8');
-    const record = page.indexOf('data-xp ');
-    expect(ram).toBeGreaterThan(-1);
-    expect(record).toBeGreaterThan(ram);
-    expect(page).toContain('Film, then business, then operations.');
+    const order = ['id="case-studies"', 'data-xp ', 'data-passage', 'Isaiah 6:8', 'Film, then business, then operations.', 'data-xp-ribbon'].map((t) => page.indexOf(t));
+    expect(order[0]).toBeGreaterThan(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
     // Six entries, each with its line in sight: nothing is folded away (2026-12-28).
     expect(page.match(/data-xp-item=/g)?.length).toBe(6);
     expect(page.match(/class="xp-item__line"/g)?.length).toBe(6);
@@ -893,7 +891,7 @@ describe('enforcement-gates case study', () => {
     const said = rows[1].replace(/<\/?b\b[^>]*>/g, '');
     expect(said).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
     expect(rows[1]).toContain(`${t.auto_fp} good messages`);
-    expect((work.match(/<a class="course"/g) || []).length).toBe(2);
+    expect((work.match(/class="xp-item__works"[\s\S]*?<\/p>/)?.[0].match(/<a /g) || []).length).toBe(2);
   });
 
   it('tells the scroll story from the data, with a static fallback', () => {
@@ -1195,7 +1193,7 @@ describe('Work serves a hiring conversation (owner order 2026-11-24)', () => {
   it('every skill is said under the work that shows it', () => {
     const page = read('work/index.html');
     expect((page.match(/class="exhibit__shows"/g) || []).length).toBe(6);
-    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'read against NIST SP 800-30', 'Python, SQL, Power BI']) expect(page).toContain(skill);
+    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'NIST 800-53 security framework', 'Python, SQL, Power BI']) expect(page).toContain(skill);
     expect(page).toContain('id="record"');
   });
   it('Work prints as words on white, with the record open', () => {

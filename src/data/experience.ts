@@ -22,6 +22,8 @@ export type RecordEntry = {
   to: string | null;
   line: string;
   chips: string[];
+  /** Work that can be opened, named under the entry it was done for. */
+  works?: { title: string; href: string }[];
 };
 
 export const RECORD: RecordEntry[] = [
@@ -50,6 +52,10 @@ export const RECORD: RecordEntry[] = [
     to: '2024-05',
     line: 'Hankamer School of Business. The capstone was a NIST 800-53 security framework for a healthcare organization.',
     chips: ['Risk', 'Security architecture', 'Compliance', 'Statistics'],
+    works: [
+      { title: 'Healthcare Security Strategy', href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha' },
+      { title: 'Government Sector Breach Assessment', href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment' },
+    ],
   },
   {
     id: 'apple-business',

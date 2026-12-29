@@ -102,7 +102,7 @@
   max-width: 40rem;
   color: #F4EADE;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   line-height: 1.5;
 }
@@ -111,7 +111,7 @@
   margin: 16px 0 0;
   max-width: 40rem;
   color: #C4BBB0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .gov-live[hidden],
@@ -149,7 +149,7 @@
   margin: 0;
   padding: 8px 16px;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   line-height: 1.4;
   text-align: left;
@@ -185,7 +185,7 @@
   display: block;
   margin-top: 4px;
   color: var(--ink-2);
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
 }
 
 .gov-tab .gov-mono,
@@ -239,7 +239,7 @@
   margin: 16px 0 0;
   color: #C4BBB0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
 }
 
@@ -266,7 +266,7 @@
 
 .gov-mono {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   letter-spacing: 0;
 }
 
@@ -296,7 +296,7 @@
 .gov-table thead th {
   color: #C4BBB0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
 }
 
@@ -313,7 +313,7 @@
   margin-bottom: 4px;
   color: #C4BBB0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
 }
 
@@ -388,7 +388,7 @@
    gated by .gov-anim-on (set by agent-governance.ts only when motion is
    allowed); without it every figure reads in its final state.
    ============================================================ */
-.gov-fine { color: #C4BBB0; font-size: 0.9375rem; }
+.gov-fine { color: #C4BBB0; font-size: var(--fs-small); }
 
 /* 02 · the five acts */
 .gov-acts { margin: 2rem 0 2.5rem; }
@@ -406,7 +406,7 @@
 .gov-act__bar {
   position: absolute; right: 0; top: -9px; width: 2px; height: 19px; background: #f4eade;
 }
-.gov-act__needs { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.gov-act__needs { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.5; }
 @media (max-width: 639px) {
   .gov-act { grid-template-columns: 5rem minmax(0, 1fr); }
   .gov-act__gate { display: none; }
@@ -427,7 +427,7 @@
 .gov-rung:nth-child(4) { width: 82%; border-bottom-color: #f4eade; }
 .gov-rung:nth-child(5) { width: 76%; }
 .gov-rung:nth-child(6) { width: 70%; color: var(--ink-2); }
-.gov-rung__n { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 0.9375rem; color: #C4BBB0; min-width: 1.25rem; }
+.gov-rung__n { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: var(--fs-small); color: #C4BBB0; min-width: 1.25rem; }
 @media (max-width: 639px) { .gov-rung { width: 100% !important; } }
 
 /* 03 · the improvement loop */
@@ -440,7 +440,7 @@
 .gov-loop__dot { fill: #f4eade; }
 .gov-loop__spin { transform-origin: 160px 160px; }
 .gov-loop__k { fill: #a89f8c; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; }
-.gov-loop__legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.gov-loop__legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.5; }
 .gov-loop__legend strong { color: #f4eade; font-weight: 400; }
 
 /* 04 · refusals read as stops */
@@ -455,8 +455,8 @@
 /* 05 · untrusted content */
 .gov-inject { margin: 2rem 0 2.5rem; display: grid; gap: 1.25rem; align-items: center; }
 @media (min-width: 768px) { .gov-inject { grid-template-columns: minmax(0, 1.2fr) 3rem minmax(0, 1fr); } .gov-inject .enf-cap { grid-column: 1 / -1; } }
-.gov-inject__k { margin: 0 0 0.75rem; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 0.9375rem; color: #C4BBB0; }
-.gov-inject__line { margin: 0 0 0.4rem; font-size: 0.9375rem; color: var(--ink-2); }
+.gov-inject__k { margin: 0 0 0.75rem; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: var(--fs-small); color: #C4BBB0; }
+.gov-inject__line { margin: 0 0 0.4rem; font-size: var(--fs-small); color: var(--ink-2); }
 .gov-inject__bad { color: #f4eade; text-decoration: underline; text-decoration-color: #f4eade; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .gov-inject__arrow { display: block; height: 1px; background: rgba(244, 234, 222, 0.4); position: relative; }
 .gov-inject__arrow::after { content: ''; position: absolute; right: 0; top: -4px; border: 4.5px solid transparent; border-left-color: rgba(244, 234, 222, 0.4); border-right: 0; }

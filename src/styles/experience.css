@@ -3,16 +3,35 @@
    present. Spans draw in on scroll behind .is-live (script only), so the
    static page shows every span at full length. 2026-11-24. */
 
-.xp { padding: clamp(5rem, 15vh, 10rem) 0 clamp(5rem, 11vh, 8rem); }
+/* The passage. The photograph comes up from the ground of the page, holds, and
+   goes down again while the verse gives way to the title of the record, on the
+   same line. Then it lets go and the record is already there. Without script
+   the two stand one above the other. */
+.xp { padding: 0 0 clamp(5rem, 11vh, 8rem); }
+.passage { position: relative; }
+.passage__stage { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--bg-base); }
+.passage__pic { position: absolute; inset: 0; opacity: calc(var(--rise, 1) * (1 - 0.62 * var(--fall, 0))); }
+.passage__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.passage__stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg-base), transparent 18%), linear-gradient(to top, var(--bg-base) 3%, rgba(0, 0, 0, 0.62) 30%, transparent 66%); pointer-events: none; }
+.passage__words { position: relative; z-index: 1; display: grid; gap: 3rem; padding-bottom: clamp(2rem, 5vh, 4rem); }
+.passage__verse p { margin: 0; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.014em; color: var(--ink-1); }
+.passage__verse small { display: block; margin-top: 0.7rem; font-size: 1rem; color: var(--ink-2); }
+.passage.is-live { height: 200vh; height: 200svh; }
+.passage.is-live .passage__stage { position: sticky; top: 0; }
+.passage.is-live .passage__words { gap: 0; align-items: end; }
+.passage.is-live .passage__words > * { grid-area: 1 / 1; transition: opacity 0.32s linear, visibility 0s linear 0.32s; }
+.passage.is-live:not(.is-title) .passage__title:not(:focus-within),
+.passage.is-live.is-title .passage__verse { opacity: 0; visibility: hidden; }
+.passage.is-live.is-title .passage__title { transition: opacity 0.8s linear 0.38s, visibility 0s; }
+.passage.is-live:not(.is-title) .passage__verse { transition: opacity 0.8s linear 0.38s, visibility 0s; }
 
 .xp__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; }
-.xp__head .word { font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
 
 .xp__title {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(2.1rem, 1.2rem + 2.2vw, 4.75rem);
-  line-height: 1.04;
+  font-size: var(--fs-head);
+  line-height: 1.1;
   letter-spacing: -0.014em;
   color: #f4eade;
 }
@@ -20,7 +39,7 @@
 /* Ribbon: two lanes on one time axis. */
 .xp-ribbon {
   --lane-name: clamp(3.75rem, 3rem + 1.2vw, 6rem);
-  margin: 3rem 0 2.75rem;
+  margin: 0;
 }
 
 .xp-ribbon__lane {
@@ -33,7 +52,7 @@
 .xp-ribbon__year,
 .xp-ribbon__name {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: clamp(0.9375rem, 0.72rem + 0.34vw, 1.35rem);
+  font-size: var(--fs-small);
 }
 
 .xp-ribbon__name {
@@ -132,7 +151,9 @@
   right: 0;
 }
 
-.xp-ribbon__span.is-lit .xp-flag {
+/* The entry being read is named in its own row; a span names itself only when
+   it is pointed at. */
+.xp-ribbon__span:hover .xp-flag {
   opacity: 1;
   transform: none;
 }
@@ -150,19 +171,27 @@
 
 .xp-flag__mono {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
 }
 
 .xp-flag__text {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 
 .xp-ribbon {
   overflow-x: clip;
-  padding-top: 2.25rem;
+  padding-block: 2.6rem 2.4rem;
+  background: var(--bg-base);
+}
+/* In a tall window the ribbon stays while the entries pass under it, and the
+   entry being read lights its own years. */
+@media (min-width: 900px) and (min-height: 760px) {
+  .xp-ribbon { position: sticky; top: 0; z-index: 3; transition: top 0.45s var(--ease-smooth); }
+  .xp-ribbon::after { content: ''; position: absolute; inset: 100% 0 auto; height: 2.5rem; background: linear-gradient(var(--bg-base), transparent); pointer-events: none; }
+  body:has(#site-header.scrolled:not(.is-away)) .xp-ribbon { top: calc(var(--header-h) - 1.5rem); }
 }
 
 .xp-ribbon__axis {
@@ -177,7 +206,6 @@
   left: calc(var(--x0) * 100%);
   top: 0.5rem;
   transform: translateX(-50%);
-  font-size: clamp(0.8125rem, 0.65rem + 0.28vw, 1.2rem);
   /* The line passing a year brightens it. Unplayed years stay at #8F877D
      (5:1 on the page), never faded out: small type keeps AA in every state. */
   color: #8F877D;
@@ -211,16 +239,22 @@
   gap: 0.75rem var(--gap);
   padding: clamp(1.75rem, 4vh, 2.75rem) 0;
   border-top: 1px solid rgba(244, 234, 222, 0.14);
-  transition: border-color 220ms linear;
+  transition: border-color 0.5s linear;
 }
 .xp-item.is-lit { border-top-color: rgba(244, 234, 222, 0.5); }
+.xp-item:first-child { border-top-color: transparent; }
+/* While one entry is read the others wait in a quieter ink. */
+.xp-list .xp-item :is(.xp-item__role, .xp-item__org, .xp-item__line, .xp-item__years) { transition: color 0.5s linear; }
+.xp-list.is-reading .xp-item:not(.is-lit) :is(.xp-item__role, .xp-item__org, .xp-item__line, .xp-item__years) { color: var(--ink-3); }
 @media (min-width: 900px) { .xp-item { grid-template-columns: calc(50% - var(--gap) / 2) minmax(0, 1fr) auto; } }
 .xp-item p, .xp-item h3 { margin: 0; }
-.xp-item__role { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.5rem, 1.05rem + 0.9vw, 2.75rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink-1); }
-.xp-item__org { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem !important; color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
-.xp-item__line { max-width: 34em; color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); line-height: 1.5; }
-.xp-item__areas { margin-top: 0.45rem !important; color: var(--ink-3); font-size: clamp(1rem, 0.72rem + 0.34vw, 1.35rem); }
-.xp-item__years { color: var(--ink-2); font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.2rem, 0.95rem + 0.55vw, 1.9rem); line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.xp-item__role { font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-sub); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink-1); }
+.xp-item__org { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem !important; color: var(--ink-2); font-size: 1rem; }
+.xp-item__line { max-width: 34em; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.xp-item__areas { margin-top: 0.45rem !important; color: var(--ink-3); font-size: 1rem; }
+.xp-item__works { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 0.4rem !important; font-size: 1rem; }
+.xp-item__works a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-1); background-position: 0 calc(100% - 9px); }
+.xp-item__years { color: var(--ink-2); font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 @media (max-width: 899.98px) { .xp-item__years { order: -1; } }
 @media (min-width: 900px) { .xp-item__years { text-align: right; } }
 
@@ -229,7 +263,7 @@
 .xp-mark__svg--spacex { width: 1.7em; height: 1.7em; margin-block: -0.35em; }
 .xp-mark__mono { width: auto; height: auto; font-family: 'EB Garamond', Georgia, serif; font-size: 1.2em; line-height: 1; letter-spacing: -0.02em; }
 
-.xp-tools { margin: 0; padding-top: clamp(1.75rem, 4vh, 2.75rem); border-top: 1px solid rgba(244, 234, 222, 0.14); color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
+.xp-tools { margin: 0; padding-top: clamp(1.75rem, 4vh, 2.75rem); border-top: 1px solid rgba(244, 234, 222, 0.14); color: var(--ink-2); font-size: 1rem; }
 .xp-tools a { color: var(--ink-1); }
 
 @media (prefers-reduced-motion: reduce) {

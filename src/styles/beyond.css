@@ -292,7 +292,7 @@ main > .beyond-section:last-child {
 .bfig__tag {
   margin: 0 0 0.5rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 
@@ -336,7 +336,7 @@ main > .beyond-section:last-child {
   color: var(--ink-1);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch), background-size var(--t-touch) var(--ease-touch);
@@ -420,7 +420,7 @@ main > .beyond-section:last-child {
   justify-content: center;
   width: 0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
@@ -434,7 +434,7 @@ main > .beyond-section:last-child {
 .bfig__readout {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: #f4eade;

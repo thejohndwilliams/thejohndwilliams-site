@@ -20,14 +20,14 @@
   border-bottom: 1px solid #1a1a1a;
   text-align: left;
   vertical-align: top;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.45;
   color: var(--ink-2);
 }
 
 .sec-table thead th {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: #C4BBB0;
 }
@@ -35,7 +35,7 @@
 .sec-table td:first-child,
 .sec-status {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #f4eade;
 }
 

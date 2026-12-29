@@ -53,7 +53,7 @@
     "tabularNums": true,
     "fontLightBanned": true,
     "weight": 400,
-    "steps": ["--fs-small", "--fs-name", "--fs-sub", "--fs-head", "--fs-title", "--fs-display"],
+    "steps": ["--fs-small", "--fs-name", "--fs-sub", "--fs-head", "--fs-title"],
     "actionsAreWords": true
   },
   "motion": {
