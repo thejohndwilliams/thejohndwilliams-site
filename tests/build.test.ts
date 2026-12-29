@@ -201,6 +201,7 @@ describe('Astro Build', () => {
       const html = fs.readFileSync(path.join(distDir, rel), 'utf-8');
       return JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)![1]);
     };
+    expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')).toMatch(/og:image" content="https:\/\/thejohndwilliams\.com\/og\/pages\/home\.jpg\?v=\d+"/);
     const [site, john] = ld('index.html')['@graph'];
     expect(site).toMatchObject({ '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com/' });
     expect(john).toMatchObject({ '@type': 'Person', name: 'John D. Williams' });
