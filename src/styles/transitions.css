@@ -3,10 +3,6 @@
    slides right. Gives each page a physical address.
    Bundled stylesheet (not an inline <style> tag) so style-src
    does not need this block as unsafe-inline. */
-/* Summer is a page of its own, outside the router: going to it and coming
-   back from it is a plain load, and dissolves instead of cutting. */
-@view-transition { navigation: auto; }
-
 /* Directional dissolve keyframes */
 @keyframes page-drift-out-left {
   from { opacity: 1; transform: translateX(0); }
