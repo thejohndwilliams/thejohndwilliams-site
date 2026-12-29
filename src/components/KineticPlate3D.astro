@@ -117,7 +117,7 @@ const plateSrc = `/data/kinetic/${category}.json`;
     // perspective point size: nearer points (smaller clip.w) draw larger;
     // brighter points a touch larger so highlights read forward.
     float size = uPointScale * (0.55 + 0.75 * aLum) / max(clip.w, 0.25);
-    gl_PointSize = clamp(size, 1.0, 9.0);
+    gl_PointSize = clamp(size, 1.0, 18.0);
   }`;
 
   const FRAG = `#version 300 es
@@ -242,7 +242,8 @@ const plateSrc = `/data/kinetic/${category}.json`;
       gl!.useProgram(prog);
       gl!.uniformMatrix4fv(uMVP, false, new Float32Array(mvp));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      gl!.uniform1f(uPointScale, 168 * dpr);
+      // A larger plate gets larger points, so the picture keeps its weight.
+      gl!.uniform1f(uPointScale, 168 * dpr * Math.max(1, fig.clientHeight / 560));
       gl!.uniform1f(uFade, fadeVal);
       gl!.clearColor(0, 0, 0, 0); gl!.clear(gl!.COLOR_BUFFER_BIT);
       gl!.drawArrays(gl!.POINTS, 0, count);

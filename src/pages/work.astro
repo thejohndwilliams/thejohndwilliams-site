@@ -3,16 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceRecord from '../components/ExperienceRecord.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
+import FindingWide from '../components/figures/FindingWide.astro';
 import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import Say from '../components/figures/Say.astro';
 import { FINDINGS } from '../utils/findings';
 
 
-// 2026-12-26 (John: "say more visually and less with text, always proving our
-// work"): the image cards are exhibits. Each study is one finding, drawn from
-// its own data with the names in the drawing; the photographs keep the hero,
-// the ram and the foot of the page. Coursework is two plain rows.
-const [flagship, ...parts] = FINDINGS;
+// 2026-12-28 (John: the page under the ram "is very poorly laid out"). It had
+// become three lists with a gap down the middle of each. Now: six drawings hung
+// like a wall of photographs, one across, two pairs, one across, each with its
+// words directly under it; what each one shows I can do is said there, so the
+// skills table is gone; then the verse on its street, then the record.
+const WIDE = ['ledger', 'triage'];
 
 const coursework = [
   {
@@ -28,22 +30,6 @@ const coursework = [
     href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha',
   },
 ];
-
-// Skills and evidence (2026-11-24, owner: make the site usable in a hiring
-// conversation). Each skill points at the artifact that shows it; the
-// record below holds the roles. Federal panels call this specialized
-// experience; private screens read it the same way.
-const evidence: Array<{ skill: string; shown: Array<{ label: string; href: string }> }> = [
-  { skill: 'Enforcement thresholds, review bands and appeals', shown: [{ label: 'Precision-Gated Enforcement', href: '/work/enforcement-gates/' }] },
-  { skill: 'Quality sampling sized to the claim', shown: [{ label: 'Precision-Gated Enforcement', href: '/work/enforcement-gates/' }] },
-  { skill: 'Verifying AI-generated work against raw evidence', shown: [{ label: 'Adversarial Verification', href: '/work/verification-gate/' }] },
-  { skill: 'Binding every figure on a live dashboard to its source', shown: [{ label: 'Figures That Carry Their Proof', href: '/work/figure-proof/' }] },
-  { skill: 'Human oversight and approval controls for AI agents', shown: [{ label: 'Agent Governance', href: '/work/agent-governance/' }] },
-  { skill: 'Risk assessment against NIST frameworks', shown: [{ label: 'Breach Assessment', href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment' }, { label: 'Healthcare Strategy', href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha' }] },
-  { skill: 'Customer-signal intelligence: sentiment, outages, defects', shown: [{ label: 'Public-Signal Triage', href: '/work/signal-triage/' }, { label: 'The record', href: '#record' }] },
-  { skill: 'Python and SQL for measurement', shown: [{ label: 'Training script', href: 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/enforcement/train.py' }, { label: 'Decision rule, tested', href: 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/src/utils/verification-gate.ts' }] },
-];
-
 ---
 
 <BaseLayout
@@ -91,67 +77,46 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
     </div>
   </section>
 
-  <!-- THE WORK. One finding to a row, the drawing beside it. -->
-  <section class="section-seam pt-10 pb-12 md:pt-12 md:pb-16">
-    <div class="container-wide">
-      <div class="exhibits" id="case-studies">
-        {[flagship, ...parts].map((f, i) => (
-          <Fragment>
-            <a class="exhibit" data-finding href={f.href} id={i === 0 ? 'public-ledger' : undefined}>
-              <div class="exhibit__text">
-                <h2>{f.title}</h2>
-                <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
-                <small>{f.meta}</small>
-              </div>
-              <div class="exhibit__fig"><FindingFigure id={f.id} labels /></div>
-            </a>
-          </Fragment>
-        ))}
-      </div>
+  <!-- THE WORK. Each drawing is a study; its words stand under it. -->
+  <section class="works shell" id="case-studies">
+    {FINDINGS.map((f) => (
+      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding href={f.href}>
+        <div class="exhibit__fig">
+          <FindingFigure id={f.id} labels />
+          {(f.id === 'ledger' || f.id === 'triage') && <FindingWide id={f.id} />}
+        </div>
+        <div class="exhibit__text">
+          <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
+          <div class="exhibit__what">
+            <h2>{f.title}</h2>
+            <p class="exhibit__shows">{f.shows}</p>
+            <small>{f.meta}</small>
+          </div>
+        </div>
+      </a>
+    ))}
+    {coursework.map((c) => (
+      <a class="course" href={c.href} target="_blank" rel="noopener noreferrer">
+        <h3>{c.title}</h3>
+        <p>{c.say}</p>
+        <small>{c.meta}</small>
+      </a>
+    ))}
+  </section>
 
-      <div class="mt-10 md:mt-12" id="coursework">
-        <h2 class="home-h mb-6">Coursework</h2>
-        {coursework.map((c) => (
-          <a class="course" href={c.href} target="_blank" rel="noopener noreferrer">
-            <h3>{c.title}</h3>
-            <div>
-              <p>{c.say}</p>
-              <small>{c.meta}</small>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div class="mt-10 md:mt-12" id="evidence">
-        <h2 class="home-h mb-6">Skills, and where to see them</h2>
-        <dl class="work-evidence">
-          {evidence.map((row) => (
-            <div class="work-evidence__row">
-              <dt>{row.skill}</dt>
-              <dd>
-                {row.shown.map((s, i) => (
-                  <>
-                    {i > 0 && <span class="work-evidence__sep" aria-hidden="true"> · </span>}
-                    <a href={s.href} class="link-draw" target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{s.label}</a>
-                  </>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      {/* 2026-11-24 (owner): the expertise chip cloud read as filler. Its
-          terms moved into the record below the ram, as chips on the roles
-          they came from and a Tools line. */}
+  <!-- The verse, on a street before sunrise. -->
+  <section class="verse">
+    <picture>
+      <source type="image/avif" srcset={photoSrcset('dscf0458', 'avif')} sizes="max(100vw, 125vh)" />
+      <source type="image/webp" srcset={photoSrcset('dscf0458', 'webp')} sizes="max(100vw, 125vh)" />
+      <img src="/images/photography/hero/dscf0458.webp" alt="A narrow street in Tokyo before sunrise, its lamps still lit" data-bleed-short loading="lazy" decoding="async" />
+    </picture>
+    <div class="verse__words shell">
+      <p class="font-serif">Here am I. Send me.</p>
+      <small>Isaiah 6:8</small>
     </div>
   </section>
 
-  <!-- The verse, alone. The ram it used to stand on opens the page. -->
-  <section class="verse shell">
-    <p class="font-serif reveal">Here am I. Send me.</p>
-    <small>Isaiah 6:8</small>
-  </section>
-
-  <!-- THE RECORD. "Here am I. Send me." opens onto where he was sent. -->
   <ExperienceRecord />
 
   

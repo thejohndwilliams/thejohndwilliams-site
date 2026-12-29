@@ -61,7 +61,7 @@ export const last = triage.stages[triage.stages.length - 1];
 const top = Math.max(...triage.ungated_series);
 const px = (i: number) => 4 + (i * (W - 8)) / (triage.meta.windows - 1);
 const line = (s: number[]) => s.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${(H - 10 - (v / top) * (H - 40)).toFixed(1)}`).join('');
-const windowOf = (utc: string) => {
+export const windowOf = (utc: string) => {
   const min = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
   return (min(utc) - min(triage.meta.start_utc)) / triage.meta.window_minutes;
 };
@@ -84,6 +84,8 @@ export interface Finding {
   source: string;
   /** Under the large figure on Work: what kind of work, on what data. */
   meta: string;
+  /** What it shows I can do, in the words a hiring manager uses. */
+  shows: string;
 }
 
 export const FINDINGS: Finding[] = [
@@ -95,6 +97,7 @@ export const FINDINGS: Finding[] = [
     lit: `${kev} already exploited.`,
     source: 'NVD, CISA and FIRST records',
     meta: 'NVD, CISA and FIRST records. Each line is as tall as its exploit score',
+    shows: 'Ranking vulnerabilities from public records',
   },
   {
     id: 'enforcement',
@@ -104,6 +107,7 @@ export const FINDINGS: Finding[] = [
     lit: `${test.auto_tp} of ${spam}`,
     source: `Public data. ${test.auto_fp} good messages caught with them`,
     meta: `Personal project, public data. ${test.auto_fp} good messages were caught with them`,
+    shows: 'Enforcement thresholds, review bands and appeals. Quality sampling sized to the claim',
   },
   {
     id: 'verification',
@@ -113,6 +117,7 @@ export const FINDINGS: Finding[] = [
     lit: `${passing === 1 ? 'One passes' : `${passing} pass`}.`,
     source: 'Drawn by the rule itself',
     meta: 'Personal project, Python. Drawn by the rule itself',
+    shows: 'Verifying AI-generated work against raw evidence',
   },
   {
     id: 'proof',
@@ -122,6 +127,7 @@ export const FINDINGS: Finding[] = [
     lit: `Made to quote its source, ${quoted}.`,
     source: 'Synthetic requests',
     meta: 'Personal research, synthetic requests, one frontier model',
+    shows: 'Binding every figure on a live dashboard to its source',
   },
   {
     id: 'oversight',
@@ -131,6 +137,7 @@ export const FINDINGS: Finding[] = [
     lit: 'a person.',
     source: 'Personal project',
     meta: 'Personal project, mapped to the NIST AI RMF',
+    shows: 'Human oversight and approval controls for AI agents',
   },
   {
     id: 'triage',
@@ -140,5 +147,6 @@ export const FINDINGS: Finding[] = [
     lit: `${last.lead_minutes} minutes`,
     source: 'Synthetic data',
     meta: 'Personal project, synthetic data',
+    shows: 'Customer-signal intelligence: sentiment, outages, defects',
   },
 ];

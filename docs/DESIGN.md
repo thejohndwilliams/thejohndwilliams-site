@@ -211,10 +211,20 @@ move from room to room. A bright photograph gets
 shade under the menu (`.opening__shade`), never a wash. Each comes up once out of
 black by its own light, as Home does (`src/scripts/rise.ts`, about two seconds),
 and is then the plain photograph: nothing keeps running. Work opens on the ram in
-riveted plate. About opens on John at a garden door in Kyoto, an upright
-photograph, so a wide screen hangs it whole in the dark and a phone is filled by
-it; his portrait stands beside his background. Beyond keeps its list; its
+riveted plate, About on a leaf in rain (an upright photograph
+does not open a page: hung in the middle of a wide screen it read as awkward,
+John, 2026-12-28). Beyond keeps its list; its
 line stands level with the last name and never moves.
+
+## Two columns, one middle
+
+Adopted 2026-12-28, after John found Work "very poorly laid out". Words stand
+directly under their picture or in the column beside it, and every column starts
+on one of two lines: the page's left edge or its middle. Nothing is read across a
+gap: no title at one end of a row and its date at the other with nothing between.
+Work hangs its six drawings like a wall (one across, two pairs, one across), says
+under each what it shows, then the verse on its street, then the record. A list
+that only points at things already on the page is cut.
 
 ## Captions
 

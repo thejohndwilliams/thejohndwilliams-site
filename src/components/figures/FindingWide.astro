@@ -1,0 +1,52 @@
+---
+// The first and the last finding on /work/, drawn the full width of the room:
+// the ledger as a row of columns, the triage as its two lines over one night.
+// Same data and same marks as FindingFigure; only the shape is wide. A phone
+// gets FindingFigure instead (.exhibit--wide in findings.css).
+import '../../styles/findings.css';
+import triage from '../../data/signal-triage.json';
+import { cases, kev, last, postedAt, records, windowOf } from '../../utils/findings';
+
+interface Props { id: 'ledger' | 'triage' }
+const { id } = Astro.props;
+const W = 1600;
+const H = id === 'ledger' ? 470 : 420;
+const FLOOR = H - 60;
+
+// The ledger: one column per record, as tall as its exploit score.
+const step = W / cases.length;
+const bars = cases.map((c, i) => ({ x: i * step, h: 24 + (c.epssPercentile ?? 0) * (FLOOR - 30), kev: c.kev }));
+const rest = kev * step;
+
+// The triage: every mention, and what clears the gates.
+const px = (i: number) => (i * W) / (triage.meta.windows - 1);
+const top = Math.max(...triage.ungated_series);
+const line = (s: number[]) => s.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${(FLOOR - (v / top) * (FLOOR - 70)).toFixed(1)}`).join('');
+const warned = px(windowOf(last.detect_time));
+const posted = px(triage.meta.status_ack_window);
+---
+
+<svg class="fig fig--wide" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  {id === 'ledger' && (
+    <Fragment>
+      {bars.map((b, i) => <rect class:list={['fg-bar', b.kev && 'is-lit']} x={b.x.toFixed(1)} y={(FLOOR - b.h).toFixed(1)} width={b.kev ? 5 : 2} height={b.h.toFixed(1)} data-d={i} />)}
+      <text class="fg-label" x="0" y={H - 14}>{kev} known to be exploited</text>
+      <text class="fg-label is-dim" x={rest.toFixed(1)} y={H - 14}>{records - kev} not listed</text>
+    </Fragment>
+  )}
+  {id === 'triage' && (
+    <Fragment>
+      <path class="fg-noise" d={line(triage.ungated_series)} pathLength="1" />
+      <path class="fg-signal" d={line(triage.gated_series)} pathLength="1" />
+      <rect class="fg-lead" x={warned} y="24" width={posted - warned} height="2" />
+      <line class="fg-mark" x1={warned} x2={warned} y1="24" y2={FLOOR} />
+      <line class="fg-mark is-late" x1={posted} x2={posted} y1="24" y2={FLOOR} />
+      <text class="fg-label" x={warned - 16} y="34" text-anchor="end">Warning, {last.detect_time}</text>
+      <text class="fg-label is-dim" x={posted + 16} y="34">Status page, {postedAt}</text>
+      <path class="fg-key" d={`M0 ${H - 21}h40`} />
+      <text class="fg-label" x="54" y={H - 14}>What clears the gates</text>
+      <path class="fg-key is-faint" d={`M${W / 2} ${H - 21}h40`} />
+      <text class="fg-label is-dim" x={W / 2 + 54} y={H - 14}>Every mention</text>
+    </Fragment>
+  )}
+</svg>

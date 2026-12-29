@@ -4,7 +4,7 @@ import KineticPlate from '../components/KineticPlate.astro';
 import KineticPlate3D from '../components/KineticPlate3D.astro';
 import Photo from '../components/Photo.astro';
 import { getPhotoBySlug } from '../data/photography';
-import { photoSrcset, photoTiers } from '../utils/photo-src';
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 
 // 2026-11-24 second pass (owner: "some things have been messed up").
 // Restored: the full-bleed portrait hero with the glass More pill bending
@@ -16,12 +16,15 @@ const waterStill = getPhotoBySlug('7r50680-enhanced-sr');
 if (!waterStill) {
   throw new Error('About still is missing from photography.ts');
 }
-/** The photograph stands as tall as the opening (92vh, up to 70rem), a little taller on a small screen. */
-const HUNG = '(min-aspect-ratio: 1/1) 62vh, 100vw';
+// The leaf John sent for it (2026-12-28: "probably the best picture I have of a
+// leaf ever"): _7R50997, his own finish.
+const HERO = '7r50997';
 const FIG = '(min-width: 1024px) min(44vw, 1044px), 100vw';
 const still = (file: string) => ({ file, ...photoTiers(file).hero });
 const portrait = still('john-portrait-bw');
-const light = still('dscf1192-wide');
+// John at Rokuoin, looking out of the reading room at its garden.
+const GARDEN = '(min-width: 1024px) 52vh, 100vw';
+const garden = still('dscf0850');
 ---
 
 <BaseLayout
@@ -30,24 +33,29 @@ const light = still('dscf1192-wide');
   ogImage="/og/pages/about.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage="dscf0850"
-  lcpImageSizes={HUNG}
+  lcpImage={HERO}
+  lcpImagePortrait={HERO}
+  lcpImageSizes={bleedSizes(HERO)}
 >
-  <!-- HERO. John, looking out of the reading room at Rokuoin. The whole
-       photograph, hung in the dark; on a phone it is the screen. -->
-  <section class="opening opening--hung" data-hero-under>
+  <!-- HERO. A leaf in rain: its beads of water come up first. -->
+  <section class:list={['hero-bleed', heroCapClass(HERO), 'opening']} data-hero-under>
     <picture>
-      <source type="image/avif" srcset={photoSrcset('dscf0850', 'avif')} sizes={HUNG} />
-      <source type="image/webp" srcset={photoSrcset('dscf0850', 'webp')} sizes={HUNG} />
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset(HERO, 'avif')} sizes={portraitSizes(HERO)} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset(HERO, 'webp')} sizes={portraitSizes(HERO)} />
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes={bleedSizes(HERO)} />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes={bleedSizes(HERO)} />
       <img
-        src="/images/photography/hero/dscf0850.webp"
-        alt="John D. Williams seated on the floor of a dark room, looking out at a garden"
+        src={`/images/photography/hero/${HERO}.webp`}
+        alt="Beads of rain on a dark green leaf, along its gold veins"
         class="opening__img"
+        data-hold-light
         draggable="false"
+        data-bleed-short
         fetchpriority="high"
       />
     </picture>
     <canvas class="opening__dark" aria-hidden="true"></canvas>
+    <div class="opening__shade"></div>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
       <div class="reveal">
@@ -65,7 +73,7 @@ const light = still('dscf1192-wide');
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1">
+        <div class="reveal prose">
           <h2 class="home-h">Background</h2>
           <p>
             A BA in Film and Digital Media from Baylor in 2015, then an MBA in
@@ -86,7 +94,7 @@ const light = still('dscf1192-wide');
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
+        <div class="reveal prose lg:order-2">
           <h2 class="home-h">Work</h2>
           <p>
             I work in operations, risk and controls: process design, escalation
@@ -102,25 +110,24 @@ const light = still('dscf1192-wide');
     </div>
   </section>
 
-  <!-- NOTICING · LIGHT -->
+  <!-- NOTICING · LIGHT. The upright photograph stands whole, as tall as the
+       window, and the words stand at its foot. -->
   <section class="about-act">
     <div class="container-wide">
-      <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1">
+      <div class="about-row about-row--foot">
+        <div class="reveal prose">
           <h2 class="home-h">Noticing</h2>
+          <p>Most of what matters is already in front of us.</p>
           <p>
             Outside of work I run Noticing: technology consulting, a photography
             practice in landscape and nature work, and a faith-based content
             project.
           </p>
-          <p>
-            Most of what matters is already in front of us.
-          </p>
         </div>
-        <aside class="reveal about-figure lg:order-2">
+        <aside class="reveal about-figure">
           <picture>
-            <source type="image/avif" srcset={photoSrcset(light.file, 'avif')} sizes={FIG} />
-            <img src={`/images/photography/gallery/${light.file}.webp`} srcset={photoSrcset(light.file, 'webp')} sizes={FIG} alt="A chair by a window, half of it in the sun" width={light.w} height={light.h} class="block w-full h-auto" loading="lazy" decoding="async" />
+            <source type="image/avif" srcset={photoSrcset(garden.file, 'avif')} sizes={GARDEN} />
+            <img src={`/images/photography/gallery/${garden.file}.webp`} srcset={photoSrcset(garden.file, 'webp')} sizes={GARDEN} alt="John D. Williams seated on the floor of a dark room, looking out at a garden" width={garden.w} height={garden.h} class="about-figure__tall" loading="lazy" decoding="async" />
           </picture>
           <p class="about-caption">Light</p>
         </aside>
@@ -132,7 +139,7 @@ const light = still('dscf1192-wide');
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
+        <div class="reveal prose lg:order-2">
           <h2 class="home-h">Practice</h2>
           <p>
             I am an Eagle Scout and a person of faith. I believe in service, and

@@ -1034,12 +1034,16 @@ html.lenis body { height: auto; }
    sections. Text and figure share a row from 1024px, centred on each other
    so neither leaves a void; the figure column is 560px; captions read
    Element · subject in the plate's register. */
-.about-row { display: flex; flex-direction: column; gap: 2.667rem; }
+/* Two equal columns that share one middle: words in one, picture in the other. */
+.about-row { display: grid; gap: 2.667rem clamp(2.5rem, 6vw, 9rem); }
 @media (min-width: 1024px) {
-  .about-row { flex-direction: row; align-items: center; gap: 4.444rem; }
+  .about-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .about-row--foot { align-items: end; }
 }
-.about-figure { flex-shrink: 0; width: 100%; }
-@media (min-width: 1024px) { .about-row { justify-content: space-between; } .about-figure { width: min(44vw, 58rem); } }
+.about-figure { min-width: 0; }
+.about-figure__tall { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) { .about-act .about-figure .kplate3d { max-width: min(100%, 84vh); } }
+@media (min-width: 1024px) { .about-figure__tall { width: auto; height: min(92vh, 76rem); } }
 .about-caption {
   margin-top: 0.75rem;
   font-size: 1rem;
@@ -1059,9 +1063,11 @@ html.lenis body { height: auto; }
 }
 @media (max-width: 999.98px) { .fine-print.fine-print .prose.prose > h2:not(:first-child) { margin-top: 3rem; } }
 /* One room, not three bands: the sections breathe by one measure. */
-.about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
-.about-act .prose p { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.3rem, 1rem + 0.7vw, 2.1rem); line-height: 1.4; }
-.about-act .prose .home-h { margin: 0 0 1.25rem; font-size: var(--fs-head); font-weight: 400; line-height: 1.08; }
+.about-act { padding: clamp(3rem, 9vh, 7rem) 0; }
+/* The words on About are read, not scanned: the serif, at a reading size. */
+.about-act .prose { max-width: none; }
+.about-act .prose p { max-width: 27em; font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.3rem, 1rem + 0.7vw, 2.1rem); line-height: 1.4; }
+.about-act .prose .home-h { margin: 0 0 1.25rem; font-size: clamp(2.1rem, 1.2rem + 2.2vw, 4.75rem); font-weight: 400; line-height: 1.08; }
 #site-header:not(.scrolled) {
   background: linear-gradient(to bottom, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0));
   /* The gradient is sized to the padding box and would tile one row into
@@ -2263,8 +2269,8 @@ img[data-hold-light] {
   align-items: flex-end;
   overflow: hidden;
   /* Whole pixels, so the photograph and the hour's photograph measure the same. */
-  min-height: min(92vh, 70rem);
-  min-height: round(down, min(92vh, 70rem), 1px);
+  min-height: min(92vh, max(70rem, 56vw));
+  min-height: round(down, min(92vh, max(70rem, 56vw)), 1px);
 }
 .opening__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* The corner the name stands in, then the foot of the frame. Both fade to
@@ -2275,7 +2281,7 @@ img[data-hold-light] {
   height: 74%;
   background-image:
     radial-gradient(ellipse 62% 92% at 0% 100%, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.52) 48%, rgba(0, 0, 0, 0) 100%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.24) 45%, rgba(0, 0, 0, 0) 85%);
+    linear-gradient(to top, #000, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.24) 45%, rgba(0, 0, 0, 0) 85%);
   pointer-events: none;
 }
 /* A bright photograph: the menu needs a little shade to rest on. */
@@ -2297,28 +2303,16 @@ img[data-hold-light] {
 }
 @keyframes opening-leave { to { opacity: 0; visibility: hidden; } }
 .opening__img--ram { object-position: 50% 8%; }
-/* An upright photograph is hung whole in the middle of a wide screen, clear of
-   the words and the menu. A smaller one hangs it to the right, and a phone is
-   filled by it; there the lamp goes above the edge, not behind the menu. */
-.opening--hung { background: #000; }
-.opening--hung :is(.opening__img, .opening__dark) { inset: auto 0 0; height: 118%; }
-.opening--hung .opening__scrim { background-image: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.62) 42%, rgba(0, 0, 0, 0) 76%); }
-@media (min-aspect-ratio: 1/1) {
-  .opening--hung :is(.opening__img, .opening__dark) { inset: auto var(--edge) 0 auto; width: auto; aspect-ratio: 1800 / 3200; }
-}
-@media (min-aspect-ratio: 5/4) and (min-width: 1400px) {
-  .opening--hung :is(.opening__img, .opening__dark) { inset: 0 auto auto 50%; height: 100%; translate: -50%; }
-  .opening--hung .opening__scrim { display: none; }
-}
 .opening__lockup { position: relative; z-index: 10; width: 100%; padding-bottom: 2rem; pointer-events: none; }
 .opening__lockup :is(a, button) { pointer-events: auto; }
-.opening__lockup h1 { margin: 0 0 0.75rem; }
-.opening__foot { min-height: 6.4rem; line-height: 1.625; }
-.opening__foot p { margin: 0; max-width: 36rem; }
+.opening__lockup h1 { margin: 0 0 0.75rem; font-size: clamp(2.5rem, 1.7rem + 2.2vw, 5.75rem); }
+.opening__foot { min-height: 6.4rem; font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); line-height: 1.625; }
+.opening__foot p { margin: 0; max-width: 44em; }
+.opening__lockup .eyebrow { font-size: clamp(1.05rem, 0.8rem + 0.45vw, 1.75rem); }
 .opening__foot .word { margin-top: 0.25rem; }
 @media (min-width: 640px) {
   .opening__lockup { padding-bottom: 4.6rem; }
-  .opening__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; height: 1.625rem; min-height: 0; }
+  .opening__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; height: 1.625em; min-height: 0; }
   .opening__foot .word { margin: 0; flex: none; }
 }
 
@@ -2328,7 +2322,11 @@ img[data-hold-light] {
 @media (min-width: 768px) { #site-header nav a { padding-block: 0; font-size: clamp(1.15rem, 1.15vw, 1.6rem); line-height: 1; } #site-header .site-name { font-size: var(--fs-site); } }
 @media (max-width: 767.98px) { #site-header .m-nav-item { font-size: clamp(0.95rem, 4.2vw, 1.12rem); } }
 
-/* The verse on Work stands alone in the dark. */
-.verse { padding-block: clamp(6rem, 22vh, 15rem); text-align: center; }
-.verse p { margin: 0; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -0.014em; }
-.verse small { display: block; margin-top: 1.25rem; font-size: 1rem; color: #8F877D; }
+/* The verse on Work: a street before sunrise, the words at its foot where a
+   title stands. */
+.verse { position: relative; display: flex; align-items: flex-end; min-height: min(86vh, max(66rem, 52vw)); overflow: hidden; background: #000; }
+.verse picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0) 22%), linear-gradient(to top, #000, rgba(0, 0, 0, 0.55) 34%, rgba(0, 0, 0, 0) 70%); }
+.verse img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.verse__words { position: relative; width: 100%; padding-bottom: clamp(3rem, 9vh, 6rem); }
+.verse p { margin: 0; font-size: clamp(2.6rem, 1.2rem + 3.6vw, 7rem); line-height: 1.02; letter-spacing: -0.018em; color: var(--ink-1); }
+.verse small { display: block; margin-top: 0.9rem; font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); color: var(--ink-2); }

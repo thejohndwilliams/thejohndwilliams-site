@@ -15,7 +15,8 @@ const { id, labels = false } = Astro.props;
 const L = H + 21;
 // The matrix stands centred on its own, and beside its names when named.
 const MX = labels ? 172 : W / 2 - 71;
-const box = !labels ? `0 0 ${W} ${H}` : id === 'triage' ? `0 -24 ${W} ${H + 56}` : `0 0 ${W} ${H + 32}`;
+// Named, the drawing starts on the same edge as the words under it.
+const box = !labels ? `0 0 ${W} ${H}` : id === 'triage' ? `4 -24 ${W - 8} ${H + 56}` : `4 0 ${W - 8} ${H + 32}`;
 const lastLit = ticks[kev - 1].x;
 const firstRest = ticks[kev]?.x ?? W;
 ---

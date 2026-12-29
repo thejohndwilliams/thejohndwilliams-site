@@ -3,28 +3,23 @@
    present. Spans draw in on scroll behind .is-live (script only), so the
    static page shows every span at full length. 2026-11-24. */
 
-.xp {
-  padding: 5.5rem 0 6.5rem;
-}
+.xp { padding: clamp(5rem, 15vh, 10rem) 0 clamp(5rem, 11vh, 8rem); }
 
-@media (min-width: 768px) {
-  .xp {
-    padding: 7rem 0 8rem;
-  }
-}
+.xp__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; }
+.xp__head .word { font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
 
 .xp__title {
   margin: 0;
   font-weight: 400;
-  font-size: var(--fs-head);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 1.2rem + 2.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.014em;
   color: #f4eade;
 }
 
 /* Ribbon: two lanes on one time axis. */
 .xp-ribbon {
-  --lane-name: 3.75rem;
+  --lane-name: clamp(3.75rem, 3rem + 1.2vw, 6rem);
   margin: 3rem 0 2.75rem;
 }
 
@@ -32,16 +27,13 @@
   display: grid;
   grid-template-columns: var(--lane-name) 1fr;
   align-items: center;
-  height: 1.75rem;
+  height: clamp(1.75rem, 1.4rem + 0.6vw, 2.75rem);
 }
 
-.xp-ribbon__name,
 .xp-ribbon__year,
-.xp-entry__org,
-.xp-entry__years,
-.xp-tools__k {
+.xp-ribbon__name {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 0.72rem + 0.34vw, 1.35rem);
 }
 
 .xp-ribbon__name {
@@ -185,7 +177,7 @@
   left: calc(var(--x0) * 100%);
   top: 0.5rem;
   transform: translateX(-50%);
-  font-size: 0.8125rem;
+  font-size: clamp(0.8125rem, 0.65rem + 0.28vw, 1.2rem);
   /* The line passing a year brightens it. Unplayed years stay at #8F877D
      (5:1 on the page), never faded out: small type keeps AA in every state. */
   color: #8F877D;
@@ -210,223 +202,36 @@
   .xp-ribbon__year:not(:nth-child(4n + 1)) { visibility: hidden; }
 }
 
-/* Entries */
-.xp-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(244, 234, 222, 0.1);
-}
-
+/* Entries: what and where, a line on it, and when. Three columns that meet,
+   not two ends of a wide row. */
+.xp-list { list-style: none; margin: 0; padding: 0; }
 .xp-item {
-  border-bottom: 1px solid rgba(244, 234, 222, 0.1);
-}
-
-.xp-entry {
-  interpolate-size: allow-keywords;
-}
-
-.xp-entry::details-content {
-  height: 0;
-  opacity: 0;
-  overflow: clip;
-  transition:
-    height 380ms var(--ease-disclose, cubic-bezier(0.2, 0, 0, 1)),
-    opacity 280ms var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
-    content-visibility 380ms allow-discrete;
-}
-
-.xp-entry[open]::details-content {
-  height: auto;
-  opacity: 1;
-}
-
-.xp-entry__head {
   display: grid;
-  grid-template-columns: 1fr 2.75rem auto 1.5rem;
-  align-items: center;
-  gap: 0 1.1rem;
-  min-height: 4.75rem;
-  padding: 0.85rem 0;
-  list-style: none;
-  cursor: pointer;
+  --gap: clamp(2.5rem, 6vw, 9rem);
+  gap: 0.75rem var(--gap);
+  padding: clamp(1.75rem, 4vh, 2.75rem) 0;
+  border-top: 1px solid rgba(244, 234, 222, 0.14);
+  transition: border-color 220ms linear;
 }
+.xp-item.is-lit { border-top-color: rgba(244, 234, 222, 0.5); }
+@media (min-width: 900px) { .xp-item { grid-template-columns: calc(50% - var(--gap) / 2) minmax(0, 1fr) auto; } }
+.xp-item p, .xp-item h3 { margin: 0; }
+.xp-item__role { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.5rem, 1.05rem + 0.9vw, 2.75rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink-1); }
+.xp-item__org { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem !important; color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
+.xp-item__line { max-width: 34em; color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); line-height: 1.5; }
+.xp-item__areas { margin-top: 0.45rem !important; color: var(--ink-3); font-size: clamp(1rem, 0.72rem + 0.34vw, 1.35rem); }
+.xp-item__years { color: var(--ink-2); font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.2rem, 0.95rem + 0.55vw, 1.9rem); line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+@media (max-width: 899.98px) { .xp-item__years { order: -1; } }
+@media (min-width: 900px) { .xp-item__years { text-align: right; } }
 
-.xp-entry__head::-webkit-details-marker {
-  display: none;
-}
+/* The company's mark, in the ink of the line it stands on. */
+.xp-mark { flex: none; width: 1.1em; height: 1.1em; fill: currentColor; }
+.xp-mark__svg--spacex { width: 1.7em; height: 1.7em; margin-block: -0.35em; }
+.xp-mark__mono { width: auto; height: auto; font-family: 'EB Garamond', Georgia, serif; font-size: 1.2em; line-height: 1; letter-spacing: -0.02em; }
 
-.xp-entry__head:focus-visible {
-  outline: 2px solid #f4eade;
-  outline-offset: 4px;
-}
-
-/* The company's mark. It stays out of the list and comes when an entry is
-   pointed at, reached or opened (2026-12-27). */
-.xp-mark {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: var(--ink-2);
-  opacity: 0;
-  transition: opacity 220ms linear, color 220ms linear;
-}
-
-.xp-mark__svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
-}
-
-/* The SpaceX glyph is a wide, thin mark low in its box: give it room. */
-.xp-mark__svg--spacex {
-  width: 2.1rem;
-  height: 2.1rem;
-  margin-top: -0.15rem;
-}
-
-/* The Pennies to Dollars mark is a tall block glyph: a touch larger so its
-   coins and candlesticks read at tile size. */
-.xp-mark__svg--ptd {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.xp-mark__mono {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: var(--fs-name);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.xp-entry__who {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-.xp-entry__role {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: var(--fs-name);
-  line-height: 1.2;
-  color: #f4eade;
-}
-
-.xp-entry__org {
-  color: #C4BBB0;
-}
-
-.xp-entry__years {
-  color: #8F877D;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Plus that turns to a minus. */
-.xp-entry__toggle {
-  position: relative;
-  width: 12px;
-  height: 12px;
-  justify-self: end;
-}
-
-.xp-entry__toggle::before,
-.xp-entry__toggle::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 12px;
-  height: 1px;
-  background: rgba(244, 234, 222, 0.6);
-  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1), background-color 220ms linear;
-}
-
-.xp-entry__toggle::after {
-  transform: rotate(90deg);
-}
-
-.xp-entry[open] .xp-entry__toggle::after {
-  transform: rotate(0deg);
-}
-
-.xp-item.is-lit .xp-mark,
-.xp-entry[open] .xp-mark {
-  color: #f4eade;
-  opacity: 1;
-}
-
-.xp-entry[open] .xp-entry__years {
-  color: #f4eade;
-}
-
-.xp-entry__body {
-  padding: 0 0 1.5rem;
-}
-
-.xp-entry__line {
-  max-width: 38rem;
-  margin: 0 0 1rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.xp-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.xp-chip {
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  color: var(--ink-2);
-}
-
-@media (max-width: 639px) {
-  .xp-entry__head {
-    grid-template-columns: 1fr 2.5rem 1rem;
-    gap: 0.2rem 0.9rem;
-  }
-
-  .xp-mark {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .xp-entry__years {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .xp-entry__toggle {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
-
-.xp-tools {
-  margin: 2rem 0 0;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-}
-
-.xp-tools__k {
-  margin-right: 1rem;
-  color: #C4BBB0;
-}
+.xp-tools { margin: 0; padding-top: clamp(1.75rem, 4vh, 2.75rem); border-top: 1px solid rgba(244, 234, 222, 0.14); color: var(--ink-2); font-size: clamp(1rem, 0.75rem + 0.4vw, 1.5rem); }
+.xp-tools a { color: var(--ink-1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp-ribbon__span,
-  .xp-mark,
-  .xp-entry__toggle::before,
-  .xp-entry__toggle::after,
-  .xp-entry::details-content {
-    transition: none;
-  }
+  .xp-ribbon__span, .xp-item { transition: none; }
 }

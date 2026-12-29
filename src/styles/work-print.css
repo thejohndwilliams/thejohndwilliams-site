@@ -1,34 +1,9 @@
-/* Work: the skills-and-evidence list, and the printed page.
+/* Work: the printed page.
    2026-11-24 (owner: make the site usable in a hiring conversation). */
-
-.work-evidence {
-  margin: 0;
-  border-top: 1px solid rgba(244, 234, 222, 0.1);
-}
-.work-evidence__row {
-  display: grid;
-  gap: 0.35rem 2rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid rgba(244, 234, 222, 0.1);
-}
-@media (min-width: 768px) {
-  .work-evidence__row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: baseline; }
-}
-.work-evidence dt { color: #f4eade; font-size: 1rem; }
-.work-evidence dd { margin: 0; color: rgba(244, 234, 222, 0.78); font-size: 0.9375rem; }
-.work-evidence a {
-  /* A tap target, not just a word: 44px tall, the row's padding trims to match. */
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: rgba(244, 234, 222, 0.85);
-}
-.work-evidence a:hover { color: #f4eade; }
-.work-evidence__sep { color: #868686; }
 
 /* ============================================================
    PRINT. A reviewer who prints Work gets words on white: the case
-   studies, the coursework, skills and evidence, and every role with its
+   studies and what each one shows, the coursework, and every role with its
    line. Photographs, glass, motion and chrome stay on screen.
    ============================================================ */
 @media print {
@@ -41,7 +16,7 @@
   #site-header, footer, #back-to-top, .skip-link,
   main > section:first-of-type picture, main > section:first-of-type .hero-scrim-left,
   .hero-bleed, picture, .overlay-scrim-work, .glass-tag,
-  .xp-ribbon, .xp-mark, .xp-entry__toggle { display: none !important; }
+  .xp-ribbon, .xp-mark { display: none !important; }
 
   main > section:first-of-type { min-height: 0 !important; margin: 0 !important; padding: 0 !important; display: block !important; }
   main > section:first-of-type .hero-lockup { padding: 0 !important; }
@@ -52,11 +27,14 @@
   .container-wide { max-width: none !important; padding: 0 !important; }
 
   /* Exhibits print as a list of entries: the finding, its source, its address. */
-  .fig, .exhibit__go, .exhibits__note { display: none !important; }
-  .exhibits, .exhibit, .course { display: block !important; }
+  .fig { display: none !important; }
+  .works, .exhibit, .exhibit__text, .course { display: block !important; }
+  .works, .verse, .verse__words { padding: 0 !important; min-height: 0 !important; }
+  .verse { display: block !important; }
+  .verse p { font-size: 11pt !important; }
   .exhibit, .course { padding: 3pt 0 !important; border-top: 0.5pt solid #999 !important; break-inside: avoid; }
   .exhibit h2, .course h3, .home-h { font-size: 11pt !important; margin: 0 0 1pt !important; }
-  .exhibit__say, .course p { font-size: 10pt !important; line-height: 1.3 !important; margin: 0 !important; max-width: none !important; }
+  .exhibit__say, .exhibit__shows, .course p { font-size: 10pt !important; line-height: 1.3 !important; margin: 0 !important; max-width: none !important; }
   .exhibit small, .course small { font-size: 8.5pt !important; margin: 0 !important; color: #000 !important; }
   .grid { display: block !important; }
   a[href^="/work/"]::after { content: " thejohndwilliams.com" attr(href); font-size: 8.5pt; }
@@ -65,30 +43,11 @@
   .mb-8, .sm\:mb-12, .mb-6, .sm\:mb-8 { margin-bottom: 4pt !important; }
   p.text-sm { font-size: 8.5pt !important; letter-spacing: 0.12em; }
 
-  .work-evidence, .work-evidence__row { border-color: #bbb !important; }
-  .work-evidence__row { display: grid !important; grid-template-columns: 1.4fr 1fr !important; padding: 3pt 0 !important; break-inside: avoid; }
-  .work-evidence dt, .work-evidence dd { font-size: 9pt !important; }
-  .work-evidence a::after { content: none !important; }
-  .work-evidence a { display: inline !important; min-height: 0 !important; }
-
-  /* The record: every entry open, its line and chips in plain type. */
+  /* The record, in plain type. */
   .xp { padding-top: 10pt !important; }
-  .xp-entry::details-content { content-visibility: visible; height: auto; }
-  .xp-entry__body { display: block !important; height: auto !important; opacity: 1 !important; }
-  .xp-item { break-inside: avoid; border-color: #bbb !important; }
-  .xp-entry__head { display: flex !important; align-items: baseline !important; gap: 8pt !important; padding: 3pt 0 !important; grid-template-columns: none !important; }
-  .xp-entry__who { display: flex !important; align-items: baseline !important; gap: 6pt !important; flex: 1 1 auto; }
-  .xp-entry__role { font-size: 10.5pt !important; white-space: nowrap; }
-  .xp-entry__org, .xp-entry__years { font-size: 8pt !important; white-space: nowrap; }
-  .xp-entry__body { padding: 0 0 4pt !important; margin: 0 !important; }
   .xp__title { font-size: 13pt !important; margin: 0 0 4pt !important; }
-  .xp-list, .xp-list > li { margin: 0 !important; }
+  .xp-item { display: grid !important; grid-template-columns: 2fr 4fr auto !important; gap: 0 10pt !important; padding: 3pt 0 !important; break-inside: avoid; border-color: #bbb !important; }
+  .xp-item__role { font-size: 10.5pt !important; }
+  .xp-item__org, .xp-item__line, .xp-item__areas, .xp-item__years, .xp-tools { font-size: 9pt !important; line-height: 1.3 !important; }
   .work-print-hide { display: none !important; }
-  .xp-entry__line, .xp-chip, .xp-tools { font-size: 9pt !important; }
-  .xp-entry__body > *, .xp-entry__body p { margin-top: 0 !important; margin-bottom: 1pt !important; }
-  .xp-chip { border: 0 !important; padding: 0 4pt 0 0 !important; background: none !important; }
-  .xp-chips, ul.xp-chips { margin: 0 !important; gap: 2pt 6pt !important; }
-  .xp-entry__head { min-height: 0 !important; }
-  .xp-tools { margin-top: 4pt !important; }
-  #evidence { break-inside: avoid; }
 }

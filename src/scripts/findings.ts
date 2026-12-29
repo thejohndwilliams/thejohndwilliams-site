@@ -25,7 +25,7 @@ function init(): void {
       e.target.classList.add('is-in');
       io.unobserve(e.target);
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.35 });
   figures.forEach((el) => watcher?.observe(el));
 }
 

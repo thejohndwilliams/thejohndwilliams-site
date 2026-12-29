@@ -581,9 +581,10 @@ describe('Work: the record under the ram (owner order 2026-11-24)', () => {
     expect(ram).toBeGreaterThan(-1);
     expect(record).toBeGreaterThan(ram);
     expect(page).toContain('Film, then business, then operations.');
-    // Six entries, each a native disclosure that opens without script.
+    // Six entries, each with its line in sight: nothing is folded away (2026-12-28).
     expect(page.match(/data-xp-item=/g)?.length).toBe(6);
-    expect(page.match(/<details class="xp-entry"/g)?.length).toBe(6);
+    expect(page.match(/class="xp-item__line"/g)?.length).toBe(6);
+    expect(page).not.toContain('<details');
     expect(page.match(/data-xp-span=/g)?.length).toBe(6);
   });
 
@@ -879,7 +880,7 @@ describe('enforcement-gates case study', () => {
 
   it('Work shows the six findings, drawn and named, with no image cards (2026-12-26)', () => {
     const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
-    const rows = work.match(/<a class="exhibit"[\s\S]*?<\/a>/g) || [];
+    const rows = work.match(/<a class="exhibit(?: exhibit--wide)?"[\s\S]*?<\/a>/g) || [];
     expect(rows).toHaveLength(6);
     for (const row of rows) {
       expect(row).toContain('fig is-labelled');
@@ -1178,10 +1179,11 @@ describe('Case studies say it with figures (owner order 2026-11-24)', () => {
     expect(page).toContain('data-enf-appeal');
     expect(page).toContain('rounded to whole people');
   });
-  it('about: opens on John at the garden door, keeps his portrait and the elemental sequence', () => {
+  it('about: opens on the leaf, then his portrait, then John at the garden door, with the elemental sequence', () => {
     const about = read('about/index.html');
-    expect(about).toContain('opening--hung');
-    expect(about.indexOf('hero/dscf0850.webp')).toBeLessThan(about.indexOf('gallery/john-portrait-bw.webp'));
+    const at = ['hero/7r50997.webp', 'gallery/john-portrait-bw.webp', 'gallery/dscf0850.webp'].map((f) => about.indexOf(f));
+    expect(at.every((x) => x > 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(about).toMatch(/>More<|More<span/);
     expect(about).toMatch(/class="about-caption">Light</);
     for (const e of ['Earth', 'Water']) expect(about).toContain(`about-caption">${e}<`);
@@ -1190,17 +1192,17 @@ describe('Case studies say it with figures (owner order 2026-11-24)', () => {
 
 describe('Work serves a hiring conversation (owner order 2026-11-24)', () => {
   const read = (p: string) => fs.readFileSync(path.join(distDir, p), 'utf8');
-  it('every skill names where to see it', () => {
+  it('every skill is said under the work that shows it', () => {
     const page = read('work/index.html');
-    expect(page).toContain('id="evidence"');
-    expect((page.match(/class="work-evidence__row"/g) || []).length).toBeGreaterThanOrEqual(6);
+    expect((page.match(/class="exhibit__shows"/g) || []).length).toBe(6);
+    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'read against NIST SP 800-30', 'Python, SQL, Power BI']) expect(page).toContain(skill);
     expect(page).toContain('id="record"');
   });
   it('Work prints as words on white, with the record open', () => {
     const dir = path.join(distDir, '_assets');
     const all = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
     expect(all).toMatch(/@media print\{@page\{size:letter/);
-    expect(all).toContain('.xp-entry::details-content');
+    expect(all).toMatch(/@media print\{[\s\S]*\.xp-item__line/);
   });
 });
 

@@ -27,9 +27,9 @@ test('with less motion asked for, or without script, the photograph is simply th
   }
 });
 
-test('About shows the whole photograph on a wide screen', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'on a phone it is the screen');
+test('About hangs the garden photograph whole beside its words', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'on a phone it is as wide as the column');
   await page.goto('/about/');
-  const box = (await page.locator('.opening img').boundingBox())!;
+  const box = (await page.locator('.about-figure__tall').boundingBox())!;
   expect(box.width / box.height).toBeCloseTo(1800 / 3200, 2);
 });

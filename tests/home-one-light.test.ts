@@ -184,7 +184,7 @@ describe('One opening for every room', () => {
   });
   it('takes its height from one rule', () => {
     const css = read('src/styles/global.css') + read('src/styles/home.css') + read('src/styles/measured-light.css');
-    expect(css.match(/min\(92vh, 70rem\)/g)?.length).toBe(2);
+    expect(css.match(/min\(92vh, max\(70rem, 56vw\)\)/g)?.length).toBe(2);
     expect(css).not.toMatch(/\.(home-hero|about-hero|ml-hero)\b[^{]*\{[^}]*min-height/);
   });
 });

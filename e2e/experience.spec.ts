@@ -1,28 +1,33 @@
 import { expect, test } from '@playwright/test';
 
 // The record on /work (src/components/ExperienceRecord.astro).
-// Keyboard only: CI WebKit stalls animation frames mid-page on /work, and a
-// mouse click waits on frames for its stability check; key presses do not.
 
 test.describe('Work: the record', () => {
-  test('an entry opens from the keyboard and lights its span', async ({ page }) => {
+  test('pointing at an entry lights its span, and at a span its entry', async ({ page, isMobile, browserName }) => {
+    test.skip(!!isMobile || browserName === 'webkit', 'no pointer on a phone; CI WebKit stalls frames mid-page');
     await page.goto('/work/');
     const item = page.locator('[data-xp-item="spacex"]');
-    const summary = item.locator('summary');
-    await summary.focus();
-    await expect(page.locator('[data-xp-span="spacex"]')).toHaveClass(/is-lit/);
-    await page.keyboard.press('Enter');
-    await expect(item.locator('details')).toHaveAttribute('open', '');
-    await expect(item.locator('.xp-entry__line')).toContainText('Customer intelligence');
-    await expect(item.locator('.xp-chip')).toHaveCount(4);
-    await page.keyboard.press('Enter');
-    await expect(item.locator('details')).not.toHaveAttribute('open', '');
+    const span = page.locator('[data-xp-span="spacex"]');
+    await item.hover();
+    await expect(span).toHaveClass(/is-lit/);
+    await expect(item.locator('.xp-item__line')).toContainText('Customer intelligence');
+    await page.mouse.move(5, 5);
+    await expect(span).not.toHaveClass(/is-lit/);
+  });
+
+  test('on a wide screen every line starts on the middle of the page', async ({ page, isMobile }) => {
+    test.skip(!!isMobile, 'one column on a phone');
+    await page.goto('/work/');
+    const left = (s: string) => page.locator(s).evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().left)))]);
+    const line = await left('.xp-item__line');
+    expect(line).toHaveLength(1);
+    expect(await left('.course:last-of-type')).toEqual(line);
   });
 
   test('six entries, newest first, and no sideways scroll on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/work/');
-    const roles = await page.locator('.xp-entry__role').allTextContents();
+    const roles = await page.locator('.xp-item__role').allTextContents();
     expect(roles).toEqual([
       'Process Specialist',
       'MBA, Cybersecurity',
