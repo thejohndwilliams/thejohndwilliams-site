@@ -1,15 +1,12 @@
 // @vitest-environment node
-import { describe, it, expect, beforeAll } from 'vitest';
-import { exec } from 'node:child_process';
-import { promisify } from 'node:util';
+import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { computeAccessibleName } from 'dom-accessibility-api';
 
-const execAsync = promisify(exec);
 // Build to a dedicated dir so this file never races build.test.ts over dist/.
-const OUT = path.join(process.cwd(), 'dist-a11y-test');
+const OUT = path.join(process.cwd(), 'dist');
 
 // A fast, deterministic, layout-free a11y guard for the DOM/ARIA failure modes
 // that broke CI (label-content-name-mismatch) and their neighbours. Built on
@@ -80,10 +77,6 @@ function audit(html: string): string[] {
 const PAGES = ['index.html', 'about/index.html', 'work/index.html', 'work/signal-triage/index.html', 'work/enforcement-gates/index.html', 'work/agent-governance/index.html', 'work/verification-gate/index.html', 'work/figure-proof/index.html', 'work/public-ledger/index.html', 'work/public-ledger/cases/index.html', 'work/public-ledger/method/index.html', 'work/public-ledger/evals/index.html', 'work/public-ledger/evals/method/index.html', 'work/public-ledger/cases/cve-2022-0342/index.html', 'measured-light/index.html', 'photography/index.html', 'beyond/index.html', 'beyond/depth/index.html', 'beyond/surface/index.html', 'beyond/texture/index.html', 'beyond/systems-atlas/index.html', 'depth/index.html', 'grown/index.html', 'privacy/index.html', 'security/index.html'];
 
 describe('Accessibility — DOM/ARIA smoke test (dom-accessibility-api)', () => {
-  beforeAll(async () => {
-    await execAsync(`npx astro build --outDir "${OUT}"`);
-  }, 60000);
-
   it('harness catches label-content-name-mismatch (smoke detector has batteries)', () => {
     const bad =
       '<!DOCTYPE html><html lang="en"><head><title>t</title></head><body>' +

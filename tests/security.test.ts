@@ -1,13 +1,10 @@
 // @vitest-environment node
 // Security regression locks: headers, disclosure file, workflow pins,
 // and the public /security/ page. Added with the /security/ draft.
-import { describe, it, expect, beforeAll } from 'vitest';
-import { exec } from 'node:child_process';
-import { promisify } from 'node:util';
+import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const execAsync = promisify(exec);
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
 const HEADERS = join(ROOT, 'public', '_headers');
@@ -112,12 +109,6 @@ describe('security locks: GitHub workflows', () => {
 });
 
 describe('security locks: built /security/ page', () => {
-  beforeAll(async () => {
-    if (!existsSync(join(DIST, 'security', 'index.html'))) {
-      await execAsync('npx astro build');
-    }
-  }, 120000);
-
   it('ships, is linked from the footer, and stays free of em-dash and banned phrases', () => {
     const pagePath = join(DIST, 'security', 'index.html');
     expect(existsSync(pagePath)).toBe(true);

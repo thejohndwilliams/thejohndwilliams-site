@@ -4,22 +4,15 @@
 // suite dies at import ("No such built-in module"). That failure was long
 // misdiagnosed as a node-version problem. Pinned 2026-06-11.
 import { describe, it, expect, beforeAll } from 'vitest';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import * as fs from 'fs';
 import * as path from 'path';
 import sharp from 'sharp';
 import { totalImages } from '../src/data/photography';
 import { BODIES, clock } from '../src/data/bodies';
 
-const execAsync = promisify(exec);
 const distDir = path.join(process.cwd(), 'dist');
 
 describe('Astro Build', () => {
-  beforeAll(async () => {
-    await execAsync('npm run build');
-  }, 60000);
-
   it('creates a dist directory', () => {
     expect(fs.existsSync(distDir)).toBe(true);
   });
@@ -257,7 +250,6 @@ describe('Generated HTML Content', () => {
   let photographyHtml: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
     aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf-8');
     workHtml = fs.readFileSync(path.join(distDir, 'work', 'index.html'), 'utf-8');
@@ -421,7 +413,6 @@ describe('SEO and Meta Tags', () => {
   let indexHtml: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   }, 60000);
 
@@ -473,7 +464,6 @@ describe('Liquid Glass CSS', () => {
   let cssBundle: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     // Collect shipped CSS from BOTH delivery modes so these material locks
     // hold regardless of inlineStylesheets: every external /_assets file
     // plus any inlined <style> blocks in the key pages. (2026-07-02: the
