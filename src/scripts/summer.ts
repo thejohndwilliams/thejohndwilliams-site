@@ -70,3 +70,32 @@ else {
   addEventListener('scroll', () => { pick = -1; kick(); }, { passive: true });
   new ResizeObserver(measure).observe(canvas);
 }
+
+// The photographs further down develop once, when they are reached, and are
+// then the plain photograph. Without WebGL they are simply there.
+if (paint) {
+  const wait = (ms: number) => new Promise((go) => setTimeout(go, ms));
+  const develop = async (img: HTMLImageElement, late: number) => {
+    await Promise.race([img.decode().catch(() => {}), wait(4000)]);
+    await wait(late);
+    const over = document.createElement('canvas');
+    over.setAttribute('aria-hidden', 'true');
+    const tray = img.naturalWidth ? byLight(over, paper) : null;
+    const done = () => { img.parentElement!.classList.remove('is-paper'); over.remove(); tray?.free(); };
+    if (!tray) return done();
+    img.after(over);
+    tray.size(over.clientWidth, over.clientHeight);
+    const lit = tray.load(img), box = lie(img, over.width, over.height);
+    let from = 0;
+    const step = (time: number) => {
+      from ||= time;
+      const t = clamp((time - from) / 2400);
+      tray.dark();
+      if (t > 0) tray.draw(lit, box, soft(t));
+      if (t < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  };
+  const seen = new IntersectionObserver((all) => all.filter((e) => e.isIntersecting).forEach((e, i) => { seen.unobserve(e.target); void develop(e.target as HTMLImageElement, i * 350); }), { threshold: 0.25 });
+  document.querySelectorAll<HTMLImageElement>('[data-develop]').forEach((img) => { img.parentElement!.classList.add('is-paper'); seen.observe(img); });
+}

@@ -1,19 +1,27 @@
 ---
-// Summer, first look: the light version of Home (roadmap 4, stage 3). A
-// preview: never built for production, not indexed, not in the sitemap.
+// Summer: the light version of Home (roadmap 4, stage 3). A preview: never
+// built for production, not indexed, not in the sitemap.
 if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
 import '../styles/summer.css';
-import { FINDINGS } from '../utils/findings';
+import cut from '../data/summer.json';
 import { WHO } from '../data/stage';
-const at = (file: string) => `/images/summer/${file}.webp`;
+import { getCurrentYear, socialLinks } from '../utils/date';
+import { FINDINGS } from '../utils/findings';
+
+type Name = keyof typeof cut;
+const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
+const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
+
 // One hour of the day, and water in every one. Nothing here is a symbol of
 // summer (John, 2026-12-29, on a door, a lake and palms: "feels forced").
-const OPENING = [
-  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', w: 1362, h: 2048, y: '66%', whole: false, alt: 'A white sailboat at anchor, gold in the last sun' },
-  { file: 'harbor', name: 'Harbor', say: 'New York, July 2022', w: 1365, h: 2048, y: '80%', whole: true, alt: 'Two small sailboats at a dock, towers across the water in pink light' },
-  { file: 'skyline', name: 'Skyline', say: 'New York, July 2022', w: 2048, h: 1536, y: '100%', whole: false, alt: 'Lower Manhattan at dusk, one sailboat on the water before it' },
-  { file: 'surf', name: 'Surf', say: '', w: 2048, h: 1673, y: '70%', whole: false, alt: 'Waves under a clear violet and orange dusk' },
+const OPENING: { file: Name; name: string; say: string; y: string; whole?: boolean; sizes: string; alt: string }[] = [
+  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', y: '66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'harbor', name: 'Harbor', say: 'New York, July 2022', y: '80%', whole: true, sizes: '(min-width: 768px) 36vw, 100vw', alt: 'Two small sailboats at a dock, towers across the water in pink light' },
+  { file: 'skyline', name: 'Skyline', say: 'New York, July 2022', y: '100%', sizes: '(min-width: 768px) 71vw, 170vw', alt: 'Lower Manhattan at dusk, one sailboat on the water before it' },
+  { file: 'surf', name: 'Surf', say: 'Galveston, Texas', y: '70%', sizes: '(min-width: 768px) 71vw, 160vw', alt: 'Waves under a clear violet and orange dusk' },
 ];
+const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
+const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and credit', '/use-and-credit/'], ['Links', '/links/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -22,39 +30,63 @@ const OPENING = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#f4ece0" />
+    <link rel="preload" href="/fonts/eb-garamond/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <title>Summer | John D. Williams</title>
   </head>
   <body>
-    <header>
-      <h1><a href="/summer/" aria-label="John D. Williams"><b>John D. Williams</b><i aria-hidden="true">JW</i></a></h1>
-      <nav aria-label="Main"><a href="/photography/">Photography</a><a href="/work/">Work</a><a href="/beyond/">Beyond</a><a href="/about/">About</a></nav>
-    </header>
-    <main>
-      <section class="open" data-summer aria-label="Opening">
-        <div class="pin">
-          <div class="print">
-            {OPENING.map((p, i) => <img src={at(p.file)} width={p.w} height={p.h} alt={p.alt} style={`object-position:50% ${p.y}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />)}
-            <canvas aria-hidden="true"></canvas>
+    <div class="page">
+      <header>
+        <a class="name" href="/summer/" aria-label="John D. Williams"><b>John D. Williams</b><i aria-hidden="true">JW</i></a>
+        <nav aria-label="Main">
+          {NAV.map(([n, h]) => <a href={h}>{n}</a>)}
+          <a class="mail" href="mailto:jndwcreative@gmail.com" aria-label="Contact"><b>Contact</b><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" /><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.2 7.5 5.4 7.5-5.4" /></svg></a>
+        </nav>
+      </header>
+      <main>
+        <section class="open" data-summer aria-label="Opening">
+          <div class="pin">
+            <div class="print">
+              {OPENING.map((p, i) => (
+                <picture>
+                  <source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} />
+                  <img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} style={`object-position:50% ${p.y}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+                </picture>
+              ))}
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
+            <p class="say">{OPENING[0].say}</p>
+            <div class="who"><h1>John D. Williams</h1><p>{WHO.split(/(?<=\.) /).map((line, i) => <Fragment>{i ? ' ' : ''}<span>{line}</span></Fragment>)}</p></div>
           </div>
-          <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
-          <p class="say">{OPENING[0].say}</p>
-        </div>
-      </section>
-      <section class="wide hang" aria-label="Photographs">
-        <figure><img src={at('roses')} width="2400" height="1350" alt="Pink roses leaning on a white fence post in full sun" loading="lazy" /><figcaption><b>Roses</b>August 31, 2024, 2:06 pm</figcaption></figure>
-        <figure><img src={at('chapel')} width="1237" height="2200" alt="A white clapboard belfry with a wooden cross, under an oak" loading="lazy" /><figcaption><b>Belfry</b>2:05 pm</figcaption></figure>
-      </section>
-      <section class="wide work">
-        <h2>Work</h2>
-        <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
-      </section>
-    </main>
+        </section>
+        <section class="wide hang" aria-labelledby="hang">
+          <h2 id="hang"><a href="/photography/">Photography</a></h2>
+          <figure>
+            <picture><source type="image/avif" srcset={set('roses', 'avif')} sizes="(min-width: 768px) 47vw, 100vw" /><img {...pic('roses')} srcset={set('roses', 'webp')} sizes="(min-width: 768px) 47vw, 100vw" alt="Pink roses leaning on a white fence post in full sun" loading="lazy" data-develop /></picture>
+            <figcaption><b>Roses</b>August 31, 2024, 2:06 pm</figcaption>
+          </figure>
+          <figure>
+            <picture><source type="image/avif" srcset={set('belfry', 'avif')} sizes="(min-width: 768px) 21vw, 62vw" /><img {...pic('belfry')} srcset={set('belfry', 'webp')} sizes="(min-width: 768px) 21vw, 62vw" alt="A white clapboard belfry with a wooden cross, under an oak" loading="lazy" data-develop /></picture>
+            <figcaption><b>Belfry</b>A minute earlier</figcaption>
+          </figure>
+        </section>
+        <section class="wide work" aria-labelledby="work">
+          <h2 id="work"><a href="/work/">Work</a></h2>
+          <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
+        </section>
+      </main>
+    </div>
     <footer>
-      <img src={at('red-field')} width="2048" height="1152" alt="A red ploughed field to the horizon at first light" loading="lazy" />
+      <picture><source type="image/avif" srcset={set('red-field', 'avif')} sizes="100vw" /><img {...pic('red-field')} srcset={set('red-field', 'webp')} sizes="100vw" alt="A red ploughed field to the horizon at first light" loading="lazy" /></picture>
       <div class="foot">
-        <p class="verse">{WHO}</p>
-        <nav aria-label="Contact"><a href="mailto:jndwcreative@gmail.com">Contact</a></nav>
+        <div>
+          <p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2015%3A13&version=KJV" target="_blank" rel="noopener noreferrer">John 15:13</a></p>
+          <p>&copy; {getCurrentYear()} John D. Williams</p>
+        </div>
+        <nav aria-label="Elsewhere">{socialLinks.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}</nav>
+        <nav aria-label="Fine print">{FINE.map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+        <a class="last" href="mailto:jndwcreative@gmail.com">Contact</a>
       </div>
     </footer>
     <script>import '../scripts/summer.ts';</script>
