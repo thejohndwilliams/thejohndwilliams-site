@@ -4,7 +4,7 @@ import ExperienceRecord from '../components/ExperienceRecord.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
 import FindingWide from '../components/figures/FindingWide.astro';
-import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import Say from '../components/figures/Say.astro';
 import { COURSEWORK, FINDINGS } from '../utils/findings';
 
@@ -45,6 +45,8 @@ const WIDE = ['ledger', 'triage'];
         src="/images/photography/hero/dsc-0014.webp"
         alt="A metal ram's head with riveted plates"
         class="opening__img opening__img--ram"
+        width={photoTiers('dsc-0014').hero.w}
+        height={photoTiers('dsc-0014').hero.h}
         data-hold-light
         draggable="false"
         data-bleed-short

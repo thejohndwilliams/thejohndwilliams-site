@@ -1194,6 +1194,16 @@ describe('Work serves a hiring conversation (owner order 2026-11-24)', () => {
   });
 });
 
+describe('Every image declares its size (2026-12-29)', () => {
+  it('so nothing on a page moves when a picture arrives', () => {
+    const bare = fs.readdirSync(distDir, { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.html') && !/lab/.test(f))
+      .flatMap((f) => (fs.readFileSync(path.join(distDir, f), 'utf8').match(/<img\b[^>]*>/g) || [])
+        .filter((t) => /src="\/images/.test(t) && !(/\bwidth=/.test(t) && /\bheight=/.test(t))).map((t) => `${f}: ${t.slice(0, 90)}`));
+    expect(bare).toEqual([]);
+  });
+});
+
 describe('Contrast holds in every state (2026-11-24)', () => {
   it('Work timeline years brighten as the line passes; they never fade below AA', () => {
     const dir = path.join(distDir, '_assets');

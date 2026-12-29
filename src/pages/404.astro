@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { bleedSizes, photoSrcset } from '../utils/photo-src';
+import { bleedSizes, photoSrcset, photoTiers } from '../utils/photo-src';
 
 // 2026-11-24 cohesion pass: the 404 was the one page with no photograph.
 // It stands in an empty hall now, the same hero grammar as every other room.
@@ -16,6 +16,8 @@ const FILE = 'dsc-0329';
         src={`/images/photography/hero/${FILE}.webp`}
         alt="An abandoned building with part of the roof open"
         class="absolute inset-0 w-full h-full object-cover"
+        width={photoTiers(FILE).hero.w}
+        height={photoTiers(FILE).hero.h}
         data-bleed-short
         decoding="async"
       />

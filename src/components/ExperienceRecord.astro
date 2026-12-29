@@ -7,7 +7,7 @@
 // Simple Icons (CC0 paths); Pennies to Dollars from its own logo file; all
 // monochrome. Baylor is a Garamond monogram in the same tile.
 import { RECORD, TOOLS, RIBBON_START, monthIndex, yearsLabel } from '../data/experience';
-import { photoSrcset } from '../utils/photo-src';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
 import '../styles/experience.css';
 
 // The passage: one photograph held still while the verse gives way to the title
@@ -42,7 +42,7 @@ const entries = RECORD.map((e) => ({
       <picture class="passage__pic">
         <source type="image/avif" srcset={`${photoSrcset(PASSAGE, 'avif')}, /images/work/dunes-3840.avif 3840w`} sizes="max(100vw, 178vh)" />
         <source type="image/webp" srcset={`${photoSrcset(PASSAGE, 'webp')}, /images/work/dunes-3840.webp 3840w`} sizes="max(100vw, 178vh)" />
-        <img src={`/images/photography/hero/${PASSAGE}.webp`} alt="Someone alone on the crest of a white dune, in low sun" data-bleed-short loading="lazy" decoding="async" />
+        <img src={`/images/photography/hero/${PASSAGE}.webp`} width={photoTiers(PASSAGE).hero.w} height={photoTiers(PASSAGE).hero.h} alt="Someone alone on the crest of a white dune, in low sun" data-bleed-short loading="lazy" decoding="async" />
       </picture>
       <div class="passage__words container-wide">
         <div class="passage__verse">
