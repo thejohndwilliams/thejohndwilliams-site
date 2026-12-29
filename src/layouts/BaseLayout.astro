@@ -40,7 +40,7 @@ interface Props {
 
 const {
   title = 'John D. Williams',
-  description = 'Photography, cybersecurity, and data - the work of John D. Williams.',
+  description = 'John D. Williams. Operations and photographs, from Texas.',
   ogImage = '/og/pages/home.jpg',
   ogImageWidth = 1200,
   ogImageHeight = 630,
@@ -57,6 +57,32 @@ const siteOrigin = Astro.site || 'https://thejohndwilliams.com';
 // 404 and other noindex pages must not advertise themselves as canonical.
 const canonicalURL = new URL(noindex ? '/' : Astro.url.pathname, siteOrigin);
 const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com');
+
+const HOME = 'https://thejohndwilliams.com/';
+const person = {
+  '@type': 'Person',
+  '@id': `${HOME}#john`,
+  name: 'John D. Williams',
+  url: HOME,
+  image: 'https://thejohndwilliams.com/images/photography/portrait/john-portrait-bw.webp',
+  description: 'Operations and photographs, from Texas.',
+  sameAs: [
+    'https://www.linkedin.com/in/john-davis-williams/',
+    'https://github.com/thejohndwilliams',
+    'https://www.instagram.com/thejohndwilliams/',
+  ],
+  knowsAbout: ['Photography', 'Operations', 'Cybersecurity', 'Data Analytics'],
+};
+const context = { '@context': 'https://schema.org' };
+const identity =
+  Astro.url.pathname === '/'
+    ? { ...context, '@graph': [
+        { '@type': 'WebSite', '@id': `${HOME}#site`, name: 'John D. Williams', alternateName: ['thejohndwilliams.com'], url: HOME, publisher: { '@id': `${HOME}#john` } },
+        person,
+      ] }
+    : /^\/about\/?$/.test(Astro.url.pathname)
+      ? { ...context, '@type': 'ProfilePage', url: `${HOME}about/`, mainEntity: person }
+      : { ...context, ...person };
 ---
 
 <!DOCTYPE html>
@@ -162,21 +188,10 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com'
 
     <title>{fullTitle}</title>
 
-    {/* JSON-LD Person schema - semantic identity for search engines */}
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "John D. Williams",
-      "url": "https://thejohndwilliams.com",
-      "image": "https://thejohndwilliams.com/images/photography/portrait/john-portrait-bw.webp",
-      "description": "Operations, risk and controls, and fine-art photography. The work of John D. Williams.",
-      "sameAs": [
-        "https://www.linkedin.com/in/john-davis-williams/",
-        "https://github.com/thejohndwilliams",
-        "https://www.instagram.com/thejohndwilliams/"
-      ],
-      "knowsAbout": ["Cybersecurity", "Data Analytics", "Photography", "Operations"]
-    })} />
+    {/* Who and what this is, for search engines. Home names the site and About
+         is marked as the page about him, because another John D. Williams (a
+         book on game theory) answers to the same name (2026-12-29). */}
+    <script type="application/ld+json" set:html={JSON.stringify(identity)} />
 
     {/* View Transitions - cinematic page-to-page feel */}
     <ClientRouter />
