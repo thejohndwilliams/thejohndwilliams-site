@@ -283,23 +283,22 @@ minutes from daybreak to dusk.)
 
 ## The light itself
 
-`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). The first trial put six
-photographs with brighter highlights in a column and asked the visitor to press
-them. It was not about light, and an ordinary screen showed nothing. This one is.
+`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). Third design. The first
+showed six unrelated photographs with brighter lamps; the second carried a lamp
+from street to street. In both, light was an accessory. John then exported the
+fire: four photographs taken in thirty-two seconds, in which everything that can
+be seen is seen by the light of the subject.
 
-- The page is black except for one light. The photograph opens around it, the
-  brightest tones first and the nearest before the far, falls back in the same
-  order until only the light is left, and the light crosses the dark to where
-  the next one stands. One day: a street lamp before dawn, the sun in eclipse,
-  a window in a roof, the last of the sun, a lamp under the eaves, a street lamp.
-- Nothing is added to a photograph. Each point is shown as printed or held back
-  (`src/scripts/light.ts`, one small shader). No glow is drawn.
-- Scrolling is the only control and every place in it is a picture. No words but
-  the name, the hour and the place. The last light goes out as the page leaves.
-- Open, the photograph is the file itself, with a map of how much brighter than
-  white the camera recorded its light (`scripts/build-bright.py`, measured from
-  the raw file). A screen that can show it does; no other screen is told.
-- Without WebGL, without script or with less motion asked for: the name and six
+- One fire and nothing else. No second subject, no frames, no captions beyond
+  the name, the date and the second, which changes as the page moves.
+- It comes up out of black by itself, the hottest parts first. As the page
+  moves, one photograph falls back to its hottest parts while the next rises
+  from them; where two flames meet, the brighter shows, as in one exposure
+  (`src/scripts/light.ts`). The fire goes out as the page leaves it.
+- Nothing is added: no drawn glow, no invented frames between the photographs,
+  no flicker. Each point is shown as printed or held back. On an upright screen
+  the photograph is whole, and its top and foot go into the black.
+- Without WebGL, without script or with less motion asked for: the name and four
   photographs, whole, one under the other.
 
 ## A body of work

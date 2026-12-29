@@ -1,37 +1,32 @@
 ---
-// The light itself (roadmap 3, 2026-12-28): one light followed through a day.
+// The light itself (roadmap 3, 2026-12-28): one fire, thirty-two seconds.
 // A preview for John's eye: not built for production, not in the sitemap.
 if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') {
   return Astro.redirect('/photography/');
 }
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { clock } from '../data/bodies';
-import { LIGHTS } from '../data/light';
-import { getPhotoBySlug } from '../data/photography';
-import { photoTiers } from '../utils/photo-src';
+import { FLAMES, second } from '../data/fire';
 import '../styles/light.css';
-
-const photos = LIGHTS.map((l) => {
-  const { hero } = photoTiers(l.photo);
-  return { ...l, w: hero.w, h: hero.h, small: hero.w > hero.h ? 1280 : 900, alt: getPhotoBySlug(l.photo)!.image.alt };
-});
+const set = (f: string, ext: string) => [1200, 2400].map((w) => `/images/fire/${f}-${w}.${ext} ${w}w`).join(', ');
+const sizes = '(max-aspect-ratio: 1/1) 100vw, max(100vw, 134svh)';
 ---
 
-<BaseLayout title="The light itself" description="One light, followed through a day." noindex>
-  <section class="light" data-light style={`--n:${photos.length}`}>
+<BaseLayout title="The light itself" description="One fire, four photographs, thirty-two seconds." noindex>
+  <section class="light" data-light style={`--n:${FLAMES.length}`}>
     <div class="light__stage">
-      <h1 class="light__title t-title font-serif">The light itself</h1>
       <canvas class="light__dark" aria-hidden="true"></canvas>
-      {photos.map((p, i) => (
-        <figure class="light__photo" style={`--r:${(p.w / p.h).toFixed(4)}`} data-at={p.at.join(' ')} data-r={p.r}>
-          <img
-            src={`/images/light/${p.photo}.jpg`}
-            srcset={`/images/light/${p.photo}-s.jpg ${p.small}w, /images/light/${p.photo}.jpg ${p.w}w`}
-            sizes={`min(100vw, calc((100svh - 10.5rem) * ${(p.w / p.h).toFixed(3)}))`}
-            width={p.w} height={p.h} alt={p.alt} draggable="false"
-            loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async"
-          />
-          <figcaption>{clock(p.taken)}, {p.place}</figcaption>
+      <div class="light__words">
+        <h1 class="t-title font-serif">The light itself</h1>
+        <p>February 4, 2017<span data-second>, {second(FLAMES[0].taken)}</span></p>
+      </div>
+      {FLAMES.map((f, i) => (
+        <figure class="light__photo" data-taken={second(f.taken)}>
+          <picture>
+            <source type="image/avif" srcset={set(f.file, 'avif')} sizes={sizes} />
+            <img src={`/images/fire/${f.file}-2400.webp`} srcset={set(f.file, 'webp')} sizes={sizes} width="2400" height="1800"
+              alt={f.alt} draggable="false" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async" />
+          </picture>
+          <figcaption>{second(f.taken)}</figcaption>
         </figure>
       ))}
     </div>
