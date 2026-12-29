@@ -4,7 +4,7 @@ import KineticPlate from '../components/KineticPlate.astro';
 import KineticPlate3D from '../components/KineticPlate3D.astro';
 import Photo from '../components/Photo.astro';
 import { getPhotoBySlug } from '../data/photography';
-import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
+import { photoSrcset, photoTiers } from '../utils/photo-src';
 
 // 2026-11-24 second pass (owner: "some things have been messed up").
 // Restored: the full-bleed portrait hero with the glass More pill bending
@@ -12,11 +12,16 @@ import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } 
 // element per section: Earth (the moving plate), Light, Water. The first
 // cohesion pass had hung the portrait as a small print and swapped Light
 // for a second water picture; both are undone.
-const lightStill = getPhotoBySlug('dsc-0378');
 const waterStill = getPhotoBySlug('7r50680-enhanced-sr');
-if (!lightStill || !waterStill) {
-  throw new Error('About stills are missing from photography.ts');
+if (!waterStill) {
+  throw new Error('About still is missing from photography.ts');
 }
+/** The photograph stands as tall as the opening (92vh, up to 70rem), a little taller on a small screen. */
+const HUNG = '(min-aspect-ratio: 1/1) 62vh, 100vw';
+const FIG = '(min-width: 1024px) min(44vw, 1044px), 100vw';
+const still = (file: string) => ({ file, ...photoTiers(file).hero });
+const portrait = still('john-portrait-bw');
+const light = still('dscf1192-wide');
 ---
 
 <BaseLayout
@@ -25,34 +30,24 @@ if (!lightStill || !waterStill) {
   ogImage="/og/pages/about.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage="john-portrait-bw"
-  lcpImagePortrait="john-portrait-bw"
-  lcpImageSizes={bleedSizes('john-portrait-bw')}
+  lcpImage="dscf0850"
+  lcpImageSizes={HUNG}
 >
-  <!-- HERO - Portrait with full-bleed image. Width stops at the bitmap. -->
-  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero opening']} data-hero-under>
+  <!-- HERO. John, looking out of the reading room at Rokuoin. The whole
+       photograph, hung in the dark; on a phone it is the screen. -->
+  <section class="opening opening--hung" data-hero-under>
     <picture>
-      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('john-portrait-bw', 'avif')} sizes={portraitSizes('john-portrait-bw')} />
-      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('john-portrait-bw', 'webp')} sizes={portraitSizes('john-portrait-bw')} />
-      <source
-        type="image/avif"
-        srcset={photoSrcset('john-portrait-bw', 'avif')}
-        sizes={bleedSizes('john-portrait-bw')}
-      />
-      <source
-        type="image/webp"
-        srcset={photoSrcset('john-portrait-bw', 'webp')}
-        sizes={bleedSizes('john-portrait-bw')}
-      />
+      <source type="image/avif" srcset={photoSrcset('dscf0850', 'avif')} sizes={HUNG} />
+      <source type="image/webp" srcset={photoSrcset('dscf0850', 'webp')} sizes={HUNG} />
       <img
-        src="/images/photography/hero/john-portrait-bw.webp"
-        alt="John D. Williams, black and white portrait"
-        class="absolute inset-0 w-full h-full object-cover object-[center_12%]"
-        data-bleed-short
+        src="/images/photography/hero/dscf0850.webp"
+        alt="John D. Williams seated on the floor of a dark room, looking out at a garden"
+        class="opening__img"
+        draggable="false"
         fetchpriority="high"
       />
     </picture>
-    <div class="opening__shade"></div>
+    <canvas class="opening__dark" aria-hidden="true"></canvas>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
       <div class="reveal">
@@ -66,7 +61,7 @@ if (!lightStill || !waterStill) {
     </div>
   </section>
 
-  <!-- BACKGROUND · EARTH -->
+  <!-- BACKGROUND · THE PORTRAIT -->
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
@@ -76,12 +71,29 @@ if (!lightStill || !waterStill) {
             A BA in Film and Digital Media from Baylor in 2015, then an MBA in
             Cybersecurity from Baylor in 2024.
           </p>
+        </div>
+        <aside class="reveal about-figure lg:order-2">
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(portrait.file, 'avif')} sizes={FIG} />
+            <img src={`/images/photography/gallery/${portrait.file}.webp`} srcset={photoSrcset(portrait.file, 'webp')} sizes={FIG} alt="John D. Williams, black and white portrait" width={portrait.w} height={portrait.h} class="block w-full h-auto" loading="lazy" decoding="async" />
+          </picture>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK · EARTH -->
+  <section class="about-act">
+    <div class="container-wide">
+      <div class="about-row">
+        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
+          <h2 class="home-h">Work</h2>
           <p>
             I work in operations, risk and controls: process design, escalation
             discipline and analytics.
           </p>
         </div>
-        <aside class="reveal about-figure lg:order-2">
+        <aside class="reveal about-figure lg:order-1">
           <KineticPlate3D category="earth" />
           <KineticPlate category="earth" class="plate-fallback" />
           <p class="about-caption">Earth</p>
@@ -94,7 +106,7 @@ if (!lightStill || !waterStill) {
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
+        <div class="reveal prose max-w-2xl lg:flex-1">
           <h2 class="home-h">Noticing</h2>
           <p>
             Outside of work I run Noticing: technology consulting, a photography
@@ -105,13 +117,11 @@ if (!lightStill || !waterStill) {
             Most of what matters is already in front of us.
           </p>
         </div>
-        <aside class="reveal about-figure lg:order-1">
-          <Photo
-            image={lightStill.image}
-            sizes="(min-width: 1024px) min(44vw, 1044px), 100vw"
-            class="block w-full h-auto"
-            fallbackTier="gallery"
-          />
+        <aside class="reveal about-figure lg:order-2">
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(light.file, 'avif')} sizes={FIG} />
+            <img src={`/images/photography/gallery/${light.file}.webp`} srcset={photoSrcset(light.file, 'webp')} sizes={FIG} alt="A chair by a window, half of it in the sun" width={light.w} height={light.h} class="block w-full h-auto" loading="lazy" decoding="async" />
+          </picture>
           <p class="about-caption">Light</p>
         </aside>
       </div>
@@ -122,14 +132,14 @@ if (!lightStill || !waterStill) {
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1">
+        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
           <h2 class="home-h">Practice</h2>
           <p>
             I am an Eagle Scout and a person of faith. I believe in service, and
             in showing up when it is hard.
           </p>
         </div>
-        <aside class="reveal about-figure lg:order-2">
+        <aside class="reveal about-figure lg:order-1">
           <Photo
             image={waterStill.image}
             sizes="(min-width: 1024px) min(44vw, 1044px), 100vw"
@@ -143,3 +153,7 @@ if (!lightStill || !waterStill) {
   </section>
 
 </BaseLayout>
+
+<script>
+  import '../scripts/rise.ts';
+</script>

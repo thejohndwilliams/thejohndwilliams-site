@@ -1060,6 +1060,7 @@ html.lenis body { height: auto; }
 @media (max-width: 999.98px) { .fine-print.fine-print .prose.prose > h2:not(:first-child) { margin-top: 3rem; } }
 /* One room, not three bands: the sections breathe by one measure. */
 .about-act { padding: clamp(3rem, 8vh, 5.5rem) 0; }
+.about-act .prose p { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.3rem, 1rem + 0.7vw, 2.1rem); line-height: 1.4; }
 .about-act .prose .home-h { margin: 0 0 1.25rem; font-size: var(--fs-head); font-weight: 400; line-height: 1.08; }
 #site-header:not(.scrolled) {
   background: linear-gradient(to bottom, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0));
@@ -2285,12 +2286,29 @@ img[data-hold-light] {
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0));
   pointer-events: none;
 }
-/* The portrait is white from edge to edge, so its foot goes deeper. */
-.about-hero .opening__scrim {
-  height: 100%;
-  background-image:
-    radial-gradient(ellipse 64% 78% at 0% 100%, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0) 100%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.72) 20%, rgba(0, 0, 0, 0.22) 46%, rgba(0, 0, 0, 0) 66%);
+/* It comes up out of the dark by its own light (src/scripts/rise.ts). The dark
+   lies over a photograph that is already there, and goes by itself if no
+   script takes it up. */
+.opening__dark { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #000; pointer-events: none; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .opening__dark { display: block; animation: opening-leave 0.9s 3s linear forwards; }
+  .opening__dark.is-leaving { animation-delay: 0s; }
+  .opening__dark.is-rising { animation: none; }
+}
+@keyframes opening-leave { to { opacity: 0; visibility: hidden; } }
+.opening__img--ram { object-position: 50% 8%; }
+/* An upright photograph is hung whole in the middle of a wide screen, clear of
+   the words and the menu. A smaller one hangs it to the right, and a phone is
+   filled by it; there the lamp goes above the edge, not behind the menu. */
+.opening--hung { background: #000; }
+.opening--hung :is(.opening__img, .opening__dark) { inset: auto 0 0; height: 118%; }
+.opening--hung .opening__scrim { background-image: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.62) 42%, rgba(0, 0, 0, 0) 76%); }
+@media (min-aspect-ratio: 1/1) {
+  .opening--hung :is(.opening__img, .opening__dark) { inset: auto var(--edge) 0 auto; width: auto; aspect-ratio: 1800 / 3200; }
+}
+@media (min-aspect-ratio: 5/4) and (min-width: 1400px) {
+  .opening--hung :is(.opening__img, .opening__dark) { inset: 0 auto auto 50%; height: 100%; translate: -50%; }
+  .opening--hung .opening__scrim { display: none; }
 }
 .opening__lockup { position: relative; z-index: 10; width: 100%; padding-bottom: 2rem; pointer-events: none; }
 .opening__lockup :is(a, button) { pointer-events: auto; }
@@ -2309,3 +2327,8 @@ img[data-hold-light] {
 #site-header nav a { font-family: 'EB Garamond', Georgia, serif; }
 @media (min-width: 768px) { #site-header nav a { padding-block: 0; font-size: clamp(1.15rem, 1.15vw, 1.6rem); line-height: 1; } #site-header .site-name { font-size: var(--fs-site); } }
 @media (max-width: 767.98px) { #site-header .m-nav-item { font-size: clamp(0.95rem, 4.2vw, 1.12rem); } }
+
+/* The verse on Work stands alone in the dark. */
+.verse { padding-block: clamp(6rem, 22vh, 15rem); text-align: center; }
+.verse p { margin: 0; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -0.014em; }
+.verse small { display: block; margin-top: 1.25rem; font-size: 1rem; color: #8F877D; }

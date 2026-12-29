@@ -208,7 +208,12 @@ Measured Light open the same way: the photograph runs to the top edge, the
 menu rests on it, and the title stands in one place, one height, one foot. The
 foot keeps its room where a page has nothing to say there, so the title does not
 move from room to room. A bright photograph gets
-shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
+shade under the menu (`.opening__shade`), never a wash. Each comes up once out of
+black by its own light, as Home does (`src/scripts/rise.ts`, about two seconds),
+and is then the plain photograph: nothing keeps running. Work opens on the ram in
+riveted plate. About opens on John at a garden door in Kyoto, an upright
+photograph, so a wide screen hangs it whole in the dark and a phone is filled by
+it; his portrait stands beside his background. Beyond keeps its list; its
 line stands level with the last name and never moves.
 
 ## Captions
@@ -242,7 +247,8 @@ let go, and the photograph returns.
   A ring with a point in it, a spot meter's mark, stands on a bright and calm
   part of the photograph. Once a visit it presses itself and the picture answers.
   After the visitor has pressed a photograph the ring does not come back until
-  the next visit. The mouse pointer is the same ring.
+  the next visit. The mouse pointer is the same ring. The ring stands only on a
+  photograph's own page: an opening already shows its light by rising.
 - From Zone VII up the highlights are lifted together. One step of them alone
   punches holes in a cloud.
 - A click or a tap shows the light for a moment; it does not need to be held.

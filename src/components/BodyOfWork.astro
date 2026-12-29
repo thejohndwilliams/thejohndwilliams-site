@@ -75,6 +75,7 @@ const marks = body.plates.filter((p) => p.file !== HERO).map((p) => ({ file: p.f
       <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes={bleedSizes(HERO)} />
       <img src={`/images/photography/hero/${HERO}.webp`} data-bleed-short data-hold-light data-body-hero draggable="false" alt={altOf(HERO)} class="opening__img" width={hero.w} height={hero.h} fetchpriority="high" />
     </picture>
+    <canvas class="opening__dark" aria-hidden="true"></canvas>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
       <div class="reveal">
@@ -135,6 +136,7 @@ const marks = body.plates.filter((p) => p.file !== HERO).map((p) => ({ file: p.f
   </div>
 
   <script>
+  import '../scripts/rise.ts';
     import '../scripts/front-room';
     import '../scripts/body-of-work';
   </script>

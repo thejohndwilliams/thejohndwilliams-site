@@ -532,7 +532,9 @@ function init(): void {
   const print = document.querySelector<HTMLImageElement>('.print img[data-hold-light]');
   if (bar && print) bindBar(bar, print, signal);
   window.addEventListener('resize', () => { if (held) place(held); placeRing(); }, { signal });
-  const lead = document.querySelector<HTMLImageElement>(':is(.opening, .print) img[data-hold-light]');
+  // An opening comes up by its own light (rise.ts), so the lesson waits for a
+  // photograph's own page. Holding works on both.
+  const lead = document.querySelector<HTMLImageElement>('.print img[data-hold-light]');
   if (lead) void invite(lead, signal);
 }
 

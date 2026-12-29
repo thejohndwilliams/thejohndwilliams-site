@@ -1178,11 +1178,13 @@ describe('Case studies say it with figures (owner order 2026-11-24)', () => {
     expect(page).toContain('data-enf-appeal');
     expect(page).toContain('rounded to whole people');
   });
-  it('about: the full-bleed portrait and the elemental sequence are back', () => {
+  it('about: opens on John at the garden door, keeps his portrait and the elemental sequence', () => {
     const about = read('about/index.html');
-    expect(about).toContain('object-[center_12%]');
+    expect(about).toContain('opening--hung');
+    expect(about.indexOf('hero/dscf0850.webp')).toBeLessThan(about.indexOf('gallery/john-portrait-bw.webp'));
     expect(about).toMatch(/>More<|More<span/);
     expect(about).toMatch(/class="about-caption">Light</);
+    for (const e of ['Earth', 'Water']) expect(about).toContain(`about-caption">${e}<`);
   });
 });
 

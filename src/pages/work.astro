@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceRecord from '../components/ExperienceRecord.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
-import { bleedSizes, heroCapClass, photoSrcset } from '../utils/photo-src';
+import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import Say from '../components/figures/Say.astro';
 import { FINDINGS } from '../utils/findings';
 
@@ -52,19 +52,21 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
   ogImage="/og/pages/work.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage="dscf0331"
-  lcpImageSizes="100vw"
+  lcpImage="dsc-0014"
+  lcpImagePortrait="dsc-0014"
+  lcpImageSizes={bleedSizes('dsc-0014')}
 >
-  <!-- HERO. Full-bleed lockup. dscf0331 is a 1349px portrait; the position
-       class keeps the lanterns and the car in the wide crop. -->
-  <section class="opening" data-hero-under>
+  <!-- HERO. The ram in riveted plate, on every screen. -->
+  <section class:list={['hero-bleed', heroCapClass('dsc-0014'), 'opening']} data-hero-under>
     <picture>
-      <source type="image/avif" srcset={photoSrcset('dscf0331', 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset('dscf0331', 'webp')} sizes="100vw" />
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('dsc-0014', 'avif')} sizes={portraitSizes('dsc-0014')} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('dsc-0014', 'webp')} sizes={portraitSizes('dsc-0014')} />
+      <source type="image/avif" srcset={photoSrcset('dsc-0014', 'avif')} sizes={bleedSizes('dsc-0014')} />
+      <source type="image/webp" srcset={photoSrcset('dsc-0014', 'webp')} sizes={bleedSizes('dsc-0014')} />
       <img
-        src="/images/photography/hero/dscf0331.webp"
-        alt="A taxi in front of three rows of paper lanterns at night"
-        class="hero-pos-lanterns absolute inset-0 h-full w-full object-cover"
+        src="/images/photography/hero/dsc-0014.webp"
+        alt="A metal ram's head with riveted plates"
+        class="opening__img opening__img--ram"
         data-hold-light
         draggable="false"
         data-bleed-short
@@ -72,6 +74,8 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
         decoding="async"
       />
     </picture>
+    <canvas class="opening__dark" aria-hidden="true"></canvas>
+    <div class="opening__shade"></div>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
       <div class="reveal">
@@ -141,31 +145,10 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
     </div>
   </section>
 
-  <!-- DIVIDER -->
-  <section class:list={['hero-bleed', heroCapClass('dsc-0014'), 'relative h-[42vh] sm:h-[52vh] overflow-hidden']}>
-    <picture class="absolute inset-0">
-      <source type="image/avif" srcset={photoSrcset('dsc-0014', 'avif')} sizes={bleedSizes('dsc-0014')} />
-      <img
-        src="/images/photography/hero/dsc-0014.webp"
-        srcset={photoSrcset('dsc-0014', 'webp')}
-        sizes={bleedSizes('dsc-0014')}
-        alt="A metal ram's head with riveted plates"
-        class="w-full h-full object-cover"
-        data-bleed-short
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
-    <div class="absolute inset-0" style="background-image: linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.12) 38%, rgba(10,10,10,0.78) 100%);"></div>
-    <div class="absolute inset-0 flex items-end justify-center pb-10 sm:pb-14">
-      {/* A2.1 legibility (owner, 2026-07-31): the line was whispering into
-          the bright plate between the horns. Larger, full cream, a deeper
-          scrim below and a double shadow - still reverent, now readable. */}
-      <div class="text-center">
-        <p class="font-serif italic text-2xl md:text-[2rem] leading-tight text-cream" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 2px 18px rgba(0,0,0,0.75);">Here am I. Send me.</p>
-        <p class="mt-2 text-base text-cream/80" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9);">Isaiah 6:8</p>
-      </div>
-    </div>
+  <!-- The verse, alone. The ram it used to stand on opens the page. -->
+  <section class="verse shell">
+    <p class="font-serif reveal">Here am I. Send me.</p>
+    <small>Isaiah 6:8</small>
   </section>
 
   <!-- THE RECORD. "Here am I. Send me." opens onto where he was sent. -->
@@ -173,3 +156,7 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
 
   
 </BaseLayout>
+
+<script>
+  import '../scripts/rise.ts';
+</script>

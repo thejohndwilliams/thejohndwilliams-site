@@ -12,6 +12,8 @@
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .stage:not(.is-plain, .is-followed) .is-first { animation: stage-late 0.8s 3.5s linear both; }
 }
+/* Nothing is asked for until the hour is known (public/js/hour.js), however long that takes. */
+@media (scripting: enabled) { .stage__pic.is-first:has(img:not([data-set])) { display: none; } }
 /* One photograph first: the rest are asked for once it has come. */
 @media (scripting: enabled) { .stage:not(.is-ready) .stage__pic:not(.is-first) { display: none; } }
 @keyframes stage-late { from { opacity: 0; } }
