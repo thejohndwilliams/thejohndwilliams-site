@@ -7,9 +7,9 @@
   "photographs": 108,
   "upper": 0.36,
   "middle": 0.471,
-  "lower": 0.168,
+  "lower": 0.169,
   "left": 0.282,
-  "centre": 0.394,
+  "centre": 0.395,
   "right": 0.323
  },
  "splitStats": {
@@ -61,7 +61,6 @@
    "dscf1192",
    "7r52035",
    "7r52263",
-   "dscf1327",
    "img-0161",
    "dscf1149",
    "dscf0141",
@@ -84,6 +83,7 @@
    "dscf0147",
    "7r52268",
    "img-6662-dunes",
+   "dscf1324",
    "img-3058",
    "dscf0503",
    "dscf0312",
@@ -146,48 +146,6 @@
     null
    ],
    "split": null
-  },
-  {
-   "file": "dscf1327",
-   "meanL": 2.8,
-   "keyZone": 0,
-   "shares": [
-    0.937,
-    0.0198,
-    0.017,
-    0.0092,
-    0.0051,
-    0.0047,
-    0.0019,
-    0.0018,
-    0.0015,
-    0.0012,
-    0.0008
-   ],
-   "colours": [
-    "#040404",
-    "#1e1815",
-    "#362e30",
-    "#4c4342",
-    "#645b5b",
-    "#7c7379",
-    "#a28b7f",
-    "#c3a496",
-    "#d8c3bd",
-    "#eadfde",
-    "#f5f9fc"
-   ],
-   "split": {
-    "shadow": "#302928",
-    "light": "#dac7c1",
-    "shadowB": 1.5,
-    "lightB": 5.7,
-    "shadowA": 3.9,
-    "lightA": 6,
-    "shift": 4.2,
-    "shadowShare": 0.046,
-    "lightShare": 0.0054
-   }
   },
   {
    "file": "dscf1161",
@@ -853,6 +811,48 @@
     "shift": 14.3,
     "shadowShare": 0.1919,
     "lightShare": 0.0128
+   }
+  },
+  {
+   "file": "dscf1324",
+   "meanL": 6.5,
+   "keyZone": 0,
+   "shares": [
+    0.7778,
+    0.1372,
+    0.0196,
+    0.0118,
+    0.0092,
+    0.0089,
+    0.0126,
+    0.0089,
+    0.0067,
+    0.0061,
+    0.0011
+   ],
+   "colours": [
+    "#070606",
+    "#1a1617",
+    "#332c2a",
+    "#514237",
+    "#6f5843",
+    "#8b7267",
+    "#a38a86",
+    "#bea494",
+    "#dbc1ac",
+    "#edddcd",
+    "#f5f8f1"
+   ],
+   "split": {
+    "shadow": "#201c1b",
+    "light": "#d6c0af",
+    "shadowB": 1,
+    "lightB": 11.7,
+    "shadowA": 2.7,
+    "lightA": 6.5,
+    "shift": 10.7,
+    "shadowShare": 0.1686,
+    "lightShare": 0.0228
    }
   },
   {

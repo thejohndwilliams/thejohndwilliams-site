@@ -19,7 +19,7 @@ mkdirSync(outDir, { recursive: true });
 
 const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr', 'dscf0655', 'dscf0829-veranda',
   // Home, by the clock (src/data/hours.ts) and the fourth body of work.
-  'dscf0458', 'dscf1192', '7r51155', '7r51789', 'dscf0173', '7r52268', 'dscf1088', '7r51021', 'dscf1170', 'dscf1327', 'dscf0985',
+  'dscf0458', 'dscf1192', '7r51155', '7r51789', 'dscf0173', '7r52268', 'dscf1088', '7r51021', 'dscf1170', 'dscf0985',
   // Work opens on it (2026-12-28).
   'dsc-0014',
   // About.
@@ -27,9 +27,11 @@ const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr'
 /** The ram and the leaf are detail from edge to edge: at the usual quality they
  *  are five times the weight of the others, on the picture a phone opens first. */
 const QUALITY = { 'dsc-0014': [44, 58], '7r50997': [44, 58] };
+// dscf1324 (the windows in Osaka) is not cropped: its portrait pair is the
+// upright John made in the same minute, DSCF1321 (2026-12-29).
 /** Where the crop starts, as a share of the width, when the eye chose better
  *  than the attention strategy: the arch and its peak, not the bright sky. */
-const LEFT = { '7r50674-enhanced-sr': 0.03, dscf1327: 0.4, '7r50997': 0.36 };
+const LEFT = { '7r50674-enhanced-sr': 0.03, '7r50997': 0.36 };
 
 for (const f of HEROES) {
   // A crop that is already on the site is never encoded again (/images is
