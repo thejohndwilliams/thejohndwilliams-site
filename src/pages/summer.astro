@@ -1,12 +1,17 @@
 ---
-// Summer: the light version of Home (roadmap 4, stage 3). A preview: never
-// built for production, not indexed, not in the sitemap.
-if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+// Summer: the light version of Home (roadmap 4, stage 3). Live at its own
+// address since 2026-12-29 (John: "ship it"), linked from nowhere, not indexed
+// and not in the sitemap, until it takes Home's place from Memorial Day to Labor Day.
 import '../styles/summer.css';
 import cut from '../data/summer.json';
 import { WHO } from '../data/stage';
 import { getCurrentYear, socialLinks } from '../utils/date';
 import { FINDINGS } from '../utils/findings';
+
+// Three of the six studies, each with its proof beside it. The heading leads to all of them.
+const WORK = ['/work/public-ledger/', '/work/figure-proof/', '/work/signal-triage/'].map((h) => FINDINGS.find((f) => f.href === h)!);
+const SAY = 'The light version of the site of John D. Williams.';
+const CARD = 'https://thejohndwilliams.com/og/pages/summer.jpg';
 
 type Name = keyof typeof cut;
 const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
@@ -21,13 +26,13 @@ const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, widt
 // and the chandelier belongs to the dark site.)
 const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
   { file: 'print-sailboat', name: 'Sailboat', say: '2023', at: '50% 66%', whole: true, sizes: '(min-width: 768px) 38vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
-  { file: 'print-round-gate', name: 'Gate', say: '2017', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
+  { file: 'print-round-gate', name: 'Gate', say: '2017', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 170vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
   { file: 'print-wing-chair', name: 'Holmes', say: '2019', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
   { file: 'print-balustrade', name: 'Terrace', say: '2012', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A sculpted herald blowing two horns above a stone balustrade, against white clouds' },
   { file: 'print-piano', name: 'Piano', say: '2025', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
 ];
-// The avenue leads the hang at full width: the way up to the house.
-const LEAD = { file: 'print-tree-avenue' as Name, name: 'Avenue', say: '2012', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
+// The drive up to the house, the one photograph that leaves the margins and fills the screen.
+const LEAD = { file: 'print-tree-avenue' as Name, name: 'Avenue', say: '2012', sizes: '(min-width: 768px) 105vw, 170vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
 const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
   [
     { file: 'print-lion', name: 'Fountain', say: '2011', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
@@ -50,7 +55,21 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
     <meta name="theme-color" content="#f4ece0" />
     <link rel="preload" href="/fonts/eb-garamond/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <title>Summer | John D. Williams</title>
+    <meta name="description" content={SAY} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="John D. Williams" />
+    <meta property="og:url" content="https://thejohndwilliams.com/summer/" />
+    <meta property="og:title" content="Summer" />
+    <meta property="og:description" content={SAY} />
+    <meta property="og:image" content={CARD} />
+    <meta property="og:image:alt" content={LEAD.alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div class="page">
@@ -78,12 +97,12 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
             <div class="who"><h1>John D. Williams</h1><p>{WHO.split(/(?<=\.) /).map((line, i) => <Fragment>{i ? ' ' : ''}<span>{line}</span></Fragment>)}</p></div>
           </div>
         </section>
+        <figure class="drive">
+          <picture><source type="image/avif" srcset={set(LEAD.file, 'avif')} sizes={LEAD.sizes} /><img {...pic(LEAD.file)} srcset={set(LEAD.file, 'webp')} sizes={LEAD.sizes} alt={LEAD.alt} loading="lazy" data-develop /></picture>
+          <figcaption><b>{LEAD.name}</b>{LEAD.say}</figcaption>
+        </figure>
         <section class="wide hang" aria-labelledby="hang">
           <h2 id="hang"><a href="/photography/">Photography</a></h2>
-          <figure class="lead">
-            <picture><source type="image/avif" srcset={set(LEAD.file, 'avif')} sizes={LEAD.sizes} /><img {...pic(LEAD.file)} srcset={set(LEAD.file, 'webp')} sizes={LEAD.sizes} alt={LEAD.alt} loading="lazy" data-develop /></picture>
-            <figcaption><b>{LEAD.name}</b>{LEAD.say}</figcaption>
-          </figure>
           {HUNG.map((row) => (
             <div class="row">
               {row.map((p) => (
@@ -97,7 +116,7 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
         </section>
         <section class="wide work" aria-labelledby="work">
           <h2 id="work"><a href="/work/">Work</a></h2>
-          <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
+          <ul>{WORK.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
         </section>
       </main>
     </div>

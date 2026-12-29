@@ -80,25 +80,26 @@ const TYPE = JSON.parse(await fs.readFile(path.join(__dirname, 'og-type.json'), 
 
 const GROUND = '#000000';
 const INK = '#f4eade';
+const PAPER = { ground: '#f4ece0', ink: '#17130e' }; // Summer's card: a print on paper
 const MARGIN = 36;      // black around the photograph
 const LINE_SIZE = 54;   // 13 px on a phone, where a card is about 300 px wide
 const LINE_BASE = 588;  // baseline of the line under it
 const PLATE_H = 484;    // height left for the photograph when a line follows
 
 /** One centred line, as outlines. */
-function lineSvg(text) {
+function lineSvg(text, ink = INK) {
   const glyphs = TYPE.lines[text];
   if (!glyphs) throw new Error(`No outlines for "${text}". Run scripts/og-type.py.`);
   const k = LINE_SIZE / TYPE.upem;
   const x = (OG_WIDTH - glyphs.w * k) / 2;
   return Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}">` +
-    `<path transform="translate(${x} ${LINE_BASE}) scale(${k})" d="${glyphs.d}" fill="${INK}"/></svg>`,
+    `<path transform="translate(${x} ${LINE_BASE}) scale(${k})" d="${glyphs.d}" fill="${ink}"/></svg>`,
   );
 }
 
 /** The photograph whole, on black, with or without a line beneath it. */
-async function renderPlate({ file, line, outPath }) {
+async function renderPlate({ file, line, paper, outPath }) {
   const source = path.join(HERO_DIR, `${file}.webp`);
   if (!existsSync(source)) throw new Error(`Missing hero source: ${source}`);
   const { data, info } = await sharp(source)
@@ -109,15 +110,15 @@ async function renderPlate({ file, line, outPath }) {
     left: Math.round((OG_WIDTH - info.width) / 2),
     top: line ? MARGIN : Math.round((OG_HEIGHT - info.height) / 2),
   }];
-  if (line) layers.push({ input: lineSvg(line), left: 0, top: 0 });
-  await sharp({ create: { width: OG_WIDTH, height: OG_HEIGHT, channels: 3, background: GROUND } })
+  if (line) layers.push({ input: lineSvg(line, paper ? PAPER.ink : INK), left: 0, top: 0 });
+  await sharp({ create: { width: OG_WIDTH, height: OG_HEIGHT, channels: 3, background: paper ? PAPER.ground : GROUND } })
     .composite(layers)
     .jpeg({ quality: JPEG_QUALITY, mozjpeg: true, progressive: true, chromaSubsampling: '4:4:4' })
     .toFile(outPath);
 }
 
 const renderOg = ({ file }) => renderPlate({ file, outPath: path.join(OUT_DIR, `${file}.jpg`) });
-const renderPageOg = ({ slug, hero, line }) => renderPlate({ file: hero, line, outPath: path.join(PAGES_OUT_DIR, `${slug}.jpg`) });
+const renderPageOg = ({ slug, hero, line, paper }) => renderPlate({ file: hero, line, paper, outPath: path.join(PAGES_OUT_DIR, `${slug}.jpg`) });
 
 async function main() {
   const t0 = Date.now();

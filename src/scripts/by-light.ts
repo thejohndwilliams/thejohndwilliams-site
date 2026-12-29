@@ -80,6 +80,7 @@ export function byLight(canvas: HTMLCanvasElement, paper?: [number, number, numb
   else gl.blendEquation(gl.MAX);
   const [r, g, b] = paper ?? [0, 0, 0];
   gl.clearColor(r, g, b, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT); // never a black box on paper before the first photograph
   const u = Object.fromEntries(['box', 'tall', 'shown', 'heart', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
   gl.uniform4f(u.paper, 0, 0, 0, paper ? 1 : 0);
   // Without a graphics card the processor draws every point, so it starts with fewer.
@@ -94,6 +95,7 @@ export function byLight(canvas: HTMLCanvasElement, paper?: [number, number, numb
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
     },
     /** A computer that draws slowly gets fewer points while the light moves. True when the size must be taken again. */
     tooSlow(gap: number) {

@@ -34,6 +34,7 @@ else {
     if (k === on) return;
     on = k;
     photos.forEach((p, i) => p.link.classList.toggle('is-lit', i === k));
+    root.classList.toggle('is-past', k > 0);
     say.classList.add('is-turning');
     setTimeout(() => { say.textContent = photos[on].link.dataset.say!; say.classList.remove('is-turning'); }, 250);
   };
