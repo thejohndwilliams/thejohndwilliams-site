@@ -341,9 +341,14 @@ const plateSrc = `/data/kinetic/${category}.json`;
   function initAll() {
     while (teardowns.length) { const t = teardowns.pop(); try { t && t(); } catch {} }
     fadeControllers.length = 0;
-    document.querySelectorAll('.kplate3d').forEach((f) => {
-      const t = mount(f as HTMLElement); if (t) teardowns.push(t);
-    });
+    // Set up as the page comes near it, not at load: the opening is drawing then.
+    const near = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      const t = mount(e.target as HTMLElement); if (t) teardowns.push(t);
+    }), { rootMargin: '300px' });
+    document.querySelectorAll('.kplate3d').forEach((f) => near.observe(f));
+    teardowns.push(() => near.disconnect());
   }
   (window as any).kineticSetFade = (v: number) => fadeControllers.forEach((fn) => fn(v));
   initAll();
