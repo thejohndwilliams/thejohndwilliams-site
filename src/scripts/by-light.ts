@@ -6,7 +6,7 @@
 const VERT = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D photo; uniform vec4 box; uniform float tall, shown, heart;
+uniform sampler2D photo; uniform vec4 box; uniform float tall, shown, heart; uniform vec4 paper;
 out vec4 o;
 const vec3 Y=vec3(.299,.587,.114);
 float noise(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -16,8 +16,10 @@ void main(){
   if(shown>.999){o=vec4(c,1.);return;}
   float tone=mix(dot(c,Y),max(c.r,max(c.g,c.b)),.5), near=0.;
   for(float l=5.;l<10.;l++) near+=dot(textureLod(photo,uv,l).rgb,Y)*.2;
+  if(paper.a>.5){tone=1.-dot(c,Y);near=1.-near;}
   float order=(tone*.3+near*.7)/heart, gate=mix(1.,-.3,pow(shown,.8));
   float k=smoothstep(gate,gate+.3,order);
+  if(paper.a>.5){o=vec4(c,k);return;}
   o=vec4(max(vec3(0.),c*k+(noise(p)-.5)/255.*step(.002,k)),1.);
 }`;
 
@@ -28,11 +30,12 @@ export interface Lit { tex: WebGLTexture; heart: number }
 
 let small: CanvasRenderingContext2D | undefined;
 /** Where the light begins: the brightest place once the photograph is seen small. */
-function heartOf(img: HTMLImageElement): number {
+function heartOf(img: HTMLImageElement, onPaper = false): number {
   small ??= Object.assign(document.createElement('canvas'), { width: 64, height: 64 }).getContext('2d', { willReadFrequently: true })!;
   small.drawImage(img, 0, 0, 64, 64);
   const d = small.getImageData(0, 0, 64, 64).data;
   let tone = Float32Array.from({ length: 4096 }, (_, i) => (0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]) / 1275);
+  if (onPaper) tone = tone.map((x) => 0.2 - x);
   const near = new Float32Array(4096);
   for (let s = 64; s >= 4; s /= 2) {
     const from = tone, half = s / 2;
@@ -52,7 +55,9 @@ export function lie(img: HTMLImageElement, w: number, h: number): Box {
   return [(w - pw) * x, (h - ph) * y, pw, ph];
 }
 
-export function byLight(canvas: HTMLCanvasElement) {
+/** With `paper` it is the other way about: the photograph comes down onto paper,
+ *  its shadows first and its whites last, as a print does in the tray (Summer). */
+export function byLight(canvas: HTMLCanvasElement, paper?: [number, number, number]) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   const shader = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -69,9 +74,12 @@ export function byLight(canvas: HTMLCanvasElement) {
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
   // Where two lights meet, the brighter shows, as in one exposure.
   gl.enable(gl.BLEND);
-  gl.blendEquation(gl.MAX);
-  gl.clearColor(0, 0, 0, 1);
-  const u = Object.fromEntries(['box', 'tall', 'shown', 'heart'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  if (paper) gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+  else gl.blendEquation(gl.MAX);
+  const [r, g, b] = paper ?? [0, 0, 0];
+  gl.clearColor(r, g, b, 1);
+  const u = Object.fromEntries(['box', 'tall', 'shown', 'heart', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  gl.uniform4f(u.paper, 0, 0, 0, paper ? 1 : 0);
   // Without a graphics card the processor draws every point, so it starts with fewer.
   const named = gl.getExtension('WEBGL_debug_renderer_info');
   const bare = !!named && /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(named.UNMASKED_RENDERER_WEBGL)));
@@ -96,7 +104,7 @@ export function byLight(canvas: HTMLCanvasElement) {
     coarse: () => scale < 1,
     load(img: HTMLImageElement, old?: WebGLTexture | null): Lit {
       if (old) gl.deleteTexture(old);
-      const heart = heartOf(img), tex = gl.createTexture()!;
+      const heart = heartOf(img, !!paper), tex = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.generateMipmap(gl.TEXTURE_2D);

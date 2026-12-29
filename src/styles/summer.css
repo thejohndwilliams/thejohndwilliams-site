@@ -1,0 +1,77 @@
+/* Summer: Night turned over. Night's ivory ink is the paper, Night's black is
+   the ink, and the photographs are prints on it. Preview only (2026-12-29). */
+:root { --paper-rgb: 244, 236, 224; --paper: rgb(var(--paper-rgb)); --ink: #17130e; --soft: #5f564a; --edge: max(2.875vw, 1.25rem); --bar: 6.25rem; --col: 27vw;
+  --fs-small: 0.9375rem; --fs-name: 1.25rem; --fs-sub: clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem); --fs-head: clamp(1.9rem, 1.5rem + 1.3vw, 2.75rem); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 0.4em; }
+h1, h2, h3, .index, nav, .verse { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; letter-spacing: -0.014em; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+header { position: absolute; z-index: 2; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: var(--fs-sub); line-height: 1; }
+header h1 i { display: none; font-style: normal; }
+header h1 b { font-weight: 400; }
+header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--fs-name); }
+header a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.open { position: relative; }
+.open.is-followed { height: calc(100svh + 3 * 78vh); }
+.pin { position: relative; height: 100vh; height: 100svh; min-height: 34rem; }
+.is-followed .pin { position: sticky; top: 0; }
+.print { position: absolute; left: var(--col); right: var(--edge); top: var(--bar); bottom: calc(var(--edge) + 2.75rem); }
+.print > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.print img { opacity: 0; transition: opacity 0.9s linear; }
+.print img:first-of-type { opacity: 1; }
+.is-followed .print img { opacity: 0; transition: none; }
+.open:not(.is-followed) canvas { display: none; }
+.open:not(.is-followed):has(li:nth-child(2) a:is(:hover, :focus-visible)) img:nth-of-type(2),
+.open:not(.is-followed):has(li:nth-child(3) a:is(:hover, :focus-visible)) img:nth-of-type(3),
+.open:not(.is-followed):has(li:nth-child(4) a:is(:hover, :focus-visible)) img:nth-of-type(4) { opacity: 1; }
+.index { position: absolute; left: var(--edge); bottom: calc(var(--edge) + 2.4rem); font-size: var(--fs-head); line-height: 1.2; }
+.index a { display: inline-flex; align-items: center; min-height: 44px; opacity: 0.5; transition: opacity 0.35s linear; }
+.index a:is(.is-lit, :hover, :focus-visible), .open:not(.is-followed) .index a { opacity: 1; }
+.say { position: absolute; left: var(--col); bottom: calc(var(--edge) - 0.3em); margin: 0; color: var(--soft); transition: opacity 0.25s linear; }
+.say.is-turning { opacity: 0; }
+
+.wide { padding: clamp(6rem, 13vw, 14rem) var(--edge) 0; }
+.hang { display: grid; grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr 0.5fr; column-gap: var(--edge); align-items: end; }
+.hang figure { margin: 0; grid-column: 2; }
+.hang figure + figure { grid-column: 3; }
+.hang img { display: block; width: 100%; height: auto; }
+.hang figure + figure img { aspect-ratio: 115 / 160; object-fit: cover; object-position: 50% 34%; }
+figcaption { margin-top: 0.75rem; color: var(--soft); }
+figcaption b { display: block; font: 400 var(--fs-name)/1.3 'EB Garamond', Georgia, serif; color: var(--ink); }
+
+.work { display: grid; grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; column-gap: var(--edge); }
+.work h2 { font-size: var(--fs-head); line-height: 1.15; }
+.work a { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; column-gap: var(--edge); padding: 1.6rem 0; border-top: 1px solid rgba(23, 19, 14, 0.22); }
+.work li:last-child a { border-bottom: 1px solid rgba(23, 19, 14, 0.22); }
+.work h3 { font-size: var(--fs-sub); line-height: 1.25; }
+.work p { margin: 0.25rem 0 0; color: var(--soft); transition: color 0.3s linear; }
+.work a:is(:hover, :focus-visible) p { color: var(--ink); }
+
+/* The last photograph comes out of the paper, as Night's comes out of the black. */
+footer { position: relative; margin-top: clamp(5rem, 10vw, 11rem); color: #f4ece0; }
+footer img { display: block; width: 100%; height: auto; min-height: 34rem; object-fit: cover; }
+footer::before { content: ''; position: absolute; inset: -1px 0 auto; height: 38%; background: linear-gradient(var(--paper), rgba(var(--paper-rgb), 0.72) 30%, rgba(var(--paper-rgb), 0.26) 66%, rgba(var(--paper-rgb), 0)); }
+.foot { position: absolute; inset: auto var(--edge) var(--edge); display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+.verse { margin: 0; font-size: var(--fs-name); line-height: 1.4; }
+.foot nav { font-size: var(--fs-name); }
+
+@media (max-width: 767.98px), (max-aspect-ratio: 1/1) {
+  :root { --bar: 5rem; --edge: 1.25rem; }
+  header h1 b { display: none; }
+  header h1 i { display: block; }
+  header nav { gap: 1.1rem; }
+  .print { left: 0; right: 0; bottom: 17.5rem; }
+  .say { left: var(--edge); bottom: 15.25rem; }
+  .index { font-size: var(--fs-sub); bottom: 1.5rem; }
+  .hang { grid-template-columns: 1fr 0.5fr; }
+  .hang figure { grid-column: 1; }
+  .hang figure + figure { grid-column: 2; }
+  .work { display: block; }
+  .work ul { margin-top: 1.5rem; }
+  .work a { display: block; }
+}

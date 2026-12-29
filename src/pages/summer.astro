@@ -1,0 +1,60 @@
+---
+// Summer, first look: the light version of Home (roadmap 4, stage 3). A
+// preview: never built for production, not indexed, not in the sitemap.
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+import '../styles/summer.css';
+import { FINDINGS } from '../utils/findings';
+import { WHO } from '../data/stage';
+const at = (file: string) => `/images/summer/${file}.webp`;
+const OPENING = [
+  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', w: 1365, h: 2048, y: '66%', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'green-door', name: 'Green Door', say: 'June 2016', w: 1408, h: 2048, y: '34%', alt: 'A round-headed green door set in stone and brick' },
+  { file: 'lake', name: 'Lake', say: 'July 2019', w: 1536, h: 2048, y: '78%', alt: 'A kayak on a lake under white clouds' },
+  { file: 'palms', name: 'Palms', say: 'Maui, February 2026', w: 1536, h: 2048, y: '88%', alt: 'Palm trees on a clear blue sky' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f4ece0" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <title>Summer | John D. Williams</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/summer/" aria-label="John D. Williams"><b>John D. Williams</b><i aria-hidden="true">JW</i></a></h1>
+      <nav aria-label="Main"><a href="/photography/">Photography</a><a href="/work/">Work</a><a href="/beyond/">Beyond</a><a href="/about/">About</a></nav>
+    </header>
+    <main>
+      <section class="open" data-summer aria-label="Opening">
+        <div class="pin">
+          <div class="print">
+            {OPENING.map((p, i) => <img src={at(p.file)} width={p.w} height={p.h} alt={p.alt} style={`object-position:50% ${p.y}`} fetchpriority={i ? 'low' : 'high'} draggable="false" />)}
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
+          <p class="say">{OPENING[0].say}</p>
+        </div>
+      </section>
+      <section class="wide hang" aria-label="Photographs">
+        <figure><img src={at('blossom')} width="2048" height="1352" alt="White blossom on a branch" loading="lazy" /><figcaption><b>Blossom</b></figcaption></figure>
+        <figure><img src={at('fairway')} width="1151" height="2048" alt="A fairway below a long blue mountain" loading="lazy" /><figcaption><b>Fairway</b>Maui, February 2026</figcaption></figure>
+      </section>
+      <section class="wide work">
+        <h2>Work</h2>
+        <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
+      </section>
+    </main>
+    <footer>
+      <img src={at('red-field')} width="2048" height="1152" alt="A red ploughed field to the horizon at first light" loading="lazy" />
+      <div class="foot">
+        <p class="verse">{WHO}</p>
+        <nav aria-label="Contact"><a href="mailto:jndwcreative@gmail.com">Contact</a></nav>
+      </div>
+    </footer>
+    <script>import '../scripts/summer.ts';</script>
+  </body>
+</html>
