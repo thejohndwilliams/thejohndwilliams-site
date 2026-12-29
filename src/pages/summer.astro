@@ -1,0 +1,137 @@
+---
+// Summer: the light version of Home (roadmap 4, stage 3). Live at its own
+// address since 2026-12-29 (John: "ship it"), linked from nowhere, not indexed
+// and not in the sitemap, until it takes Home's place from Memorial Day to Labor Day.
+import '../styles/summer.css';
+import cut from '../data/summer.json';
+import { WHO } from '../data/stage';
+import { getCurrentYear, socialLinks } from '../utils/date';
+import { FINDINGS } from '../utils/findings';
+
+// Three of the six studies, each with its proof beside it. The heading leads to all of them.
+const WORK = ['/work/public-ledger/', '/work/figure-proof/', '/work/signal-triage/'].map((h) => FINDINGS.find((f) => f.href === h)!);
+const SAY = 'The light version of the site of John D. Williams.';
+const CARD = 'https://thejohndwilliams.com/og/pages/summer.jpg';
+
+type Name = keyof typeof cut;
+const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
+const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
+
+// Every photograph here is printed with one grade (~/hold/up/code/grade.py):
+// calmer greens and blues, warm whites, soft blacks. Titles carry a year and
+// nothing else. Five things, no two alike,
+// upright and wide by turns: the water, the way into the garden, the dog in his chair,
+// the terrace in full sun and the last sun indoors. The boat hangs whole, mast and all.
+// (John, 2026-12-29: three boats and a skyline read "repetitive"; the flag was weak,
+// and the chandelier belongs to the dark site.)
+const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
+  { file: 'print-sailboat', name: 'Sailboat', say: '2023', at: '50% 66%', whole: true, sizes: '(min-width: 768px) 38vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'print-round-gate', name: 'Gate', say: '2017', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 170vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
+  { file: 'print-wing-chair', name: 'Holmes', say: '2019', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
+  { file: 'print-balustrade', name: 'Terrace', say: '2012', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A sculpted herald blowing two horns above a stone balustrade, against white clouds' },
+  { file: 'print-piano', name: 'Piano', say: '2025', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
+];
+// The drive up to the house, the one photograph that leaves the margins and fills the screen.
+const LEAD = { file: 'print-tree-avenue' as Name, name: 'Avenue', say: '2012', sizes: '(min-width: 768px) 105vw, 170vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
+const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
+  [
+    { file: 'print-lion', name: 'Fountain', say: '2011', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
+    { file: 'print-books', name: 'Red books', say: '2025', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A silvered bowl on three old red books, in the last sun' },
+  ],
+  [
+    { file: 'print-belfry', name: 'Belfry', say: '2024', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+    { file: 'print-roses', name: 'Roses', say: '2024', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
+  ],
+];
+const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
+const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and credit', '/use-and-credit/'], ['Links', '/links/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f4ece0" />
+    <link rel="preload" href="/fonts/eb-garamond/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <title>Summer | John D. Williams</title>
+    <meta name="description" content={SAY} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="John D. Williams" />
+    <meta property="og:url" content="https://thejohndwilliams.com/summer/" />
+    <meta property="og:title" content="Summer" />
+    <meta property="og:description" content={SAY} />
+    <meta property="og:image" content={CARD} />
+    <meta property="og:image:alt" content={LEAD.alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="name" href="/summer/" aria-label="John D. Williams"><b>John D. Williams</b><i aria-hidden="true">JW</i></a>
+        <nav aria-label="Main">
+          {NAV.map(([n, h]) => <a href={h}>{n}</a>)}
+          <a class="mail" href="mailto:jndwcreative@gmail.com" aria-label="Contact"><b>Contact</b><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" /><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.2 7.5 5.4 7.5-5.4" /></svg></a>
+        </nav>
+      </header>
+      <main>
+        <section class="open" data-summer aria-label="Opening">
+          <div class="pin">
+            <div class="print">
+              {OPENING.map((p, i) => (
+                <picture>
+                  <source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} />
+                  <img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} style={`object-position:${p.at}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+                </picture>
+              ))}
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
+            <p class="say">{OPENING[0].say}</p>
+            <div class="who"><h1>John D. Williams</h1><p>{WHO.split(/(?<=\.) /).map((line, i) => <Fragment>{i ? ' ' : ''}<span>{line}</span></Fragment>)}</p></div>
+          </div>
+        </section>
+        <figure class="drive">
+          <picture><source type="image/avif" srcset={set(LEAD.file, 'avif')} sizes={LEAD.sizes} /><img {...pic(LEAD.file)} srcset={set(LEAD.file, 'webp')} sizes={LEAD.sizes} alt={LEAD.alt} loading="lazy" data-develop /></picture>
+          <figcaption><b>{LEAD.name}</b>{LEAD.say}</figcaption>
+        </figure>
+        <section class="wide hang" aria-labelledby="hang">
+          <h2 id="hang"><a href="/photography/">Photography</a></h2>
+          {HUNG.map((row) => (
+            <div class="row">
+              {row.map((p) => (
+                <figure>
+                  <picture><source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} /><img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} loading="lazy" data-develop /></picture>
+                  <figcaption><b>{p.name}</b>{p.say}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </section>
+        <section class="wide work" aria-labelledby="work">
+          <h2 id="work"><a href="/work/">Work</a></h2>
+          <ul>{WORK.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <picture><source type="image/avif" srcset={set('print-red-field', 'avif')} sizes="100vw" /><img {...pic('print-red-field')} srcset={set('print-red-field', 'webp')} sizes="100vw" alt="A red ploughed field to the horizon at first light" loading="lazy" /></picture>
+      <div class="foot">
+        <div>
+          <p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2015%3A13&version=KJV" target="_blank" rel="noopener noreferrer">John 15:13</a></p>
+          <p>&copy; {getCurrentYear()} John D. Williams</p>
+        </div>
+        <nav aria-label="Elsewhere">{socialLinks.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}</nav>
+        <nav aria-label="Fine print">{FINE.map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+        <a class="last" href="mailto:jndwcreative@gmail.com">Contact</a>
+      </div>
+    </footer>
+    <script>import '../scripts/summer.ts';</script>
+  </body>
+</html>

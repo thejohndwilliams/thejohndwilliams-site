@@ -12,5 +12,6 @@
   {"slug": "verification-gate", "hero": "dsc-0101", "line": "Adversarial Verification for AI Claims"},
   {"slug": "signal-triage", "hero": "gv-1fd48bd9", "line": "Public-Signal Triage and Outage Detection"},
   {"slug": "figure-proof", "hero": "img-3094", "line": "Figures That Carry Their Proof"},
-  {"slug": "public-ledger", "hero": "dscf1022", "line": "The Public Ledger"}
+  {"slug": "public-ledger", "hero": "dscf1022", "line": "The Public Ledger"},
+  {"slug": "summer", "hero": "../../summer/print-tree-avenue-2800", "line": "John D. Williams", "paper": true}
 ]
