@@ -1,0 +1,27 @@
+---
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+import House from '../../components/house/House.astro';
+import Pic from '../../components/house/Pic.astro';
+import { NAV, ELSEWHERE, ROOMS, SERVICE } from '../../data/house';
+import { FINDINGS } from '../../utils/findings';
+import '../../styles/house/sky.css';
+const cut = (say: string, lit: string) => { const i = say.indexOf(lit); return [say.slice(0, i), lit, say.slice(i + lit.length)]; };
+---
+<House title="Sky" ground="#0A1C3E">
+  <header class="open">
+    <Pic file="img-3094" alt="A tall cloud in late sun, the sky deep blue behind it" sizes="100vw" eager class="sky" />
+    <h1>John D. Williams</h1>
+    <img class="front" src="/images/house/cloud-front.webp" alt="" />
+    <nav aria-label="Main">{NAV.map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+    <p><b>Operations, risk</b> and controls.<br />Fine-art <b>photography.</b></p>
+  </header>
+  <main>
+    <section class="work">
+      <h2>Work</h2>
+      <ul>{FINDINGS.map((f) => { const [a, b, c] = cut(f.say, f.lit); return <li><a href={f.href}><p>{a}<b>{b}</b>{c}</p><span>{f.title}</span></a></li>; })}</ul>
+    </section>
+    <section class="rooms" aria-label="Photography">{ROOMS.map((r) => <a href={r.href}><Pic file={r.file} alt={r.alt} sizes="50vw" /><b>{r.name}</b></a>)}</section>
+    <section class="serve"><h2>In Service</h2><ul>{SERVICE.map(([n, w]) => <li><b>{n}</b><span>{w}</span></li>)}</ul></section>
+  </main>
+  <footer><span>John 15:13</span><span>{ELSEWHERE.map(([n, h]) => <a href={h}>{n}</a>)}</span><small>© 2026 John D. Williams</small></footer>
+</House>

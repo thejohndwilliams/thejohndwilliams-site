@@ -1,0 +1,41 @@
+/* Sky. A campaign: one plain face in two weights, one deep blue taken from the
+   photograph, one cream, and the name standing in the picture, behind the cloud. */
+@font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/house/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --cream: #f3e8da; --ink: #101a30; --blue: #0a1c3e; --m: max(1.5rem, 2.4vw); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--blue); -webkit-text-size-adjust: 100%; }
+body { color: var(--cream); font: 400 clamp(1rem, 0.95vw, 1.2rem)/1.42 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity 0.25s; } b { font-weight: 640; } h2 { font-size: 1em; font-weight: 640; }
+ul { list-style: none; padding: 0; } img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.open { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; }
+.sky, .front { position: absolute; inset: 0; width: 100%; height: 100%; }
+.open img { object-position: 50% 50%; }
+h1 { position: absolute; left: 0; right: 0; top: 15.5svh; text-align: center; font-size: 13.55vw; font-weight: 560; line-height: 0.8; letter-spacing: -0.052em; white-space: nowrap; color: #fff8ee; }
+nav { position: absolute; top: var(--m); left: var(--m); right: var(--m); display: flex; gap: clamp(1.1rem, 2vw, 2.8rem); }
+nav a:last-child { margin-left: auto; }
+nav a { padding-block: 0.6rem; margin-block: -0.6rem; }
+/* A little shade at the top and the foot, so the words read on any screen. */
+.open::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6, 14, 34, 0.62), transparent 15%, transparent 72%, rgba(6, 14, 34, 0.5)); pointer-events: none; }
+nav, .open p { z-index: 2; }
+.open p { position: absolute; left: var(--m); bottom: var(--m); font-size: clamp(1.15rem, 1.4vw, 1.9rem); line-height: 1.22; }
+.work { background: var(--cream); color: var(--ink); padding: var(--m) var(--m) 14vh; }
+.work ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13vh var(--m); padding-top: 16vh; }
+.work p { font-size: clamp(1.7rem, 2.75vw, 4rem); line-height: 1.04; letter-spacing: -0.03em; max-width: 11em; text-wrap: balance; }
+.work span { display: block; margin-top: 1.1rem; color: #5b6172; }
+.rooms { display: grid; grid-template-columns: 1fr 1fr; }
+.rooms a { position: relative; height: 74svh; overflow: hidden; }
+.rooms picture { display: block; height: 100%; }
+.rooms img { transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .rooms a:hover img { transform: scale(1.025); } .work ul:hover li:not(:hover) { opacity: 0.35; } nav:hover a:not(:hover) { opacity: 0.55; } }
+.work li { transition: opacity 0.25s; }
+  .rooms a::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.66)); }
+.rooms b { z-index: 1; position: absolute; left: var(--m); bottom: calc(var(--m) * 0.8); font-size: clamp(1.7rem, 2.75vw, 4rem); letter-spacing: -0.03em; font-weight: 560; line-height: 1; }
+.serve { padding: var(--m) var(--m) 20vh; } .serve ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--m); padding-top: 16vh; }
+.serve li b, .serve li span { display: block; } .serve li span { color: #aeb8cc; max-width: 17em; }
+footer { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--m); padding: 0 var(--m) var(--m); } footer span { display: flex; gap: 1.4rem; } small { font-size: 1em; grid-column: 4; color: #aeb8cc; }
+@media (max-width: 800px) {
+  h1 { white-space: normal; font-size: 27vw; line-height: 0.82; text-align: left; left: calc(var(--m) - 0.06em); top: 13svh; }
+  .open img { object-position: 45% 50%; }
+  .work ul, .serve ul { grid-template-columns: 1fr; gap: 3.4rem; padding-top: 9vh; } .serve ul { gap: 1.6rem; } .work p { font-size: 2.1rem; }
+  .rooms { grid-template-columns: 1fr; } .rooms a { height: 52svh; } footer { grid-template-columns: auto 1fr; } footer span + span { justify-content: end; } small { grid-column: 1 / -1; }
+}

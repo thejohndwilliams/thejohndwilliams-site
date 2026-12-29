@@ -1,0 +1,16 @@
+/* Night. Today's black, with everything taken out: one screen, one photograph,
+   the name, and seven words. Point at a room and it comes up behind them. */
+:root { --ink: #f4eade; --m: max(1.5rem, 2.8vw); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; }
+body { color: var(--ink); font: 400 clamp(1.7rem, 2.5vw, 3.6rem)/1.16 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity 0.3s; } ul { list-style: none; padding: 0; }
+.stage { position: relative; height: 100svh; min-height: 32rem; overflow: hidden; }
+.pic { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s cubic-bezier(0.3, 0, 0.3, 1); } .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 18%, transparent 48%, rgba(0, 0, 0, 0.74)); pointer-events: none; }
+.stage > :is(h1, ul, nav) { position: absolute; z-index: 1; }
+h1 { top: var(--m); left: var(--m); font-size: 1em; font-weight: 400; line-height: 1; }
+.rooms { left: var(--m); bottom: calc(var(--m) - 0.25em); } nav { right: var(--m); bottom: calc(var(--m) - 0.25em); display: grid; text-align: right; }
+.p0 { opacity: 1; }
+.stage:has(.n1:is(:hover, :focus-visible)) .p1, .stage:has(.n2:is(:hover, :focus-visible)) .p2, .stage:has(.n3:is(:hover, :focus-visible)) .p3 { opacity: 1; }
+@media (hover: hover) { .stage:has(li a:hover) :is(li, nav) a:not(:hover) { opacity: 0.45; } }

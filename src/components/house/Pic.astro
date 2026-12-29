@@ -1,0 +1,6 @@
+---
+interface Props { file: string; alt: string; sizes: string; eager?: boolean; class?: string }
+const { file, alt, sizes, eager = false, class: cls } = Astro.props;
+const set = (e: string) => `/images/photography/gallery/${file}.${e} 1200w, /images/photography/hero/${file}.${e} 2400w`;
+---
+<picture class={cls}><source type="image/avif" srcset={set('avif')} sizes={sizes} /><img src={`/images/photography/hero/${file}.webp`} srcset={set('webp')} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></picture>

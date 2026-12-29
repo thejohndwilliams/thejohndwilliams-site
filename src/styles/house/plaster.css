@@ -1,0 +1,53 @@
+/* Plaster. A sunlit house with dark rooms in it: the walls are warm, the ink is
+   brown, and photographs are openings cut through the wall. One line runs down
+   the whole page at --axis, and everything stands on it or on the margin. */
+:root { --wall: #eee5d8; --lit: #f7f1e7; --shade: #dccfbd; --ink: #231a14; --ink-2: #6b5b4d; --m: max(1.5rem, 2.8vw); --axis: 38.2vw; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; }
+body { position: relative; color: var(--ink); font: 400 clamp(1rem, 0.95vw, 1.2rem)/1.5 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* The wall itself: light from the upper right, and the tooth of the plaster. */
+body::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .17 0 0 0 .17 -.03'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(200deg, var(--lit), var(--wall) 38rem, var(--wall)); }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, b, i { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(4.4rem, 10.2vw, 15rem); line-height: 0.94; letter-spacing: -0.032em; }
+h2 { font-size: clamp(2.6rem, 4.6vw, 6.6rem); line-height: 1; letter-spacing: -0.022em; }
+.open { position: relative; height: 100svh; min-height: 38rem; }
+nav { position: absolute; top: var(--m); left: var(--m); display: flex; gap: clamp(1rem, 1.7vw, 2.4rem); }
+nav a, footer a { padding-block: 0.6rem; margin-block: -0.6rem; }
+a { transition: opacity 0.25s; }
+@media (hover: hover) { nav:hover a:not(:hover), .wing ul:hover li:not(:hover) a, footer span:hover a:not(:hover) { opacity: 0.42; } }
+/* The opening: a jamb in shade on the left, a lit sill below. */
+.window { position: absolute; top: 0; right: 0; left: var(--axis); height: 79svh; --d: clamp(0.8rem, 1.5vw, 2rem); padding: 0 0 var(--d) var(--d); }
+.window::before, .window::after { content: ''; position: absolute; left: 0; bottom: 0; }
+.window::before { top: 0; width: var(--d); background: linear-gradient(90deg, #cdbda8, #b7a58f); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--d)), 0 100%); }
+.window::after { right: 0; height: var(--d); background: linear-gradient(#efe6d8, #fffaf1); clip-path: polygon(var(--d) 0, 100% 0, 100% 100%, 0 100%); }
+.window picture { display: block; height: 100%; }
+.window img { object-position: 50% 40%; }
+h1 { position: absolute; left: calc(var(--m) - 0.04em); bottom: calc(21svh - 0.1em); }
+.open p { position: absolute; top: calc(79svh + var(--m)); }
+.open .a { left: var(--m); } .open .b { left: var(--axis); }
+.wing { display: grid; grid-template-columns: calc(var(--axis) - var(--m)) 1fr; padding: 20vh var(--m); }
+ul { list-style: none; padding: 0; display: grid; gap: clamp(1.8rem, 2.6vw, 3.6rem); }
+li b { display: block; font-size: clamp(1.7rem, 2.35vw, 3.3rem); line-height: 1.12; letter-spacing: -0.012em; }
+li span { display: block; margin-top: 0.4rem; color: var(--ink-2); }
+.dark { background: #000; color: #f4eade; padding: 20vh 0 16vh; }
+.dark h2 { position: sticky; top: 20vh; height: 0; padding-left: var(--m); }
+.rooms { margin-left: var(--axis); display: grid; gap: 14vh; }
+.rooms a { display: block; }
+.rooms picture { display: block; aspect-ratio: 16/9; }
+.rooms b { display: inline-block; margin-top: 1.2rem; font-size: clamp(1.7rem, 2.35vw, 3.3rem); letter-spacing: -0.012em; }
+.rooms span { margin-left: 0.9rem; color: #a99f94; }
+.serve ul { grid-template-columns: 1fr 1fr; gap: 3.2rem 2.4rem; }
+.serve li b { font-size: clamp(1.4rem, 1.6vw, 2.2rem); }
+footer { display: grid; grid-template-columns: calc(var(--axis) - var(--m)) 1fr auto; align-items: baseline; padding: 0 var(--m) var(--m); }
+footer i { font-style: italic; font-size: 1.25em; } footer span { display: flex; gap: clamp(1rem, 1.7vw, 2.4rem); } small { font-size: 0.9em; color: var(--ink-2); }
+@media (max-width: 800px) {
+  :root { --axis: 18vw; }
+  .window { left: var(--axis); height: 58svh; }
+  nav { top: auto; bottom: calc(var(--m) - 0.2rem); right: var(--m); justify-content: space-between; gap: 0; }
+  h1 { bottom: 20svh; font-size: 21vw; } .open p { display: none; }
+  .wing { grid-template-columns: 1fr; gap: 3.2rem; padding-block: 14vh; } .serve ul { grid-template-columns: 1fr; gap: 1.8rem; }
+  .dark { padding-top: 14vh; } .dark h2 { position: static; height: auto; margin-bottom: 3.2rem; } .rooms { gap: 9vh; } .rooms picture { aspect-ratio: 4/3; }
+  footer { grid-template-columns: 1fr auto; row-gap: 1.6rem; } small { grid-column: 1 / -1; }
+}
