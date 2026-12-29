@@ -27,7 +27,7 @@ const cover = (f: string) => { const { hero } = photoTiers(f); return `max(100vw
       <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset={portraitSrcset(FIRST, 'webp')} sizes="100vw" />
       <source type="image/avif" srcset={photoSrcset(FIRST, 'avif')} sizes={cover(FIRST)} />
       <source type="image/webp" srcset={photoSrcset(FIRST, 'webp')} sizes={cover(FIRST)} />
-      <img id="hour-img" src={`/images/photography/hero/${FIRST}.webp`} alt={first.alt} loading="lazy" fetchpriority="high" draggable="false" data-bleed-short data-hours={JSON.stringify(hours)} />
+      <img id="hour-img" src={`/images/photography/hero/${FIRST}.webp`} width={photoTiers(FIRST).hero.w} height={photoTiers(FIRST).hero.h} alt={first.alt} loading="lazy" fetchpriority="high" draggable="false" data-bleed-short data-hours={JSON.stringify(hours)} />
     </picture>
     <script is:inline data-astro-rerun src="/js/hour.js"></script>
     {ROOMS.map((r) => (
@@ -35,7 +35,7 @@ const cover = (f: string) => { const { hero } = photoTiers(f); return `max(100vw
         <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset={photoSrcset(r.tall, 'avif')} sizes={cover(r.tall)} />
         <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset={photoSrcset(r.tall, 'webp')} sizes={cover(r.tall)} />
         <source type="image/avif" srcset={photoSrcset(r.wide, 'avif')} sizes={cover(r.wide)} />
-        <img src={`/images/photography/hero/${r.wide}.webp`} srcset={photoSrcset(r.wide, 'webp')} sizes={cover(r.wide)} alt={r.alt} loading="lazy" fetchpriority="low" decoding="async" draggable="false" data-bleed-short />
+        <img src={`/images/photography/hero/${r.wide}.webp`} width={photoTiers(r.wide).hero.w} height={photoTiers(r.wide).hero.h} srcset={photoSrcset(r.wide, 'webp')} sizes={cover(r.wide)} alt={r.alt} loading="lazy" fetchpriority="low" decoding="async" draggable="false" data-bleed-short />
       </picture>
     ))}
     <div class="stage__shade"></div>

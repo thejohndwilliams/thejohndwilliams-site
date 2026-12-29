@@ -226,6 +226,8 @@ const tall = ratio < 1;
                   src={`/images/photography/gallery/${rel.file}.webp`}
                   alt={rel.alt}
                   class="absolute inset-0 w-full h-full object-cover"
+                  width={photoTiers(rel.file).gallery.w}
+                  height={photoTiers(rel.file).gallery.h}
                   loading="lazy"
                   decoding="async"
                 />
