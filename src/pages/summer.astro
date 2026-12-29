@@ -12,31 +12,30 @@ type Name = keyof typeof cut;
 const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
 const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
 
-// Five things, no two alike: the water, the dog in his chair, the way into the
-// garden, the last sun indoors and the terrace in full sun. Wide and upright by turns.
+// Every photograph here is printed with one grade (~/hold/up/code/grade.py):
+// calmer greens and blues, warm whites, soft blacks. Titles carry a year and
+// nothing else. Five things, no two alike,
+// upright and wide by turns: the water, the way into the garden, the dog in his chair,
+// the terrace in full sun and the last sun indoors. The boat hangs whole, mast and all.
 // (John, 2026-12-29: three boats and a skyline read "repetitive"; the flag was weak,
 // and the chandelier belongs to the dark site.)
 const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
-  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', at: '50% 66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
-  { file: 'wing-chair', name: 'Holmes', say: 'July 9, 2019, 2:00 pm', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
-  { file: 'round-gate', name: 'Gate', say: 'July 6, 2017, 11:40 am', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
-  { file: 'piano', name: 'Piano', say: '6:02 pm', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
-  { file: 'balustrade', name: 'Terrace', say: 'June 23, 2012, 1:34 pm', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A sculpted herald blowing two horns above a stone balustrade, against white clouds' },
+  { file: 'print-sailboat', name: 'Sailboat', say: '2023', at: '50% 66%', whole: true, sizes: '(min-width: 768px) 38vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'print-round-gate', name: 'Gate', say: '2017', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
+  { file: 'print-wing-chair', name: 'Holmes', say: '2019', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
+  { file: 'print-balustrade', name: 'Terrace', say: '2012', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A sculpted herald blowing two horns above a stone balustrade, against white clouds' },
+  { file: 'print-piano', name: 'Piano', say: '2025', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
 ];
 // The avenue leads the hang at full width: the way up to the house.
-const LEAD = { file: 'tree-avenue' as Name, name: 'Avenue', say: 'June 23, 2012, 2:12 pm', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
+const LEAD = { file: 'print-tree-avenue' as Name, name: 'Avenue', say: '2012', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
 const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
   [
-    { file: 'friends', name: 'Three friends', say: 'White Sands, March 11, 2015', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Three friends from behind, arms across each other\u2019s shoulders, walking into white dunes at sunset' },
-    { file: 'books', name: 'Red books', say: '6:01 pm', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A silvered bowl on three old red books, in the last sun' },
+    { file: 'print-lion', name: 'Fountain', say: '2011', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
+    { file: 'print-books', name: 'Red books', say: '2025', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A silvered bowl on three old red books, in the last sun' },
   ],
   [
-    { file: 'rug', name: 'Holmes again', say: '8:55 am', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'Holmes lying on his bed over a red Persian rug, the morning sun split into colors beside him' },
-    { file: 'lion', name: 'Fountain', say: 'August 6, 2011, 8:30 am', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
-  ],
-  [
-    { file: 'roses', name: 'Roses', say: 'August 31, 2024, 2:06 pm', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
-    { file: 'belfry', name: 'Belfry', say: 'A minute earlier', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+    { file: 'print-belfry', name: 'Belfry', say: '2024', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+    { file: 'print-roses', name: 'Roses', say: '2024', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
   ],
 ];
 const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
@@ -103,7 +102,7 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
       </main>
     </div>
     <footer>
-      <picture><source type="image/avif" srcset={set('red-field', 'avif')} sizes="100vw" /><img {...pic('red-field')} srcset={set('red-field', 'webp')} sizes="100vw" alt="A red ploughed field to the horizon at first light" loading="lazy" /></picture>
+      <picture><source type="image/avif" srcset={set('print-red-field', 'avif')} sizes="100vw" /><img {...pic('print-red-field')} srcset={set('print-red-field', 'webp')} sizes="100vw" alt="A red ploughed field to the horizon at first light" loading="lazy" /></picture>
       <div class="foot">
         <div>
           <p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2015%3A13&version=KJV" target="_blank" rel="noopener noreferrer">John 15:13</a></p>

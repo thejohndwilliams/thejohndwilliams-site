@@ -1,0 +1,119 @@
+---
+// Summer: the light version of Home (roadmap 4, stage 3). A preview: never
+// built for production, not indexed, not in the sitemap.
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+import '../styles/summer.css';
+import cut from '../data/summer.json';
+import { WHO } from '../data/stage';
+import { getCurrentYear, socialLinks } from '../utils/date';
+import { FINDINGS } from '../utils/findings';
+
+type Name = keyof typeof cut;
+const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
+const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
+
+// Five things, no two alike: the water, the dog in his chair, the way into the
+// garden, the last sun indoors and the terrace in full sun. Wide and upright by turns.
+// (John, 2026-12-29: three boats and a skyline read "repetitive"; the flag was weak,
+// and the chandelier belongs to the dark site.)
+const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
+  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', at: '50% 66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'wing-chair', name: 'Holmes', say: 'July 9, 2019, 2:00 pm', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
+  { file: 'round-gate', name: 'Gate', say: 'July 6, 2017, 11:40 am', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
+  { file: 'piano', name: 'Piano', say: '6:02 pm', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
+  { file: 'balustrade', name: 'Terrace', say: 'June 23, 2012, 1:34 pm', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A sculpted herald blowing two horns above a stone balustrade, against white clouds' },
+];
+// The avenue leads the hang at full width: the way up to the house.
+const LEAD = { file: 'tree-avenue' as Name, name: 'Avenue', say: 'June 23, 2012, 2:12 pm', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
+const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
+  [
+    { file: 'friends', name: 'Three friends', say: 'White Sands, March 11, 2015', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Three friends from behind, arms across each other\u2019s shoulders, walking into white dunes at sunset' },
+    { file: 'books', name: 'Red books', say: '6:01 pm', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A silvered bowl on three old red books, in the last sun' },
+  ],
+  [
+    { file: 'rug', name: 'Holmes again', say: '8:55 am', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'Holmes lying on his bed over a red Persian rug, the morning sun split into colors beside him' },
+    { file: 'lion', name: 'Fountain', say: 'August 6, 2011, 8:30 am', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
+  ],
+  [
+    { file: 'roses', name: 'Roses', say: 'August 31, 2024, 2:06 pm', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
+    { file: 'belfry', name: 'Belfry', say: 'A minute earlier', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+  ],
+];
+const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
+const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and credit', '/use-and-credit/'], ['Links', '/links/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f4ece0" />
+    <link rel="preload" href="/fonts/eb-garamond/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <title>Summer | John D. Williams</title>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="name" href="/summer/" aria-label="John D. Williams"><b>John D. Williams</b><i aria-hidden="true">JW</i></a>
+        <nav aria-label="Main">
+          {NAV.map(([n, h]) => <a href={h}>{n}</a>)}
+          <a class="mail" href="mailto:jndwcreative@gmail.com" aria-label="Contact"><b>Contact</b><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" /><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.2 7.5 5.4 7.5-5.4" /></svg></a>
+        </nav>
+      </header>
+      <main>
+        <section class="open" data-summer aria-label="Opening">
+          <div class="pin">
+            <div class="print">
+              {OPENING.map((p, i) => (
+                <picture>
+                  <source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} />
+                  <img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} style={`object-position:${p.at}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+                </picture>
+              ))}
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
+            <p class="say">{OPENING[0].say}</p>
+            <div class="who"><h1>John D. Williams</h1><p>{WHO.split(/(?<=\.) /).map((line, i) => <Fragment>{i ? ' ' : ''}<span>{line}</span></Fragment>)}</p></div>
+          </div>
+        </section>
+        <section class="wide hang" aria-labelledby="hang">
+          <h2 id="hang"><a href="/photography/">Photography</a></h2>
+          <figure class="lead">
+            <picture><source type="image/avif" srcset={set(LEAD.file, 'avif')} sizes={LEAD.sizes} /><img {...pic(LEAD.file)} srcset={set(LEAD.file, 'webp')} sizes={LEAD.sizes} alt={LEAD.alt} loading="lazy" data-develop /></picture>
+            <figcaption><b>{LEAD.name}</b>{LEAD.say}</figcaption>
+          </figure>
+          {HUNG.map((row) => (
+            <div class="row">
+              {row.map((p) => (
+                <figure>
+                  <picture><source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} /><img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} loading="lazy" data-develop /></picture>
+                  <figcaption><b>{p.name}</b>{p.say}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </section>
+        <section class="wide work" aria-labelledby="work">
+          <h2 id="work"><a href="/work/">Work</a></h2>
+          <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <picture><source type="image/avif" srcset={set('red-field', 'avif')} sizes="100vw" /><img {...pic('red-field')} srcset={set('red-field', 'webp')} sizes="100vw" alt="A red ploughed field to the horizon at first light" loading="lazy" /></picture>
+      <div class="foot">
+        <div>
+          <p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2015%3A13&version=KJV" target="_blank" rel="noopener noreferrer">John 15:13</a></p>
+          <p>&copy; {getCurrentYear()} John D. Williams</p>
+        </div>
+        <nav aria-label="Elsewhere">{socialLinks.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}</nav>
+        <nav aria-label="Fine print">{FINE.map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+        <a class="last" href="mailto:jndwcreative@gmail.com">Contact</a>
+      </div>
+    </footer>
+    <script>import '../scripts/summer.ts';</script>
+  </body>
+</html>
