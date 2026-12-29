@@ -283,22 +283,24 @@ minutes from daybreak to dusk.)
 
 ## The light itself
 
-`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). Third design. The first
-showed six unrelated photographs with brighter lamps; the second carried a lamp
-from street to street. In both, light was an accessory. John then exported the
-fire: four photographs taken in thirty-two seconds, in which everything that can
-be seen is seen by the light of the subject.
+`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). Fourth design. The first
+two used light as a lamp in a picture of somewhere; the third was one fire, and
+John's word was that it could not be singular. This one is a hang of ten, chosen
+from his whole library for one reason: in each, the light is the subject.
 
-- One fire and nothing else. No second subject, no frames, no captions beyond
-  the name, the date and the second, which changes as the page moves.
-- It comes up out of black by itself, the hottest parts first. As the page
-  moves, one photograph falls back to its hottest parts while the next rises
-  from them; where two flames meet, the brighter shows, as in one exposure
-  (`src/scripts/light.ts`). The fire goes out as the page leaves it.
-- Nothing is added: no drawn glow, no invented frames between the photographs,
-  no flicker. Each point is shown as printed or held back. On an upright screen
-  the photograph is whole, and its top and foot go into the black.
-- Without WebGL, without script or with less motion asked for: the name and four
+- Ten kinds, no two alike: the sun, the moon, lightning, fire, a firework, lamps
+  under water, a lamp, a window, a skylight, light. Down the list the source is
+  further from sight, until the last has only the light in it. The order is the
+  argument, and the page does not explain it.
+- Each comes up out of black by its own light, the brightest parts first. One
+  falls back while the next rises; where two lights meet, the brighter shows, as
+  in one exposure (`src/scripts/light.ts`). Nothing is drawn or added.
+- Sizes and places differ on purpose (`hang` and `at` in `src/data/lights.ts`):
+  some fill the screen, some hang in the dark. An upright screen shows every
+  photograph whole.
+- The only words are the title and what gives the light, with its year, where
+  Home keeps its hour. Text stays above 4.5:1 on all ten.
+- Without WebGL, without script or with less motion asked for: the title and ten
   photographs, whole, one under the other.
 
 ## A body of work

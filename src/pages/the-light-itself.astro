@@ -1,32 +1,32 @@
 ---
-// The light itself (roadmap 3, 2026-12-28): one fire, thirty-two seconds.
+// The light itself (roadmap 3, 2026-12-28): ten kinds of light.
 // A preview for John's eye: not built for production, not in the sitemap.
 if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') {
   return Astro.redirect('/photography/');
 }
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FLAMES, second } from '../data/fire';
+import { LIGHTS } from '../data/lights';
 import '../styles/light.css';
-const set = (f: string, ext: string) => [1200, 2400].map((w) => `/images/fire/${f}-${w}.${ext} ${w}w`).join(', ');
-const sizes = '(max-aspect-ratio: 1/1) 100vw, max(100vw, 134svh)';
+const set = (n: string, w: number, h: number, ext: string) => `/images/lights/${n}-small.${ext} ${Math.round(1200 * Math.min(1, w / h))}w, /images/lights/${n}-large.${ext} ${w}w`;
+const sizes = (w: number, h: number, hang: 'fill' | number) => `(max-aspect-ratio: 1/1) min(100vw, ${Math.round((78 * w) / h)}vh), ${hang === 'fill' ? `max(100vw, ${Math.round((100 * w) / h)}vh)` : `${Math.round((100 * hang * w) / h)}vh`}`;
 ---
 
-<BaseLayout title="The light itself" description="One fire, four photographs, thirty-two seconds." noindex>
-  <section class="light" data-light style={`--n:${FLAMES.length}`}>
+<BaseLayout title="The light itself" description="Ten kinds of light, photographed by John D. Williams between 2010 and 2026." noindex>
+  <section class="light" data-light style={`--n:${LIGHTS.length}`}>
     <div class="light__stage">
       <canvas class="light__dark" aria-hidden="true"></canvas>
       <div class="light__words">
         <h1 class="t-title font-serif">The light itself</h1>
-        <p>February 4, 2017<span data-second>, {second(FLAMES[0].taken)}</span></p>
+        <p data-says aria-hidden="true">{LIGHTS[0].says}, {LIGHTS[0].year}</p>
       </div>
-      {FLAMES.map((f, i) => (
-        <figure class="light__photo" data-taken={second(f.taken)}>
+      {LIGHTS.map((l, i) => (
+        <figure class="light__photo" style={`--r:${(l.w / l.h).toFixed(4)}`} data-hang={l.hang} data-at={l.at.join(' ')}>
           <picture>
-            <source type="image/avif" srcset={set(f.file, 'avif')} sizes={sizes} />
-            <img src={`/images/fire/${f.file}-2400.webp`} srcset={set(f.file, 'webp')} sizes={sizes} width="2400" height="1800"
-              alt={f.alt} draggable="false" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async" />
+            <source type="image/avif" srcset={set(l.name, l.w, l.h, 'avif')} sizes={sizes(l.w, l.h, l.hang)} />
+            <img src={`/images/lights/${l.name}-large.webp`} srcset={set(l.name, l.w, l.h, 'webp')} sizes={sizes(l.w, l.h, l.hang)} width={l.w} height={l.h}
+              alt={l.alt} draggable="false" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async" />
           </picture>
-          <figcaption>{second(f.taken)}</figcaption>
+          <figcaption>{l.says}, {l.year}</figcaption>
         </figure>
       ))}
     </div>

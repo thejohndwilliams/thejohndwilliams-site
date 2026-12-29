@@ -1,9 +1,8 @@
-// The light itself. All the light on this page is the fire's own. It comes up
-// out of black, the hottest parts first and the dark around it last; as the
-// page moves, one photograph falls back to its hottest parts while the next
-// one rises from them, in the order and to the second they were taken; and it
-// goes down again the same way. Nothing is added to a photograph: each point
-// is either shown as it was printed or held back.
+// The light itself. Every photograph on this page comes up out of black by its
+// own light, the brightest parts first and the dark around them last. As the
+// page moves, one falls back to its brightest parts while the next rises from
+// them. Nothing is added to a photograph: each point is either shown as it was
+// printed or held back.
 const STAY = 0.45;
 const RISE = 3200;
 
@@ -21,7 +20,7 @@ export function shown(p: number, n: number): number[] {
 const VERT = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D photo; uniform vec4 box; uniform float tall, shown, edge;
+uniform sampler2D photo; uniform vec4 box; uniform float tall, shown;
 out vec4 o;
 float noise(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
@@ -32,8 +31,6 @@ void main(){
   float tone=mix(dot(c,vec3(.299,.587,.114)),max(c.r,max(c.g,c.b)),.5);
   float gate=mix(1.02,-.3,pow(shown,.8));
   float k=smoothstep(gate,gate+.3,tone);
-  // On an upright screen the photograph ends inside the page: its top and foot go into the black.
-  k*=mix(1.,smoothstep(0.,edge,uv.y)*smoothstep(0.,edge*2.,1.-uv.y),step(.001,edge));
   o=vec4(max(vec3(0.),c*k+(noise(p)-.5)/255.*step(.002,k)),1.);
 }`;
 
@@ -56,27 +53,35 @@ function init(): void {
   const corner = gl.getAttribLocation(prog, 'a');
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  // Of two flames in one place, the brighter shows, as in one exposure.
+  // Where two lights meet, the brighter shows, as in one exposure.
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
-  const u = Object.fromEntries(['box', 'tall', 'shown', 'edge'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['box', 'tall', 'shown'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
   const done = new AbortController();
   const { signal } = done;
   const stage = canvas.parentElement!;
-  const clock = root.querySelector<HTMLElement>('[data-second]')!;
-  const photos = [...root.querySelectorAll<HTMLElement>('.light__photo')].map((el) => ({ img: el.querySelector('img')!, taken: el.dataset.taken!, tex: null as WebGLTexture | null }));
+  const says = root.querySelector<HTMLElement>('[data-says]')!;
+  const photos = [...root.querySelectorAll<HTMLElement>('.light__photo')].map((el) => {
+    const img = el.querySelector('img')!;
+    const [x, y] = el.dataset.at!.split(' ').map(Number);
+    return { img, r: Number(img.getAttribute('width')) / Number(img.getAttribute('height')), hang: Number(el.dataset.hang) || 0, x, y, says: el.querySelector('figcaption')!.textContent!, box: [0, 0, 0, 0], tex: null as WebGLTexture | null };
+  });
   root.classList.add('is-followed');
 
-  let box = [0, 0, 0, 0], raf = 0, begun = 0, up = 0, now = -1;
+  let raf = 0, begun = 0, up = 0, now = -1;
   const measure = () => {
     const ratio = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight;
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    // A wide screen is filled, and gives up the top, never the ground; an upright one shows the photograph whole.
-    const wide = w > h, pw = wide ? Math.max(w, (h * 4) / 3) : w, ph = pw * 0.75;
-    box = [(w - pw) / 2, wide ? h - ph : (h - ph) * 0.42, pw, ph].map((v) => v * ratio);
+    const wide = w > h;
+    for (const p of photos) {
+      // A wide screen is filled, or holds the photograph where it was hung; an upright one shows every photograph whole.
+      const pw = !wide ? Math.min(w, h * 0.78 * p.r) : p.hang ? h * p.hang * p.r : Math.max(w, h * p.r);
+      const ph = pw / p.r;
+      p.box = [(w - pw) * (wide ? p.x : 0.5), (h - ph) * (wide ? p.y : 0.4), pw, ph].map((v) => v * ratio);
+    }
     kick();
   };
   const upload = (p: (typeof photos)[number]) => {
@@ -99,18 +104,18 @@ function init(): void {
     if (photos[0].tex && up < 1) { begun ||= time; up = clamp((time - begun) / RISE); kick(); }
     const down = 1 - soft((innerHeight - r.bottom) / (innerHeight * 0.7));
     const most = parts.indexOf(Math.max(...parts));
-    if (most !== now) { now = most; clock.textContent = `, ${photos[most].taken}`; }
-    stage.style.setProperty('--title', String(clamp(1 - p * 9)));
+    if (most !== now) { now = most; says.textContent = photos[most].says; }
+    stage.style.setProperty('--title', String(clamp(1 - p * 22)));
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform4f(u.box, box[0], box[1], box[2], box[3]);
     gl.uniform1f(u.tall, canvas.height);
-    gl.uniform1f(u.edge, stage.clientWidth > stage.clientHeight ? 0 : 0.09);
     photos.forEach((f, i) => {
       if (Math.abs(i - most) < 2) { f.img.loading = 'eager'; upload(f); }
+      else if (f.tex) { gl.deleteTexture(f.tex); f.tex = null; }
       const part = parts[i] * (i ? 1 : soft(up)) * down;
       if (!f.tex || part <= 0) return;
       gl.bindTexture(gl.TEXTURE_2D, f.tex);
+      gl.uniform4f(u.box, f.box[0], f.box[1], f.box[2], f.box[3]);
       gl.uniform1f(u.shown, part);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     });
