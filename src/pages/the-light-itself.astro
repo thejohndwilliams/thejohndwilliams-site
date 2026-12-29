@@ -1,17 +1,18 @@
 ---
-// The light itself (roadmap 3, 2026-12-28): ten kinds of light.
+// The light itself (roadmap 3, 2026-12-28): one night, eight lights.
 // A preview for John's eye: not built for production, not in the sitemap.
 if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') {
   return Astro.redirect('/photography/');
 }
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { LIGHTS } from '../data/lights';
+import { LIGHTS, type Hang, type Light } from '../data/lights';
 import '../styles/light.css';
 const set = (n: string, w: number, h: number, ext: string) => `/images/lights/${n}-small.${ext} ${Math.round(1200 * Math.min(1, w / h))}w, /images/lights/${n}-large.${ext} ${w}w`;
-const sizes = (w: number, h: number, hang: 'fill' | number) => `(max-aspect-ratio: 1/1) min(100vw, ${Math.round((78 * w) / h)}vh), ${hang === 'fill' ? `max(100vw, ${Math.round((100 * w) / h)}vh)` : `${Math.round((100 * hang * w) / h)}vh`}`;
+const across = (r: number, size: Hang['size']) => (size === 'fill' ? `max(100vw, ${Math.round(100 * r)}vh)` : size === 'across' ? '100vw' : `${Math.round(100 * size * r)}vh`);
+const sizes = (l: Light) => `(max-aspect-ratio: 1/1) ${across(l.w / l.h, l.tall.size)}, ${across(l.w / l.h, l.wide.size)}`;
 ---
 
-<BaseLayout title="The light itself" description="Ten kinds of light, photographed by John D. Williams between 2010 and 2026." noindex>
+<BaseLayout title="The light itself" description="Eight lights in the dark, photographed by John D. Williams between 2010 and 2026." noindex>
   <section class="light" data-light style={`--n:${LIGHTS.length}`}>
     <div class="light__stage">
       <canvas class="light__dark" aria-hidden="true"></canvas>
@@ -20,10 +21,10 @@ const sizes = (w: number, h: number, hang: 'fill' | number) => `(max-aspect-rati
         <p data-says aria-hidden="true">{LIGHTS[0].says}, {LIGHTS[0].year}</p>
       </div>
       {LIGHTS.map((l, i) => (
-        <figure class="light__photo" style={`--r:${(l.w / l.h).toFixed(4)}`} data-hang={l.hang} data-at={l.at.join(' ')}>
+        <figure class="light__photo" style={`--r:${(l.w / l.h).toFixed(4)}`} data-hang={JSON.stringify({ name: l.name, light: l.light, wide: l.wide, tall: l.tall })}>
           <picture>
-            <source type="image/avif" srcset={set(l.name, l.w, l.h, 'avif')} sizes={sizes(l.w, l.h, l.hang)} />
-            <img src={`/images/lights/${l.name}-large.webp`} srcset={set(l.name, l.w, l.h, 'webp')} sizes={sizes(l.w, l.h, l.hang)} width={l.w} height={l.h}
+            <source type="image/avif" srcset={set(l.name, l.w, l.h, 'avif')} sizes={sizes(l)} />
+            <img src={`/images/lights/${l.name}-large.webp`} srcset={set(l.name, l.w, l.h, 'webp')} sizes={sizes(l)} width={l.w} height={l.h}
               alt={l.alt} draggable="false" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} decoding="async" />
           </picture>
           <figcaption>{l.says}, {l.year}</figcaption>

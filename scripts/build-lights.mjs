@@ -1,9 +1,9 @@
-// The ten photographs of /the-light-itself/, from full-size files.
+// The eight photographs of /the-light-itself/, from full-size files.
 //   node scripts/build-lights.mjs <folder>   (one .jpg for each name below)
 import path from 'node:path';
 import sharp from 'sharp';
 const [dir] = process.argv.slice(2);
-for (const name of ['sun', 'moon', 'lightning', 'fire', 'firework', 'water', 'lamp', 'window', 'skylight', 'light']) {
+for (const name of ['sun', 'fire', 'firework', 'water', 'moon', 'lamp', 'door', 'light']) {
   const from = path.join(dir, `${name}.jpg`);
   const meta = await sharp(from).metadata();
   const long = Math.min(2400, Math.max(meta.width, meta.height));

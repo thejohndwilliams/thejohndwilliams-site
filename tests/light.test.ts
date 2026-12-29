@@ -3,14 +3,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { LIGHTS } from '../src/data/lights';
 
-// The light itself (owner roadmap 3, 2026-12-28): ten kinds of light.
+// The light itself (owner roadmap 3, 2026-12-28): one night, eight lights.
 describe('the light itself', () => {
-  it('shows ten lights, no two of one kind, and ends on light alone', () => {
-    expect(LIGHTS).toHaveLength(10);
-    expect(new Set(LIGHTS.map((l) => l.says)).size).toBe(10);
+  it('goes from the sun to light alone, no two of one kind, with the three strongest in the middle', () => {
+    expect(LIGHTS).toHaveLength(8);
+    expect(new Set(LIGHTS.map((l) => l.says)).size).toBe(8);
     expect(LIGHTS[0].says).toBe('The sun');
     expect(LIGHTS.at(-1)!.says).toBe('Light');
-    for (const l of LIGHTS) expect(l.says.split(' ').length, l.says).toBeLessThanOrEqual(3);
+    const names = LIGHTS.map((l) => l.name);
+    expect(['firework', 'water', 'lamp'].map((n) => names.indexOf(n))).toEqual([2, 3, 5]);
+    for (const l of LIGHTS) {
+      expect(l.says.split(' ').length, l.says).toBeLessThanOrEqual(4);
+      for (const { stands } of [l.wide, l.tall]) if (typeof stands === 'string') expect(names, l.name).toContain(stands);
+    }
   });
 
   it('has every file, at the size the page says', async () => {

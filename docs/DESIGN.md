@@ -283,25 +283,29 @@ minutes from daybreak to dusk.)
 
 ## The light itself
 
-`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). Fourth design. The first
-two used light as a lamp in a picture of somewhere; the third was one fire, and
-John's word was that it could not be singular. This one is a hang of ten, chosen
-from his whole library for one reason: in each, the light is the subject.
+`/the-light-itself/` (a preview, 2026-12-28; roadmap 3). Fifth design. The fourth
+hung ten kinds of light, and John's word was that the firework, the lamps under
+water and the lamp were the strongest and that "the whole piece needs to flow".
+Those three set the rule for the rest: black at the edges, one light, gold or blue.
 
-- Ten kinds, no two alike: the sun, the moon, lightning, fire, a firework, lamps
-  under water, a lamp, a window, a skylight, light. Down the list the source is
-  further from sight, until the last has only the light in it. The order is the
-  argument, and the page does not explain it.
-- Each comes up out of black by its own light, the brightest parts first. One
-  falls back while the next rises; where two lights meet, the brighter shows, as
-  in one exposure (`src/scripts/light.ts`). Nothing is drawn or added.
-- Sizes and places differ on purpose (`hang` and `at` in `src/data/lights.ts`):
-  some fill the screen, some hang in the dark. An upright screen shows every
-  photograph whole.
-- The only words are the title and what gives the light, with its year, where
-  Home keeps its hour. Text stays above 4.5:1 on all ten.
-- Without WebGL, without script or with less motion asked for: the title and ten
-  photographs, whole, one under the other.
+- One night in eight photographs: the sun, a fire, a firework, lamps under water,
+  the moon, a lamp, light at a door, light. The page does not say it is a night.
+- Each hands its color to the next: red, orange, gold, gold with blue, white,
+  amber with blue, white. A photograph whose edge shows on black is left out,
+  however good it is (the sofa, the window, the skylight, the lightning).
+- A photograph is hung by its light, not by its frame (`src/data/lights.ts`). The
+  fire rises over the place where the sun stood; the moon stands above its own
+  light in the water; the lamp comes on exactly where the moon was; the slant of
+  light on the door becomes the slant on the wall. The firework leaves by the left
+  edge of the screen and the lamp by the right. The halfway point of every join
+  has to be a picture in its own right: look at each one before changing a place.
+- A light comes up from its middle outward and goes down the same way; where two
+  meet, the brighter shows, as in one exposure (`src/scripts/light.ts`). Nothing
+  is drawn or added.
+- The only words are the title and what gives the light, with its year. Text
+  stays above 4.5:1 on all eight.
+- Without WebGL, without script or with less motion asked for: the title and
+  eight photographs, whole, one under the other.
 
 ## A body of work
 
