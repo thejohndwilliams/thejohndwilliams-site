@@ -54,6 +54,7 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .wide h2 a { display: inline-block; padding: 0.15em 0; margin: -0.15em 0; }
 .hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; row-gap: clamp(3.5rem, 5.5vw, 6rem); }
 /* Rows hung by turns: one on its lower edge, the next, the other way round, from its upper. */
+.lead { grid-column: 2; }
 .row { grid-column: 2; display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
 .row:nth-of-type(even) { grid-template-columns: 0.56fr 1fr; align-items: start; }
 .hang picture { display: block; position: relative; }
@@ -100,7 +101,7 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .wide { display: block; padding-top: 5.5rem; }
   .wide h2 { margin-bottom: 1.5rem; }
   .row { display: block; }
-  .row + .row { margin-top: 2.75rem; }
+  .lead + .row, .row + .row { margin-top: 2.75rem; }
   .hang figure + figure { margin-top: 2.75rem; }
   .row:nth-of-type(odd) figure + figure { width: 62%; margin-left: auto; }
   .row:nth-of-type(even) figure:first-child { width: 72%; }

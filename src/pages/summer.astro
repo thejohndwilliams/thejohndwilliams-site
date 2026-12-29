@@ -18,10 +18,12 @@ const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, widt
 const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
   { file: 'sailboat', name: 'Sailboat', say: 'August 2023', at: '50% 66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
   { file: 'chair', name: 'Holmes', say: 'July 9, 2019, 2:00 pm', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'Holmes, a black and white dog, asleep in a damask wing chair with his chin on the arm' },
-  { file: 'gate', name: 'Gate', say: 'July 6, 2017, 11:40 am', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
+  { file: 'round-gate', name: 'Gate', say: 'July 6, 2017, 11:40 am', at: '44% 60%', sizes: '(min-width: 768px) 71vw, 180vw', alt: 'A round garden gate in a stone wall, clipped hedges and a fountain beyond it' },
   { file: 'piano', name: 'Piano', say: '6:02 pm', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
   { file: 'chandelier', name: 'Chandelier', say: 'Houston, Texas', at: '50% 70%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A crystal chandelier lit over a dark ballroom, the tables set' },
 ];
+// The avenue leads the hang at full width: the way up to the house.
+const LEAD = { file: 'avenue' as Name, name: 'Avenue', say: 'June 23, 2012, 2:12 pm', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A drive under two rows of old trees that meet overhead, light at the far end' };
 const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
   [
     { file: 'friends', name: 'Three friends', say: 'White Sands, March 11, 2015', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Three friends from behind, arms across each other\u2019s shoulders, walking into white dunes at sunset' },
@@ -78,6 +80,10 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
         </section>
         <section class="wide hang" aria-labelledby="hang">
           <h2 id="hang"><a href="/photography/">Photography</a></h2>
+          <figure class="lead">
+            <picture><source type="image/avif" srcset={set(LEAD.file, 'avif')} sizes={LEAD.sizes} /><img {...pic(LEAD.file)} srcset={set(LEAD.file, 'webp')} sizes={LEAD.sizes} alt={LEAD.alt} loading="lazy" data-develop /></picture>
+            <figcaption><b>{LEAD.name}</b>{LEAD.say}</figcaption>
+          </figure>
           {HUNG.map((row) => (
             <div class="row">
               {row.map((p) => (
