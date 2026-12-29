@@ -30,14 +30,17 @@ let small: CanvasRenderingContext2D | undefined;
 /** Where the light begins: the brightest place once the photograph is seen small. */
 function heartOf(img: HTMLImageElement): number {
   small ??= Object.assign(document.createElement('canvas'), { width: 64, height: 64 }).getContext('2d', { willReadFrequently: true })!;
+  small.drawImage(img, 0, 0, 64, 64);
+  const d = small.getImageData(0, 0, 64, 64).data;
+  let tone = Float32Array.from({ length: 4096 }, (_, i) => (0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]) / 1275);
   const near = new Float32Array(4096);
   for (let s = 64; s >= 4; s /= 2) {
-    small.drawImage(img, 0, 0, s, s);
-    const d = small.getImageData(0, 0, s, s).data;
-    for (let i = 0; i < 4096; i++) {
-      const at = 4 * (Math.floor(((i >> 6) * s) / 64) * s + Math.floor(((i & 63) * s) / 64));
-      near[i] += (0.299 * d[at] + 0.587 * d[at + 1] + 0.114 * d[at + 2]) / 1275;
-    }
+    const from = tone, half = s / 2;
+    for (let i = 0; i < 4096; i++) near[i] += from[Math.floor(((i >> 6) * s) / 64) * s + Math.floor(((i & 63) * s) / 64)];
+    tone = Float32Array.from({ length: half * half }, (_, i) => {
+      const at = 2 * s * Math.floor(i / half) + 2 * (i % half);
+      return (from[at] + from[at + 1] + from[at + s] + from[at + s + 1]) / 4;
+    });
   }
   return 0.3 + 0.7 * Math.max(...near);
 }
@@ -69,7 +72,10 @@ export function byLight(canvas: HTMLCanvasElement) {
   gl.blendEquation(gl.MAX);
   gl.clearColor(0, 0, 0, 1);
   const u = Object.fromEntries(['box', 'tall', 'shown', 'heart'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-  let slow = 0, scale = 1;
+  // Without a graphics card the processor draws every point, so it starts with fewer.
+  const named = gl.getExtension('WEBGL_debug_renderer_info');
+  const bare = !!named && /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(named.UNMASKED_RENDERER_WEBGL)));
+  let slow = 0, scale = bare ? 0.5 : 1;
 
   return {
     /** Black, at the size of the frame. */
