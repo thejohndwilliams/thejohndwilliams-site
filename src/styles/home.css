@@ -11,57 +11,6 @@
 }
 .archive, .findings, .service-row { padding-top: clamp(5rem, 13vh, 9rem); }
 
-/* ---------- The opening ---------- */
-/* Its height, scrim and lockup are every page's: .opening in global.css. */
-/* Two stills of the photograph's own light, shallow under deep. Each is worn
-   away from the brightest point outward, the deep one first, so the picture
-   comes to focus as it clears. This is the whole opening on phones, on
-   software graphics and without script; hero-frost.ts replaces it with live
-   glass where there is a pointer and a graphics card. */
-@property --clear {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-.hero-frost {
-  --lx: var(--wx);
-  --ly: var(--wy);
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transition: opacity 0.5s linear;
-}
-@media (max-width: 640px) { .hero-frost { --lx: var(--px); --ly: var(--py); } }
-.hero-frost__still,
-.hero-frost__glass {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-.hero-frost__still {
-  -webkit-mask-image: radial-gradient(circle farthest-corner at var(--lx) var(--ly), transparent calc(var(--clear) - 55%), #000 var(--clear));
-  mask-image: radial-gradient(circle farthest-corner at var(--lx) var(--ly), transparent calc(var(--clear) - 55%), #000 var(--clear));
-  animation: frost-clear 2.6s cubic-bezier(0.45, 0, 0.55, 1) both;
-}
-.hero-frost__still.is-far { animation-delay: 0.7s; }
-.hero-frost__still.is-near { animation-delay: 1.15s; }
-@keyframes frost-clear { from { --clear: 0%; } to { --clear: 156%; } }
-.hero-frost.is-waiting .hero-frost__still { animation-play-state: paused; }
-.hero-frost.is-live .hero-frost__still { animation: none; }
-.hero-frost__glass { animation: frost-arrive 0.35s linear both; }
-.hero-frost.is-open { opacity: 0; }
-.hero-frost.is-early { transition-duration: 1.6s; }
-@keyframes frost-arrive { from { opacity: 0; } }
-/* The hour changes behind the frost, so its dissolve need not be seen. */
-.is-frosted .hero-xfade { transition-duration: 600ms; }
-@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
-  .hero-frost { display: none; }
-}
-
 /* ---------- The archive ---------- */
 .tones { position: relative; margin-top: clamp(1.25rem, 3vh, 2.25rem); }
 .tones__half {
@@ -151,15 +100,3 @@
 .service-row__item { display: block; color: var(--ink-1); }
 .service-row__item h3 { font-size: var(--fs-name); }
 .service-row__item p { max-width: 17rem; text-wrap: balance; margin-top: 0.3rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
-
-/* The hour: the photograph's own minute and place. It waits for the photograph. */
-#hero-hour { font-variant-numeric: lining-nums tabular-nums; transition: opacity 0.6s linear; }
-.home-hero:has(#hero-img[data-hour='pending']) #hero-hour { opacity: 0; }
-/* The menu and the name are read over fourteen photographs. Each gets only the
-   shade it needs, measured (4.5:1, and 3:1 for the name). */
-.home-hero .opening__shade { height: 9rem; opacity: 0.5; transition: opacity 1.4s linear; }
-.home-hero:is([data-on='7r51789'], [data-on='dscf1088']) .opening__shade { opacity: 0.85; }
-.home-hero[data-on='dscf1192'] .opening__shade { opacity: 1; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.62) 50%, rgba(0, 0, 0, 0)); }
-@media (max-width: 1023px) {
-  .home-hero[data-on='dscf0829'] .opening__scrim { background-image: linear-gradient(to top, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.72) 40%, rgba(0, 0, 0, 0.3) 58%, rgba(0, 0, 0, 0) 76%); }
-}

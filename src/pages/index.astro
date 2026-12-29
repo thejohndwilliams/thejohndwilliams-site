@@ -1,31 +1,10 @@
 ---
-import frostLight from '../data/frost-light.json';
 import '../styles/home.css';
+import Stage from '../components/home/Stage.astro';
 import ArchiveTones from '../components/home/ArchiveTones.astro';
 import Findings from '../components/home/Findings.astro';
 import SeriesWall from '../components/SeriesWall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { clock } from '../data/bodies';
-import { FIRST, hoursAt } from '../data/hours';
-import { getPhotoBySlug } from '../data/photography';
-import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
-
-// The hour (src/data/hours.ts): what the script needs to open on the minute
-// nearest the visitor's own. Widths are the real ones, so nothing is guessed.
-const hours = hoursAt.map((h) => {
-  const file = h.wide ?? h.photo;
-  const t = photoTiers(file);
-  return {
-    at: h.at,
-    photo: h.photo,
-    file,
-    w: [t.thumb.w, t.mid!.w, t.gallery.w, t.hero.w],
-    pw: photoTiers(h.photo).portrait!.w,
-    say: `${clock(h.taken)}, ${h.place}`,
-    alt: getPhotoBySlug(h.photo)!.image.alt,
-  };
-});
-const first = hours.find((h) => h.photo === FIRST)!;
 
 const charities = [
   {
@@ -52,61 +31,9 @@ const charities = [
 
 ---
 
-<BaseLayout title="Home" description="John D. Williams. Operations, risk and controls; fine-art photography. Case studies, photographs and experiments in making things visible." ogImage="/og/pages/home.jpg" ogImageWidth={1200} ogImageHeight={630} lcpImage="7r52326" lcpImagePortrait="7r52326" lcpImageSizes={bleedSizes('7r52326')}>
+<BaseLayout title="Home" description="John D. Williams. Operations, risk and controls; fine-art photography. Case studies, photographs and experiments in making things visible." ogImage="/og/pages/home.jpg" ogImageWidth={1200} ogImageHeight={630}>
 
-  {/* THE OPENING. The photograph arrives behind frosted glass and clears once,
-      from its brightest point outward (owner ruling 2026-12-26: the one
-      exception to the unwashed-hero rule, on Home only). The frost is a still
-      of the photograph's own light until src/scripts/hero-frost.ts takes over.
-      Phone art direction keeps its own crop. */}
-  <section class:list={['hero-bleed', heroCapClass('7r52326'), 'home-hero opening']} data-hero-under data-frost data-home data-on={first.photo}>
-    <picture>
-      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('7r52326', 'avif')} sizes={portraitSizes('7r52326')} />
-      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('7r52326', 'webp')} sizes={portraitSizes('7r52326')} />
-      <source
-        type="image/avif"
-        srcset={photoSrcset('7r52326', 'avif')}
-        sizes={bleedSizes('7r52326')}
-      />
-      <source
-        type="image/webp"
-        srcset={photoSrcset('7r52326', 'webp')}
-        sizes={bleedSizes('7r52326')}
-      />
-      <img
-        src="/images/photography/hero/7r52326.webp"
-        alt={first.alt}
-        class="absolute inset-0 w-full h-full object-cover"
-        data-bleed-short
-        fetchpriority="high"
-        id="hero-img"
-        data-hold-light
-        draggable="false"
-        data-hours={JSON.stringify(hours)}
-      />
-    </picture>
-    <div class="hero-frost" aria-hidden="true" style={`--wx:${frostLight.wide.x}%;--wy:${frostLight.wide.y}%;--px:${frostLight.phone.x}%;--py:${frostLight.phone.y}%`}>
-      {['-near', ''].map((depth) => (
-        <picture>
-          <source media="(max-width: 640px)" srcset={`/images/frost/7r52326-portrait${depth}.webp`} />
-          <img class:list={['hero-frost__still', depth ? 'is-near' : 'is-far']} src={`/images/frost/7r52326${depth}.webp`} alt="" width="120" height="72" />
-        </picture>
-      ))}
-    </div>
-    <div class="opening__shade"></div>
-    <div class="opening__scrim"></div>
-    <div class="hero-lockup opening__lockup">
-      <div class="reveal">
-        <p class="eyebrow verb">making visible</p>
-        <h1 class="t-display font-serif tracking-tight">John D. Williams</h1>
-        <div class="opening__foot">
-          <p>Operations, risk and controls. Fine-art photographer.</p>
-          <a class="word" id="hero-hour" href={`/photography/${first.photo}/`} data-astro-prefetch="false"><span class="link-draw">{first.say}</span></a>
-        </div>
-      </div>
-
-    </div>
-  </section>
+  <Stage />
 
   <SeriesWall series="one-light" />
   <ArchiveTones />
@@ -127,231 +54,18 @@ const charities = [
   </section>
 
   <script>
-    import { nearest } from '../data/hours';
-    import { prefersReducedMotion } from '../lib/motion';
-    import { closeHeroFrost, initHeroFrost } from '../scripts/hero-frost';
     import { closeHomeFigures, initHomeFigures } from '../scripts/home-figures';
     import '../scripts/beyond-index';
 
-    // The hour (roadmap 2; John, 2026-12-28). Home opens on the photograph
-    // whose minute is nearest the visitor's own. The static photograph
-    // (7r52326, 1:35 pm) is the LCP image and stays in the markup; after load
-    // the page dissolves once, under the frost, to the hour. Phones too, with
-    // their own crops.
-    //
-    // CRITICAL: the fetch starts only after load, on idle, so the initial
-    // paint uses the preloaded LCP image. Mutating img.src before LCP fires
-    // invalidates the preload and tanks lcp-discovery-insight (#20).
-    //
-    // prefers-reduced-motion: no clone, no cut; 1:35 pm stays. document.hidden
-    // and a visitor who asked to save data skip the same way. A later return
-    // to Home applies the hour already chosen in astro:before-swap, so the
-    // incoming document never paints the first photograph.
-
-    interface Hour { at: number; photo: string; file: string; w: number[]; pw: number; say: string; alt: string }
-    const FIRST = '7r52326';
-    let chosen: Hour | null = null;
-    let committed = false;
-    let heroGen = 0;
-    let heroAbort: AbortController | null = null;
-
-    const srcOf = (h: Hour) => `/images/photography/hero/${h.file}.webp`;
-
-    function writeHour(img: HTMLImageElement, h: Hour) {
-      img.src = srcOf(h);
-      img.alt = h.alt;
-      const doc = img.ownerDocument;
-      const line = doc.getElementById('hero-hour');
-      if (line) {
-        const say = line.querySelector('span');
-        if (say) say.textContent = h.say;
-        line.setAttribute('href', `/photography/${h.photo}/`);
-      }
-      img.closest('section')?.setAttribute('data-on', h.photo);
-      img.closest('picture')?.querySelectorAll('source').forEach((s) => {
-        const ext = s.getAttribute('type') === 'image/avif' ? 'avif' : 'webp';
-        if (s.hasAttribute('media')) {
-          s.srcset = `/images/photography/portrait/${h.photo}.${ext} ${h.pw}w`;
-          s.setAttribute('sizes', `min(100vw, ${h.pw}px)`);
-          return;
-        }
-        const seen = new Set<number>();
-        s.srcset = ['thumb', 'mid', 'gallery', 'hero']
-          .map((tier, i) => [tier, h.w[i]] as const)
-          .filter(([, w]) => !seen.has(w) && seen.add(w))
-          .map(([tier, w]) => `/images/photography/${tier}/${h.file}.${ext} ${w}w`)
-          .join(', ');
-        s.setAttribute('sizes', `min(100vw, ${h.w[3]}px)`);
+    const bound = window as Window & { __homeBound?: boolean };
+    if (!bound.__homeBound) {
+      bound.__homeBound = true;
+      // A return to Home: the hour is chosen before the page is shown.
+      document.addEventListener('astro:before-swap', (ev) => {
+        closeHomeFigures();
+        (window as Window & { setHour?: (doc: Document) => void }).setHour?.((ev as Event & { newDocument: Document }).newDocument);
       });
-    }
-
-    /** The same tier and format the browser chose for the first photograph. */
-    function decodeTarget(img: HTMLImageElement, h: Hour): string {
-      const m = /\/images\/photography\/(\w+)\/[^/]+\.(avif|webp)$/.exec(img.currentSrc || '');
-      if (!m) return srcOf(h);
-      const tier = m[1] === 'tall' ? 'hero' : m[1];
-      return `/images/photography/${tier}/${tier === 'portrait' ? h.photo : h.file}.${m[2]}`;
-    }
-
-    function skipMotion(): boolean {
-      if (document.hidden || prefersReducedMotion()) return true;
-      return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    }
-
-    function onBeforeSwap(ev: Event & { newDocument?: Document }) {
-      if (!chosen || chosen.photo === FIRST) return;
-      const img = ev.newDocument?.getElementById?.('hero-img');
-      if (!img || img.tagName !== 'IMG') return;
-      writeHour(img as HTMLImageElement, chosen);
-    }
-
-    function initTimeHero() {
-      const gen = ++heroGen;
-      if (heroAbort) heroAbort.abort();
-      heroAbort = new AbortController();
-      const signal = heroAbort.signal;
-
-      const found = document.getElementById('hero-img');
-      if (!found || found.tagName !== 'IMG') return;
-      const img = found as HTMLImageElement;
-      if (skipMotion()) return;
-
-      if (!chosen) {
-        const now = new Date();
-        const hours = JSON.parse(img.dataset.hours || '[]') as Hour[];
-        if (!hours.length) return;
-        chosen = nearest(hours, now.getHours() * 60 + now.getMinutes());
-      }
-      const hour = chosen;
-
-      if (img.getAttribute('src') === srcOf(hour)) {
-        committed = true;
-        return;
-      }
-
-      if (committed) {
-        writeHour(img, hour);
-        return;
-      }
-
-      // The frost waits for this: the hour changes behind the glass.
-      img.dataset.hour = 'pending';
-      const start = () => {
-        if (signal.aborted || gen !== heroGen) return;
-        void runFade(img, hour, gen, signal);
-      };
-
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(start, { timeout: 3000 });
-      } else {
-        window.setTimeout(start, 2000);
-      }
-    }
-
-    async function runFade(img: HTMLImageElement, hour: Hour, gen: number, signal: AbortSignal) {
-      const url = decodeTarget(img, hour);
-      const next = new Image();
-      next.setAttribute('fetchpriority', 'low');
-      next.src = url;
-      try {
-        await next.decode();
-      } catch {
-        if (!next.complete || next.naturalWidth === 0) {
-          // It did not arrive. The first photograph stays, and says its own hour.
-          chosen = null;
-          img.dataset.hour = 'set';
-          img.dispatchEvent(new Event('hero-hour-ready'));
-          img.dispatchEvent(new Event('hero-slot-commit'));
-          return;
-        }
-      }
-      if (signal.aborted || gen !== heroGen || !img.isConnected || committed) return;
-
-      const clone = document.createElement('img');
-      clone.className = 'hero-xfade';
-      clone.alt = '';
-      clone.setAttribute('aria-hidden', 'true');
-      // Full-bleed like the hero it fades over (2026-11-14): the dawn and
-      // golden masters are 2400px, narrower than a 2560 screen.
-      clone.setAttribute('data-bleed-short', '');
-      clone.decoding = 'sync';
-      clone.src = url;
-      const picture = img.closest('picture');
-      (picture || img).insertAdjacentElement('afterend', clone);
-      img.dispatchEvent(new Event('hero-hour-ready'));
-
-      const drop = () => {
-        if (clone.isConnected) clone.remove();
-      };
-      signal.addEventListener('abort', drop, { once: true });
-
-      requestAnimationFrame(() => {
-        if (signal.aborted || gen !== heroGen) return;
-        requestAnimationFrame(() => {
-          if (signal.aborted || gen !== heroGen) return;
-          clone.classList.add('is-shown');
-        });
-      });
-
-      let settled = false;
-      const fallback = window.setTimeout(() => { finish(); }, 1900);
-
-      function showingNext(): boolean {
-        if (!img.complete || img.naturalWidth === 0 || !img.currentSrc) return false;
-        return img.currentSrc.includes(hour.photo);
-      }
-
-      let published = false;
-      function publish() {
-        if (published || gen !== heroGen || !img.isConnected) return;
-        published = true;
-        img.dataset.hour = 'set';
-        img.dispatchEvent(new Event('hero-slot-commit'));
-        drop();
-      }
-
-      function finish() {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(fallback);
-        if (signal.aborted || gen !== heroGen || !img.isConnected) {
-          drop();
-          return;
-        }
-        writeHour(img, hour);
-        committed = true;
-        if (showingNext()) {
-          publish();
-          return;
-        }
-        const onLoad = () => {
-          if (showingNext()) publish();
-        };
-        img.addEventListener('load', onLoad, { signal });
-        window.setTimeout(() => {
-          if (published || gen !== heroGen) return;
-          publish();
-        }, 1600);
-      }
-
-      clone.addEventListener('transitionend', (e) => {
-        if (e.target !== clone) return;
-        if (e.propertyName !== 'opacity') return;
-        finish();
-      }, { signal });
-    }
-
-    const bound = window as Window & { __timeHeroBound?: boolean };
-    if (!bound.__timeHeroBound) {
-      bound.__timeHeroBound = true;
-      document.addEventListener('astro:before-swap', onBeforeSwap as EventListener);
-      document.addEventListener('astro:before-swap', () => { closeHeroFrost(); closeHomeFigures(); });
-      document.addEventListener('astro:after-swap', () => { initTimeHero(); initHeroFrost(); initHomeFigures(); });
-      if (document.readyState === 'complete') { initTimeHero(); initHeroFrost(); }
-      else {
-        initHeroFrost();
-        window.addEventListener('load', initTimeHero, { once: true });
-      }
+      document.addEventListener('astro:after-swap', initHomeFigures);
       initHomeFigures();
     }
   </script>

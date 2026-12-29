@@ -431,7 +431,7 @@ function placeRing(): void {
 async function invite(img: HTMLImageElement, signal: AbortSignal): Promise<void> {
   if (visit.has(KNOWN)) return;
   // The photograph arrives first: loaded, unfrosted, at its hour, looked at.
-  const arriving = () => !img.complete || !img.naturalWidth || img.dataset.hour === 'pending' || document.hidden || !!document.querySelector('.hero-frost');
+  const arriving = () => !img.complete || !img.naturalWidth || document.hidden;
   for (let i = 0; i < 60 && arriving(); i += 1) { await wait(300); if (signal.aborted) return; }
   await wait(1100);
   if (signal.aborted || visit.has(KNOWN) || arriving() || !img.offsetParent) return;

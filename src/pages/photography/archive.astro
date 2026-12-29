@@ -134,7 +134,7 @@ const jsonLd = {
             const tier = photoTiers(img.file);
             const wide = rows[cat.id].wide[i];
             const phone = rows[cat.id].phone[i];
-            const sizes = `(max-width: 767px) ${Math.ceil(phone.s * 100)}vw, calc(${(wide.s * 1.05).toFixed(3)} * min(96vw, 88rem))`;
+            const sizes = `(max-width: 767px) ${Math.ceil(phone.s * 100)}vw, calc(${(wide.s * 1.05).toFixed(3)} * 95vw)`;
             return (
               <div class="gallery-card" style={`--n:${phone.n};--s:${phone.s.toFixed(5)};--wn:${wide.n};--ws:${wide.s.toFixed(5)}`}>
               <a

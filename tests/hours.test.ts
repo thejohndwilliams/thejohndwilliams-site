@@ -37,9 +37,9 @@ describe('the hour', () => {
     }
   });
   it('keeps the first photograph in the markup, with its own minute', () => {
-    const page = readFileSync('src/pages/index.astro', 'utf8');
+    const page = readFileSync('dist/index.html', 'utf8');
     expect(page).toContain('src="/images/photography/hero/7r52326.webp"');
-    expect(page).toContain('id="hero-hour"');
+    expect(page).toMatch(/id="hour"[^>]*>1:35 pm, Texas</);
     expect(HOURS.some((h) => h.photo === FIRST)).toBe(true);
     for (const h of HOURS) if (h.wide) expect(existsSync(`public/images/photography/hero/${h.wide}.avif`)).toBe(true);
   });

@@ -207,8 +207,11 @@ describe('Astro Build', () => {
     //     The external /_assets bundle is the transition-safe delivery.
     //     Read the astro.config comment before touching this.
     const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-    expect(html).toMatch(/rel="preload" as="image" type="image\/avif"/);
-    expect(html).not.toMatch(/rel="preload" as="image" type="image\/webp"/);
+    // Home preloads no photograph: which one it needs depends on the hour.
+    expect(html).not.toMatch(/rel="preload" as="image"/);
+    const front = fs.readFileSync(path.join(distDir, 'photography', 'index.html'), 'utf-8');
+    expect(front).toMatch(/rel="preload" as="image" type="image\/avif"/);
+    expect(front).not.toMatch(/rel="preload" as="image" type="image\/webp"/);
     expect(html).toMatch(/<link rel="stylesheet" href="\/_assets\//);
     expect(html).toContain('rel="stylesheet" href="/hdr-palette.css"');
   });
@@ -319,7 +322,6 @@ describe('Generated HTML Content', () => {
         expect(html).toContain('hero-scrim-left');
         expect(html).not.toContain('linear-gradient(to right');
       }
-      expect(indexHtml).toContain('opening__scrim');
       expect(indexHtml).not.toContain('linear-gradient(to right');
       expect(aboutHtml).not.toContain('about-print');
       const assetsDir = path.join(distDir, '_assets');

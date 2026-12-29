@@ -1,0 +1,55 @@
+/* The opening of Home: one black screen, pinned while the photographs roll
+   through it (src/scripts/stage.ts). Without script, without WebGL or with less
+   motion asked for it is the same screen, standing still: the photograph of the
+   hour, and a name brings its photograph when it is pointed at. */
+.stage[data-hero-under] { position: relative; padding-top: 0; background: #000; }
+.stage__pin { position: relative; height: 100vh; height: 100svh; min-height: 30rem; overflow: hidden; }
+.stage__dark { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__pic { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s linear; }
+.stage__pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.stage__pic.is-first { opacity: 1; }
+/* It waits in the dark for the script; if none comes, it shows by itself. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage:not(.is-plain, .is-followed) .is-first { animation: stage-late 0.8s 3.5s linear both; }
+}
+/* One photograph first: the rest are asked for once it has come. */
+@media (scripting: enabled) { .stage:not(.is-ready) .stage__pic:not(.is-first) { display: none; } }
+@keyframes stage-late { from { opacity: 0; } }
+.stage:not(.is-followed):has(li:nth-child(2) a:is(:hover, :focus-visible)) .stage__pic:nth-of-type(2),
+.stage:not(.is-followed):has(li:nth-child(3) a:is(:hover, :focus-visible)) .stage__pic:nth-of-type(3),
+.stage:not(.is-followed):has(li:nth-child(4) a:is(:hover, :focus-visible)) .stage__pic:nth-of-type(4),
+.stage:not(.is-followed):has(li:nth-child(5) a:is(:hover, :focus-visible)) .stage__pic:nth-of-type(5) { opacity: 1; }
+
+.is-followed.stage { height: calc(100svh + var(--n) * 78vh); }
+.is-followed .stage__pin { position: sticky; top: 0; }
+.is-followed .stage__dark { display: block; }
+.is-followed .stage__pic { opacity: 0; transition: none; }
+
+/* The corners the words stand in. The middle of the photograph is not touched. */
+.stage__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 84% at 0% 100%, rgba(0, 0, 0, 0.93), rgba(0, 0, 0, 0.8) 42%, rgba(0, 0, 0, 0.4) 70%, transparent),
+    radial-gradient(ellipse 62% 34% at 100% 100%, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.88) 52%, rgba(0, 0, 0, 0.5) 76%, transparent),
+    linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.46) 7rem, transparent 15rem);
+}
+/* The bar rests on the opening's own shade, not on a second one. */
+body:has([data-stage]) #site-header:not(.scrolled) { background: none; }
+.stage__words { position: absolute; inset: 0; pointer-events: none; }
+.stage__words > * { position: absolute; margin: 0; }
+.stage h1 { left: var(--edge); top: 0; height: var(--header-h); display: flex; align-items: center; font-size: var(--fs-site); line-height: 1; letter-spacing: -0.014em; z-index: 1; }
+.stage__index { left: var(--edge); bottom: calc(var(--edge) - 0.35em); padding: 0; list-style: none; font-family: 'EB Garamond', Georgia, serif; font-size: clamp(1.9rem, 2.3vw, 4.2rem); line-height: 1.2; letter-spacing: -0.014em; font-variant-numeric: lining-nums; }
+.stage__index a { display: inline-flex; align-items: center; min-height: 44px; pointer-events: auto; color: var(--ink-1); opacity: 0.62; transition: opacity 0.35s linear; }
+.stage__index a:is(.is-lit, :hover, :focus-visible) { opacity: 1; }
+.stage:not(.is-followed) .stage__index a { opacity: 1; }
+.stage__say { font-size: clamp(1rem, 0.85vw, 1.45rem); right: var(--edge); bottom: var(--edge); color: var(--ink-1); text-align: right; transition: opacity 0.25s linear; }
+.stage__say.is-turning { opacity: 0; }
+@media (max-width: 767.98px), (max-aspect-ratio: 1/1) {
+  .stage__shade { background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.55) 4.5rem, transparent 11rem), linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.8) 22rem, transparent 33rem); }
+  .stage__words { top: auto; padding: 0 var(--gutter-r) max(1.5rem, env(safe-area-inset-bottom)) var(--gutter); }
+  .stage__words > * { position: static; }
+  .stage h1 { height: auto; font-size: var(--fs-title); }
+  .stage__words { display: flex; flex-direction: column; }
+  .stage__say { order: 1; margin-top: 0.6rem; text-align: left; min-height: 3em; }
+  .stage__index { order: 2; margin-top: 0.75rem; font-size: 1.5rem; }
+}

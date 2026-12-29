@@ -34,11 +34,12 @@ describe('phase 2 motion runtime', () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*\.exif-row/);
   });
 
-  it('keeps the time-of-day hero crossfade and never drops the banner', () => {
-    expect(home).toContain('id="hero-img"');
-    expect(home).toContain('hero-xfade');
-    expect(home).toContain('prefersReducedMotion');
-    expect(home).toContain('data-hours=');
+  it('keeps the hour, chosen before the first picture is asked for', () => {
+    const stage = readFileSync(join(SRC, 'components/home/Stage.astro'), 'utf8');
+    expect(home).toContain('<Stage />');
+    expect(stage).toContain('data-hours=');
+    expect(stage.indexOf('id="hour-img"')).toBeLessThan(stage.indexOf('src="/js/hour.js"'));
+    expect(stage).toMatch(/id="hour-img"[^>]*loading="lazy"/);
   });
 
   it('places dither on beyond, measured-light, and dark seams, never as a photo wash', () => {
