@@ -4,22 +4,15 @@
 // suite dies at import ("No such built-in module"). That failure was long
 // misdiagnosed as a node-version problem. Pinned 2026-06-11.
 import { describe, it, expect, beforeAll } from 'vitest';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import * as fs from 'fs';
 import * as path from 'path';
 import sharp from 'sharp';
 import { totalImages } from '../src/data/photography';
 import { BODIES, clock } from '../src/data/bodies';
 
-const execAsync = promisify(exec);
 const distDir = path.join(process.cwd(), 'dist');
 
 describe('Astro Build', () => {
-  beforeAll(async () => {
-    await execAsync('npm run build');
-  }, 60000);
-
   it('creates a dist directory', () => {
     expect(fs.existsSync(distDir)).toBe(true);
   });
@@ -257,7 +250,6 @@ describe('Generated HTML Content', () => {
   let photographyHtml: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
     aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf-8');
     workHtml = fs.readFileSync(path.join(distDir, 'work', 'index.html'), 'utf-8');
@@ -421,7 +413,6 @@ describe('SEO and Meta Tags', () => {
   let indexHtml: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   }, 60000);
 
@@ -473,7 +464,6 @@ describe('Liquid Glass CSS', () => {
   let cssBundle: string;
 
   beforeAll(async () => {
-    await execAsync('npm run build');
     // Collect shipped CSS from BOTH delivery modes so these material locks
     // hold regardless of inlineStylesheets: every external /_assets file
     // plus any inlined <style> blocks in the key pages. (2026-07-02: the
@@ -574,16 +564,15 @@ describe('One piece of glass on a page (2026-12-27)', () => {
 describe('Work: the record under the ram (owner order 2026-11-24)', () => {
   const work = () => fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
 
-  it('sits after the Isaiah 6:8 divider and replaces the chip cloud', () => {
+  it('opens on the verse, which hands to its title on one photograph (2026-12-29)', () => {
     const page = work();
-    const ram = page.indexOf('Isaiah 6:8');
-    const record = page.indexOf('data-xp ');
-    expect(ram).toBeGreaterThan(-1);
-    expect(record).toBeGreaterThan(ram);
-    expect(page).toContain('Film, then business, then operations.');
-    // Six entries, each a native disclosure that opens without script.
+    const order = ['id="case-studies"', 'data-xp ', 'data-passage', 'Isaiah 6:8', 'Film, then business, then operations.', 'data-xp-ribbon'].map((t) => page.indexOf(t));
+    expect(order[0]).toBeGreaterThan(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // Six entries, each with its line in sight: nothing is folded away (2026-12-28).
     expect(page.match(/data-xp-item=/g)?.length).toBe(6);
-    expect(page.match(/<details class="xp-entry"/g)?.length).toBe(6);
+    expect(page.match(/class="xp-item__line"/g)?.length).toBe(6);
+    expect(page).not.toContain('<details');
     expect(page.match(/data-xp-span=/g)?.length).toBe(6);
   });
 
@@ -877,10 +866,10 @@ describe('enforcement-gates case study', () => {
     expect(page).not.toMatch(/\sstyle="/);
   });
 
-  it('Work shows the six findings, drawn and named, with no image cards (2026-12-26)', () => {
+  it('Work shows the six findings and the coursework, drawn and named, with no image cards', () => {
     const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
-    const rows = work.match(/<a class="exhibit"[\s\S]*?<\/a>/g) || [];
-    expect(rows).toHaveLength(6);
+    const rows = work.match(/<a class="exhibit(?: exhibit--wide)?"[\s\S]*?<\/a>/g) || [];
+    expect(rows).toHaveLength(8);
     for (const row of rows) {
       expect(row).toContain('fig is-labelled');
       expect(row).toContain('class="fg-label');
@@ -892,7 +881,7 @@ describe('enforcement-gates case study', () => {
     const said = rows[1].replace(/<\/?b\b[^>]*>/g, '');
     expect(said).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
     expect(rows[1]).toContain(`${t.auto_fp} good messages`);
-    expect((work.match(/<a class="course"/g) || []).length).toBe(2);
+    expect((work.match(/<a class="exhibit"[^>]*href="https:\/\/github\.com/g) || []).length).toBe(2);
   });
 
   it('tells the scroll story from the data, with a static fallback', () => {
@@ -1071,12 +1060,12 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = html();
     expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
     expect(page).toContain('data-ml-canvas');
-    expect(page).toContain('/images/measured-light/band-4.webp');
+    expect(page).toContain('/images/measured-light/band-5.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
     expect(page).toMatch(new RegExp(`\\d+ of ${totalImages}</dd>`));
     expect(page).toContain('class="ml-ledger"');
     expect(page).not.toContain('ml-facts');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-4.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-5.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
     const page = html();
@@ -1093,7 +1082,7 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/split-4.webp');
+    expect(page).toContain('/images/measured-light/split-5.webp');
     expect(page).toContain('data-kind="split"');
     expect(page).toContain('data-zones="1,2,3"');
     expect(page).toContain('Lineage, stated plainly');
@@ -1102,10 +1091,10 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the light map and the spot meter ship', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/lightmap-4.webp');
+    expect(page).toContain('/images/measured-light/lightmap-5.webp');
     expect(page).toContain('data-ml-reticle');
     expect(page).toContain('data-ml-archive');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-4.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-5.avif'))).toBe(true);
   });
   it('is findable: one line on the home page and a name of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
@@ -1178,27 +1167,30 @@ describe('Case studies say it with figures (owner order 2026-11-24)', () => {
     expect(page).toContain('data-enf-appeal');
     expect(page).toContain('rounded to whole people');
   });
-  it('about: the full-bleed portrait and the elemental sequence are back', () => {
+  it('about: opens on the leaf, then his portrait, then John at the garden door, with the elemental sequence', () => {
     const about = read('about/index.html');
-    expect(about).toContain('object-[center_12%]');
+    const at = ['hero/7r50997.webp', 'gallery/john-portrait-bw.webp', 'gallery/dscf0850.webp'].map((f) => about.indexOf(f));
+    expect(at.every((x) => x > 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(about).toMatch(/>More<|More<span/);
     expect(about).toMatch(/class="about-caption">Light</);
+    for (const e of ['Earth', 'Water']) expect(about).toContain(`about-caption">${e}<`);
   });
 });
 
 describe('Work serves a hiring conversation (owner order 2026-11-24)', () => {
   const read = (p: string) => fs.readFileSync(path.join(distDir, p), 'utf8');
-  it('every skill names where to see it', () => {
+  it('every skill is said under the work that shows it', () => {
     const page = read('work/index.html');
-    expect(page).toContain('id="evidence"');
-    expect((page.match(/class="work-evidence__row"/g) || []).length).toBeGreaterThanOrEqual(6);
+    expect((page.match(/class="exhibit__shows"/g) || []).length).toBe(8);
+    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'Risk assessment to NIST SP 800-30', 'NIST SP 800-53 High', 'Python, SQL, Power BI']) expect(page).toContain(skill);
     expect(page).toContain('id="record"');
   });
   it('Work prints as words on white, with the record open', () => {
     const dir = path.join(distDir, '_assets');
     const all = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
     expect(all).toMatch(/@media print\{@page\{size:letter/);
-    expect(all).toContain('.xp-entry::details-content');
+    expect(all).toMatch(/@media print\{[\s\S]*\.xp-item__line/);
   });
 });
 

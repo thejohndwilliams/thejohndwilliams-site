@@ -39,7 +39,8 @@ async function assertPlatePainted(fig: Locator): Promise<void> {
     return fig.evaluate((el) => {
       const canvases = [...el.querySelectorAll('canvas')];
       if (canvases.length < 1) return false;
-      return canvases.every((c) => c.width >= 100 && c.height >= 100);
+      // 300 by 150 is a canvas nobody has taken up yet: a plate is set up as the page comes near it.
+      return canvases.every((c) => c.width >= 100 && c.height >= 100 && !(c.width === 300 && c.height === 150));
     });
   }, {
     timeout: 15000,

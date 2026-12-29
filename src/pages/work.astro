@@ -3,47 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceRecord from '../components/ExperienceRecord.astro';
 import '../styles/work-print.css';
 import FindingFigure from '../components/figures/FindingFigure.astro';
-import { bleedSizes, heroCapClass, photoSrcset } from '../utils/photo-src';
+import FindingWide from '../components/figures/FindingWide.astro';
+import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import Say from '../components/figures/Say.astro';
-import { FINDINGS } from '../utils/findings';
+import { COURSEWORK, FINDINGS } from '../utils/findings';
 
 
-// 2026-12-26 (John: "say more visually and less with text, always proving our
-// work"): the image cards are exhibits. Each study is one finding, drawn from
-// its own data with the names in the drawing; the photographs keep the hero,
-// the ram and the foot of the page. Coursework is two plain rows.
-const [flagship, ...parts] = FINDINGS;
-
-const coursework = [
-  {
-    title: 'Government Sector Breach Assessment',
-    say: 'Three public breaches, 2009 to 2018, read against NIST SP 800-30. Most turned on process failures, not technical sophistication.',
-    meta: 'Baylor MBA coursework. Privacy Rights Clearinghouse records',
-    href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment',
-  },
-  {
-    title: 'Healthcare Security Strategy',
-    say: 'A policy suite for a fictional medical technology company, aligned to the NIST CSF, then raised to NIST SP 800-53 Rev. 5 High.',
-    meta: 'Baylor MBA capstone, 2024',
-    href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha',
-  },
-];
-
-// Skills and evidence (2026-11-24, owner: make the site usable in a hiring
-// conversation). Each skill points at the artifact that shows it; the
-// record below holds the roles. Federal panels call this specialized
-// experience; private screens read it the same way.
-const evidence: Array<{ skill: string; shown: Array<{ label: string; href: string }> }> = [
-  { skill: 'Enforcement thresholds, review bands and appeals', shown: [{ label: 'Precision-Gated Enforcement', href: '/work/enforcement-gates/' }] },
-  { skill: 'Quality sampling sized to the claim', shown: [{ label: 'Precision-Gated Enforcement', href: '/work/enforcement-gates/' }] },
-  { skill: 'Verifying AI-generated work against raw evidence', shown: [{ label: 'Adversarial Verification', href: '/work/verification-gate/' }] },
-  { skill: 'Binding every figure on a live dashboard to its source', shown: [{ label: 'Figures That Carry Their Proof', href: '/work/figure-proof/' }] },
-  { skill: 'Human oversight and approval controls for AI agents', shown: [{ label: 'Agent Governance', href: '/work/agent-governance/' }] },
-  { skill: 'Risk assessment against NIST frameworks', shown: [{ label: 'Breach Assessment', href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment' }, { label: 'Healthcare Strategy', href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha' }] },
-  { skill: 'Customer-signal intelligence: sentiment, outages, defects', shown: [{ label: 'Public-Signal Triage', href: '/work/signal-triage/' }, { label: 'The record', href: '#record' }] },
-  { skill: 'Python and SQL for measurement', shown: [{ label: 'Training script', href: 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/enforcement/train.py' }, { label: 'Decision rule, tested', href: 'https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/src/utils/verification-gate.ts' }] },
-];
-
+// 2026-12-28 (John: the page under the ram "is very poorly laid out"). It had
+// become three lists with a gap down the middle of each. Now: six drawings hung
+// like a wall of photographs, one across, two pairs, one across, each with its
+// words directly under it; what each one shows I can do is said there, so the
+// skills table is gone; then the record.
+// 2026-12-29 (John: "still painfully awkward moving from the work to my work
+// history... its just the transition between each item"). One light now carries
+// the page: every drawing comes up as it reaches the reader and goes down as it
+// leaves (scripts/passing-light.ts), and the verse, the record's title and the
+// record are one movement on one photograph (ExperienceRecord.astro). The two
+// coursework pieces are drawn and hung like the rest (John: "you are missing my
+// course work").
+const WIDE = ['ledger', 'triage'];
 ---
 
 <BaseLayout
@@ -52,19 +30,21 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
   ogImage="/og/pages/work.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage="dscf0331"
-  lcpImageSizes="100vw"
+  lcpImage="dsc-0014"
+  lcpImagePortrait="dsc-0014"
+  lcpImageSizes={bleedSizes('dsc-0014')}
 >
-  <!-- HERO. Full-bleed lockup. dscf0331 is a 1349px portrait; the position
-       class keeps the lanterns and the car in the wide crop. -->
-  <section class="opening" data-hero-under>
+  <!-- HERO. The ram in riveted plate, on every screen. -->
+  <section class:list={['hero-bleed', heroCapClass('dsc-0014'), 'opening']} data-hero-under>
     <picture>
-      <source type="image/avif" srcset={photoSrcset('dscf0331', 'avif')} sizes="100vw" />
-      <source type="image/webp" srcset={photoSrcset('dscf0331', 'webp')} sizes="100vw" />
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('dsc-0014', 'avif')} sizes={portraitSizes('dsc-0014')} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('dsc-0014', 'webp')} sizes={portraitSizes('dsc-0014')} />
+      <source type="image/avif" srcset={photoSrcset('dsc-0014', 'avif')} sizes={bleedSizes('dsc-0014')} />
+      <source type="image/webp" srcset={photoSrcset('dsc-0014', 'webp')} sizes={bleedSizes('dsc-0014')} />
       <img
-        src="/images/photography/hero/dscf0331.webp"
-        alt="A taxi in front of three rows of paper lanterns at night"
-        class="hero-pos-lanterns absolute inset-0 h-full w-full object-cover"
+        src="/images/photography/hero/dsc-0014.webp"
+        alt="A metal ram's head with riveted plates"
+        class="opening__img opening__img--ram"
         data-hold-light
         draggable="false"
         data-bleed-short
@@ -72,6 +52,8 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
         decoding="async"
       />
     </picture>
+    <canvas class="opening__dark" aria-hidden="true"></canvas>
+    <div class="opening__shade"></div>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
       <div class="reveal">
@@ -87,89 +69,31 @@ const evidence: Array<{ skill: string; shown: Array<{ label: string; href: strin
     </div>
   </section>
 
-  <!-- THE WORK. One finding to a row, the drawing beside it. -->
-  <section class="section-seam pt-10 pb-12 md:pt-12 md:pb-16">
-    <div class="container-wide">
-      <div class="exhibits" id="case-studies">
-        {[flagship, ...parts].map((f, i) => (
-          <Fragment>
-            <a class="exhibit" data-finding href={f.href} id={i === 0 ? 'public-ledger' : undefined}>
-              <div class="exhibit__text">
-                <h2>{f.title}</h2>
-                <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
-                <small>{f.meta}</small>
-              </div>
-              <div class="exhibit__fig"><FindingFigure id={f.id} labels /></div>
-            </a>
-          </Fragment>
-        ))}
-      </div>
-
-      <div class="mt-10 md:mt-12" id="coursework">
-        <h2 class="home-h mb-6">Coursework</h2>
-        {coursework.map((c) => (
-          <a class="course" href={c.href} target="_blank" rel="noopener noreferrer">
-            <h3>{c.title}</h3>
-            <div>
-              <p>{c.say}</p>
-              <small>{c.meta}</small>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div class="mt-10 md:mt-12" id="evidence">
-        <h2 class="home-h mb-6">Skills, and where to see them</h2>
-        <dl class="work-evidence">
-          {evidence.map((row) => (
-            <div class="work-evidence__row">
-              <dt>{row.skill}</dt>
-              <dd>
-                {row.shown.map((s, i) => (
-                  <>
-                    {i > 0 && <span class="work-evidence__sep" aria-hidden="true"> · </span>}
-                    <a href={s.href} class="link-draw" target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{s.label}</a>
-                  </>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      {/* 2026-11-24 (owner): the expertise chip cloud read as filler. Its
-          terms moved into the record below the ram, as chips on the roles
-          they came from and a Tools line. */}
-    </div>
+  <!-- THE WORK. Each drawing is a study; its words stand under it. -->
+  <section class="works shell" id="case-studies">
+    {[...FINDINGS, ...COURSEWORK].map((f) => (
+      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding data-passing href={f.href} {...(f.href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <div class="exhibit__fig">
+          <FindingFigure id={f.id} labels />
+          {(f.id === 'ledger' || f.id === 'triage') && <FindingWide id={f.id} />}
+        </div>
+        <div class="exhibit__text">
+          <p class="exhibit__say say"><Say say={f.say} lit={f.lit} /></p>
+          <div class="exhibit__what">
+            <h2>{f.title}</h2>
+            <p class="exhibit__shows">{f.shows}</p>
+            <small>{f.meta}</small>
+          </div>
+        </div>
+      </a>
+    ))}
   </section>
 
-  <!-- DIVIDER -->
-  <section class:list={['hero-bleed', heroCapClass('dsc-0014'), 'relative h-[42vh] sm:h-[52vh] overflow-hidden']}>
-    <picture class="absolute inset-0">
-      <source type="image/avif" srcset={photoSrcset('dsc-0014', 'avif')} sizes={bleedSizes('dsc-0014')} />
-      <img
-        src="/images/photography/hero/dsc-0014.webp"
-        srcset={photoSrcset('dsc-0014', 'webp')}
-        sizes={bleedSizes('dsc-0014')}
-        alt="A metal ram's head with riveted plates"
-        class="w-full h-full object-cover"
-        data-bleed-short
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
-    <div class="absolute inset-0" style="background-image: linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.12) 38%, rgba(10,10,10,0.78) 100%);"></div>
-    <div class="absolute inset-0 flex items-end justify-center pb-10 sm:pb-14">
-      {/* A2.1 legibility (owner, 2026-07-31): the line was whispering into
-          the bright plate between the horns. Larger, full cream, a deeper
-          scrim below and a double shadow - still reverent, now readable. */}
-      <div class="text-center">
-        <p class="font-serif italic text-2xl md:text-[2rem] leading-tight text-cream" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 2px 18px rgba(0,0,0,0.75);">Here am I. Send me.</p>
-        <p class="mt-2 text-base text-cream/80" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9);">Isaiah 6:8</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- THE RECORD. "Here am I. Send me." opens onto where he was sent. -->
+  <!-- THE RECORD. The verse hands to it on one photograph. -->
   <ExperienceRecord />
-
-  
 </BaseLayout>
+
+<script>
+  import '../scripts/rise.ts';
+  import '../scripts/passing-light.ts';
+</script>

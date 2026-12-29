@@ -125,7 +125,7 @@
 
 .ml-step__n {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
 }
 .ml-step__p {
@@ -140,7 +140,7 @@
 .ml-read {
   margin: 1rem 0 0;
   min-height: 3.2em;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -204,7 +204,7 @@
 }
 .ml-band__photo:hover .ml-band__t { text-decoration: underline; text-underline-offset: 3px; }
 .ml-band__m {
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -226,14 +226,14 @@
   border-bottom: 1px solid rgba(244, 234, 222, 0.1);
 }
 .ml-ledger dt {
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--ink-2);
 }
 .ml-ledger dd {
   margin: 0;
   flex: none;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #f4eade;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -249,7 +249,7 @@
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch);
 }
@@ -257,7 +257,7 @@
 .ml-range-btn[aria-pressed='true'] { color: #f4eade; border-color: #f4eade; }
 .ml-range-btn:focus-visible { outline: 2px solid #f4eade; outline-offset: 3px; }
 
-.ml-method .ml-copy { font-size: 0.9375rem; color: var(--ink-2); }
+.ml-method .ml-copy { font-size: var(--fs-small); color: var(--ink-2); }
 .ml-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .ml-more summary::-webkit-details-marker { display: none; }
 .ml-more summary .ml-h { margin: 0; color: var(--ink-3); text-decoration: underline transparent 1px; text-underline-offset: 0.2em; transition: color var(--t-touch) var(--ease-touch), text-decoration-color var(--t-touch) var(--ease-touch); }
@@ -295,7 +295,7 @@
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   cursor: pointer;
   transition: border-color var(--t-touch) var(--ease-touch), color var(--t-touch) var(--ease-touch);
 }
@@ -309,5 +309,5 @@
 .ml-pair { display: grid; gap: 2rem clamp(2rem, 6vw, 6.5rem); margin-top: 1.75rem; }
 @media (min-width: 900px) { .ml-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
 .ml-map img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.ml-map__cap { margin: 0.75rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
+.ml-map__cap { margin: 0.75rem 0 0; font-size: var(--fs-small); color: var(--ink-2); }
 

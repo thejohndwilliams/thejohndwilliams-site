@@ -14,11 +14,11 @@
 
 .sig-page .enf-step,
 .sig-page .enf-stat__k {
-  font-size: max(14px, 0.778rem);
+  font-size: var(--fs-small);
 }
 
 .sig-page .enf-stat__sub {
-  font-size: max(14px, 0.8125rem);
+  font-size: var(--fs-small);
 }
 
 .sig-console {
@@ -42,7 +42,7 @@
   display: block;
   margin: 0 0 0.65rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -59,7 +59,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.25;
   cursor: pointer;
   transition: color var(--t-touch) var(--ease-touch), border-color var(--t-touch) var(--ease-touch), background-color var(--t-touch) var(--ease-touch);
@@ -113,7 +113,7 @@
   gap: 0.35rem;
   max-width: 42rem;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.55;
 }
 
@@ -141,7 +141,7 @@
 
 .sig-specimen__meta {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
   font-variant-numeric: tabular-nums;
 }
@@ -149,7 +149,7 @@
 .sig-specimen__text {
   margin: 0;
   color: var(--ink-1);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.5;
 }
 
@@ -159,7 +159,7 @@
 
 .sig-specimen__tag {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -253,7 +253,7 @@
   padding: 0;
   list-style: none;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -298,7 +298,7 @@
 
 .sig-brief__stamp {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -321,14 +321,14 @@
   margin: 0;
   max-width: none;
   color: var(--ink-1);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.6;
 }
 
 .sig-brief__conf {
   color: #f4eade !important;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.25rem !important;
+  font-size: var(--fs-name) !important;
   margin-bottom: 0.35rem !important;
 }
 
@@ -352,7 +352,7 @@
 .sig-prov {
   margin-top: 1.25rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.6;
   color: #C4BBB0;
   overflow-wrap: anywhere;
@@ -402,7 +402,7 @@
 .sig-prox__tally {
   margin: 1rem 0 0;
   color: #f4eade;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
 }
 
 .sig-prox__posts {
@@ -433,7 +433,7 @@
   gap: 0.4rem 1.25rem;
   padding: 0 0 0.6rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -451,7 +451,7 @@
 .sig-prox__text {
   margin: 0;
   color: var(--ink-1);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.55;
 }
 
@@ -462,7 +462,7 @@
 .sig-gate__state,
 .sig-care dt {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -540,7 +540,7 @@
 
 .sig-loop__step > span:last-child {
   color: var(--ink-2);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.5;
 }
 
@@ -600,7 +600,7 @@
 
 .sig-gate__name {
   color: var(--ink-1);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
 }
 
 .sig-gate__check[data-fail='true'] .sig-gate__name,
@@ -612,7 +612,7 @@
 .sig-gate__detail {
   margin: 0.5rem 0 0;
   color: var(--ink-2);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.55;
 }
 
@@ -640,7 +640,7 @@
 .sig-care dd {
   margin: 0;
   color: var(--ink-1);
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.55;
 }
 

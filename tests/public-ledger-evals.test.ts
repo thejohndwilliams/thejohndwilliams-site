@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
@@ -18,7 +18,7 @@ import { MemoryStore } from '../workers/public-ledger-evals/src/store';
 
 const execAsync = promisify(exec);
 const ROOT = process.cwd();
-const DIST = path.join(ROOT, 'dist-evals-test');
+const DIST = path.join(ROOT, 'dist');
 const TASK_SET_PATH = path.join(ROOT, 'src/data/public-ledger/evals/task-set-v1.json');
 const SNAPSHOT_PATH = path.join(ROOT, 'src/data/public-ledger/snapshot.json');
 const LATEST_PATH = path.join(ROOT, 'public/data/public-ledger/evals/latest.json');
@@ -47,10 +47,6 @@ function task(id: string): EvalTask {
 function contract(answer: string, citations: string[], abstain = false) {
   return JSON.stringify({ answer, citations, abstain });
 }
-
-beforeAll(async () => {
-  await execAsync(`npx astro build --outDir "${DIST}"`);
-}, 120000);
 
 describe('Public Ledger eval task set v1', () => {
   it('regenerates byte-identical from the snapshot and matches the recorded SHA-256', async () => {

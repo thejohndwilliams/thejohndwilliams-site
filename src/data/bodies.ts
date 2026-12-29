@@ -100,9 +100,9 @@ export const BODIES: Body[] = [
     place: 'Kyoto',
     when: 'October 11, 2025',
     words: 'Thirty-eight minutes at Rokuoin, a temple in Saga, on the west side of the city.',
-    opens: 'dscf0829',
+    opens: 'dscf0829-veranda',
     plates: [
-      { file: 'dscf0829', taken: '2025-10-11T12:23' },
+      { file: 'dscf0829-veranda', taken: '2025-10-11T12:23' },
       { file: 'dscf0842', taken: '2025-10-11T12:31' },
       { file: 'dscf0846', taken: '2025-10-11T12:32' },
       { file: 'dscf0862', taken: '2025-10-11T12:38' },

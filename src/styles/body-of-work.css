@@ -31,7 +31,7 @@
   .hours.is-lit { opacity: 1; }
   .hours i { position: absolute; right: 0; width: 6px; height: 1px; background: var(--ink-3); opacity: 0.6; transition: width 0.7s var(--ease-smooth), opacity 0.7s linear, background-color 0.7s linear; }
   .hours i.is-now { width: 22px; background: var(--ink-1); opacity: 1; }
-  .hours b { position: absolute; right: 0; bottom: calc(100% + 0.7rem); color: var(--ink-3); font: 400 0.9375rem/1 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .hours b { position: absolute; right: 0; bottom: calc(100% + 0.7rem); color: var(--ink-3); font: 400 var(--fs-small)/1 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
   .hours b:last-child { top: calc(100% + 0.7rem); bottom: auto; }
 }
 

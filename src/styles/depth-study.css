@@ -90,7 +90,7 @@
 
 .depth-thumb span {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
 }
 
 .depth-thumb[aria-pressed='true'] {
@@ -215,7 +215,7 @@
 .plate-tag {
   margin: 0 0 0.85rem;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 

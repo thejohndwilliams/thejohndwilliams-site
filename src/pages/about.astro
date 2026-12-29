@@ -4,7 +4,7 @@ import KineticPlate from '../components/KineticPlate.astro';
 import KineticPlate3D from '../components/KineticPlate3D.astro';
 import Photo from '../components/Photo.astro';
 import { getPhotoBySlug } from '../data/photography';
-import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
+import { bleedSizes, heroCapClass, photoSrcset, photoTiers, portraitSizes, portraitSrcset } from '../utils/photo-src';
 
 // 2026-11-24 second pass (owner: "some things have been messed up").
 // Restored: the full-bleed portrait hero with the glass More pill bending
@@ -12,11 +12,19 @@ import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } 
 // element per section: Earth (the moving plate), Light, Water. The first
 // cohesion pass had hung the portrait as a small print and swapped Light
 // for a second water picture; both are undone.
-const lightStill = getPhotoBySlug('dsc-0378');
 const waterStill = getPhotoBySlug('7r50680-enhanced-sr');
-if (!lightStill || !waterStill) {
-  throw new Error('About stills are missing from photography.ts');
+if (!waterStill) {
+  throw new Error('About still is missing from photography.ts');
 }
+// The leaf John sent for it (2026-12-28: "probably the best picture I have of a
+// leaf ever"): _7R50997, his own finish.
+const HERO = '7r50997';
+const FIG = '(min-width: 1024px) min(44vw, 1044px), 100vw';
+const still = (file: string) => ({ file, ...photoTiers(file).hero });
+const portrait = still('john-portrait-bw');
+// John at Rokuoin, looking out of the reading room at its garden.
+const GARDEN = '(min-width: 1024px) 52vh, 100vw';
+const garden = still('dscf0850');
 ---
 
 <BaseLayout
@@ -25,33 +33,28 @@ if (!lightStill || !waterStill) {
   ogImage="/og/pages/about.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
-  lcpImage="john-portrait-bw"
-  lcpImagePortrait="john-portrait-bw"
-  lcpImageSizes={bleedSizes('john-portrait-bw')}
+  lcpImage={HERO}
+  lcpImagePortrait={HERO}
+  lcpImageSizes={bleedSizes(HERO)}
 >
-  <!-- HERO - Portrait with full-bleed image. Width stops at the bitmap. -->
-  <section class:list={['hero-bleed', heroCapClass('john-portrait-bw'), 'about-hero opening']} data-hero-under>
+  <!-- HERO. A leaf in rain: its beads of water come up first. -->
+  <section class:list={['hero-bleed', heroCapClass(HERO), 'opening']} data-hero-under>
     <picture>
-      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset('john-portrait-bw', 'avif')} sizes={portraitSizes('john-portrait-bw')} />
-      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset('john-portrait-bw', 'webp')} sizes={portraitSizes('john-portrait-bw')} />
-      <source
-        type="image/avif"
-        srcset={photoSrcset('john-portrait-bw', 'avif')}
-        sizes={bleedSizes('john-portrait-bw')}
-      />
-      <source
-        type="image/webp"
-        srcset={photoSrcset('john-portrait-bw', 'webp')}
-        sizes={bleedSizes('john-portrait-bw')}
-      />
+      <source media="(max-width: 640px)" type="image/avif" srcset={portraitSrcset(HERO, 'avif')} sizes={portraitSizes(HERO)} />
+      <source media="(max-width: 640px)" type="image/webp" srcset={portraitSrcset(HERO, 'webp')} sizes={portraitSizes(HERO)} />
+      <source type="image/avif" srcset={photoSrcset(HERO, 'avif')} sizes={bleedSizes(HERO)} />
+      <source type="image/webp" srcset={photoSrcset(HERO, 'webp')} sizes={bleedSizes(HERO)} />
       <img
-        src="/images/photography/hero/john-portrait-bw.webp"
-        alt="John D. Williams, black and white portrait"
-        class="absolute inset-0 w-full h-full object-cover object-[center_12%]"
+        src={`/images/photography/hero/${HERO}.webp`}
+        alt="Beads of rain on a dark green leaf, along its gold veins"
+        class="opening__img"
+        data-hold-light
+        draggable="false"
         data-bleed-short
         fetchpriority="high"
       />
     </picture>
+    <canvas class="opening__dark" aria-hidden="true"></canvas>
     <div class="opening__shade"></div>
     <div class="opening__scrim"></div>
     <div class="hero-lockup opening__lockup">
@@ -59,29 +62,46 @@ if (!lightStill || !waterStill) {
         <p class="eyebrow verb">Rising</p>
         <h1 class="t-title font-serif tracking-tight">John D. Williams</h1>
         <div class="opening__foot">
-          <p>Film, then business, then operations.</p>
+          <p>Operations and photographs, from Texas.</p>
           <a class="word" href="/"><span class="link-draw">More<span class="sr-only"> from John D. Williams</span></span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BACKGROUND · EARTH -->
+  <!-- BACKGROUND · THE PORTRAIT -->
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1">
+        <div class="reveal prose">
           <h2 class="home-h">Background</h2>
           <p>
-            A BA in Film and Digital Media from Baylor in 2015, then an MBA in
-            Cybersecurity from Baylor in 2024.
-          </p>
-          <p>
-            I work in operations, risk and controls: process design, escalation
-            discipline and analytics.
+            Film came first, at Baylor, and it is still behind the photographs.
+            An MBA in cybersecurity followed.
           </p>
         </div>
         <aside class="reveal about-figure lg:order-2">
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(portrait.file, 'avif')} sizes={FIG} />
+            <img src={`/images/photography/gallery/${portrait.file}.webp`} srcset={photoSrcset(portrait.file, 'webp')} sizes={FIG} alt="John D. Williams, black and white portrait" width={portrait.w} height={portrait.h} class="block w-full h-auto" loading="lazy" decoding="async" />
+          </picture>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK · EARTH -->
+  <section class="about-act">
+    <div class="container-wide">
+      <div class="about-row">
+        <div class="reveal prose lg:order-2">
+          <h2 class="home-h">Work</h2>
+          <p>
+            I work in operations, risk and controls: how a process should run,
+            who hears when it does not, and what the numbers show.
+          </p>
+        </div>
+        <aside class="reveal about-figure lg:order-1">
           <KineticPlate3D category="earth" />
           <KineticPlate category="earth" class="plate-fallback" />
           <p class="about-caption">Earth</p>
@@ -90,46 +110,42 @@ if (!lightStill || !waterStill) {
     </div>
   </section>
 
-  <!-- NOTICING · LIGHT -->
+  <!-- NOTICING · LIGHT. The upright photograph stands whole, as tall as the
+       window, and the words stand at its foot. -->
   <section class="about-act">
     <div class="container-wide">
-      <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1 lg:order-2">
+      <div class="about-row about-row--foot">
+        <div class="reveal prose">
           <h2 class="home-h">Noticing</h2>
+          <p>Most of what matters is already in front of us.</p>
           <p>
-            Outside of work I run Noticing: technology consulting, a photography
-            practice in landscape and nature work, and a faith-based content
-            project.
-          </p>
-          <p>
-            Most of what matters is already in front of us.
+            Noticing is what I keep outside of work: photographs of land and
+            weather, technology consulting, and a project about faith.
           </p>
         </div>
-        <aside class="reveal about-figure lg:order-1">
-          <Photo
-            image={lightStill.image}
-            sizes="(min-width: 1024px) min(44vw, 1044px), 100vw"
-            class="block w-full h-auto"
-            fallbackTier="gallery"
-          />
+        <aside class="reveal about-figure">
+          <picture>
+            <source type="image/avif" srcset={photoSrcset(garden.file, 'avif')} sizes={GARDEN} />
+            <img src={`/images/photography/gallery/${garden.file}.webp`} srcset={photoSrcset(garden.file, 'webp')} sizes={GARDEN} alt="John D. Williams seated on the floor of a dark room, looking out at a garden" width={garden.w} height={garden.h} class="about-figure__tall" loading="lazy" decoding="async" />
+          </picture>
           <p class="about-caption">Light</p>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- PRACTICE · WATER -->
+  <!-- SERVICE · WATER -->
   <section class="about-act">
     <div class="container-wide">
       <div class="about-row">
-        <div class="reveal prose max-w-2xl lg:flex-1">
-          <h2 class="home-h">Practice</h2>
+        <div class="reveal prose lg:order-2">
+          <h2 class="home-h">Service</h2>
           <p>
             I am an Eagle Scout and a person of faith. I believe in service, and
             in showing up when it is hard.
           </p>
         </div>
-        <aside class="reveal about-figure lg:order-2">
+        <aside class="reveal about-figure lg:order-1">
           <Photo
             image={waterStill.image}
             sizes="(min-width: 1024px) min(44vw, 1044px), 100vw"
@@ -143,3 +159,7 @@ if (!lightStill || !waterStill) {
   </section>
 
 </BaseLayout>
+
+<script>
+  import '../scripts/rise.ts';
+</script>

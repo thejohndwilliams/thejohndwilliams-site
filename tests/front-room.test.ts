@@ -29,10 +29,10 @@ describe('the front room', () => {
     const footer = readFileSync('src/components/Footer.astro', 'utf8');
     const closes = [...footer.matchAll(/'\/([\w-]+)': '([\w-]+)'/g)].map((m) => m[2]);
     expect(closes.length).toBe(5);
-    const opens = ['7r52326', 'img-1066', 'dscf0331', 'john-portrait-bw', 'img-3094', '7r50674-enhanced-sr'];
+    const opens = ['7r52326', 'img-1066', 'dsc-0014', '7r50997', 'img-3094', '7r50674-enhanced-sr'];
     const all = [...closes, ...opens, 'gv-3b61b429'];
     expect(new Set(all).size).toBe(all.length);
-    for (const c of closes) expect(files).not.toContain(c);
+    for (const c of [...closes, ...opens]) expect(files).not.toContain(c);
   });
 });
 

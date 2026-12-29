@@ -270,7 +270,7 @@
 
 .enf-run__k {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -318,7 +318,7 @@
   padding: 0;
   list-style: none;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 

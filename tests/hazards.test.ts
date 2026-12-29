@@ -511,9 +511,10 @@ describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped
     expect(slugPage).not.toContain('initPrintPreview');
   });
 
-  it('experience record ships WAAPI disclosure fallback for non-interpolate-size engines and resume links all four case studies', () => {
-    expect(xpScript).toContain("CSS.supports('interpolate-size', 'allow-keywords')");
-    expect(xpScript).toContain('body.animate(');
+  it('the experience record folds nothing away, so its script only links rows and spans; the resume links the case studies', () => {
+    // Until 2026-12-28 the rows were <details> with a WAAPI fallback for Safari.
+    expect(xpScript).not.toMatch(/details|\.animate\(/);
+    expect(xpScript).toContain("classList.toggle('is-lit'");
     const pdfLatin1 = resumeBytes.toString('latin1');
     expect(pdfLatin1).toContain('thejohndwilliams.com/work/signal-triage');
   });

@@ -270,9 +270,9 @@ const PAGES = [
   { slug: 'photography', hero: 'img-1066', eyebrow: 'Noticing', title: 'Photography' },
   { slug: 'black-sky', hero: '7r52326', eyebrow: 'Texas', title: 'Black Sky' },
   { slug: 'after-dark', hero: 'dscf0655', eyebrow: 'Tokyo and Kyoto', title: 'After Dark' },
-  { slug: 'noon-saga', hero: 'dscf0829', eyebrow: 'Kyoto', title: 'Noon, Saga' },
+  { slug: 'noon-saga', hero: 'dscf0829-veranda', eyebrow: 'Kyoto', title: 'Noon, Saga' },
   { slug: 'elephant-ear', hero: 'dscf0173', eyebrow: 'Texas', title: 'Elephant Ear' },
-  { slug: 'work', hero: 'dscf0331', eyebrow: 'Building', title: 'Selected Work' },
+  { slug: 'work', hero: 'dsc-0014', eyebrow: 'Building', title: 'Selected Work' },
   { slug: 'about', hero: 'john-portrait-bw', eyebrow: 'Making visible', title: 'About' },
   // Case studies (2026-11-25): each shared link names its own work instead
   // of the generic Work card. Same backdrop as Work, so the set reads as one.

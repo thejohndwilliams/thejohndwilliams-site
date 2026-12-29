@@ -6,12 +6,12 @@
 // Reads the published 1200px gallery files (sRGB), not the masters, so the
 // numbers describe what a visitor's screen receives. Writes:
 //   src/data/zones.json                      per-photograph zone summaries
-//   public/images/measured-light/band-4.{avif,webp}
-//   public/images/measured-light/split-4.{avif,webp}
+//   public/images/measured-light/band-5.{avif,webp}
+//   public/images/measured-light/split-5.{avif,webp}
 //                                            the light colour over the shadow
 //                                            colour of every photograph that
 //                                            has both, ordered by the shift
-//   public/images/measured-light/lightmap-4.{avif,webp}
+//   public/images/measured-light/lightmap-5.{avif,webp}
 //                                            every photograph's Zone VII and
 //                                            brighter pixels laid over one
 //                                            another in a square frame
@@ -62,8 +62,8 @@ const band = sharp({ create: { width: rows.length * SLICE_W, height: BAND_H, cha
 const outDir = path.join(root, 'public/images/measured-light');
 fs.mkdirSync(outDir, { recursive: true });
 const png = await band.png().toBuffer();
-await sharp(png).avif({ quality: 58 }).toFile(path.join(outDir, 'band-4.avif'));
-await sharp(png).webp({ quality: 74 }).toFile(path.join(outDir, 'band-4.webp'));
+await sharp(png).avif({ quality: 58 }).toFile(path.join(outDir, 'band-5.avif'));
+await sharp(png).webp({ quality: 74 }).toFile(path.join(outDir, 'band-5.webp'));
 
 // The light map. Each frame is resized to a G x G square so that a position
 // means the same fraction of the frame in every photograph. At each cell we
@@ -102,8 +102,8 @@ for (let p = 0; p < G * G; p += 1) {
   map[p * 3 + 2] = Math.min(255, acc[p * 3 + 2] * k);
 }
 const lmPng = await sharp(map, { raw: { width: G, height: G, channels: 3 } }).resize(800, 800, { kernel: 'cubic' }).png().toBuffer();
-await sharp(lmPng).avif({ quality: 60 }).toFile(path.join(outDir, 'lightmap-4.avif'));
-await sharp(lmPng).webp({ quality: 78 }).toFile(path.join(outDir, 'lightmap-4.webp'));
+await sharp(lmPng).avif({ quality: 60 }).toFile(path.join(outDir, 'lightmap-5.avif'));
+await sharp(lmPng).webp({ quality: 78 }).toFile(path.join(outDir, 'lightmap-5.webp'));
 const share = (fn) => Math.round((third(fn) / total) * 1000) / 1000;
 const lightMap = {
   highlightZone: HI,
@@ -135,8 +135,8 @@ splitRows.forEach((r, c) => {
   }
 });
 const spPng = await sharp(sb, { raw: { width: splitRows.length * SLICE_W, height: SPLIT_H, channels: 3 } }).png().toBuffer();
-await sharp(spPng).avif({ quality: 70 }).toFile(path.join(outDir, 'split-4.avif'));
-await sharp(spPng).webp({ quality: 86 }).toFile(path.join(outDir, 'split-4.webp'));
+await sharp(spPng).avif({ quality: 70 }).toFile(path.join(outDir, 'split-5.avif'));
+await sharp(spPng).webp({ quality: 86 }).toFile(path.join(outDir, 'split-5.webp'));
 const shifts = splitRows.map((r) => r.split.shift).sort((a, b) => a - b);
 const splitStats = {
   measured: splitRows.length,

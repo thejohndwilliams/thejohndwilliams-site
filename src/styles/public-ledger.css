@@ -13,7 +13,7 @@
 .pl-rail__run,
 .pl-stamp {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -73,7 +73,7 @@
 .pl-prov {
   margin: 0.75rem 0 0;
   color: #8F877D;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.55;
 }
 
@@ -126,13 +126,13 @@
   border-bottom: 1px solid #1a1a1a;
   text-align: left;
   vertical-align: top;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
   line-height: 1.45;
 }
 
 .pl-table thead th {
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: #C4BBB0;
 }
@@ -157,7 +157,7 @@
 .pl-scroll-hint {
   margin: 0 0 0.75rem;
   color: #8F877D;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
 }
 
 .pl-band {
@@ -202,7 +202,7 @@
 .pl-rail__line {
   margin: 0;
   color: #f4eade;
-  font-size: max(16px, 0.9375rem);
+  font-size: max(16px, var(--fs-small));
 }
 
 .pl-dl {
@@ -228,7 +228,7 @@
 .pl-dl dt {
   margin: 0;
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 
@@ -240,7 +240,7 @@
 
 .pl-hash {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   color: #C4BBB0;
 }
 

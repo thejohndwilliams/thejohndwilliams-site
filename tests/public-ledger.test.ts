@@ -1,15 +1,11 @@
 // @vitest-environment node
-import { describe, it, expect, beforeAll } from 'vitest';
-import { exec } from 'node:child_process';
-import { promisify } from 'node:util';
+import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-const execAsync = promisify(exec);
 const ROOT = process.cwd();
-// Dedicated outDir so this suite never races build.test.ts over dist/.
-const DIST = path.join(ROOT, 'dist-ledger-test');
+const DIST = path.join(ROOT, 'dist');
 const DATA = path.join(ROOT, 'src/data/public-ledger');
 
 const snapshot = JSON.parse(fs.readFileSync(path.join(DATA, 'snapshot.json'), 'utf8'));
@@ -41,10 +37,6 @@ function walkHtml(dir: string): string[] {
   }
   return out;
 }
-
-beforeAll(async () => {
-  await execAsync(`npx astro build --outDir "${DIST}"`);
-}, 120000);
 
 describe('Public Ledger snapshot and manifest', () => {
   it('locks required snapshot and manifest fields', () => {
@@ -114,7 +106,7 @@ describe('Public Ledger snapshot and manifest', () => {
 
 describe('Public Ledger routes', () => {
   it('builds the new routes, lists them in the sitemap, and links them from /work/', () => {
-    expect(fs.existsSync(DIST), 'dist-ledger-test missing').toBe(true);
+    expect(fs.existsSync(DIST), 'dist missing').toBe(true);
     const routes = [
       'work/public-ledger/index.html',
       'work/public-ledger/cases/index.html',

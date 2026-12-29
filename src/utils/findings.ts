@@ -61,7 +61,7 @@ export const last = triage.stages[triage.stages.length - 1];
 const top = Math.max(...triage.ungated_series);
 const px = (i: number) => 4 + (i * (W - 8)) / (triage.meta.windows - 1);
 const line = (s: number[]) => s.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${(H - 10 - (v / top) * (H - 40)).toFixed(1)}`).join('');
-const windowOf = (utc: string) => {
+export const windowOf = (utc: string) => {
   const min = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
   return (min(utc) - min(triage.meta.start_utc)) / triage.meta.window_minutes;
 };
@@ -71,7 +71,23 @@ export const warned = px(windowOf(last.detect_time));
 export const posted = px(triage.meta.status_ack_window);
 export const postedAt = triage.meta.status_ack_utc;
 
-export type FindingId = 'ledger' | 'enforcement' | 'verification' | 'proof' | 'oversight' | 'triage';
+// 7. Coursework: every government record in the breach data the paper was
+// written from (Privacy Rights Clearinghouse, 2009 to 2018), by its cause code:
+// DISC, HACK, PORT, INSD, PHYS. The other 25 are STAT (9) and unknown (16). The
+// file is data/BreachProjectData_2009-2018.xlsx in the paper's repository.
+export const causes = [
+  { name: 'Disclosed by mistake', n: 150 },
+  { name: 'Hacked', n: 123 },
+  { name: 'Lost devices', n: 71 },
+  { name: 'Insiders', n: 60 },
+  { name: 'Lost paper', n: 59 },
+];
+export const breaches = causes.reduce((a, c) => a + c.n, 0) + 25;
+
+// 8. Coursework: the access model in the data center framework, five zones deep.
+export const zones = Array.from({ length: 5 }, (_, i) => ({ x: 5 + i * 45, y: 3 + i * 15, w: W - 10 - i * 90, h: H - 8 - i * 30 }));
+
+export type FindingId = 'ledger' | 'enforcement' | 'verification' | 'proof' | 'oversight' | 'triage' | 'breach' | 'zones';
 
 export interface Finding {
   id: FindingId;
@@ -84,6 +100,8 @@ export interface Finding {
   source: string;
   /** Under the large figure on Work: what kind of work, on what data. */
   meta: string;
+  /** What it shows I can do, in the words a hiring manager uses. */
+  shows: string;
 }
 
 export const FINDINGS: Finding[] = [
@@ -95,6 +113,7 @@ export const FINDINGS: Finding[] = [
     lit: `${kev} already exploited.`,
     source: 'NVD, CISA and FIRST records',
     meta: 'NVD, CISA and FIRST records. Each line is as tall as its exploit score',
+    shows: 'Ranking vulnerabilities from public records',
   },
   {
     id: 'enforcement',
@@ -104,6 +123,7 @@ export const FINDINGS: Finding[] = [
     lit: `${test.auto_tp} of ${spam}`,
     source: `Public data. ${test.auto_fp} good messages caught with them`,
     meta: `Personal project, public data. ${test.auto_fp} good messages were caught with them`,
+    shows: 'Enforcement thresholds, review bands and appeals. Quality sampling sized to the claim',
   },
   {
     id: 'verification',
@@ -113,6 +133,7 @@ export const FINDINGS: Finding[] = [
     lit: `${passing === 1 ? 'One passes' : `${passing} pass`}.`,
     source: 'Drawn by the rule itself',
     meta: 'Personal project, Python. Drawn by the rule itself',
+    shows: 'Verifying AI-generated work against raw evidence',
   },
   {
     id: 'proof',
@@ -122,6 +143,7 @@ export const FINDINGS: Finding[] = [
     lit: `Made to quote its source, ${quoted}.`,
     source: 'Synthetic requests',
     meta: 'Personal research, synthetic requests, one frontier model',
+    shows: 'Binding every figure on a live dashboard to its source',
   },
   {
     id: 'oversight',
@@ -131,6 +153,7 @@ export const FINDINGS: Finding[] = [
     lit: 'a person.',
     source: 'Personal project',
     meta: 'Personal project, mapped to the NIST AI RMF',
+    shows: 'Human oversight and approval controls for AI agents',
   },
   {
     id: 'triage',
@@ -140,5 +163,30 @@ export const FINDINGS: Finding[] = [
     lit: `${last.lead_minutes} minutes`,
     source: 'Synthetic data',
     meta: 'Personal project, synthetic data',
+    shows: 'Customer-signal intelligence: sentiment, outages, defects',
+  },
+];
+
+/** Work done for the degree. Shown on Work after the six, opened on GitHub. */
+export const COURSEWORK: Finding[] = [
+  {
+    id: 'breach',
+    href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment',
+    title: 'Government Sector Breach Assessment',
+    say: `${breaches} government breaches. More by mistake than by hacking.`,
+    lit: 'More by mistake than by hacking.',
+    source: 'Privacy Rights Clearinghouse records',
+    meta: 'Baylor MBA coursework. Privacy Rights Clearinghouse records, 2009 to 2018',
+    shows: 'Risk assessment to NIST SP 800-30',
+  },
+  {
+    id: 'zones',
+    href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha',
+    title: 'Healthcare Security Strategy',
+    say: 'Five zones, from the public door to the vault.',
+    lit: 'the vault.',
+    source: 'A fictional company',
+    meta: 'Baylor MBA capstone, 2024, extended in 2026. The company is fictional',
+    shows: 'Security policy aligned to the NIST CSF, then raised to NIST SP 800-53 High',
   },
 ];

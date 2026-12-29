@@ -39,9 +39,9 @@ const hung = rows.map((row) => {
   <div class:list={['front__row', `is-${row.hang}`, row.side && `at-${row.side}`, doors && 'is-door']} style={`--sum:${row.sum.toFixed(4)}`} data-row={row.files.join(' ')} data-light={row.light} data-shadow={row.shadow}>
     {row.prints.map((p) => {
       const vh = tall[row.hang];
-      const sizes = `(max-width: 767px) 100vw, min(${Math.round((94 * p.r) / row.sum)}vw, ${Math.round(vh * p.r)}vh)`;
+      const sizes = `(max-width: 767px) 100vw, min(${Math.round((94 * p.r) / row.sum)}vw, ${Math.round(vh * p.r)}vh, ${p.w}px)`;
       return (
-        <figure class="front__print" id={doors ? undefined : p.file} style={`--r:${p.r.toFixed(4)}`}>
+        <figure class="front__print" id={doors ? undefined : p.file} style={`--r:${p.r.toFixed(4)};--w:${p.w}px`}>
           <a href={p.to.href} data-astro-prefetch={doors ? 'hover' : 'false'} aria-label={p.to.label}>
             <picture>
               <source type="image/avif" srcset={photoSrcset(p.file, 'avif')} sizes={sizes} />

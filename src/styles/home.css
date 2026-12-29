@@ -54,7 +54,7 @@
 .tones__plate img { height: clamp(110px, 17vh, 160px); width: auto; max-width: none; background: #050505; }
 .tones__cap { display: grid; gap: 0.2rem; width: 11.5rem; line-height: 1.35; }
 .tones__cap span:first-child { font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); }
-.tones__cap span:last-child { color: var(--ink-3); font-size: 0.9375rem; }
+.tones__cap span:last-child { color: var(--ink-3); font-size: var(--fs-small); }
 .home-moves .tones:not(.is-held) :is(.tones__line, .tones__plate) { transition: transform 1s var(--ease-smooth); }
 .home-moves .tones:not(.is-grown) :is(.tones__line, .tones__plate) { opacity: 0; }
 .home-moves .tones.is-grown :is(.tones__line, .tones__plate) { opacity: 1; transition: opacity 0.5s linear, transform 1s var(--ease-smooth); }
@@ -66,7 +66,7 @@
 .finding { display: block; min-width: 0; color: var(--ink-1); }
 .names__name { display: block; font-family: 'EB Garamond', Georgia, serif; font-size: var(--fs-name); line-height: 1.25; }
 .names__say { display: block; }
-.finding small { display: block; margin-top: 0.3rem; color: var(--ink-3); font-size: 0.9375rem; }
+.finding small { display: block; margin-top: 0.3rem; color: var(--ink-3); font-size: var(--fs-small); }
 /* A hand that touches: names and findings. The drawings are on /work/. */
 .names .finding { padding: 0.95rem 0; }
 .names__say { margin-top: 0.2rem; text-wrap: balance; }
@@ -99,4 +99,4 @@
 @media (min-width: 1100px) { .service-row__list { grid-template-columns: repeat(4, 1fr); } }
 .service-row__item { display: block; color: var(--ink-1); }
 .service-row__item h3 { font-size: var(--fs-name); }
-.service-row__item p { max-width: 17rem; text-wrap: balance; margin-top: 0.3rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.5; }
+.service-row__item p { max-width: 17rem; text-wrap: balance; margin-top: 0.3rem; color: var(--ink-3); font-size: var(--fs-small); line-height: 1.5; }

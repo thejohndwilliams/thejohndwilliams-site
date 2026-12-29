@@ -1,13 +1,18 @@
 ---
 // The record on /work. A two-lane ribbon (work above, study below) drawn on
-// one time axis, and one row per entry that opens to a line and chips.
-// Rows are native <details>: they open with or without script. The script
-// (src/scripts/experience.ts) only links a row to its span on the ribbon and
-// draws the spans in as the section arrives. Marks: SpaceX and Apple from
+// one time axis, and one row per entry: what, where, a line on it, and when.
+// Nothing is folded away (2026-12-28). The script (src/scripts/experience.ts)
+// only links a row to its span on the ribbon and draws the spans in as the
+// section arrives. Marks: SpaceX and Apple from
 // Simple Icons (CC0 paths); Pennies to Dollars from its own logo file; all
 // monochrome. Baylor is a Garamond monogram in the same tile.
 import { RECORD, TOOLS, RIBBON_START, monthIndex, yearsLabel } from '../data/experience';
+import { photoSrcset } from '../utils/photo-src';
 import '../styles/experience.css';
+
+// The passage: one photograph held still while the verse gives way to the title
+// of the record, in the same place (John, 2026-12-29).
+const PASSAGE = 'img-6662-dunes';
 
 const now = new Date();
 const nowIdx = (now.getUTCFullYear() - RIBBON_START) * 12 + now.getUTCMonth();
@@ -32,11 +37,27 @@ const entries = RECORD.map((e) => ({
 ---
 
 <section class="xp section-light" id="record" data-xp aria-labelledby="xp-title">
-  <div class="container-wide">
-    <div class="reveal max-w-2xl">
-      <h2 id="xp-title" class="xp__title font-serif">Film, then business, then operations.</h2>
+  <div class="passage" data-passage>
+    <div class="passage__stage">
+      <picture class="passage__pic">
+        <source type="image/avif" srcset={`${photoSrcset(PASSAGE, 'avif')}, /images/work/dunes-3840.avif 3840w`} sizes="max(100vw, 178vh)" />
+        <source type="image/webp" srcset={`${photoSrcset(PASSAGE, 'webp')}, /images/work/dunes-3840.webp 3840w`} sizes="max(100vw, 178vh)" />
+        <img src={`/images/photography/hero/${PASSAGE}.webp`} alt="Someone alone on the crest of a white dune, in low sun" data-bleed-short loading="lazy" decoding="async" />
+      </picture>
+      <div class="passage__words container-wide">
+        <div class="passage__verse">
+          <p class="font-serif">Here am I. Send me.</p>
+          <small>Isaiah 6:8</small>
+        </div>
+        <div class="passage__title xp__head">
+          <h2 id="xp-title" class="xp__title font-serif">Film, then business, then operations.</h2>
+          <a class="word work-print-hide" href="/files/John-D-Williams-Resume.pdf"><span class="link-draw">Résumé (PDF)</span></a>
+        </div>
+      </div>
     </div>
+  </div>
 
+  <div class="container-wide xp__body">
     <figure class="xp-ribbon" data-xp-ribbon aria-hidden="true">
       {(['work', 'study'] as const).map((lane) => (
         <div class="xp-ribbon__lane" data-lane={lane}>
@@ -68,37 +89,34 @@ const entries = RECORD.map((e) => ({
       </div>
     </figure>
 
-    <ol class="xp-list stagger-children" aria-label="Roles and degrees, newest first">
+    <ol class="xp-list" aria-label="Roles and degrees, newest first">
       {entries.map((e) => (
         <li class="xp-item" data-xp-item={e.id}>
-          <details class="xp-entry">
-            <summary class="xp-entry__head">
-              <span class="xp-entry__who">
-                <span class="xp-entry__role">{e.role}</span>
-                <span class="xp-entry__org">{e.org}</span>
-              </span>
-              <span class="xp-mark" aria-hidden="true">
-                {e.mark === 'monogram' ? (
-                  <span class="xp-mark__mono">{e.monogram}</span>
-                ) : (
-                  <svg viewBox="0 0 24 24" class:list={['xp-mark__svg', `xp-mark__svg--${e.mark}`]} focusable="false"><path d={PATHS[e.mark]} /></svg>
-                )}
-              </span>
-              <span class="xp-entry__years">{e.years}</span>
-              <span class="xp-entry__toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="xp-entry__body">
-              <p class="xp-entry__line">{e.line}</p>
-              <ul class="xp-chips" aria-label="Areas">
-                {e.chips.map((c) => <li class="xp-chip">{c}</li>)}
-              </ul>
-            </div>
-          </details>
+          <div class="xp-item__who">
+            <h3 class="xp-item__role">{e.role}</h3>
+            <p class="xp-item__org">
+              {e.mark === 'monogram' ? (
+                <span class="xp-mark xp-mark__mono" aria-hidden="true">{e.monogram}</span>
+              ) : (
+                <svg viewBox="0 0 24 24" class:list={['xp-mark', `xp-mark__svg--${e.mark}`]} aria-hidden="true" focusable="false"><path d={PATHS[e.mark]} /></svg>
+              )}
+              {e.org}
+            </p>
+          </div>
+          <div class="xp-item__what">
+            <p class="xp-item__line">{e.line}</p>
+            <p class="xp-item__areas">{e.chips.join(', ')}</p>
+          </div>
+          <p class="xp-item__years">{e.years}</p>
         </li>
       ))}
     </ol>
 
-    <p class="xp-tools reveal"><span class="xp-tools__k">Tools</span>{TOOLS.join(' · ')}</p>
+    <p class="xp-tools">
+      {TOOLS.join(', ')}. In use:{' '}
+      <a href="https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/scripts/enforcement/train.py" class="link-draw" target="_blank" rel="noopener noreferrer">a training script</a> and{' '}
+      <a href="https://github.com/thejohndwilliams/thejohndwilliams-site/blob/main/src/utils/verification-gate.ts" class="link-draw" target="_blank" rel="noopener noreferrer">a decision rule, tested</a>.
+    </p>
   </div>
 </section>
 

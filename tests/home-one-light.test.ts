@@ -116,16 +116,17 @@ describe('The findings say what the studies measured', () => {
 
 describe('The opening', () => {
   const stage = read('src/scripts/stage.ts');
+  const light = read('src/scripts/by-light.ts');
   const css = read('src/styles/stage.css');
   it('is on Home only, and leaves every photograph as it was printed', () => {
     expect(read('src/pages/index.astro').match(/<Stage \/>/g)).toHaveLength(1);
     for (const p of ['work', 'about', 'beyond', 'photography/index']) expect(read(`src/pages/${p}.astro`), p).not.toContain('Stage');
-    expect(stage).toContain('if(shown>.999){o=vec4(c,1.);return;}');
+    expect(light).toContain('if(shown>.999){o=vec4(c,1.);return;}');
   });
   it('stands still for reduced motion, no graphics card or a lost one, and shows by itself if the script never comes', () => {
     expect(stage).toContain('if (prefersReducedMotion()) return plain()');
-    expect(stage).toContain('failIfMajorPerformanceCaveat: true');
-    expect(stage).toContain('if (!gl) return plain()');
+    expect(light).toContain('failIfMajorPerformanceCaveat: true');
+    expect(stage).toContain('if (!paint) return plain()');
     expect(stage).toContain('webglcontextlost');
     expect(css).toMatch(/\.is-first \{ animation: stage-late/);
   });
@@ -136,6 +137,21 @@ describe('The opening', () => {
       for (const f of [r.wide, r.tall]) expect(b.plates.some((p) => p.file === f) || b.opens === f, f).toBe(true);
     }
     expect(ROOMS.map((r) => r.slug).sort()).toEqual(BODIES.map((b) => b.slug).sort());
+  });
+});
+
+describe('Every other opening', () => {
+  it('comes up once by its own light over a photograph that is already there', () => {
+    const rise = read('src/scripts/rise.ts');
+    for (const p of ['pages/photography/index', 'pages/work', 'pages/about', 'pages/measured-light', 'components/BodyOfWork']) {
+      const src = read(`src/${p}.astro`);
+      expect(src.match(/<canvas class="opening__dark" aria-hidden="true"><\/canvas>/g), p).toHaveLength(1);
+      expect(src, p).toContain('scripts/rise.ts');
+    }
+    expect(rise).toContain('if (prefersReducedMotion() || location.hash');
+    expect(rise).toContain('webglcontextlost');
+    expect(rise).toContain('light?.free()');
+    expect(read('src/styles/global.css')).toMatch(/\.opening__dark \{ display: block; animation: opening-leave/);
   });
 });
 
@@ -168,7 +184,7 @@ describe('One opening for every room', () => {
   });
   it('takes its height from one rule', () => {
     const css = read('src/styles/global.css') + read('src/styles/home.css') + read('src/styles/measured-light.css');
-    expect(css.match(/min\(92vh, 70rem\)/g)?.length).toBe(2);
+    expect(css.match(/min\(92vh, max\(70rem, 56vw\)\)/g)?.length).toBe(2);
     expect(css).not.toMatch(/\.(home-hero|about-hero|ml-hero)\b[^{]*\{[^}]*min-height/);
   });
 });

@@ -66,16 +66,20 @@ Rules are 1px. No drop shadows used as decoration.
 
 - Display: EB Garamond, weight 400. No font-light. No bold: what matters is
   lit, not heavier.
-- Six steps and no others: `--fs-small`, `--fs-name`, `--fs-sub`, `--fs-head`,
-  `--fs-title`, `--fs-display`. A page uses as few of them as it can. Drawings
-  and code keep their own.
+- One set of sizes for the whole site, and no page sets its own (John,
+  2026-12-29): `--fs-title` names the page, once; `--fs-head` a section, or words
+  on a photograph; `--fs-sub` a title inside a section; `--fs-name` the menu and
+  a caption's title; 1rem text; `--fs-small` notes. Two faces: EB Garamond and
+  IBM Plex Sans. A study's title is the same size as any page's. Type inside a
+  drawing is set per width. `tests/type-scale.test.ts` holds this.
 - UI: IBM Plex Sans.
 - Labels are quiet sentences: IBM Plex Sans, 15px, sentence case, ink-3. No
   small capitals, no tracked mono (round two, 2026-12-26).
 - Large figures: EB Garamond with `lining-nums tabular-nums`.
 - JetBrains Mono is for things that are code: IDs, hashes, commands.
 - Type inside a scaled drawing is set per width, so it reads on a phone.
-- Fluid root size already scales from 16px to 18px. Keep it.
+- The root scales from 16px to 18px, and past a 2250px window with the window,
+  so every size grows together. No rule carries its own `vw`.
 - Captions stay under eight words, declarative.
 
 ## Gallery-plate grammar
@@ -208,8 +212,23 @@ Measured Light open the same way: the photograph runs to the top edge, the
 menu rests on it, and the title stands in one place, one height, one foot. The
 foot keeps its room where a page has nothing to say there, so the title does not
 move from room to room. A bright photograph gets
-shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
+shade under the menu (`.opening__shade`), never a wash. Each comes up once out of
+black by its own light, as Home does (`src/scripts/rise.ts`, about two seconds),
+and is then the plain photograph: nothing keeps running. Work opens on the ram in
+riveted plate, About on a leaf in rain (an upright photograph
+does not open a page: hung in the middle of a wide screen it read as awkward,
+John, 2026-12-28). Beyond keeps its list; its
 line stands level with the last name and never moves.
+
+## Two columns, one middle
+
+Adopted 2026-12-28, after John found Work "very poorly laid out". Words stand
+directly under their picture or in the column beside it, and every column starts
+on one of two lines: the page's left edge or its middle. Nothing is read across a
+gap: no title at one end of a row and its date at the other with nothing between.
+Work hangs its six drawings like a wall (one across, two pairs, one across), says
+under each what it shows, then the verse on its street, then the record. A list
+that only points at things already on the page is cut.
 
 ## Captions
 
@@ -242,7 +261,8 @@ let go, and the photograph returns.
   A ring with a point in it, a spot meter's mark, stands on a bright and calm
   part of the photograph. Once a visit it presses itself and the picture answers.
   After the visitor has pressed a photograph the ring does not come back until
-  the next visit. The mouse pointer is the same ring.
+  the next visit. The mouse pointer is the same ring. The ring stands only on a
+  photograph's own page: an opening already shows its light by rising.
 - From Zone VII up the highlights are lifted together. One step of them alone
   punches holes in a cloud.
 - A click or a tap shows the light for a moment; it does not need to be held.
