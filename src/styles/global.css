@@ -21,6 +21,7 @@
   --ink-3: #8F877D;
   /* Five sizes and a display. Do not write a sixth. */
   --fs-small: 0.9375rem;
+  --fs-site: clamp(1.5rem, 1.7vw, 2.4rem);
   --fs-name: 1.25rem;
   --fs-sub: clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem);
   --fs-head: clamp(1.9rem, 1.5rem + 1.3vw, 2.75rem);
@@ -1003,7 +1004,8 @@ html.lenis body { height: auto; }
    --header-h is measured by Header.astro; until then it is --bar. */
 /* The room and its margins. One definition for every page. */
 :root {
-  --shell: clamp(72rem, 82vw, 88rem);
+  /* Night (John, 2026-12-28): the page uses the whole window, inside one margin. */
+  --shell: max(100vw, 20rem);
   --gutter: max(1rem, env(safe-area-inset-left, 0px));
   --gutter-r: max(1rem, env(safe-area-inset-right, 0px));
   --edge: calc(max(0px, (100vw - var(--shell)) / 2) + var(--gutter));
@@ -1016,8 +1018,8 @@ html.lenis body { height: auto; }
 }
 @media (min-width: 1024px) {
   :root {
-    --gutter: max(2rem, env(safe-area-inset-left, 0px));
-    --gutter-r: max(2rem, env(safe-area-inset-right, 0px));
+    --gutter: max(2rem, 2.8vw, env(safe-area-inset-left, 0px));
+    --gutter-r: max(2rem, 2.8vw, env(safe-area-inset-right, 0px));
   }
 }
 /* The bar is a whole number of pixels tall. With a fraction the photograph
@@ -1026,7 +1028,7 @@ html.lenis body { height: auto; }
    seconds, instead of from the first paint (2026-12-27). */
 :root { --bar: calc(44px + 2.73rem); --bar: round(up, calc(44px + 2.73rem), 1px); --header-h: var(--bar); }
 @media (min-width: 768px) { :root { --bar: 5.91rem; --bar: round(up, 5.91rem, 1px); } }
-#site-header { min-height: var(--bar); }
+#site-header { min-height: var(--bar); display: grid; align-items: center; }
 [data-hero-under] { margin-top: calc(-1 * var(--header-h)); }
 /* About rows, 2026-11-24 second pass: one grammar for the three
    sections. Text and figure share a row from 1024px, centred on each other
@@ -1037,7 +1039,7 @@ html.lenis body { height: auto; }
   .about-row { flex-direction: row; align-items: center; gap: 4.444rem; }
 }
 .about-figure { flex-shrink: 0; width: 100%; }
-@media (min-width: 1024px) { .about-figure { width: 560px; } }
+@media (min-width: 1024px) { .about-row { justify-content: space-between; } .about-figure { width: min(44vw, 58rem); } }
 .about-caption {
   margin-top: 0.75rem;
   font-size: 1rem;
@@ -1146,29 +1148,6 @@ html.lenis body { height: auto; }
    photo's dark scrim zone. Title shadow guarantees legibility over any image. */
 .hero-lockup h1 {
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.40);
-}
-
-/* Home hero crossfade. #hero-img stays at full opacity. This layer is
-   inserted only after the next photograph has decoded, dissolves once,
-   then is removed. It sits under the existing scrim. Reduced motion
-   never inserts it; the base reduced-motion rule also collapses the
-   duration if a layer is ever present. */
-.hero-xfade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1400ms var(--ease-smooth);
-}
-.hero-xfade.is-shown {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-xfade { transition: none; }
 }
 
 /* ============================================================
@@ -2324,3 +2303,9 @@ img[data-hold-light] {
   .opening__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; height: 1.625rem; min-height: 0; }
   .opening__foot .word { margin: 0; flex: none; }
 }
+
+/* The menu is set in the site's own serif, at a size that can be read across a
+   room, in the same place on every page (John, 2026-12-28). */
+#site-header nav a { font-family: 'EB Garamond', Georgia, serif; }
+@media (min-width: 768px) { #site-header nav a { padding-block: 0; font-size: clamp(1.15rem, 1.15vw, 1.6rem); line-height: 1; } #site-header .site-name { font-size: var(--fs-site); } }
+@media (max-width: 767.98px) { #site-header .m-nav-item { font-size: clamp(0.95rem, 4.2vw, 1.12rem); } }

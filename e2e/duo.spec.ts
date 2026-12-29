@@ -21,7 +21,12 @@ for (const [pose, width, height] of POSES) {
         await expect(h1).toBeVisible();
         const headerBottom = await page.locator('#site-header').evaluate((el) => el.getBoundingClientRect().bottom);
         const h1Top = await h1.evaluate((el) => el.getBoundingClientRect().top);
-        expect(h1Top, `${path} h1 top vs header bottom`).toBeGreaterThanOrEqual(headerBottom);
+        if (path === '/') {
+          // On Home the name stands in the bar's own row, clear of the menu, or below it.
+          const nameRight = await h1.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().right; });
+          const menuLeft = await page.locator('#site-header li, #site-header .m-nav-item').evaluateAll((els) => Math.min(...els.filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().left)));
+          expect(h1Top >= headerBottom || nameRight < menuLeft, 'the name is clear of the menu').toBe(true);
+        } else expect(h1Top, `${path} h1 top vs header bottom`).toBeGreaterThanOrEqual(headerBottom);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(over, `${path} overflow`).toBeLessThanOrEqual(0);
       });

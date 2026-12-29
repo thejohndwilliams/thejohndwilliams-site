@@ -5,7 +5,7 @@ test('the title stands in one place from room to room', async ({ page }) => {
   // Measured at rest: the title settles into place as it arrives.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const seen: { path: string; height: number; foot: number; left: number }[] = [];
-  for (const path of ['/', '/photography/', '/work/', '/about/', '/measured-light/']) {
+  for (const path of ['/photography/', '/work/', '/about/', '/measured-light/']) {
     await page.goto(path);
     // Reduced motion turns every change into a 0.01ms transition, the fluid root
     // size included, so a reading in the same frame can still be the old one.

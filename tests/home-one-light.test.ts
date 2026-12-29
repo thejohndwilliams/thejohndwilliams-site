@@ -1,10 +1,12 @@
 // Home, 2026-12-26 (John). Every sentence and figure on the page is held to
 // the data it is drawn from, and the opening to the terms it was allowed on.
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { ONE_LIGHT, ONE_LIGHT_CEILING, TWO_LIGHTS, TWO_LIGHTS_SHADOW, TWO_LIGHTS_SHIFT, lightShare } from '../src/data/series';
+import { BODIES } from '../src/data/bodies';
+import { ROOMS } from '../src/data/stage';
 import { hang } from '../src/utils/hang';
 import toneWall from '../src/data/tone-wall.json';
 import zones from '../src/data/zones.json';
@@ -113,30 +115,27 @@ describe('The findings say what the studies measured', () => {
 });
 
 describe('The opening', () => {
-  const frost = read('src/scripts/hero-frost.ts');
-  const css = read('src/styles/home.css');
-  const home = read('src/pages/index.astro');
-  it('is on Home only, runs once, and leaves the photograph clean', () => {
-    expect((home.match(/data-frost/g) || []).length).toBe(1);
-    expect(frost).toContain('opened = true');
-    expect(frost).toContain('pane.remove()');
-    for (const p of ['work', 'about', 'beyond', 'photography/index']) expect(read(`src/pages/${p}.astro`), p).not.toContain('hero-frost');
+  const stage = read('src/scripts/stage.ts');
+  const css = read('src/styles/stage.css');
+  it('is on Home only, and leaves every photograph as it was printed', () => {
+    expect(read('src/pages/index.astro').match(/<Stage \/>/g)).toHaveLength(1);
+    for (const p of ['work', 'about', 'beyond', 'photography/index']) expect(read(`src/pages/${p}.astro`), p).not.toContain('Stage');
+    expect(stage).toContain('if(shown>.999){o=vec4(c,1.);return;}');
   });
-  it('stands down for reduced motion, reduced transparency, a hidden tab and a slow device', () => {
-    expect(frost).toContain('prefersReducedMotion()');
-    expect(frost).toContain('prefers-reduced-transparency: reduce');
-    expect(frost).toContain('document.hidden');
-    expect(frost).toMatch(/slow > \d+\) \{ finish\(true\)/);
-    expect(css).toMatch(/prefers-reduced-motion: reduce\), \(prefers-reduced-transparency: reduce\) \{\s*\.hero-frost \{ display: none; \}/);
+  it('stands still for reduced motion, no graphics card or a lost one, and shows by itself if the script never comes', () => {
+    expect(stage).toContain('if (prefersReducedMotion()) return plain()');
+    expect(stage).toContain('failIfMajorPerformanceCaveat: true');
+    expect(stage).toContain('if (!gl) return plain()');
+    expect(stage).toContain('webglcontextlost');
+    expect(css).toMatch(/\.is-first \{ animation: stage-late/);
   });
-  it('lifts without script, and the stills cost next to nothing', () => {
-    expect(css).toMatch(/\.hero-frost__still \{[^}]*animation: frost-clear/);
-    expect(css).not.toMatch(/mask-image:\s*url/);
-    expect(frost).toContain('failIfMajorPerformanceCaveat: true');
-    expect(frost).toContain("'(hover: hover) and (pointer: fine)'");
-    for (const f of ['7r52326', '7r52326-near', '7r52326-portrait', '7r52326-portrait-near']) {
-      expect(statSync(join(ROOT, 'public/images/frost', `${f}.webp`)).size, f).toBeLessThan(4096);
+  it('names real bodies of work, with their own place, date and count', () => {
+    for (const r of ROOMS) {
+      const b = BODIES.find((x) => x.slug === r.slug)!;
+      expect(r.say).toBe(`${b.place}, ${b.when}. ${b.plates.length} photographs.`);
+      for (const f of [r.wide, r.tall]) expect(b.plates.some((p) => p.file === f) || b.opens === f, f).toBe(true);
     }
+    expect(ROOMS.map((r) => r.slug).sort()).toEqual(BODIES.map((b) => b.slug).sort());
   });
 });
 
@@ -157,7 +156,8 @@ describe('Rows hung flush', () => {
 });
 
 describe('One opening for every room', () => {
-  const pages = ['index', 'photography/index', 'work', 'about', 'measured-light'];
+  // Home is the exception: its opening is a screen of its own (Night, 2026-12-28).
+  const pages = ['photography/index', 'work', 'about', 'measured-light'];
   it('hangs the photograph, the scrim and the title the same way on each', () => {
     for (const p of pages) {
       const src = read(`src/pages/${p}.astro`);

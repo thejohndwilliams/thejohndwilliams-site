@@ -15,8 +15,7 @@ OLED black is the sole default. VOICE.md still wins on public copy.
    on their own.
 3. Artwork is the design language. John's real gallery photographs hang
    as museum specimen plates. Never fabricate an image. Never wash a
-   photograph with glass or opacity. One exception, by John's ruling of
-   2026-12-26: the opening on Home (see The opening).
+   photograph with glass or opacity.
 4. One light. Hierarchy is brightness in the cream family. No hue accent.
 5. OPSEC and CSP stay locked. Public strings stay generic. Scripts stay
    external. `script-src 'self'`.
@@ -107,7 +106,7 @@ hung on OLED black with generous negative space.
 
 Adopted 2026-12-26. The monogram, every page headline, every section and the
 footer start on one line. Three tokens in `global.css` define it: `--shell`
-(the room, 72rem to 88rem), `--gutter` (the margin inside it) and `--edge`
+(the room, the whole window since Night), `--gutter` (the one margin, 2.8vw) and `--edge`
 (where the text starts, for anything that bleeds past the shell). Use
 `.shell`, `.container-wide`, `.container-narrow` or `.hero-lockup`; never a
 padding of your own. Reading columns keep their measure and hang from the edge.
@@ -117,19 +116,27 @@ italic Garamond word above the headline, `.eyebrow.verb`, not a label.
 
 ## The opening
 
-Home only, once per page life. The photograph arrives behind frosted glass and
-clears from its own brightest point outward in about three and a half seconds.
-The frost is the photograph's light, blurred in linear light; no tint, no white.
-A pointer clears it sooner, scrolling hurries it, and the visitor's hour changes
-behind it. When it has opened, the pane is removed and the photograph stands
-untouched. It stands down for reduced motion and reduced transparency. Live
-glass needs a pointer and a graphics card; phones, slow machines and pages
-without script get the same opening from two small stills and CSS.
-Do not add it to another page.
+Home only. Night (John, 2026-12-28, chosen over a warm and a blue direction). His
+test for it, and for every page: quiet luxury, dark ambition, controlled power.
+
+One black screen (`Stage.astro`, `src/scripts/stage.ts`). The photograph taken
+nearest the visitor's own minute comes up by its own light, a lamp from its
+middle, a cloud from its brightest edge, the dark around them last. Scrolling
+rolls the four bodies of work through the same way; where two meet, the brighter
+shows, as in one exposure. The halfway point of a join is a picture in its own
+right. Nothing is added to a photograph.
+
+- The index at the lower left says where you are. Point at a name and its
+  photograph comes at once; let go, and the page is where it was.
+- The menu does not leave while the opening is on screen, and stands in the same
+  place on every page.
+- `public/js/hour.js` picks the hour before the first picture is asked for, so
+  one photograph is fetched, not two. No script, no graphics card or less motion:
+  the same screen, standing still.
 
 ## Home
 
-Five sections, one thought each: the photograph, One light, the archive by its
+Five sections, one thought each: the opening, One light, the archive by its
 light, the work as findings, In Service. Say it with the picture first.
 
 - One light is a series, hung at one height. Prints arrive light first. The
@@ -196,11 +203,11 @@ buttons, and nothing said twice. So:
 
 ## One opening
 
-Adopted 2026-12-28 (`.opening` in `global.css`). Home, Photography, Work, About
-and Measured Light open the same way: the photograph runs to the top edge, the
+Adopted 2026-12-28 (`.opening` in `global.css`). Photography, Work, About and
+Measured Light open the same way: the photograph runs to the top edge, the
 menu rests on it, and the title stands in one place, one height, one foot. The
 foot keeps its room where a page has nothing to say there, so the title does not
-move from room to room. The frost stays Home's alone. A bright photograph gets
+move from room to room. A bright photograph gets
 shade under the menu (`.opening__shade`), never a wash. Beyond keeps its list; its
 line stands level with the last name and never moves.
 
