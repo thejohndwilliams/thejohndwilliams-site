@@ -179,14 +179,35 @@ describe('Astro Build', () => {
     }
   });
 
-  it('each case-study preview carries that page\'s own title (2026-11-25)', () => {
-    const og = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-og-images.mjs'), 'utf-8');
+  it('each link picture carries the words of its own page, in the site\'s own letters (2026-12-29)', () => {
+    const scripts = path.join(__dirname, '..', 'scripts');
+    const cards: { slug: string; hero: string; line: string }[] = JSON.parse(fs.readFileSync(path.join(scripts, 'og-cards.json'), 'utf-8'));
+    const type = JSON.parse(fs.readFileSync(path.join(scripts, 'og-type.json'), 'utf-8'));
+    for (const c of cards) expect(type.lines[c.line], `run scripts/og-type.py: ${c.line}`).toBeTruthy();
     for (const slug of ['enforcement-gates', 'agent-governance', 'verification-gate', 'signal-triage', 'figure-proof']) {
       const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'pages', 'work', `${slug}.astro`), 'utf-8');
-      const title = src.match(/const pageTitle = '([^']+)'/)?.[1];
-      expect(title, slug).toBeTruthy();
-      expect(og).toContain(`slug: '${slug}', hero: 'dscf0331', eyebrow: 'Case study', title: '${title}'`);
+      const card = cards.find((c) => c.slug === slug)!;
+      expect(card.line).toBe(src.match(/const pageTitle = '([^']+)'/)?.[1]);
+      expect(card.hero, `${slug} opens on another photograph`).toBe(src.match(/const HERO = '([^']+)'/)?.[1]);
     }
+    // Text would be set in whatever serif the build server has: DejaVu, live, unseen for months.
+    // Nothing is laid over the photograph, and none of it is cropped away.
+    const og = fs.readFileSync(path.join(scripts, 'build-og-images.mjs'), 'utf-8');
+    expect(og).not.toMatch(/<text|font-family|linearGradient|modulate|fit: 'cover'/);
+  });
+
+  it('Home names the site and About is the page about him, for search engines (2026-12-29)', () => {
+    const ld = (rel: string) => {
+      const html = fs.readFileSync(path.join(distDir, rel), 'utf-8');
+      return JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)![1]);
+    };
+    const [site, john] = ld('index.html')['@graph'];
+    expect(site).toMatchObject({ '@type': 'WebSite', name: 'John D. Williams', url: 'https://thejohndwilliams.com/' });
+    expect(john).toMatchObject({ '@type': 'Person', name: 'John D. Williams' });
+    const about = ld('about/index.html');
+    expect(about['@type']).toBe('ProfilePage');
+    expect(about.mainEntity['@id']).toBe(john['@id']);
+    expect(ld('work/index.html')['@id']).toBe(john['@id']);
   });
 
   it('LCP preload is AVIF-only and the shared CSS bundle ships as an external <link>', () => {
@@ -434,7 +455,7 @@ describe('SEO and Meta Tags', () => {
 
   it('contains the updated default meta description', () => {
     // 2026-11-24 cohesion pass: one positioning line across hero, meta and links.
-    expect(indexHtml).toContain('Operations, risk and controls; fine-art photography.');
+    expect(indexHtml).toContain('Operations and photographs, from Texas.');
     expect(indexHtml).not.toContain('threats on a network');
   });
 

@@ -1,0 +1,16 @@
+[
+  {"slug": "home", "hero": "img-6662-dunes", "line": "John D. Williams"},
+  {"slug": "photography", "hero": "img-1066", "line": "John D. Williams"},
+  {"slug": "work", "hero": "dsc-0014", "line": "John D. Williams"},
+  {"slug": "about", "hero": "7r50997", "line": "John D. Williams"},
+  {"slug": "black-sky", "hero": "7r52326", "line": "Black Sky"},
+  {"slug": "after-dark", "hero": "dscf0655", "line": "After Dark"},
+  {"slug": "noon-saga", "hero": "dscf0829-veranda", "line": "Noon, Saga"},
+  {"slug": "elephant-ear", "hero": "dscf0173", "line": "Elephant Ear"},
+  {"slug": "enforcement-gates", "hero": "dsc-0131", "line": "Precision-Gated Enforcement"},
+  {"slug": "agent-governance", "hero": "img-7610-enhanced-sr", "line": "Human Oversight for a Multi-Agent System"},
+  {"slug": "verification-gate", "hero": "dsc-0101", "line": "Adversarial Verification for AI Claims"},
+  {"slug": "signal-triage", "hero": "gv-1fd48bd9", "line": "Public-Signal Triage and Outage Detection"},
+  {"slug": "figure-proof", "hero": "img-3094", "line": "Figures That Carry Their Proof"},
+  {"slug": "public-ledger", "hero": "dscf1022", "line": "The Public Ledger"}
+]

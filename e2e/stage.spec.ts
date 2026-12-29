@@ -15,7 +15,7 @@ test('opens on the photograph of the hour, and fetches no other hour', async ({ 
   await expect.poll(() => page.locator('#hour-img').evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('dscf1192');
   expect(asked[0]).toContain('dscf1192');
   expect(asked.filter((u) => u.includes('dscf1192'))).toHaveLength(1);
-  for (const other of ['dscf0458', '7r51155', '7r51789', 'dscf1088', 'dscf0985']) expect(asked.join(' ')).not.toContain(other);
+  for (const other of ['dscf0458', '7r51718', '7r51789', 'dscf1088', 'dscf0985']) expect(asked.join(' ')).not.toContain(other);
 });
 
 test('scrolling rolls the rooms through, and the menu stays', async ({ page }) => {

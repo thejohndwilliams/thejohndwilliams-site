@@ -2,27 +2,21 @@
 /**
  * build-og-images.mjs
  *
- * Per-photo Open Graph image generator (Tier 2 item 3).
+ * The picture that arrives with a link: 1200 x 630 JPEG, one per photograph
+ * (dist/og/photography/<file>.jpg) and one per page (dist/og/pages/<slug>.jpg).
  *
- * Reads categories from src/data/photography.ts, iterates every canonical
- * slug (first-seen-wins — matches the /photography/[slug] routing contract),
- * composites the hero WebP under an SVG overlay (category eyebrow + title +
- * site mark on a graded dark vignette), and writes a 1200×630 JPEG to
- * dist/og/photography/<file>.jpg. Also renders four page-level OG images
- * (home / photography / work / about) to dist/og/pages/<slug>.jpg so the
- * top-level pages get the same JPEG floor-compatibility as photo unfurls.
+ * Redrawn 2026-12-29 as a plate. The photograph is shown whole, on the site's
+ * black, with nothing laid over it. A page's card carries one line beneath it;
+ * a photograph's card carries none, because every service prints the title
+ * under the picture already. What it replaced: a grey scrim across half of
+ * every photograph, a crop that cut the subject out of some of them, and
+ * letters set in whatever serif the build server had (DejaVu, live, unseen).
  *
- * Why 1200×630 JPEG and not 2400×1600 WebP:
- *   - 1200×630 is the Twitter / Facebook / LinkedIn / Slack / iMessage
- *     canonical OG ratio. Larger assets are server-downscaled (wasted bytes)
- *     or rejected outright.
- *   - LinkedIn and some Messages builds still do not render WebP in link
- *     unfurls. JPEG is the floor-compatible format. Quality 85 + mozjpeg
- *     keeps each file ~75–120 KB.
+ * So the letters are never text here. scripts/og-type.py draws them from the
+ * site's own EB Garamond and commits the outlines to og-type.json; add or
+ * change a card in og-cards.json, then run it again.
  *
- * Dependency footprint: sharp only (already a devDependency). No Satori,
- * no @resvg/resvg-js, no headless browser. The SVG overlay is rendered
- * directly by libvips via sharp.composite().
+ * JPEG because LinkedIn and some Messages builds do not show WebP. sharp only.
  */
 
 import sharp from 'sharp';
@@ -40,7 +34,7 @@ const PAGES_OUT_DIR = path.join(ROOT, 'dist/og/pages');
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
-const JPEG_QUALITY = 85;
+const JPEG_QUALITY = 88;
 
 /**
  * Parse photography.ts without importing it (avoids a ts-node / tsc
@@ -81,235 +75,49 @@ async function parsePhotographyManifest() {
   return photos;
 }
 
-/**
- * XML-escape a string for safe embedding in SVG text nodes.
- * Curly quotes, em-dashes, and ampersands in alt text would otherwise
- * break the overlay SVG.
- */
-function xmlEscape(s) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+const CARDS = JSON.parse(await fs.readFile(path.join(__dirname, 'og-cards.json'), 'utf8'));
+const TYPE = JSON.parse(await fs.readFile(path.join(__dirname, 'og-type.json'), 'utf8'));
+
+const GROUND = '#000000';
+const INK = '#f4eade';
+const MARGIN = 36;      // black around the photograph
+const LINE_SIZE = 54;   // 13 px on a phone, where a card is about 300 px wide
+const LINE_BASE = 588;  // baseline of the line under it
+const PLATE_H = 484;    // height left for the photograph when a line follows
+
+/** One centred line, as outlines. */
+function lineSvg(text) {
+  const glyphs = TYPE.lines[text];
+  if (!glyphs) throw new Error(`No outlines for "${text}". Run scripts/og-type.py.`);
+  const k = LINE_SIZE / TYPE.upem;
+  const x = (OG_WIDTH - glyphs.w * k) / 2;
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}">` +
+    `<path transform="translate(${x} ${LINE_BASE}) scale(${k})" d="${glyphs.d}" fill="${INK}"/></svg>`,
+  );
 }
 
-/**
- * Wrap a title to fit the OG canvas at ~52px serif.
- * Rough heuristic: ~22 chars per line at this weight/size.
- * Max 2 lines; truncate with ellipsis if longer.
- */
-function wrapTitle(title, maxCharsPerLine = 28, maxLines = 2) {
-  const words = title.split(/\s+/);
-  const lines = [];
-  let current = '';
-  for (const w of words) {
-    const next = current ? current + ' ' + w : w;
-    if (next.length > maxCharsPerLine && current) {
-      lines.push(current);
-      current = w;
-      if (lines.length === maxLines) break;
-    } else {
-      current = next;
-    }
-  }
-  if (current && lines.length < maxLines) lines.push(current);
-  if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) {
-    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…';
-  }
-  return lines;
-}
-
-/**
- * Build the SVG overlay for a given photograph.
- *
- * Design:
- *   - Left-side dark gradient scrim so text is legible regardless of
- *     how bright the underlying photo is at that region.
- *   - Hairline rule above the eyebrow (same 1px discipline as site nav).
- *     Palette: gold went first (2026-07-01), then navy-hour (2026-07-28,
- *     "Nix it for continuity"). This file kept the navy until 2026-11-25
- *     because the palette lock only read stylesheets. Rule and eyebrow are
- *     the site's dim cream now; hierarchy is brightness, never hue.
- *   - Eyebrow: category name, IBM Plex Sans fallback, letterspaced uppercase.
- *   - Title: alt text in EB Garamond fallback (Libre Baskerville is
- *     deprecated), display serif, tight.
- *   - Site mark bottom-left: thejohndwilliams.com in muted cream.
- *
- * Font fallback: libvips/librsvg will substitute a generic serif and
- * sans-serif if the specific families aren't installed on the build
- * machine. Cloudflare Pages build image has DejaVu family which
- * matches close enough for OG unfurls — these are marketing surfaces,
- * not pixel-perfect body copy.
- */
-function buildOverlaySvg({ title, categoryName }) {
-  const titleLines = wrapTitle(title);
-  const titleLineHeight = 62;
-  const titleFontSize = 52;
-
-  // Title Y anchor — start from bottom, stack upward.
-  const titleBaselineBottom = 420;
-  const firstLineY = titleBaselineBottom - (titleLines.length - 1) * titleLineHeight;
-
-  const eyebrowY = firstLineY - titleFontSize - 24;
-  const ruleY = eyebrowY - 32;
-
-  const eyebrow = xmlEscape(categoryName.toUpperCase());
-  const escapedLines = titleLines.map(xmlEscape);
-  const siteMark = 'THEJOHNDWILLIAMS.COM';
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">
-  <defs>
-    <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0a0a0a" stop-opacity="0.92"/>
-      <stop offset="0.45" stop-color="#0a0a0a" stop-opacity="0.70"/>
-      <stop offset="0.75" stop-color="#0a0a0a" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a0a0a" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0.7"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Left scrim for title legibility over any background -->
-  <rect x="0" y="0" width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="url(#scrim)"/>
-  <!-- Soft bottom vignette to seat the site mark -->
-  <rect x="0" y="${OG_HEIGHT - 180}" width="${OG_WIDTH}" height="180" fill="url(#bottomFade)"/>
-
-  <!-- Hairline rule, dim cream -->
-  <line x1="72" y1="${ruleY}" x2="168" y2="${ruleY}" stroke="#D8CFBF" stroke-opacity="0.7" stroke-width="1.5"/>
-
-  <!-- Category eyebrow (sans, uppercase, letterspaced) -->
-  <text x="72" y="${eyebrowY}"
-        fill="#D8CFBF"
-        font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif"
-        font-size="16"
-        font-weight="600"
-        letter-spacing="4.8">${eyebrow}</text>
-
-  <!-- Title (serif, display) -->
-  ${escapedLines
-    .map((line, i) => `
-  <text x="72" y="${firstLineY + i * titleLineHeight}"
-        fill="#FDFCFA"
-        font-family="'EB Garamond','Georgia',serif"
-        font-size="${titleFontSize}"
-        font-weight="400">${line}</text>`)
-    .join('')}
-
-  <!-- Site mark (bottom) -->
-  <text x="72" y="${OG_HEIGHT - 48}"
-        fill="#FDFCFA"
-        fill-opacity="0.78"
-        font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif"
-        font-size="14"
-        font-weight="500"
-        letter-spacing="3.2">${siteMark}</text>
-
-  <!-- Creator mark (bottom right) -->
-  <text x="${OG_WIDTH - 72}" y="${OG_HEIGHT - 48}"
-        fill="#FDFCFA"
-        fill-opacity="0.55"
-        font-family="'EB Garamond','Georgia',serif"
-        font-size="14"
-        font-style="italic"
-        text-anchor="end">John D. Williams</text>
-</svg>`;
-}
-
-/**
- * Render one OG image.
- *
- * Pipeline:
- *   1. Resize hero WebP → 1200×630 cover (attention-cropped to center).
- *   2. Slight darken to give the overlay text a fighting chance.
- *   3. Composite SVG overlay on top.
- *   4. Flatten + JPEG encode (mozjpeg, quality 85, progressive).
- */
-async function renderOg({ file, alt, categoryName }) {
-  const heroPath = path.join(HERO_DIR, `${file}.webp`);
-  const outPath = path.join(OUT_DIR, `${file}.jpg`);
-
-  if (!existsSync(heroPath)) {
-    throw new Error(`Missing hero source: ${heroPath}`);
-  }
-
-  const overlaySvg = buildOverlaySvg({ title: alt, categoryName });
-  const overlayBuffer = Buffer.from(overlaySvg);
-
-  await sharp(heroPath)
-    .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'attention' })
-    .modulate({ brightness: 0.92 })
-    .composite([{ input: overlayBuffer, top: 0, left: 0 }])
-    .flatten({ background: '#0a0a0a' })
-    .jpeg({
-      quality: JPEG_QUALITY,
-      mozjpeg: true,
-      progressive: true,
-      chromaSubsampling: '4:2:0',
-    })
+/** The photograph whole, on black, with or without a line beneath it. */
+async function renderPlate({ file, line, outPath }) {
+  const source = path.join(HERO_DIR, `${file}.webp`);
+  if (!existsSync(source)) throw new Error(`Missing hero source: ${source}`);
+  const { data, info } = await sharp(source)
+    .resize(OG_WIDTH - MARGIN * 2, line ? PLATE_H : OG_HEIGHT - MARGIN * 2, { fit: 'inside', withoutEnlargement: true })
+    .toBuffer({ resolveWithObject: true });
+  const layers = [{
+    input: data,
+    left: Math.round((OG_WIDTH - info.width) / 2),
+    top: line ? MARGIN : Math.round((OG_HEIGHT - info.height) / 2),
+  }];
+  if (line) layers.push({ input: lineSvg(line), left: 0, top: 0 });
+  await sharp({ create: { width: OG_WIDTH, height: OG_HEIGHT, channels: 3, background: GROUND } })
+    .composite(layers)
+    .jpeg({ quality: JPEG_QUALITY, mozjpeg: true, progressive: true, chromaSubsampling: '4:4:4' })
     .toFile(outPath);
-
-  return outPath;
 }
 
-/**
- * Page-level OG images (home, photography, work, about).
- *
- * Same overlay + pipeline as photo OGs; the eyebrow carries the page's
- * on-site register word instead of a photo category. Referenced from the
- * top-level pages' BaseLayout ogImage props. Rationale: LinkedIn and some
- * Messages builds do not render WebP unfurls, and the 2400×1600 heroes the
- * pages previously pointed at are oversized for every unfurl surface.
- */
-const PAGES = [
-  { slug: 'home', hero: '7r52326', eyebrow: 'Making visible', title: 'John D. Williams' },
-  { slug: 'photography', hero: 'img-1066', eyebrow: 'Noticing', title: 'Photography' },
-  { slug: 'black-sky', hero: '7r52326', eyebrow: 'Texas', title: 'Black Sky' },
-  { slug: 'after-dark', hero: 'dscf0655', eyebrow: 'Tokyo and Kyoto', title: 'After Dark' },
-  { slug: 'noon-saga', hero: 'dscf0829-veranda', eyebrow: 'Kyoto', title: 'Noon, Saga' },
-  { slug: 'elephant-ear', hero: 'dscf0173', eyebrow: 'Texas', title: 'Elephant Ear' },
-  { slug: 'work', hero: 'dsc-0014', eyebrow: 'Building', title: 'Selected Work' },
-  { slug: 'about', hero: 'john-portrait-bw', eyebrow: 'Making visible', title: 'About' },
-  // Case studies (2026-11-25): each shared link names its own work instead
-  // of the generic Work card. Same backdrop as Work, so the set reads as one.
-  // Titles must match each page's pageTitle (locked in build.test).
-  { slug: 'enforcement-gates', hero: 'dscf0331', eyebrow: 'Case study', title: 'Precision-Gated Enforcement' },
-  { slug: 'agent-governance', hero: 'dscf0331', eyebrow: 'Case study', title: 'Human Oversight for a Multi-Agent System' },
-  { slug: 'verification-gate', hero: 'dscf0331', eyebrow: 'Case study', title: 'Adversarial Verification for AI Claims' },
-  { slug: 'signal-triage', hero: 'dscf0331', eyebrow: 'Case study', title: 'Public-Signal Triage and Outage Detection' },
-  { slug: 'figure-proof', hero: 'dscf0331', eyebrow: 'Case study', title: 'Figures That Carry Their Proof' },
-  { slug: 'public-ledger', hero: 'dscf0331', eyebrow: 'Case study', title: 'The Public Ledger' },
-];
-
-async function renderPageOg({ slug, hero, eyebrow, title }) {
-  const heroPath = path.join(HERO_DIR, `${hero}.webp`);
-  const outPath = path.join(PAGES_OUT_DIR, `${slug}.jpg`);
-
-  if (!existsSync(heroPath)) {
-    throw new Error(`Missing page hero source: ${heroPath}`);
-  }
-
-  const overlayBuffer = Buffer.from(buildOverlaySvg({ title, categoryName: eyebrow }));
-
-  await sharp(heroPath)
-    .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'attention' })
-    .modulate({ brightness: 0.92 })
-    .composite([{ input: overlayBuffer, top: 0, left: 0 }])
-    .flatten({ background: '#0a0a0a' })
-    .jpeg({
-      quality: JPEG_QUALITY,
-      mozjpeg: true,
-      progressive: true,
-      chromaSubsampling: '4:2:0',
-    })
-    .toFile(outPath);
-
-  return outPath;
-}
+const renderOg = ({ file }) => renderPlate({ file, outPath: path.join(OUT_DIR, `${file}.jpg`) });
+const renderPageOg = ({ slug, hero, line }) => renderPlate({ file: hero, line, outPath: path.join(PAGES_OUT_DIR, `${slug}.jpg`) });
 
 async function main() {
   const t0 = Date.now();
@@ -317,10 +125,10 @@ async function main() {
   await fs.mkdir(OUT_DIR, { recursive: true });
   await fs.mkdir(PAGES_OUT_DIR, { recursive: true });
 
-  for (const page of PAGES) {
+  for (const page of CARDS) {
     await renderPageOg(page);
   }
-  console.log(`[og] ✓ wrote ${PAGES.length} page OG images → ${path.relative(ROOT, PAGES_OUT_DIR)}/`);
+  console.log(`[og] ✓ wrote ${CARDS.length} page OG images → ${path.relative(ROOT, PAGES_OUT_DIR)}/`);
 
   const photos = await parsePhotographyManifest();
   if (photos.length === 0) {
