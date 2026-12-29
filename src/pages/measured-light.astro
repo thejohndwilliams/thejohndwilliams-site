@@ -172,8 +172,8 @@ const jsonLd = {
       <figure class="ml-band" data-ml-band data-kind="light">
         <div class="ml-band__strip">
           <picture>
-            <source type="image/avif" srcset="/images/measured-light/band-3.avif" />
-            <img src="/images/measured-light/band-3.webp" width={N * zoneData.sliceWidth} height={zoneData.bandHeight} alt={`A center slice of each of the ${N} photographs in the archive, ordered from darkest to lightest.`} loading="lazy" decoding="async" />
+            <source type="image/avif" srcset="/images/measured-light/band-4.avif" />
+            <img src="/images/measured-light/band-4.webp" width={N * zoneData.sliceWidth} height={zoneData.bandHeight} alt={`A center slice of each of the ${N} photographs in the archive, ordered from darkest to lightest.`} loading="lazy" decoding="async" />
           </picture>
           <span class="ml-band__mark" aria-hidden="true" data-ml-mark style={`--i:${medianIndex};--n:${N}`}></span>
           <input type="range" class="ml-band__range" min="0" max={N - 1} step="1" value={medianIndex} aria-label="Position in the archive, darkest to lightest" data-ml-range hidden />
@@ -199,8 +199,8 @@ const jsonLd = {
       <div class="ml-pair">
       <figure class="ml-map">
         <picture>
-          <source type="image/avif" srcset="/images/measured-light/lightmap-3.avif" />
-          <img src="/images/measured-light/lightmap-3.webp" width="800" height="800" alt={`The highlights of ${lm.photographs} photographs laid over one another: a pale band across the upper middle of the frame above a darker lower third.`} loading="lazy" decoding="async" />
+          <source type="image/avif" srcset="/images/measured-light/lightmap-4.avif" />
+          <img src="/images/measured-light/lightmap-4.webp" width="800" height="800" alt={`The highlights of ${lm.photographs} photographs laid over one another: a pale band across the upper middle of the frame above a darker lower third.`} loading="lazy" decoding="async" />
         </picture>
         <figcaption class="ml-map__cap">{lm.photographs} photographs, each stretched to a square so a position means the same part of every frame.</figcaption>
       </figure>
@@ -221,8 +221,8 @@ const jsonLd = {
       <figure class="ml-band ml-band--split" data-ml-band data-kind="split" data-order={JSON.stringify(sp.order)}>
         <div class="ml-band__strip">
           <picture>
-            <source type="image/avif" srcset="/images/measured-light/split-3.avif" />
-            <img src="/images/measured-light/split-3.webp" width={sp.order.length * zoneData.sliceWidth} height={sp.bandHeight} alt={`The light color above the shadow color of ${sp.measured} photographs, ordered from cool light over warm shadows to warm light over cool shadows.`} loading="lazy" decoding="async" />
+            <source type="image/avif" srcset="/images/measured-light/split-4.avif" />
+            <img src="/images/measured-light/split-4.webp" width={sp.order.length * zoneData.sliceWidth} height={sp.bandHeight} alt={`The light color above the shadow color of ${sp.measured} photographs, ordered from cool light over warm shadows to warm light over cool shadows.`} loading="lazy" decoding="async" />
           </picture>
           <span class="ml-band__mark" aria-hidden="true" data-ml-mark style={`--i:${splitIndex};--n:${sp.order.length}`}></span>
           <input type="range" class="ml-band__range" min="0" max={sp.order.length - 1} step="1" value={splitIndex} aria-label="Position in the archive, coolest light to warmest" data-ml-range hidden />

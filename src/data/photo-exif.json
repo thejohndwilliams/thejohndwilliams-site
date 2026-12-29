@@ -2925,5 +2925,156 @@
     "iso": 100,
     "focalLength": "70mm",
     "captureDate": "2025-07-27"
+  },
+  "7r51718": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/4",
+    "shutter": "1/160s",
+    "iso": 1000,
+    "focalLength": "40mm",
+    "captureDate": "2024-08-26"
+  },
+  "dscf0141": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/4.5",
+    "shutter": "1/250s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-21"
+  },
+  "dscf0144": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/3.2",
+    "shutter": "1/150s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-21"
+  },
+  "dscf1617": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2.5",
+    "shutter": "1/90s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2026-01-24"
+  },
+  "dscf0173": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/4.5",
+    "shutter": "1/340s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-21"
+  },
+  "dscf0174": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/5",
+    "shutter": "1/450s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-21"
+  },
+  "dscf1639": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2",
+    "shutter": "1/35s",
+    "iso": 160,
+    "focalLength": "23mm",
+    "captureDate": "2026-01-24"
+  },
+  "7r51018-enhanced-sr": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/2.8",
+    "shutter": "1/80s",
+    "iso": 8000,
+    "focalLength": "70mm",
+    "captureDate": "2023-08-20"
+  },
+  "7r51021": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/2.8",
+    "shutter": "1/125s",
+    "iso": 12800,
+    "focalLength": "70mm",
+    "captureDate": "2023-08-20"
+  },
+  "7r51024-enhanced-sr": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/2.8",
+    "shutter": "1/60s",
+    "iso": 8000,
+    "focalLength": "29mm",
+    "captureDate": "2023-08-20"
+  },
+  "7r51025-enhanced-sr": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/2.8",
+    "shutter": "1/60s",
+    "iso": 6400,
+    "focalLength": "29mm",
+    "captureDate": "2023-08-20"
+  },
+  "dscf0246": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2",
+    "shutter": "1/40s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-28"
+  },
+  "dscf0252": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2",
+    "shutter": "1/35s",
+    "iso": 320,
+    "focalLength": "23mm",
+    "captureDate": "2025-09-28"
+  },
+  "dscf0458": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2",
+    "shutter": "1/35s",
+    "iso": 640,
+    "focalLength": "23mm",
+    "captureDate": "2025-10-09"
+  },
+  "7r51155": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/2.8",
+    "shutter": "1/8000s",
+    "iso": 64,
+    "focalLength": "48mm",
+    "captureDate": "2023-10-14"
+  },
+  "7r51789": {
+    "camera": "SONY ILCE-7RM5",
+    "lens": "24-70mm F2.8 DG DN | Art 019",
+    "aperture": "f/4.5",
+    "shutter": "1/250s",
+    "iso": 100,
+    "focalLength": "26mm",
+    "captureDate": "2024-09-15"
+  },
+  "dscf1088": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/3.6",
+    "shutter": "1/210s",
+    "iso": 125,
+    "focalLength": "23mm",
+    "captureDate": "2025-10-12"
+  },
+  "dscf1327": {
+    "camera": "FUJIFILM X100VI",
+    "aperture": "f/2",
+    "shutter": "1/35s",
+    "iso": 640,
+    "focalLength": "23mm",
+    "captureDate": "2025-10-13"
   }
 }

@@ -12,11 +12,12 @@ This is a canonical, self-authored brief for AI agents summarizing John D. Willi
 - The site itself is part of the work: a dark, quiet register built from graded light rather than applied darkness; ink and ivory, no metallic ornament; the photograph is the only decoration.
 
 ## Pages
-- [Home](https://thejohndwilliams.com/): overview of the work.
-- [Photography](https://thejohndwilliams.com/photography/): three bodies of work, and a few photographs that stand alone.
+- [Home](https://thejohndwilliams.com/): opens on the photograph taken nearest the visitor's own time of day; an overview of the work.
+- [Photography](https://thejohndwilliams.com/photography/): four bodies of work, and a few photographs that stand alone.
   - [Black Sky](https://thejohndwilliams.com/photography/black-sky/): thirteen photographs of clouds, Texas, July to October 2025. Taken in daylight; the sky is printed black.
   - [After Dark](https://thejohndwilliams.com/photography/after-dark/): twenty-four photographs, Tokyo and Kyoto, October 2025, in the order of the clock.
-  - [Noon, Saga](https://thejohndwilliams.com/photography/noon-saga/): six photographs, a temple in Kyoto, October 11, 2025, 12:23 to 1:01 pm.
+  - [Noon, Saga](https://thejohndwilliams.com/photography/noon-saga/): six photographs, Rokuoin temple, Kyoto, October 11, 2025, 12:23 to 1:01 pm.
+  - [Elephant Ear](https://thejohndwilliams.com/photography/elephant-ear/): sixteen photographs of the leaves of one kind of garden plant, Texas, August 2023 to January 2026, in the order of the clock.
 - [The archive](https://thejohndwilliams.com/photography/archive/): every photograph on the site, by color, by light and by subject.
 - [Work](https://thejohndwilliams.com/work): case studies in controls, evidence and automated decisions; MBA coursework; the experience record.
   - [The Public Ledger](https://thejohndwilliams.com/work/public-ledger/): a clean-room ledger of public vulnerability signals from NVD, CISA KEV and FIRST EPSS, held as a static snapshot.

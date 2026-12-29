@@ -1,5 +1,6 @@
-// Home hero: the midday photograph stays the first paint. A wide viewport
-// dissolves once to the local hour. Phones and reduced motion do not.
+// Home hero: 7r52326 (1:35 pm) stays the first paint. The page dissolves once
+// to the photograph taken nearest the visitor's own minute, on phones too
+// (2026-12-28, src/data/hours.ts). Reduced motion does not.
 import { test, expect, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 import sharp from 'sharp';
@@ -7,9 +8,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const MIDDAY = '/images/photography/hero/7r52326.webp';
-const DAWN = '/images/photography/hero/img-3058.webp';
-const GOLDEN = '/images/photography/hero/img-6552.webp';
-const NIGHT = '/images/photography/hero/7r52268.webp';
+const MORNING = '/images/photography/hero/dscf1192-wide.webp';
+const SUNSET = '/images/photography/hero/dscf1088.webp';
+const NIGHT = '/images/photography/hero/dscf0985-wide.webp';
 
 // Baseline hard cut on this machine: mean channel delta 52.7 across 96ms
 // (about 55 per 100ms). A full midday-to-night crop differs by about 119.
@@ -32,9 +33,10 @@ function meanDelta(a: Buffer, b: Buffer): number {
   return sum / (n * 3);
 }
 
-async function pinHour(page: Page, hour: number) {
-  await page.addInitScript((h) => {
-    Date.prototype.getHours = function () { return h as number; };
+async function pinHour(page: Page, hour: number, minute = 0) {
+  await page.addInitScript(([h, m]) => {
+    Date.prototype.getHours = function () { return h; };
+    Date.prototype.getMinutes = function () { return m; };
     const w = window as Window & { __xfade?: number; __lcp?: { url: string; t: number }[] };
     w.__xfade = 0;
     w.__lcp = [];
@@ -61,7 +63,7 @@ async function pinHour(page: Page, hour: number) {
     const start = () => mo.observe(document.documentElement, { childList: true, subtree: true });
     if (document.documentElement) start();
     else document.addEventListener('DOMContentLoaded', start, { once: true });
-  }, hour);
+  }, [hour, minute]);
 }
 
 async function heroClip(page: Page) {
@@ -135,31 +137,32 @@ async function wide(page: Page) {
 }
 
 test.describe('time-of-day hero crossfade', () => {
-  test('dawn dissolves once to img-3058', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'iphone', 'phones keep the portrait midday frame');
+  test('eight in the morning dissolves once to the chair', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'iphone', 'the phone has its own test');
     await wide(page);
     await pinHour(page, 8);
     await page.goto('/');
     await expect(page.locator('.hero-xfade')).toHaveCount(1, { timeout: 8000 });
-    await expect(page.locator('#hero-img')).toHaveAttribute('src', DAWN, { timeout: 8000 });
+    await expect(page.locator('#hero-img')).toHaveAttribute('src', MORNING, { timeout: 8000 });
     await expect(page.locator('.hero-xfade')).toHaveCount(0);
     expect(await page.evaluate(() => (window as Window & { __xfade?: number }).__xfade)).toBe(1);
     expect(await page.locator('#hero-img').getAttribute('style')).toBeNull();
   });
 
-  test('midday never swaps', async ({ page }, testInfo) => {
+  test('half past one never swaps', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'iphone', 'covered by the narrow viewport test');
     await wide(page);
-    await pinHour(page, 13);
+    await pinHour(page, 13, 30);
     await page.goto('/');
     await page.waitForTimeout(3500);
     await expect(page.locator('#hero-img')).toHaveAttribute('src', MIDDAY);
+    await expect(page.locator('#hero-hour')).toHaveText('1:35 pm, Texas');
     await expect(page.locator('.hero-xfade')).toHaveCount(0);
     expect(await page.evaluate(() => (window as Window & { __xfade?: number }).__xfade || 0)).toBe(0);
   });
 
-  test('golden dissolves once to img-6552', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'iphone', 'phones keep the portrait midday frame');
+  test('five in the evening dissolves once to the sunset, and the line says so', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'iphone', 'the phone has its own test');
     await wide(page);
     await pinHour(page, 17);
     await page.goto('/');
@@ -167,16 +170,19 @@ test.describe('time-of-day hero crossfade', () => {
     expect(await page.locator('.hero-xfade').getAttribute('style')).toBeNull();
     expect(await page.locator('.hero-xfade').getAttribute('alt')).toBe('');
     await expect(page.locator('.hero-xfade')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('#hero-img')).toHaveAttribute('src', GOLDEN, { timeout: 8000 });
+    await expect(page.locator('#hero-img')).toHaveAttribute('src', SUNSET, { timeout: 8000 });
+    await expect(page.locator('#hero-hour')).toHaveText('5:24 pm, Kyoto');
+    await expect(page.locator('#hero-hour')).toHaveAttribute('href', '/photography/dscf1088/');
+    await expect(page.locator('#hero-img')).toHaveAttribute('alt', 'Sunset from Kyoto Tower');
     await expect(page.locator('.hero-xfade')).toHaveCount(0);
     expect(await page.evaluate(() => (window as Window & { __xfade?: number }).__xfade)).toBe(1);
     expect(await page.locator('#hero-img').getAttribute('style')).toBeNull();
   });
 
   test('night dissolves once and adjacent frames do not jump', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'iphone', 'phones keep the portrait midday frame');
+    test.skip(testInfo.project.name === 'iphone', 'the phone has its own test');
     await wide(page);
-    await pinHour(page, 22);
+    await pinHour(page, 23);
     await page.goto('/');
     const frames = testInfo.project.name === 'chromium' ? await sampleUntilNight(page, 8000) : null;
     if (!frames) {
@@ -232,7 +238,7 @@ test.describe('time-of-day hero crossfade', () => {
     test.skip(testInfo.project.name !== 'chromium', 'CDP network emulation is chromium');
     test.setTimeout(90000);
     await wide(page);
-    await pinHour(page, 22);
+    await pinHour(page, 23);
     const client = await page.context().newCDPSession(page);
     await client.send('Network.enable');
     await client.send('Network.emulateNetworkConditions', {
@@ -256,14 +262,26 @@ test.describe('time-of-day hero crossfade', () => {
     }
   });
 
-  test('narrow viewports do not swap', async ({ page }) => {
+  test('a phone opens on its hour too, with its own crop', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await pinHour(page, 22);
+    await pinHour(page, 22, 50);
     await page.goto('/');
-    await page.waitForTimeout(2500);
-    await expect(page.locator('#hero-img')).toHaveAttribute('src', MIDDAY);
+    await expect(page.locator('#hero-img')).toHaveAttribute('src', NIGHT, { timeout: 8000 });
     await expect(page.locator('.hero-xfade')).toHaveCount(0);
-    expect(await page.evaluate(() => (window as Window & { __xfade?: number }).__xfade || 0)).toBe(0);
+    await expect(page.locator('.hero-frost')).toHaveCount(0, { timeout: 8000 });
+    expect(await page.locator('#hero-img').evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(/\/portrait\/dscf0985\.(avif|webp)$/);
+    await expect(page.locator('#hero-hour')).toHaveText('11:05 pm, Kyoto');
+    expect(await page.evaluate(() => (window as Window & { __xfade?: number }).__xfade || 0)).toBe(1);
+  });
+
+  test('the first photograph stays when the hour cannot be fetched', async ({ page }) => {
+    await page.route(/dscf0985/, (route) => route.abort());
+    await pinHour(page, 23);
+    await page.goto('/');
+    await expect(page.locator('.hero-frost')).toHaveCount(0, { timeout: 12000 });
+    await expect(page.locator('#hero-img')).toHaveAttribute('src', MIDDAY);
+    await expect(page.locator('#hero-hour')).toHaveText('1:35 pm, Texas');
+    await expect(page.locator('#hero-hour')).toHaveCSS('opacity', '1');
   });
 
   test.describe('reduced motion', () => {
@@ -272,7 +290,7 @@ test.describe('time-of-day hero crossfade', () => {
     test('does not create a fade layer', async ({ page }) => {
       await wide(page);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await pinHour(page, 22);
+      await pinHour(page, 23);
       await page.goto('/');
       expect(await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
       await page.waitForTimeout(2500);
@@ -284,9 +302,9 @@ test.describe('time-of-day hero crossfade', () => {
   });
 
   test('return to Home does not paint the midday hero', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'iphone', 'phones do not swap, so return stays midday');
+    test.skip(testInfo.project.name === 'iphone', 'covered by the wide projects');
     await wide(page);
-    await pinHour(page, 22);
+    await pinHour(page, 23);
     await page.goto('/');
     await expect(page.locator('#hero-img')).toHaveAttribute('src', NIGHT, { timeout: 8000 });
     await expect(page.locator('.hero-xfade')).toHaveCount(0);
@@ -320,11 +338,11 @@ test.describe('time-of-day hero crossfade', () => {
       const w = window as Window & { __incoming?: string; __srcs?: string[] };
       return { incoming: w.__incoming || '', srcs: w.__srcs || [] };
     });
-    expect(seen.incoming).toContain('7r52268');
+    expect(seen.incoming).toContain('dscf0985');
     expect(seen.incoming).not.toContain('7r52326');
     for (const src of seen.srcs) {
       expect(src).not.toContain('7r52326');
-      expect(src).toContain('7r52268');
+      expect(src).toContain('dscf0985');
     }
   });
 });

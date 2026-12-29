@@ -38,8 +38,7 @@ describe('phase 2 motion runtime', () => {
     expect(home).toContain('id="hero-img"');
     expect(home).toContain('hero-xfade');
     expect(home).toContain('prefersReducedMotion');
-    expect(home).toContain('data-dawn=');
-    expect(home).toContain('data-night=');
+    expect(home).toContain('data-hours=');
   });
 
   it('places dither on beyond, measured-light, and dark seams, never as a photo wash', () => {

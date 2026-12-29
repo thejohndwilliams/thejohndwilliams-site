@@ -1,10 +1,10 @@
 ---
-// The front room (John, 2026-12-28): three bodies of work, then the few
+// The front room (John, 2026-12-28): four bodies of work, then the few
 // photographs that stand alone, on black. The archive is one step behind. The
 // choices are in src/data/bodies.ts and src/data/front-room.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hang from '../../components/Hang.astro';
-import { BODIES } from '../../data/bodies';
+import { BODIES, years } from '../../data/bodies';
 import { FRONT_ROOM } from '../../data/front-room';
 import { getPhotoBySlug, totalImages } from '../../data/photography';
 import zones from '../../data/zones.json';
@@ -45,7 +45,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Photography"
-  description="Photographs by John D. Williams: three bodies of work, a few photographs that stand alone, and the archive behind them."
+  description="Photographs by John D. Williams: four bodies of work, a few photographs that stand alone, and the archive behind them."
   ogImage="/og/pages/photography.jpg"
   ogImageWidth={1200}
   ogImageHeight={630}
@@ -87,7 +87,7 @@ const jsonLd = {
     <Hang
       doors
       rows={BODIES.map((b) => ({ hang: 'full', files: [b.opens] }))}
-      caption={(file) => { const b = bodyAt(file); return { name: b.title, sub: `${b.place}, 2025`, count: b.plates.length }; }}
+      caption={(file) => { const b = bodyAt(file); return { name: b.title, sub: `${b.place}, ${years(b)}`, count: b.plates.length }; }}
       link={(file) => { const b = bodyAt(file); return { href: `/photography/${b.slug}/`, label: `${b.title}, ${b.plates.length} photographs` }; }}
     />
     <Hang rows={FRONT_ROOM} />

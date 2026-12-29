@@ -1,13 +1,13 @@
 /**
  * The bodies of work (John, 2026-12-28, roadmap 2): photographs that belong
- * together, with a name, a place and a date. Three to begin with. Every
+ * together, with a name, a place and a date. Four so far. Every
  * photograph carries the minute it was taken, and a body hangs in the order of
  * the clock, whatever the day; the first photograph opens the page and is not
  * hung twice.
  *
  * Times are local to the place. The camera stayed on Texas time in Japan; the
  * fourteen hours were added and checked against his telephone's own record.
- * "Saga" is the district; the name of the temple is John's to give.
+ * "Saga" is the district; the temple is Rokuoin (John, 2026-12-28).
  */
 import type { FrontRow } from './front-room';
 
@@ -99,7 +99,7 @@ export const BODIES: Body[] = [
     title: 'Noon, Saga',
     place: 'Kyoto',
     when: 'October 11, 2025',
-    words: 'Thirty-eight minutes at a temple in Saga, on the west side of the city.',
+    words: 'Thirty-eight minutes at Rokuoin, a temple in Saga, on the west side of the city.',
     opens: 'dscf0829',
     plates: [
       { file: 'dscf0829', taken: '2025-10-11T12:23' },
@@ -111,6 +111,35 @@ export const BODIES: Body[] = [
     ],
     pairs: [['dscf0842', 'dscf0846']],
   },
+  {
+    slug: 'elephant-ear',
+    title: 'Elephant Ear',
+    place: 'Texas',
+    when: 'August 2023 to January 2026',
+    words: 'The leaf of a common garden plant, photographed after rain and in low sun.',
+    dated: true,
+    opens: 'dscf0173',
+    plates: [
+      { file: '7r51718', taken: '2024-08-26T11:09' },
+      { file: 'dscf0130', taken: '2025-09-21T11:46' },
+      { file: 'dscf0133', taken: '2025-09-21T11:47' },
+      { file: 'dscf0141', taken: '2025-09-21T12:09' },
+      { file: 'dscf0144', taken: '2025-09-21T12:10' },
+      { file: 'dscf0147', taken: '2025-09-21T12:11' },
+      // The camera was still on summer time that January: an hour comes off.
+      { file: 'dscf1617', taken: '2026-01-24T14:25' },
+      { file: 'dscf0173', taken: '2025-09-21T15:25' },
+      { file: 'dscf0174', taken: '2025-09-21T15:25' },
+      { file: 'dscf1639', taken: '2026-01-24T15:32' },
+      { file: '7r51018-enhanced-sr', taken: '2023-08-20T18:58' },
+      { file: '7r51021', taken: '2023-08-20T19:00' },
+      { file: '7r51024-enhanced-sr', taken: '2023-08-20T19:00' },
+      { file: '7r51025-enhanced-sr', taken: '2023-08-20T19:01' },
+      { file: 'dscf0246', taken: '2025-09-28T19:04' },
+      { file: 'dscf0252', taken: '2025-09-28T19:10' },
+    ],
+    pairs: [['dscf0130', 'dscf0133'], ['dscf0141', 'dscf0144'], ['dscf0147', 'dscf1617'], ['dscf0246', 'dscf0252']],
+  },
 ];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -121,6 +150,11 @@ export function clock(taken: string): string {
 }
 /** "August 2" */
 export const day = (taken: string): string => `${MONTHS[Number(taken.slice(5, 7)) - 1]} ${Number(taken.slice(8, 10))}`;
+/** "2025", or "2023 to 2026": the years a body was made in. */
+export function years(body: Body): string {
+  const y = body.plates.map((p) => p.taken.slice(0, 4)).sort();
+  return y[0] === y.at(-1) ? y[0] : `${y[0]} to ${y.at(-1)}`;
+}
 /** Minutes since noon, so an evening runs on through midnight into the morning. */
 export function minute(taken: string, from = 0): number {
   const [h, m] = taken.slice(11).split(':').map(Number);

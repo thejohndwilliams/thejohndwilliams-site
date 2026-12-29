@@ -552,7 +552,7 @@ describe('hazard locks: phase 3 continuity rail, gallery return memory, Connect 
   });
 
   it('the time-of-day hero includes the mid tier, and the four social links stand in the footer (2026-12-26)', () => {
-    expect(home).toContain('/images/photography/mid/${stem}.${ext}');
+    expect(home).toContain("['thumb', 'mid', 'gallery', 'hero']");
     const footer = readFileSync(join(SRC, 'components', 'Footer.astro'), 'utf8');
     expect(footer).toContain('socialLinks.map');
     expect(home).not.toContain('connectAvif');

@@ -219,7 +219,10 @@ async function openStill(host: HTMLElement, pane: HTMLElement, img: HTMLImageEle
   await img.decode().catch(() => {});
   if (signal.aborted) return;
   if (img.dataset.hour === 'pending') {
-    // The stills are of midday. Let them go, and the hour dissolve in the open.
+    // The stills are of the first photograph. They hold until the hour is
+    // here, then both dissolve together and the first is never seen sharp.
+    await until(img, 'hero-hour-ready', 2600, signal);
+    if (signal.aborted) return;
     host.classList.remove('is-frosted');
     pane.classList.add('is-early', 'is-open');
     window.setTimeout(gone, 1650);
