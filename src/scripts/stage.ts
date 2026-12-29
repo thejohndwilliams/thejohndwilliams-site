@@ -81,6 +81,8 @@ function init(): void {
   root.classList.add('is-followed');
 
   let raf = 0, begun = 0, last = 0, up = 0, lit = 0, pick = -1, sized = false;
+  // A computer that draws slowly gets fewer points while the light moves, and all of them once it rests.
+  let slow = 0, scale = 1, rested = false;
   const small = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }).getContext('2d', { willReadFrequently: true })!;
   /** Where the light begins: the brightest place once the photograph is seen small. */
   const heartOf = (img: HTMLImageElement) => {
@@ -123,8 +125,10 @@ function init(): void {
   };
   const frame = (time: number) => {
     raf = 0;
+    const gap = time - (last || time), dt = Math.min(64, gap);
+    slow = gap > 40 ? slow + 1 : 0;
+    if (slow > 2 && scale > 0.25) { scale /= 2; slow = 0; sized = false; }
     if (!sized) measure();
-    const dt = Math.min(64, time - (last || time));
     last = time;
     const r = root.getBoundingClientRect();
     if (r.bottom < 0) { last = 0; return; }
@@ -152,11 +156,15 @@ function init(): void {
       gl.uniform1f(u.heart, p.heart);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     });
-    if (!still) kick(); else last = 0;
+    if (rested === still || scale === 1) { if (!still) kick(); else last = 0; return; }
+    rested = still;
+    sized = false;
+    last = 0;
+    kick();
   };
   const kick = () => { raf ||= requestAnimationFrame(frame); };
   const measure = () => {
-    const ratio = Math.min(2, devicePixelRatio || 1);
+    const ratio = Math.min(2, devicePixelRatio || 1) * (rested ? 1 : scale);
     canvas.width = Math.round(pin.clientWidth * ratio);
     canvas.height = Math.round(pin.clientHeight * ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
