@@ -12,6 +12,7 @@ const vec3 Y=vec3(.299,.587,.114);
 float noise(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,tall-gl_FragCoord.y), uv=(p-box.xy)/box.zw;
+  if(paper.a>.5&&(uv!=clamp(uv,0.,1.))){o=vec4(0.);return;}
   vec3 c=texture(photo,uv).rgb;
   if(shown>.999){o=vec4(c,1.);return;}
   float tone=mix(dot(c,Y),max(c.r,max(c.g,c.b)),.5), near=0.;
@@ -48,10 +49,11 @@ function heartOf(img: HTMLImageElement, onPaper = false): number {
   return 0.3 + 0.7 * Math.max(...near);
 }
 
-/** Where the photograph lies in a frame `w` by `h`, as the page itself lays it (object-fit: cover). */
+/** Where the photograph lies in a frame `w` by `h`, as the page itself lays it (object-fit: cover, or contain). */
 export function lie(img: HTMLImageElement, w: number, h: number): Box {
-  const r = img.naturalWidth / img.naturalHeight, pw = Math.max(w, h * r), ph = pw / r;
-  const [x, y] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+  const { objectFit, objectPosition } = getComputedStyle(img);
+  const r = img.naturalWidth / img.naturalHeight, pw = (objectFit === 'contain' ? Math.min : Math.max)(w, h * r), ph = pw / r;
+  const [x, y] = objectPosition.split(' ').map((v) => parseFloat(v) / 100);
   return [(w - pw) * x, (h - ph) * y, pw, ph];
 }
 

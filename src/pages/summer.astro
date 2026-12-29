@@ -6,11 +6,13 @@ import '../styles/summer.css';
 import { FINDINGS } from '../utils/findings';
 import { WHO } from '../data/stage';
 const at = (file: string) => `/images/summer/${file}.webp`;
+// One hour of the day, and water in every one. Nothing here is a symbol of
+// summer (John, 2026-12-29, on a door, a lake and palms: "feels forced").
 const OPENING = [
-  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', w: 1365, h: 2048, y: '66%', alt: 'A white sailboat at anchor, gold in the last sun' },
-  { file: 'green-door', name: 'Green Door', say: 'June 2016', w: 1408, h: 2048, y: '34%', alt: 'A round-headed green door set in stone and brick' },
-  { file: 'lake', name: 'Lake', say: 'July 2019', w: 1536, h: 2048, y: '78%', alt: 'A kayak on a lake under white clouds' },
-  { file: 'palms', name: 'Palms', say: 'Maui, February 2026', w: 1536, h: 2048, y: '88%', alt: 'Palm trees on a clear blue sky' },
+  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', w: 1362, h: 2048, y: '66%', whole: false, alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'harbor', name: 'Harbor', say: 'New York, July 2022', w: 1365, h: 2048, y: '80%', whole: true, alt: 'Two small sailboats at a dock, towers across the water in pink light' },
+  { file: 'skyline', name: 'Skyline', say: 'New York, July 2022', w: 2048, h: 1536, y: '100%', whole: false, alt: 'Lower Manhattan at dusk, one sailboat on the water before it' },
+  { file: 'surf', name: 'Surf', say: '', w: 2048, h: 1673, y: '70%', whole: false, alt: 'Waves under a clear violet and orange dusk' },
 ];
 ---
 <!doctype html>
@@ -32,16 +34,12 @@ const OPENING = [
       <section class="open" data-summer aria-label="Opening">
         <div class="pin">
           <div class="print">
-            {OPENING.map((p, i) => <img src={at(p.file)} width={p.w} height={p.h} alt={p.alt} style={`object-position:50% ${p.y}`} fetchpriority={i ? 'low' : 'high'} draggable="false" />)}
+            {OPENING.map((p, i) => <img src={at(p.file)} width={p.w} height={p.h} alt={p.alt} style={`object-position:50% ${p.y}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />)}
             <canvas aria-hidden="true"></canvas>
           </div>
           <ul class="index">{OPENING.map((p, i) => <li><a href="/photography/" class={i ? '' : 'is-lit'} data-say={p.say}>{p.name}</a></li>)}</ul>
           <p class="say">{OPENING[0].say}</p>
         </div>
-      </section>
-      <section class="wide hang" aria-label="Photographs">
-        <figure><img src={at('blossom')} width="2048" height="1352" alt="White blossom on a branch" loading="lazy" /><figcaption><b>Blossom</b></figcaption></figure>
-        <figure><img src={at('fairway')} width="1151" height="2048" alt="A fairway below a long blue mountain" loading="lazy" /><figcaption><b>Fairway</b>Maui, February 2026</figcaption></figure>
       </section>
       <section class="wide work">
         <h2>Work</h2>
