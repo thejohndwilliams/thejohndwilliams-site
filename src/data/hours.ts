@@ -34,7 +34,7 @@ export const HOURS: Hour[] = [
   { photo: 'dscf0655', taken: '2025-10-10T17:43', place: 'Kyoto' },
   { photo: '7r51021', taken: '2023-08-20T19:00', place: 'Texas' },
   { photo: 'dscf1170', taken: '2025-10-12T19:22', place: 'Kyoto' },
-  { photo: 'dscf1327', taken: '2025-10-13T21:24', place: 'Osaka' },
+  { photo: 'dscf1324', taken: '2025-10-13T21:24', place: 'Osaka' },
   { photo: 'dscf0985', taken: '2025-10-11T23:05', place: 'Kyoto', wide: 'dscf0985-wide' },
 ];
 

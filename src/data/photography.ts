@@ -175,7 +175,7 @@ export const categories: PhotoCategory[] = [
       { file: 'dscf0904', alt: 'Corridor, Rokuoin', orientation: 'portrait', note: 'Kyoto, October 2025, with daylight at the far end.' },
       { file: 'dscf0458', alt: 'Street before sunrise, Tokyo', orientation: 'landscape', note: 'October 9, 2025. The lamps are still on.' },
       { file: '7r51789', alt: 'Skylight', orientation: 'landscape', note: 'Texas, September 2024. Bunting hangs from the gallery.' },
-      { file: 'dscf1327', alt: 'Apartment house, Osaka', orientation: 'landscape', note: 'October 2025, a little before half past nine at night.' },
+      { file: 'dscf1324', alt: 'Apartment house, Osaka', orientation: 'landscape', note: 'October 2025, a little before half past nine at night.' },
     ]
   },
   {
