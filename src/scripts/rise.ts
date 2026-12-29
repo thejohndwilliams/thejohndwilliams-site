@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../lib/motion';
 import { byLight, clamp, lie, soft } from './by-light';
 
 const RISE = 2200;
+const breath = () => new Promise((go) => requestAnimationFrame(() => setTimeout(go)));
 
 async function init(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('.opening__dark');
@@ -21,12 +22,16 @@ async function init(): Promise<void> {
   document.addEventListener('astro:before-swap', end, { signal });
   canvas.addEventListener('webglcontextlost', end, { signal });
   try { await img.decode(); } catch { return end(); }
-  // The page is shown first; setting up the drawing waits for the next frame.
-  await new Promise((go) => requestAnimationFrame(() => setTimeout(go)));
+  // The page is shown first, and answers between each step of setting up.
+  await breath();
   if (signal.aborted) return;
   const paint = light = byLight(canvas);
   if (!paint) return void canvas.classList.add('is-leaving');
+  await breath();
+  if (signal.aborted) return;
   const lit = paint.load(img);
+  await breath();
+  if (signal.aborted) return;
   const size = () => paint.size(canvas.clientWidth, canvas.clientHeight);
   addEventListener('resize', size, { signal });
   size();
