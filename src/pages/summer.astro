@@ -12,13 +12,23 @@ type Name = keyof typeof cut;
 const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
 const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
 
-// One hour of the day, and water in every one. Nothing here is a symbol of
-// summer (John, 2026-12-29, on a door, a lake and palms: "feels forced").
-const OPENING: { file: Name; name: string; say: string; y: string; whole?: boolean; sizes: string; alt: string }[] = [
-  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', y: '66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
-  { file: 'harbor', name: 'Harbor', say: 'New York, July 2022', y: '80%', whole: true, sizes: '(min-width: 768px) 36vw, 100vw', alt: 'Two small sailboats at a dock, towers across the water in pink light' },
-  { file: 'skyline', name: 'Skyline', say: 'New York, July 2022', y: '100%', sizes: '(min-width: 768px) 71vw, 170vw', alt: 'Lower Manhattan at dusk, one sailboat on the water before it' },
-  { file: 'surf', name: 'Surf', say: 'Galveston, Texas', y: '70%', sizes: '(min-width: 768px) 71vw, 160vw', alt: 'Waves under a clear violet and orange dusk' },
+// Four things, no two alike: the water, the country, the grounds, the house at
+// night. (John, 2026-12-29: three boats and a skyline read "repetitive".)
+const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
+  { file: 'sailboat', name: 'Sailboat', say: 'August 2023', at: '50% 66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
+  { file: 'flag', name: 'Flag', say: 'New York Harbor, July 2022', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'An American flag in the wind on a tall white pole, against a pale sky' },
+  { file: 'garden', name: 'Garden', say: 'July 6, 2017, 11:03 am', at: '78% 100%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A long white colonnade over a shaded lawn, with an oak above it' },
+  { file: 'chandelier', name: 'Chandelier', say: 'Houston, Texas', at: '50% 70%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A crystal chandelier lit over a dark ballroom, the tables set' },
+];
+const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
+  [
+    { file: 'roses', name: 'Roses', say: 'August 31, 2024, 2:06 pm', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
+    { file: 'belfry', name: 'Belfry', say: 'A minute earlier', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+  ],
+  [
+    { file: 'chair', name: 'Wing chair', say: 'July 9, 2019, 2:00 pm', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'A black and white dog asleep in a damask wing chair, chin on the arm' },
+    { file: 'terrace', name: 'Terrace', say: 'June 23, 2012, 1:34 pm', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'A bronze figure blowing two horns on a stone balustrade, against summer cloud' },
+  ],
 ];
 const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
 const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and credit', '/use-and-credit/'], ['Links', '/links/']];
@@ -50,7 +60,7 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
               {OPENING.map((p, i) => (
                 <picture>
                   <source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} />
-                  <img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} style={`object-position:50% ${p.y}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+                  <img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} style={`object-position:${p.at}`} class={p.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
                 </picture>
               ))}
               <canvas aria-hidden="true"></canvas>
@@ -62,14 +72,16 @@ const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and cr
         </section>
         <section class="wide hang" aria-labelledby="hang">
           <h2 id="hang"><a href="/photography/">Photography</a></h2>
-          <figure>
-            <picture><source type="image/avif" srcset={set('roses', 'avif')} sizes="(min-width: 768px) 47vw, 100vw" /><img {...pic('roses')} srcset={set('roses', 'webp')} sizes="(min-width: 768px) 47vw, 100vw" alt="Pink roses leaning on a white fence post in full sun" loading="lazy" data-develop /></picture>
-            <figcaption><b>Roses</b>August 31, 2024, 2:06 pm</figcaption>
-          </figure>
-          <figure>
-            <picture><source type="image/avif" srcset={set('belfry', 'avif')} sizes="(min-width: 768px) 21vw, 62vw" /><img {...pic('belfry')} srcset={set('belfry', 'webp')} sizes="(min-width: 768px) 21vw, 62vw" alt="A white clapboard belfry with a wooden cross, under an oak" loading="lazy" data-develop /></picture>
-            <figcaption><b>Belfry</b>A minute earlier</figcaption>
-          </figure>
+          {HUNG.map((row) => (
+            <div class="row">
+              {row.map((p) => (
+                <figure>
+                  <picture><source type="image/avif" srcset={set(p.file, 'avif')} sizes={p.sizes} /><img {...pic(p.file)} srcset={set(p.file, 'webp')} sizes={p.sizes} alt={p.alt} loading="lazy" data-develop /></picture>
+                  <figcaption><b>{p.name}</b>{p.say}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
         </section>
         <section class="wide work" aria-labelledby="work">
           <h2 id="work"><a href="/work/">Work</a></h2>
