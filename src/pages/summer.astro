@@ -41,6 +41,10 @@ const OPENING = [
           <p class="say">{OPENING[0].say}</p>
         </div>
       </section>
+      <section class="wide hang" aria-label="Photographs">
+        <figure><img src={at('roses')} width="2400" height="1350" alt="Pink roses leaning on a white fence post in full sun" loading="lazy" /><figcaption><b>Roses</b>August 31, 2024, 2:06 pm</figcaption></figure>
+        <figure><img src={at('chapel')} width="1237" height="2200" alt="A white clapboard belfry with a wooden cross, under an oak" loading="lazy" /><figcaption><b>Belfry</b>2:05 pm</figcaption></figure>
+      </section>
       <section class="wide work">
         <h2>Work</h2>
         <ul>{FINDINGS.map((f) => <li><a href={f.href}><h3>{f.title}</h3><p>{f.say}</p></a></li>)}</ul>
