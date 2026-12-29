@@ -12,8 +12,8 @@ const vec3 Y=vec3(.299,.587,.114);
 float noise(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,tall-gl_FragCoord.y), uv=(p-box.xy)/box.zw;
+  vec3 c=texture(photo,uv).rgb; // before any return, or the last column reads a far smaller copy
   if(paper.a>.5&&(uv!=clamp(uv,0.,1.))){o=vec4(0.);return;}
-  vec3 c=texture(photo,uv).rgb;
   if(shown>.999){o=vec4(c,1.);return;}
   float tone=mix(dot(c,Y),max(c.r,max(c.g,c.b)),.5), near=0.;
   for(float l=5.;l<10.;l++) near+=dot(textureLod(photo,uv,l).rgb,Y)*.2;
