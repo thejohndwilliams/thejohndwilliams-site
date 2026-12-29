@@ -12,7 +12,7 @@ import '../styles/experience.css';
 
 // The passage: one photograph held still while the verse gives way to the title
 // of the record, in the same place (John, 2026-12-29).
-const PASSAGE = 'dscf0985-wide';
+const PASSAGE = 'img-6662-dunes';
 
 const now = new Date();
 const nowIdx = (now.getUTCFullYear() - RIBBON_START) * 12 + now.getUTCMonth();
@@ -40,9 +40,9 @@ const entries = RECORD.map((e) => ({
   <div class="passage" data-passage>
     <div class="passage__stage">
       <picture class="passage__pic">
-        <source type="image/avif" srcset={photoSrcset(PASSAGE, 'avif')} sizes="max(100vw, 160vh)" />
-        <source type="image/webp" srcset={photoSrcset(PASSAGE, 'webp')} sizes="max(100vw, 160vh)" />
-        <img src={`/images/photography/hero/${PASSAGE}.webp`} alt="One rider on a crossing, alone on the road at night" data-bleed-short loading="lazy" decoding="async" />
+        <source type="image/avif" srcset={`${photoSrcset(PASSAGE, 'avif')}, /images/work/dunes-3840.avif 3840w`} sizes="max(100vw, 178vh)" />
+        <source type="image/webp" srcset={`${photoSrcset(PASSAGE, 'webp')}, /images/work/dunes-3840.webp 3840w`} sizes="max(100vw, 178vh)" />
+        <img src={`/images/photography/hero/${PASSAGE}.webp`} alt="Someone alone on the crest of a white dune, in low sun" data-bleed-short loading="lazy" decoding="async" />
       </picture>
       <div class="passage__words container-wide">
         <div class="passage__verse">
@@ -106,13 +106,6 @@ const entries = RECORD.map((e) => ({
           <div class="xp-item__what">
             <p class="xp-item__line">{e.line}</p>
             <p class="xp-item__areas">{e.chips.join(', ')}</p>
-            {e.works && (
-              <p class="xp-item__works">
-                {e.works.map((w) => (
-                  <a class="link-draw" href={w.href} target="_blank" rel="noopener noreferrer">{w.title}</a>
-                ))}
-              </p>
-            )}
           </div>
           <p class="xp-item__years">{e.years}</p>
         </li>

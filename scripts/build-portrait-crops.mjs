@@ -17,7 +17,7 @@ const srcDir = join(root, 'public/images/photography/hero');
 const outDir = join(root, 'public/images/photography/portrait');
 mkdirSync(outDir, { recursive: true });
 
-const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr', 'dscf0655', 'dscf0829',
+const HEROES = ['7r52326', 'john-portrait-bw', 'img-1066', '7r50674-enhanced-sr', 'dscf0655', 'dscf0829-veranda',
   // Home, by the clock (src/data/hours.ts) and the fourth body of work.
   'dscf0458', 'dscf1192', '7r51155', '7r51789', 'dscf0173', '7r52268', 'dscf1088', '7r51021', 'dscf1170', 'dscf1327', 'dscf0985',
   // Work opens on it (2026-12-28).

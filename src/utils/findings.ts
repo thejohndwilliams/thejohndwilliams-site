@@ -71,7 +71,23 @@ export const warned = px(windowOf(last.detect_time));
 export const posted = px(triage.meta.status_ack_window);
 export const postedAt = triage.meta.status_ack_utc;
 
-export type FindingId = 'ledger' | 'enforcement' | 'verification' | 'proof' | 'oversight' | 'triage';
+// 7. Coursework: every government record in the breach data the paper was
+// written from (Privacy Rights Clearinghouse, 2009 to 2018), by its cause code:
+// DISC, HACK, PORT, INSD, PHYS. The other 25 are STAT (9) and unknown (16). The
+// file is data/BreachProjectData_2009-2018.xlsx in the paper's repository.
+export const causes = [
+  { name: 'Disclosed by mistake', n: 150 },
+  { name: 'Hacked', n: 123 },
+  { name: 'Lost devices', n: 71 },
+  { name: 'Insiders', n: 60 },
+  { name: 'Lost paper', n: 59 },
+];
+export const breaches = causes.reduce((a, c) => a + c.n, 0) + 25;
+
+// 8. Coursework: the access model in the data center framework, five zones deep.
+export const zones = Array.from({ length: 5 }, (_, i) => ({ x: 5 + i * 45, y: 3 + i * 15, w: W - 10 - i * 90, h: H - 8 - i * 30 }));
+
+export type FindingId = 'ledger' | 'enforcement' | 'verification' | 'proof' | 'oversight' | 'triage' | 'breach' | 'zones';
 
 export interface Finding {
   id: FindingId;
@@ -148,5 +164,29 @@ export const FINDINGS: Finding[] = [
     source: 'Synthetic data',
     meta: 'Personal project, synthetic data',
     shows: 'Customer-signal intelligence: sentiment, outages, defects',
+  },
+];
+
+/** Work done for the degree. Shown on Work after the six, opened on GitHub. */
+export const COURSEWORK: Finding[] = [
+  {
+    id: 'breach',
+    href: 'https://github.com/thejohndwilliams/Government-Sector-Cybersecurity-Assessment',
+    title: 'Government Sector Breach Assessment',
+    say: `${breaches} government breaches. More by mistake than by hacking.`,
+    lit: 'More by mistake than by hacking.',
+    source: 'Privacy Rights Clearinghouse records',
+    meta: 'Baylor MBA coursework. Privacy Rights Clearinghouse records, 2009 to 2018',
+    shows: 'Risk assessment to NIST SP 800-30',
+  },
+  {
+    id: 'zones',
+    href: 'https://github.com/thejohndwilliams/Healthcare-Security-Strategy-ZetaAlpha',
+    title: 'Healthcare Security Strategy',
+    say: 'Five zones, from the public door to the vault.',
+    lit: 'the vault.',
+    source: 'A fictional company',
+    meta: 'Baylor MBA capstone, 2024, extended in 2026. The company is fictional',
+    shows: 'Security policy aligned to the NIST CSF, then raised to NIST SP 800-53 High',
   },
 ];

@@ -866,10 +866,10 @@ describe('enforcement-gates case study', () => {
     expect(page).not.toMatch(/\sstyle="/);
   });
 
-  it('Work shows the six findings, drawn and named, with no image cards (2026-12-26)', () => {
+  it('Work shows the six findings and the coursework, drawn and named, with no image cards', () => {
     const work = fs.readFileSync(path.join(distDir, 'work/index.html'), 'utf8');
     const rows = work.match(/<a class="exhibit(?: exhibit--wide)?"[\s\S]*?<\/a>/g) || [];
-    expect(rows).toHaveLength(6);
+    expect(rows).toHaveLength(8);
     for (const row of rows) {
       expect(row).toContain('fig is-labelled');
       expect(row).toContain('class="fg-label');
@@ -881,7 +881,7 @@ describe('enforcement-gates case study', () => {
     const said = rows[1].replace(/<\/?b\b[^>]*>/g, '');
     expect(said).toContain(`${t.auto_tp} of ${t.auto_tp + t.review_spam + t.allow_spam} spam messages`);
     expect(rows[1]).toContain(`${t.auto_fp} good messages`);
-    expect((work.match(/class="xp-item__works"[\s\S]*?<\/p>/)?.[0].match(/<a /g) || []).length).toBe(2);
+    expect((work.match(/<a class="exhibit"[^>]*href="https:\/\/github\.com/g) || []).length).toBe(2);
   });
 
   it('tells the scroll story from the data, with a static fallback', () => {
@@ -1060,12 +1060,12 @@ describe('Measured Light study (2026-12-16)', () => {
     const page = html();
     expect(page).toMatch(/<h1[^>]*>Measured Light<\/h1>/);
     expect(page).toContain('data-ml-canvas');
-    expect(page).toContain('/images/measured-light/band-4.webp');
+    expect(page).toContain('/images/measured-light/band-5.webp');
     expect((page.match(/class="ml-step"/g) || []).length).toBe(11);
     expect(page).toMatch(new RegExp(`\\d+ of ${totalImages}</dd>`));
     expect(page).toContain('class="ml-ledger"');
     expect(page).not.toContain('ml-facts');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-4.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/band-5.avif'))).toBe(true);
   });
   it('voice: no em dash, no placeholder copy', () => {
     const page = html();
@@ -1082,7 +1082,7 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the split band and the zone ranges ship; print pages carry shadow and light colours', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/split-4.webp');
+    expect(page).toContain('/images/measured-light/split-5.webp');
     expect(page).toContain('data-kind="split"');
     expect(page).toContain('data-zones="1,2,3"');
     expect(page).toContain('Lineage, stated plainly');
@@ -1091,10 +1091,10 @@ describe('Measured Light study (2026-12-16)', () => {
   });
   it('the light map and the spot meter ship', () => {
     const page = html();
-    expect(page).toContain('/images/measured-light/lightmap-4.webp');
+    expect(page).toContain('/images/measured-light/lightmap-5.webp');
     expect(page).toContain('data-ml-reticle');
     expect(page).toContain('data-ml-archive');
-    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-4.avif'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'images/measured-light/lightmap-5.avif'))).toBe(true);
   });
   it('is findable: one line on the home page and a name of its own on Beyond', () => {
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('href="/measured-light/"');
@@ -1182,8 +1182,8 @@ describe('Work serves a hiring conversation (owner order 2026-11-24)', () => {
   const read = (p: string) => fs.readFileSync(path.join(distDir, p), 'utf8');
   it('every skill is said under the work that shows it', () => {
     const page = read('work/index.html');
-    expect((page.match(/class="exhibit__shows"/g) || []).length).toBe(6);
-    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'NIST 800-53 security framework', 'Python, SQL, Power BI']) expect(page).toContain(skill);
+    expect((page.match(/class="exhibit__shows"/g) || []).length).toBe(8);
+    for (const skill of ['Enforcement thresholds, review bands and appeals', 'Quality sampling sized to the claim', 'Verifying AI-generated work against raw evidence', 'Binding every figure on a live dashboard to its source', 'Human oversight and approval controls for AI agents', 'Customer-signal intelligence', 'Risk assessment to NIST SP 800-30', 'NIST SP 800-53 High', 'Python, SQL, Power BI']) expect(page).toContain(skill);
     expect(page).toContain('id="record"');
   });
   it('Work prints as words on white, with the record open', () => {

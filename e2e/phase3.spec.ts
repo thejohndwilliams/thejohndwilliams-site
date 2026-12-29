@@ -31,7 +31,7 @@ test.describe('Phase 3 surfaces', () => {
   });
 
   test('a photograph that stands alone returns to the archive on Escape', async ({ page }) => {
-    await page.goto('/photography/img-6662/');
+    await page.goto('/photography/img-6662-dunes/');
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/photography\/archive\/?$/);
   });

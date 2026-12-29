@@ -1,8 +1,8 @@
 /**
- * One light passes down the page. Each [data-light] is given --light, 0 to 1:
+ * One light passes down the page. Each [data-passing] is given --passing, 0 to 1:
  * it comes up as the element rises into the window, stays while it can be read,
  * and goes down as it leaves by the top. Scroll drives it, so it runs backwards
- * too. Reduced motion and no script leave --light unset, which is full.
+ * too. Reduced motion and no script leave --passing unset, which is full.
  */
 import { motionAllowed } from './scrub';
 
@@ -13,7 +13,7 @@ const soft = (t: number) => t * t * (3 - 2 * t);
 function init(): void {
   stop?.abort();
   stop = null;
-  const lit = Array.from(document.querySelectorAll<HTMLElement>('[data-light]'));
+  const lit = Array.from(document.querySelectorAll<HTMLElement>('[data-passing]'));
   if (!lit.length || !motionAllowed()) return;
   stop = new AbortController();
   const { signal } = stop;
@@ -32,7 +32,7 @@ function init(): void {
     lit.forEach((el, i) => {
       if (last.get(el) === next[i]) return;
       last.set(el, next[i]);
-      el.style.setProperty('--light', next[i]);
+      el.style.setProperty('--passing', next[i]);
     });
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };

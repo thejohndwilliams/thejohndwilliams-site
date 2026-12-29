@@ -48,6 +48,6 @@
   .xp__title { font-size: 13pt !important; margin: 0 0 4pt !important; }
   .xp-item { display: grid !important; grid-template-columns: 2fr 4fr auto !important; gap: 0 10pt !important; padding: 3pt 0 !important; break-inside: avoid; border-color: #bbb !important; }
   .xp-item__role { font-size: 10.5pt !important; }
-  .xp-item__org, .xp-item__line, .xp-item__areas, .xp-item__works, .xp-item__years, .xp-tools { font-size: 9pt !important; line-height: 1.3 !important; }
+  .xp-item__org, .xp-item__line, .xp-item__areas, .xp-item__years, .xp-tools { font-size: 9pt !important; line-height: 1.3 !important; }
   .work-print-hide { display: none !important; }
 }

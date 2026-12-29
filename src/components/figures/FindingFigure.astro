@@ -6,8 +6,8 @@
 // src/scripts/findings.ts, and without script every figure is finished.
 import '../../styles/findings.css';
 import {
-  H, W, acts, answers, dots, kev, last, noise, pairs, plain, posted, postedAt, quoted, reads, records,
-  signal, test, ticks, warned, type FindingId,
+  H, W, acts, answers, causes, dots, kev, last, noise, pairs, plain, posted, postedAt, quoted, reads, records,
+  signal, test, ticks, warned, zones, type FindingId,
 } from '../../utils/findings';
 
 interface Props { id: FindingId; labels?: boolean }
@@ -88,6 +88,26 @@ const firstRest = ticks[kev]?.x ?? W;
         <Fragment>
           <text class="fg-label is-dim" x="92" y={L}>An agent prepares</text>
           <text class="fg-label" x="404" y={L} text-anchor="middle">A person decides</text>
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+
+  {id === 'breach' && causes.map((c, i) => (
+    <Fragment>
+      <text class:list={['fg-act', i > 0 && 'is-dim']} x="4" y={24 + i * 30}>{c.name}</text>
+      <line class:list={['fg-run', i === 0 && 'is-lit']} x1="176" x2={176 + (c.n / causes[0].n) * 254} y1={19 + i * 30} y2={19 + i * 30} pathLength="1" data-d={i} />
+      <text class:list={['fg-label', i > 0 && 'is-dim']} x={186 + (c.n / causes[0].n) * 254} y={24 + i * 30}>{c.n}</text>
+    </Fragment>
+  ))}
+
+  {id === 'zones' && (
+    <Fragment>
+      {zones.map((z, i) => <rect class:list={i === zones.length - 1 ? ['fg-cell', 'is-lit'] : ['fg-zone']} x={z.x} y={z.y} width={z.w} height={z.h} pathLength="1" data-d={i} />)}
+      {labels && (
+        <Fragment>
+          <text class="fg-label is-dim" x="5" y={L}>Open to the public</text>
+          <text class="fg-label" x={W / 2} y={L} text-anchor="middle">The vault</text>
         </Fragment>
       )}
     </Fragment>

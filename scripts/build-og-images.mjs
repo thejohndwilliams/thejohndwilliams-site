@@ -270,7 +270,7 @@ const PAGES = [
   { slug: 'photography', hero: 'img-1066', eyebrow: 'Noticing', title: 'Photography' },
   { slug: 'black-sky', hero: '7r52326', eyebrow: 'Texas', title: 'Black Sky' },
   { slug: 'after-dark', hero: 'dscf0655', eyebrow: 'Tokyo and Kyoto', title: 'After Dark' },
-  { slug: 'noon-saga', hero: 'dscf0829', eyebrow: 'Kyoto', title: 'Noon, Saga' },
+  { slug: 'noon-saga', hero: 'dscf0829-veranda', eyebrow: 'Kyoto', title: 'Noon, Saga' },
   { slug: 'elephant-ear', hero: 'dscf0173', eyebrow: 'Texas', title: 'Elephant Ear' },
   { slug: 'work', hero: 'dsc-0014', eyebrow: 'Building', title: 'Selected Work' },
   { slug: 'about', hero: 'john-portrait-bw', eyebrow: 'Making visible', title: 'About' },

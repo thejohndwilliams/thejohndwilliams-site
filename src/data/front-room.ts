@@ -15,7 +15,7 @@ export interface FrontRow {
 
 export const FRONT_ROOM: FrontRow[] = [
   { hang: 'pair', files: ['dscf0261', 'img-0075'] },
-  { hang: 'full', files: ['img-6662'] },
+  { hang: 'full', files: ['img-6662-dunes'] },
   { hang: 'pair', files: ['img-0132', 'dscf0674'] },
   { hang: 'small', files: ['7r51848'] },
   { hang: 'pair', files: ['dscf1032', 'dscf1022'] },

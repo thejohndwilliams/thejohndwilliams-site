@@ -5,12 +5,12 @@
  "lightMap": {
   "highlightZone": 7,
   "photographs": 108,
-  "upper": 0.335,
-  "middle": 0.475,
-  "lower": 0.19,
-  "left": 0.273,
-  "centre": 0.399,
-  "right": 0.328
+  "upper": 0.36,
+  "middle": 0.471,
+  "lower": 0.168,
+  "left": 0.282,
+  "centre": 0.394,
+  "right": 0.323
  },
  "splitStats": {
   "measured": 91,
@@ -26,6 +26,7 @@
    "dscf1792",
    "dscf0425",
    "dscf0952",
+   "dscf0829-veranda",
    "7r51718",
    "dscf0842",
    "7r51505-enhanced-sr",
@@ -38,7 +39,6 @@
    "dscf0426",
    "dscf0904",
    "7r50674-enhanced-sr",
-   "dscf0829",
    "dscf1172",
    "dscf0783",
    "dscf0985",
@@ -83,6 +83,7 @@
    "7r51151",
    "dscf0147",
    "7r52268",
+   "img-6662-dunes",
    "img-3058",
    "dscf0503",
    "dscf0312",
@@ -93,7 +94,6 @@
    "dscf0403",
    "dscf0655",
    "dscf1059",
-   "img-6662",
    "dscf0573",
    "img-3094",
    "img-0132",
@@ -3118,6 +3118,48 @@
    }
   },
   {
+   "file": "dscf0829-veranda",
+   "meanL": 19.2,
+   "keyZone": 1,
+   "shares": [
+    0.2579,
+    0.323,
+    0.122,
+    0.0677,
+    0.072,
+    0.1118,
+    0.0362,
+    0.0089,
+    0.0005,
+    0,
+    0
+   ],
+   "colours": [
+    "#0c0704",
+    "#211912",
+    "#2f2e1f",
+    "#444733",
+    "#605f51",
+    "#787676",
+    "#8e8f96",
+    "#a1a5ac",
+    "#bac2c9",
+    "#cdd9d8",
+    null
+   ],
+   "split": {
+    "shadow": "#292419",
+    "light": "#a2a6ad",
+    "shadowB": 7.6,
+    "lightB": -4,
+    "shadowA": 0.5,
+    "lightA": -0.2,
+    "shift": -11.6,
+    "shadowShare": 0.5127,
+    "lightShare": 0.0094
+   }
+  },
+  {
    "file": "dscf1192",
    "meanL": 19.3,
    "keyZone": 0,
@@ -3693,48 +3735,6 @@
     "shift": 2.3,
     "shadowShare": 0.3049,
     "lightShare": 0.0879
-   }
-  },
-  {
-   "file": "dscf0829",
-   "meanL": 23.8,
-   "keyZone": 1,
-   "shares": [
-    0.4628,
-    0.1998,
-    0.0244,
-    0.0261,
-    0.0329,
-    0.0403,
-    0.042,
-    0.0353,
-    0.0666,
-    0.0586,
-    0.0111
-   ],
-   "colours": [
-    "#0c0704",
-    "#1d150f",
-    "#323025",
-    "#43483a",
-    "#5b6152",
-    "#757969",
-    "#919181",
-    "#acab9e",
-    "#ccc9ca",
-    "#e0dede",
-    "#f6f7fa"
-   ],
-   "split": {
-    "shadow": "#231d16",
-    "light": "#cfcdcb",
-    "shadowB": 5.3,
-    "lightB": 1.3,
-    "shadowA": 1.7,
-    "lightA": 0.7,
-    "shift": -4,
-    "shadowShare": 0.2504,
-    "lightShare": 0.1716
    }
   },
   {
@@ -4442,48 +4442,6 @@
    }
   },
   {
-   "file": "img-6662",
-   "meanL": 54,
-   "keyZone": 5,
-   "shares": [
-    0.0003,
-    0.0001,
-    0.0003,
-    0.0062,
-    0.4208,
-    0.1458,
-    0.2158,
-    0.1137,
-    0.0439,
-    0.0246,
-    0.0286
-   ],
-   "colours": [
-    "#0a0404",
-    "#22191e",
-    "#383138",
-    "#474c66",
-    "#615f6c",
-    "#6c7591",
-    "#948e9e",
-    "#b0a5a3",
-    "#cfc3b7",
-    "#ede0c8",
-    "#fefce8"
-   ],
-   "split": {
-    "shadow": "#464962",
-    "light": "#c8beb5",
-    "shadowB": -14.3,
-    "lightB": 6.1,
-    "shadowA": 6.1,
-    "lightA": 2.4,
-    "shift": 20.4,
-    "shadowShare": 0.0067,
-    "lightShare": 0.2107
-   }
-  },
-  {
    "file": "7r50674-enhanced-sr",
    "meanL": 54.1,
    "keyZone": 5,
@@ -4523,6 +4481,48 @@
     "shift": -4.1,
     "shadowShare": 0.2057,
     "lightShare": 0.381
+   }
+  },
+  {
+   "file": "img-6662-dunes",
+   "meanL": 57.7,
+   "keyZone": 6,
+   "shares": [
+    0.0006,
+    0.0002,
+    0.0003,
+    0.2265,
+    0.1582,
+    0.0473,
+    0.0744,
+    0.3033,
+    0.1063,
+    0.0605,
+    0.0224
+   ],
+   "colours": [
+    "#080303",
+    "#251818",
+    "#393035",
+    "#4f4c54",
+    "#5c5760",
+    "#647894",
+    "#8a92a7",
+    "#b4a9ab",
+    "#d5c1ad",
+    "#efdec6",
+    "#fef9e4"
+   ],
+   "split": {
+    "shadow": "#4f4c54",
+    "light": "#c6b8b1",
+    "shadowB": -4.1,
+    "lightB": 5.2,
+    "shadowA": 3.2,
+    "lightA": 4,
+    "shift": 9.3,
+    "shadowShare": 0.227,
+    "lightShare": 0.4925
    }
   },
   {

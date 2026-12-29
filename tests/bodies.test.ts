@@ -56,7 +56,7 @@ describe('the bodies of work', () => {
 
 describe('photographs that left the archive on 2026-12-28', () => {
   const redirects = readFileSync('public/_redirects', 'utf8');
-  const gone = redirects.slice(redirects.indexOf('# Roadmap 2')).match(/^\/photography\/([\w-]+) /gm)!.map((l) => l.slice(13).trim());
+  const gone = redirects.slice(redirects.indexOf('# Roadmap 2'), redirects.indexOf('# Two photographs John finished again')).match(/^\/photography\/([\w-]+) /gm)!.map((l) => l.slice(13).trim());
   it('are out of the data and send their old addresses on', () => {
     expect(gone.length).toBe(29);
     for (const f of gone) { expect(getPhotoBySlug(f), f).toBeUndefined(); expect(redirects).toContain(`/photography/${f}/ /photography/ 301`); }

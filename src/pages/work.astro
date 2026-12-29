@@ -6,7 +6,7 @@ import FindingFigure from '../components/figures/FindingFigure.astro';
 import FindingWide from '../components/figures/FindingWide.astro';
 import { bleedSizes, heroCapClass, photoSrcset, portraitSizes, portraitSrcset } from '../utils/photo-src';
 import Say from '../components/figures/Say.astro';
-import { FINDINGS } from '../utils/findings';
+import { COURSEWORK, FINDINGS } from '../utils/findings';
 
 
 // 2026-12-28 (John: the page under the ram "is very poorly laid out"). It had
@@ -19,7 +19,8 @@ import { FINDINGS } from '../utils/findings';
 // the page: every drawing comes up as it reaches the reader and goes down as it
 // leaves (scripts/passing-light.ts), and the verse, the record's title and the
 // record are one movement on one photograph (ExperienceRecord.astro). The two
-// coursework pieces moved into the degree they belong to.
+// coursework pieces are drawn and hung like the rest (John: "you are missing my
+// course work").
 const WIDE = ['ledger', 'triage'];
 ---
 
@@ -70,8 +71,8 @@ const WIDE = ['ledger', 'triage'];
 
   <!-- THE WORK. Each drawing is a study; its words stand under it. -->
   <section class="works shell" id="case-studies">
-    {FINDINGS.map((f) => (
-      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding data-light href={f.href}>
+    {[...FINDINGS, ...COURSEWORK].map((f) => (
+      <a class:list={['exhibit', WIDE.includes(f.id) && 'exhibit--wide']} data-finding data-passing href={f.href} {...(f.href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         <div class="exhibit__fig">
           <FindingFigure id={f.id} labels />
           {(f.id === 'ledger' || f.id === 'triage') && <FindingWide id={f.id} />}

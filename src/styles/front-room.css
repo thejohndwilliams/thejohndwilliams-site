@@ -3,7 +3,8 @@
 .front__row { display: flex; justify-content: center; gap: clamp(1.25rem, 5vw, 6rem); width: min(94vw, calc(var(--tall) * var(--sum) + (var(--n, 1) - 1) * clamp(1.25rem, 5vw, 6rem))); margin-inline: auto; --tall: 84svh; }
 .front__row.is-small { --tall: 58svh; }
 .front__row.is-pair { --tall: 80svh; --n: 2; }
-.front__print { flex: calc(var(--r) * 10) 1 0; min-width: 0; margin: 0; scroll-margin-top: 8svh; }
+/* Never wider than its own bitmap. */
+.front__print { flex: calc(var(--r) * 10) 1 0; min-width: 0; max-width: var(--w); margin: 0; scroll-margin-top: 8svh; }
 .front__print a { position: relative; display: block; aspect-ratio: var(--r); outline-offset: 5px; }
 .arrival { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .front__print img { display: block; width: 100%; height: 100%; object-fit: cover; }
