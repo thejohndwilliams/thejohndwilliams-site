@@ -1,0 +1,18 @@
+---
+// Three directions for the look of the whole site (John, 2026-12-28). A preview:
+// never built for production, not indexed, not in the sitemap.
+interface Props { title: string; ground: string }
+const { title, ground } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={ground} />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>

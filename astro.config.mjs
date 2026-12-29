@@ -42,7 +42,7 @@ export default defineConfig({
     sitemap({
       // Keep unlinked preview/lab routes out of the production sitemap.
       // /plane-of-focus and /grown stay out until the placeholder copy is final.
-      filter: (page) => !page.includes('/about-lab') && !page.includes('/glass-lab') && !page.includes('/depth') && !page.includes('/plane-of-focus') && !page.includes('/grown'),
+      filter: (page) => !page.includes('/about-lab') && !page.includes('/glass-lab') && !page.includes('/depth') && !page.includes('/plane-of-focus') && !page.includes('/grown') && !page.includes('/house/'),
       // Google Images sitemap enrichment: attach <image:image> entries to
       // photography URLs so the gallery is discovered as images (not just HTML).
       serialize(item) {

@@ -1,0 +1,32 @@
+---
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+import House from '../../components/house/House.astro';
+import Pic from '../../components/house/Pic.astro';
+import { NAV, ELSEWHERE, ROOMS, SERVICE } from '../../data/house';
+import { FINDINGS } from '../../utils/findings';
+import '../../styles/house/plaster.css';
+---
+<House title="Plaster" ground="#EEE5D8">
+  <header class="open">
+    <nav aria-label="Main">{NAV.map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+    <div class="window"><Pic file="dscf1192-wide" alt="A grey chair by a curtained window, half in sun" sizes="62vw" eager /></div>
+    <h1>John D.<br />Williams</h1>
+    <p class="a">Operations, risk and controls</p>
+    <p class="b">Fine-art photography</p>
+  </header>
+  <main>
+    <section class="wing">
+      <h2>Work</h2>
+      <ul>{FINDINGS.map((f) => <li><a href={f.href}><b>{f.title}</b><span>{f.say}</span></a></li>)}</ul>
+    </section>
+    <section class="dark">
+      <h2>Photography</h2>
+      <div class="rooms">{ROOMS.map((r) => <a href={r.href}><Pic file={r.file} alt={r.alt} sizes="62vw" /><b>{r.name}</b><span>{r.where}</span></a>)}</div>
+    </section>
+    <section class="wing serve">
+      <h2>In Service</h2>
+      <ul>{SERVICE.map(([n, w]) => <li><b>{n}</b><span>{w}</span></li>)}</ul>
+    </section>
+  </main>
+  <footer><i>John 15:13</i><span>{ELSEWHERE.map(([n, h]) => <a href={h}>{n}</a>)}</span><small>© 2026 John D. Williams</small></footer>
+</House>

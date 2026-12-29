@@ -1,0 +1,16 @@
+---
+if (process.env.CF_PAGES === '1' && (process.env.CF_PAGES_BRANCH || 'main') === 'main') return Astro.redirect('/');
+import House from '../../components/house/House.astro';
+import Pic from '../../components/house/Pic.astro';
+import { NAV, ROOMS } from '../../data/house';
+import '../../styles/house/night.css';
+const order = [ROOMS[1], ROOMS[0], ROOMS[2], ROOMS[3]];
+---
+<House title="Night" ground="#000000">
+  <main class="stage">
+    {order.map((r, i) => <Pic file={r.file} alt={r.alt} sizes="100vw" eager={!i} class={`pic p${i}`} />)}
+    <h1>John D. Williams</h1>
+    <ul class="rooms">{order.map((r, i) => <li><a class={`n${i}`} href={r.href}>{r.name}</a></li>)}</ul>
+    <nav aria-label="Main">{NAV.slice(1).map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+  </main>
+</House>
