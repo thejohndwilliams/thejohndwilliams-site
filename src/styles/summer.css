@@ -1,8 +1,6 @@
 /* Summer: Night turned over. Night's ivory ink is the paper, Night's black is
    the ink, and the photographs are prints on it. (2026-12-29).
    Two columns on every row: names on the left, what they name on the right. */
-/* From paper to the dark rooms and back, one page dissolves into the other. */
-@view-transition { navigation: auto; }
 :root {
   --paper-rgb: 244, 236, 224; --paper: rgb(var(--paper-rgb)); --ink: #17130e; --soft: #5f564a; --line: rgba(23, 19, 14, 0.2);
   --edge: max(2.875vw, 1.25rem); --bar: 6.25rem; --col: 27vw;
