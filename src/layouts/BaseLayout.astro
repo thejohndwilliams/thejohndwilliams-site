@@ -56,7 +56,11 @@ const fullTitle = title === 'Home' ? 'John D. Williams' : `${title} | John D. Wi
 const siteOrigin = Astro.site || 'https://thejohndwilliams.com';
 // 404 and other noindex pages must not advertise themselves as canonical.
 const canonicalURL = new URL(noindex ? '/' : Astro.url.pathname, siteOrigin);
-const ogImageURL = new URL(ogImage, Astro.site || 'https://thejohndwilliams.com');
+// The edge keeps a link picture for a day and may serve the old one for a week
+// after that, so a redrawn set needs a new address. Raise this when the drawing
+// in scripts/build-og-images.mjs changes (2026-12-29).
+const LINK_PICTURES = 2;
+const ogImageURL = new URL(ogImage.startsWith('/og/') ? `${ogImage}?v=${LINK_PICTURES}` : ogImage, siteOrigin);
 
 const HOME = 'https://thejohndwilliams.com/';
 const person = {
