@@ -25,7 +25,7 @@ header a { display: inline-flex; align-items: center; min-height: 44px; }
 header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--fs-name); }
 
 .open { position: relative; margin-top: calc(-1 * var(--bar)); }
-.open.is-followed { height: calc(100svh + 3 * 78vh); }
+.open.is-followed { height: calc(100svh + 4 * 78vh); }
 .pin { position: relative; height: 100vh; height: 100svh; min-height: 20rem; }
 .is-followed .pin { position: sticky; top: 0; }
 .print { position: absolute; left: var(--col); right: var(--edge); top: var(--bar); bottom: calc(var(--edge) + 2.75rem); }
@@ -38,7 +38,8 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .open:not(.is-followed) canvas { display: none; }
 .open:not(.is-followed):has(li:nth-child(2) a:is(:hover, :focus-visible)) picture:nth-of-type(2) img,
 .open:not(.is-followed):has(li:nth-child(3) a:is(:hover, :focus-visible)) picture:nth-of-type(3) img,
-.open:not(.is-followed):has(li:nth-child(4) a:is(:hover, :focus-visible)) picture:nth-of-type(4) img { opacity: 1; }
+.open:not(.is-followed):has(li:nth-child(4) a:is(:hover, :focus-visible)) picture:nth-of-type(4) img,
+.open:not(.is-followed):has(li:nth-child(5) a:is(:hover, :focus-visible)) picture:nth-of-type(5) img { opacity: 1; }
 .index { position: absolute; left: var(--edge); bottom: calc(var(--edge) + 2.4rem); font-size: var(--fs-head); line-height: 1.2; }
 .index a { display: inline-flex; align-items: center; min-height: 44px; opacity: 0.5; transition: opacity 0.35s linear; }
 .index a:is(.is-lit, :hover, :focus-visible), .open:not(.is-followed) .index a { opacity: 1; }
@@ -52,9 +53,9 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .wide h2 { font-size: var(--fs-head); line-height: 1.15; }
 .wide h2 a { display: inline-block; padding: 0.15em 0; margin: -0.15em 0; }
 .hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; row-gap: clamp(3.5rem, 5.5vw, 6rem); }
-/* Two rows, hung the opposite way round: the first on its lower edge, the second from its upper. */
+/* Rows hung by turns: one on its lower edge, the next, the other way round, from its upper. */
 .row { grid-column: 2; display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
-.row + .row { grid-template-columns: 0.56fr 1fr; align-items: start; }
+.row:nth-of-type(even) { grid-template-columns: 0.56fr 1fr; align-items: start; }
 .hang picture { display: block; position: relative; }
 .hang img { display: block; width: 100%; height: auto; }
 .hang canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -101,8 +102,8 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .row { display: block; }
   .row + .row { margin-top: 2.75rem; }
   .hang figure + figure { margin-top: 2.75rem; }
-  .row:nth-of-type(1) figure + figure { width: 62%; margin-left: auto; }
-  .row + .row figure:first-child { width: 72%; }
+  .row:nth-of-type(odd) figure + figure { width: 62%; margin-left: auto; }
+  .row:nth-of-type(even) figure:first-child { width: 72%; }
   .work li a { display: block; padding: 1.25rem 0 1.35rem; }
   .work p { margin-top: 0.3rem; text-wrap: balance; }
   /* On a phone the lines stand below the photograph, on the field's own dark. */
@@ -117,3 +118,4 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .foot nav a { min-height: 44px; }
   .last { justify-self: start; }
 }
+@media (max-width: 359.98px) { .index { font-size: 1rem; } }

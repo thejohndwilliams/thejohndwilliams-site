@@ -12,22 +12,27 @@ type Name = keyof typeof cut;
 const set = (n: Name, ext: string) => cut[n].w.map((w) => `/images/summer/${n}-${w}.${ext} ${w}w`).join(', ');
 const pic = (n: Name) => ({ src: `/images/summer/${n}-${cut[n].r[0]}.webp`, width: cut[n].r[0], height: cut[n].r[1] });
 
-// Four things, no two alike: the water, the country, the grounds, the house at
-// night. (John, 2026-12-29: three boats and a skyline read "repetitive".)
+// Five things, no two alike: the water, the country, the grounds, the house in
+// the last sun and the house at night. (John, 2026-12-29: three boats and a skyline read "repetitive".)
 const OPENING: { file: Name; name: string; say: string; at: string; whole?: boolean; sizes: string; alt: string }[] = [
   { file: 'sailboat', name: 'Sailboat', say: 'August 2023', at: '50% 66%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A white sailboat at anchor, gold in the last sun' },
   { file: 'flag', name: 'Flag', say: 'New York Harbor, July 2022', at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw', alt: 'An American flag in the wind on a tall white pole, against a pale sky' },
   { file: 'garden', name: 'Garden', say: 'July 6, 2017, 11:03 am', at: '78% 100%', sizes: '(min-width: 768px) 71vw, 200vw', alt: 'A long white colonnade over a shaded lawn, with an oak above it' },
+  { file: 'piano', name: 'Piano', say: '6:02 pm', at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw', alt: 'The last sun on a piano: a lamp, a framed botanical print and old music books' },
   { file: 'chandelier', name: 'Chandelier', say: 'Houston, Texas', at: '50% 70%', sizes: '(min-width: 768px) 71vw, 100vw', alt: 'A crystal chandelier lit over a dark ballroom, the tables set' },
 ];
 const HUNG: { file: Name; name: string; say: string; sizes: string; alt: string }[][] = [
   [
-    { file: 'roses', name: 'Roses', say: 'August 31, 2024, 2:06 pm', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
-    { file: 'belfry', name: 'Belfry', say: 'A minute earlier', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
+    { file: 'dock', name: 'Dock', say: 'Lake Waco, September 2014', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Three friends from behind, wrapped in one red blanket at the end of a dock' },
+    { file: 'books', name: 'Red books', say: '6:01 pm', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A silvered bowl on three old red books, in the last sun' },
   ],
   [
     { file: 'chair', name: 'Wing chair', say: 'July 9, 2019, 2:00 pm', sizes: '(min-width: 768px) 25vw, 72vw', alt: 'A black and white dog asleep in a damask wing chair, chin on the arm' },
-    { file: 'terrace', name: 'Terrace', say: 'June 23, 2012, 1:34 pm', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'A bronze figure blowing two horns on a stone balustrade, against summer cloud' },
+    { file: 'lion', name: 'Fountain', say: 'August 6, 2011, 8:30 am', sizes: '(min-width: 768px) 43vw, 100vw', alt: 'A carved lion\u2019s head pouring water, white stone against deep shade' },
+  ],
+  [
+    { file: 'roses', name: 'Roses', say: 'August 31, 2024, 2:06 pm', sizes: '(min-width: 768px) 47vw, 100vw', alt: 'Pink roses leaning on a white fence post in full sun' },
+    { file: 'belfry', name: 'Belfry', say: 'A minute earlier', sizes: '(min-width: 768px) 21vw, 62vw', alt: 'A white clapboard belfry with a wooden cross, under an oak' },
   ],
 ];
 const NAV = [['Photography', '/photography/'], ['Work', '/work/'], ['Beyond', '/beyond/'], ['About', '/about/']];
