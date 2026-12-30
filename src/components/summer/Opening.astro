@@ -27,7 +27,7 @@ const labelOf = (p: Print) => (p.year ? `${p.name}, ${p.year}` : p.name);
     {title && <h1 class="title">{title}</h1>}
     {names[0].line && <p class="line" data-turns="line">{names[0].line}</p>}
     {!one && <ul class="index">{names.map((n, i) => <li><a href={n.href} class={i ? '' : 'is-lit'} data-say={labelOf(n.print)} data-line={n.line}>{n.name}</a></li>)}</ul>}
-    {names[0].print.year && <p class="say" data-turns="say">{labelOf(names[0].print)}</p>}
+    <p class="say" data-turns="say">{labelOf(names[0].print)}</p>
     <slot />
   </div>
 </section>

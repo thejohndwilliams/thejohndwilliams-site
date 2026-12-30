@@ -466,8 +466,12 @@ stands at `/summer/` and takes the site's place from Memorial Day to Labor Day.
 
 - Night turned over: Night's ivory ink is the paper, its black is the ink. Same
   typefaces, same type scale, same words. No new color.
-- One finish on every photograph (`~/hold/up/code/grade.py`): ivy greens, slate
-  blues, warm whites, soft blacks. A print that has not been through it does not hang.
+- One finish on every photograph (`~/hold/r3/fin.py`, one entry per print in
+  `prints.py`): the camera's roll and pitch are measured from the lines in the
+  picture and turned back, distractions are cropped away, then light and the one
+  grade (ivy greens, slate blues, warm whites, soft blacks; half of it where a blue
+  sky is the subject). A print that has not been through it does not hang.
+  (John, 2026-12-30: "automatically straightening them and adjusting them for perfection".)
 - A label is a title and a year. A year comes from the file, never from a guess.
 - Upright and wide by turns, and an upright hangs whole. One photograph on a page
   may leave the margins and fill the window.
@@ -475,8 +479,11 @@ stands at `/summer/` and takes the site's place from Memorial Day to Labor Day.
   (John, 2026-12-29, on the lawn: "this is a great job").
 - One photograph, one place in all of Summer. A test holds it. The red field
   closes Home only; the other pages end on the paper.
-- Words keep to the left column: the page's name at the top with its line, names
-  or the page's own words at the foot. Under a photograph stands only its label.
+- Words keep to the left column: the page's name with its line under it, the
+  names at the foot. On About each photograph has its words beside it. Under a
+  photograph stands only its label.
+- Two distances and no others: `--room` between rooms, `--rows` between the rows
+  of one room (John, 2026-12-30: "spacing is completely bizarre here").
 - What he does is said once. A claim keeps its proof beside it.
 - Never on Summer: other artists' work, faces of friends or children, enlarged
   files whose detail was invented.

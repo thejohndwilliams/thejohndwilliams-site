@@ -29,34 +29,35 @@ export const PRINTS = {
   peacock: print('peacock', 'Peacock', '2011', 'A peacock in full sun, turned to the right, willows behind it'),
   path: print('path', 'Path', '2017', 'A flagstone path through deep green trees to a small arched bridge'),
   magnolia: print('magnolia', 'Magnolia', '2025', 'One pink magnolia opening on a bare branch'),
-  salvia: print('salvia', 'Salvia', '2024', 'Purple salvia leaning over a gravel path, a timber pergola and water beyond'),
+  pergola: print('pergola', 'Pergola', '2017', 'A long white pergola on white columns, hung with vines and iron lanterns, against a summer sky'),
   boxwood: print('boxwood', 'Boxwood', '2012', 'A stone walk between boxwood in clay pots, leading to a clipped garden and a flight of steps'),
   cottage: print('cottage', 'Cottage', '2012', 'A white cottage with a cedar shingle roof, flower beds and a green footbridge before it'),
   hall: print('hall', 'Hall', '2013', 'A high room with dark timber arches and a tall round-headed window'),
-  dogs: print('dogs', 'Three dogs', '2018', 'Three dogs along the back of a sofa, a wing chair, lamps and a gilt frame behind them'),
+  herringbone: print('herringbone', 'Herringbone', '2025', 'A small long-haired dog asleep in a herringbone wool throw'),
   court: print('court', 'Court', '2014', 'A bronze and stone fountain throwing water up against a wall of ivy'),
-  lilies: print('lilies', 'Lilies', '2011', 'Two white water lilies on black water'),
-  pool: print('terrace', 'Pool', '2026', 'A pool terrace with white cabanas and closed umbrellas, palms and the sea beyond'),
+  pool: print('pool', 'Pool', '2026', 'A pool terrace above the sea: linen cabanas, white umbrellas and palms in the last sun'),
+  harbor: print('harbor', 'Harbor', '2023', 'White yachts along a harbor under a bare desert hill, deep blue water before them'),
+  canyon: print('canyon', 'Canyon', '2016', 'The Grand Canyon, sun on the far walls under high clouds'),
   oaks: print('oaks', 'Shade', '2012', 'A wide mown lawn under spreading trees, someone lying in the grass far off'),
-  course: print('course', 'Course', '2026', 'A golf course in long light, palms and a mountain behind it'),
-  fairway: print('fairway', 'Fairway', '2024', 'A golfer from behind, alone on a wide fairway between pines'),
+  watchtower: print('watchtower', 'Watchtower', '2016', 'A round stone watchtower against a blue sky with white clouds'),
   // Work
-  dome: print('dome', 'Dome', '2024', 'A brick hall with white columns and a gold dome, seen down a clipped lawn between trees'),
+  neff: print('neff', 'Pat Neff Hall', '2024', 'Pat Neff Hall at Baylor: a gold dome over a white bell tower, brick and white columns below, trees on both sides'),
   // Beyond
   lake: print('lake', 'Lake', '2017', 'White and rose clouds standing over a still lake'),
   columns: print('columns', 'Columns', '2017', 'Two rows of white columns leading to a statue in a hedge'),
   lily: print('lily', 'Lily', '2011', 'One white water lily among green pads in the sun'),
   quilt: print('quilt', 'Blue and white', '2019', 'Holmes, a black and white dog, on his back on blue and white cotton'),
-  arch: print('arch', 'Arch', '2013', 'A limestone arch in a brick wall, its iron gates standing open on a garden'),
-  field: print('red-field', 'Red field', '2015', 'A red ploughed field to the horizon at first light'),
+  cedar: print('cedar', 'Rafters', '2017', 'Looking up into an octagonal timber roof: cedar rafters and slats, a lantern hanging against blue sky'),
+  field: print('ploughed', 'Red field', '2015', 'A red ploughed field to the horizon at first light'),
 } satisfies Record<string, Print>;
 
-/** On About only: John, and two prints from the family album (not his photographs). */
+/** On About only: John, one print from the family album, and White Sands, which is his photograph. */
 export const FAMILY = {
-  john: print('portrait', 'John D. Williams', '', 'John D. Williams, black and white portrait'),
-  veranda: print('veranda', 'Veranda', '2025', 'John D. Williams seated on the floor of a dark room, looking out at a garden'),
+  boardwalk: print('boardwalk', 'Boardwalk', '', 'John D. Williams in sunglasses, leaning on the rail of a boardwalk over green dunes, white clouds along the horizon'),
+  gown: print('gown', 'Cap and gown', '2024', 'John D. Williams in cap and gown before a clipped hedge, the gold dome of Pat Neff Hall behind him'),
   tractor: print('tractor', 'My father', '', 'A man in a polo shirt on a blue Ford tractor, smiling, trees behind him'),
-  windmill: print('windmill', 'Windmill', '', 'A windmill between two trees in evening light'),
+  veranda: print('veranda', 'Veranda', '2025', 'John D. Williams seated on the floor of a dark room, looking out at a garden'),
+  sands: print('sands', 'White Sands', '2015', 'One person standing far off on a white dune under a pale, wide sky'),
 } satisfies Record<string, Print>;
 
 export const srcset = (f: File, ext: 'avif' | 'webp') => cut[f].w.map((w) => `/images/summer/${f}-${w}.${ext} ${w}w`).join(', ');

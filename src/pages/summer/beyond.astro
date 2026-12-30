@@ -12,8 +12,8 @@ const BY = {
   light: { print: P.lake, at: '45% 60%' },
   depth: { print: P.columns, at: '50% 50%' },
   surface: { print: P.lily, at: '58% 50%' },
-  texture: { print: P.quilt, at: '50% 50%' },
-  systems: { print: P.arch, at: '50% 40%' },
+  texture: { print: P.quilt, at: '66% 50%' },
+  systems: { print: P.cedar, at: '50% 50%' },
 } as const;
 const NAMES = WAYS.map((w) => ({ ...BY[w.id as keyof typeof BY], sizes: WALL, name: w.id[0].toUpperCase() + w.id.slice(1), line: w.line, href: w.href }));
 ---

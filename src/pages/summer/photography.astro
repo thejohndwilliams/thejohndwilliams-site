@@ -13,10 +13,10 @@ const WALL = '(min-width: 768px) 71vw, 200vw';
 const NAMES = [
   { print: P.lawn, name: 'Garden', href: '#garden', at: '60% 60%', sizes: WALL },
   { print: P.cottage, name: 'House', href: '#house', at: '62% 60%', sizes: WALL },
-  { print: P.court, name: 'Water', href: '#water', at: '50% 50%', sizes: WALL },
-  { print: P.oaks, name: 'Land', href: '#land', at: '60% 50%', sizes: WALL },
+  { print: P.pool, name: 'Water', href: '#water', at: '40% 30%', sizes: WALL },
+  { print: P.canyon, name: 'Land', href: '#land', at: '58% 50%', sizes: WALL },
 ];
-const WIDE = '(min-width: 768px) 47vw, 100vw', SLIM = '(min-width: 768px) 21vw, 62vw';
+const WIDE = '(min-width: 768px) 47vw, 100vw', SLIM = '(min-width: 768px) 21vw, 62vw', HALF = '(min-width: 768px) 34vw, 100vw';
 ---
 <Summer title="Photography" say="Photographs by day: a garden, a house, the water and the land." path="/summer/photography/" card="summer-photography" cardAlt={P.lawn.alt}>
   <Opening names={NAMES} title="Photography" />
@@ -29,30 +29,30 @@ const WIDE = '(min-width: 768px) 47vw, 100vw', SLIM = '(min-width: 768px) 21vw, 
       </div>
       <div class="row">
         <Hung print={P.magnolia} sizes="(min-width: 768px) 25vw, 72vw" view />
-        <Hung print={P.salvia} sizes={WIDE} view />
+        <Hung print={P.pergola} sizes={WIDE} view />
       </div>
     </div>
   </section>
   <div class="drive drive--mid"><Hung print={P.boxwood} sizes="(min-width: 768px) 105vw, 170vw" view /></div>
   <section class="wide hang" id="house" aria-labelledby="h-house">
     <h2 id="h-house">House</h2>
-    <div class="stack"><div class="row">
-      <Hung print={P.dogs} sizes={WIDE} view />
-      <Hung print={P.hall} sizes={SLIM} view />
+    <div class="stack"><div class="row row--two">
+      <Hung print={P.hall} sizes={HALF} view />
+      <Hung print={P.herringbone} sizes={HALF} view />
     </div></div>
   </section>
   <section class="wide hang" id="water" aria-labelledby="h-water">
     <h2 id="h-water">Water</h2>
     <div class="stack"><div class="row">
-      <Hung print={P.lilies} sizes={WIDE} view />
-      <Hung print={P.pool} sizes={SLIM} view />
+      <Hung print={P.court} sizes={WIDE} view />
+      <Hung print={P.harbor} sizes={SLIM} view />
     </div></div>
   </section>
   <section class="wide hang" id="land" aria-labelledby="h-land">
     <h2 id="h-land">Land</h2>
     <div class="stack"><div class="row">
-      <Hung print={P.course} sizes={WIDE} view />
-      <Hung print={P.fairway} sizes={SLIM} view />
+      <Hung print={P.oaks} sizes={WIDE} view />
+      <Hung print={P.watchtower} sizes={SLIM} view />
     </div></div>
   </section>
   <section class="wide list" aria-labelledby="h-night">
