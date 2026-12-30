@@ -471,6 +471,12 @@ stands at `/summer/` and takes the site's place from Memorial Day to Labor Day.
 - A label is a title and a year. A year comes from the file, never from a guess.
 - Upright and wide by turns, and an upright hangs whole. One photograph on a page
   may leave the margins and fill the window.
+- An opening photograph is wide, sharp and of a kept place, and fills its wall
+  (John, 2026-12-29, on the lawn: "this is a great job").
+- One photograph, one place in all of Summer. A test holds it. The red field
+  closes Home only; the other pages end on the paper.
+- Words keep to the left column: the page's name at the top with its line, names
+  or the page's own words at the foot. Under a photograph stands only its label.
 - What he does is said once. A claim keeps its proof beside it.
 - Never on Summer: other artists' work, faces of friends or children, enlarged
   files whose detail was invented.

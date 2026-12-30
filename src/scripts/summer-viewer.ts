@@ -1,7 +1,7 @@
 // One photograph on a clean sheet of paper. Left, right, the arrow keys or a
 // swipe turn to the next; Escape or Close goes back to where the reader was.
 const box = document.querySelector<HTMLDialogElement>('.viewer')!;
-const all = [...document.querySelectorAll<HTMLAnchorElement>('[data-in-order]')];
+const all = [...document.querySelectorAll<HTMLAnchorElement>('[data-view]')];
 const img = box.querySelector('img')!, avif = box.querySelector('source')!;
 const [name, year] = [box.querySelector('.viewer__say b')!, box.querySelector('.viewer__say span')!];
 let at = 0;

@@ -760,6 +760,9 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
       expect(files.size).toBeGreaterThan(5);
       for (const f of files) expect(fs.existsSync(path.join(distDir, f)), f).toBe(true);
     }
+    // John, 2026-12-29: "some of the images are still repetitive". One photograph, one place.
+    const hung = ['', 'photography', 'work', 'beyond', 'about'].flatMap((page) => [...new Set([...fs.readFileSync(path.join(distDir, 'summer', page, 'index.html'), 'utf8').matchAll(/\/summer\/(print-[a-z-]+)-\d/g)].map((m) => m[1]))]);
+    expect(hung.filter((f, i) => hung.indexOf(f) !== i)).toEqual([]);
     // The studies carry the same findings by day as they do on /work/.
     const work = fs.readFileSync(path.join(distDir, 'summer/work/index.html'), 'utf8');
     for (const href of ['public-ledger', 'enforcement-gates', 'verification-gate', 'figure-proof', 'agent-governance', 'signal-triage']) expect(work).toContain(`/work/${href}/`);

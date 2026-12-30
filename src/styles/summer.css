@@ -16,9 +16,8 @@ p, ul, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 b { font-weight: 400; }
 
-/* The bar is paper, and what passes under it fades into the paper. */
-header { position: sticky; z-index: 2; top: 0; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
-header::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--paper) 72%, rgba(var(--paper-rgb), 0)); }
+/* The bar is paper, solid: a line fading out behind the menu reads as a stray word. */
+header { background: var(--paper); position: sticky; z-index: 2; top: 0; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
 header a { display: inline-flex; align-items: center; min-height: 44px; }
 .name { font-size: var(--fs-sub); line-height: 1; }
 .name i, .mail svg { display: none; font-style: normal; }
@@ -46,17 +45,22 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .open:not(.is-followed):has(li:nth-child(5) a:is(:hover, :focus-visible)) picture:nth-of-type(5) img { opacity: 1; }
 .index { position: absolute; left: var(--edge); bottom: calc(var(--edge) + 2.4rem); font-size: var(--fs-head); line-height: 1.2; }
 .index a { display: inline-flex; align-items: center; min-height: 44px; opacity: 0.5; transition: opacity 0.35s linear; }
-.index a:is(.is-lit, :hover, :focus-visible), .is-plain .index a { opacity: 1; }
+.index a:is(.is-lit, :hover, :focus-visible), .open.is-plain .index a { opacity: 1; }
 @media (scripting: none) { .index a { opacity: 1; } }
-.say, .who { position: absolute; bottom: calc(var(--edge) - 0.3em); color: var(--soft); }
-.say { left: var(--col); transition: opacity 0.25s linear; }
-.say.is-turning { opacity: 0; }
-.who { right: var(--edge); }
+/* Words keep to the left column. Under a photograph stands its label, nothing else. */
+.say { position: absolute; left: var(--col); bottom: calc(var(--edge) - 0.3em); color: var(--soft); }
+[data-turns] { transition: opacity 0.25s linear; }
+[data-turns].is-turning { opacity: 0; }
+.line, .words, .who { position: absolute; left: var(--edge); width: calc(var(--col) - 2.4 * var(--edge)); color: var(--soft); text-wrap: balance; }
+.line { top: calc(var(--bar) + var(--fs-head) * 1.15 + 1rem); }
+.words { bottom: calc(var(--edge) + 2.75rem); }
+.words p + p { margin-top: 0.8rem; }
+.who { top: calc(var(--bar) - 0.3em); }
+.who span { display: block; }
 /* What he does is said once, beside the boat. */
 .who p { transition: opacity 0.5s linear; }
 .is-past .who p { opacity: 0; }
 .title { position: absolute; left: var(--edge); top: var(--bar); font-size: var(--fs-head); line-height: 1.15; }
-h1.index { bottom: calc(var(--edge) + 2.4rem); }
 .who h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .wide { display: grid; column-gap: var(--edge); padding: clamp(6rem, 11vw, 12rem) var(--edge) 0; }
@@ -75,7 +79,6 @@ h1.index { bottom: calc(var(--edge) + 2.4rem); }
 /* Rows hung by turns: one on its lower edge, the next, the other way round, from its upper. */
 .row { display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
 .row:nth-of-type(even) { grid-template-columns: 0.56fr 1fr; align-items: start; }
-.row--pair { grid-template-columns: 0.36fr 0.3fr 0.34fr; }
 .row--one { grid-template-columns: 0.44fr 0.56fr; }
 :is(.hang, .drive) picture { display: block; position: relative; }
 .hang img { display: block; width: 100%; height: auto; }
@@ -98,20 +101,13 @@ figcaption b { display: block; font-size: var(--fs-name); line-height: 1.3; colo
 .told p { max-width: 27em; font-size: var(--fs-sub); line-height: 1.4; font-family: 'EB Garamond', Georgia, serif; letter-spacing: -0.008em; text-wrap: pretty; }
 .told p + p { margin-top: 0.9em; }
 .told + .told { padding-top: clamp(3.5rem, 5.5vw, 6rem); }
-.word { margin: 0; grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; }
-.word > * { grid-column: 2; }
+.word { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
+.word blockquote { margin: 0; }
 .word p { font-size: var(--fs-title); line-height: 1.1; font-family: 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; }
-.word cite { margin-top: 0.8rem; font-style: normal; color: var(--soft); }
 .drawn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--line); transition: text-decoration-color 0.35s linear; }
 .drawn:hover { text-decoration-color: currentColor; }
 
-/* Every photograph, small, in rows that close at both margins. */
-.sheet { grid-column: 2; display: flex; flex-wrap: wrap; gap: clamp(0.5rem, 1vw, 1.1rem); }
-.sheet li { flex: var(--r) 1 calc(var(--r) * clamp(6rem, 9vw, 13rem)); }
-.sheet::after { content: ''; flex: 1000 1 0; }
-.sheet picture { position: static; }
 .view { display: block; cursor: zoom-in; }
-@media (hover: hover) { .sheet a { transition: opacity 0.35s linear; } .sheet:has(a:hover) a:not(:hover) { opacity: 0.45; } }
 
 /* One photograph on a clean sheet. */
 .viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--paper); }
@@ -140,6 +136,13 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
 .verse, .last { font-size: var(--fs-sub); line-height: 1.2; }
 .last { justify-self: end; margin-bottom: -0.5rem; }
 
+/* Every other page ends on the paper: one red field is a last photograph, five are a pattern. */
+footer.is-plain { color: var(--ink); background: none; }
+footer.is-plain::before { display: none; }
+.is-plain .foot { position: relative; inset: auto; margin: 0 var(--edge); padding: 1.6rem 0 var(--edge); border-top: 1px solid var(--line); align-items: start; }
+.is-plain .foot nav { margin-bottom: 0; margin-top: -0.35rem; }
+.is-plain .last { margin: -0.35rem 0 0; }
+
 @media (max-width: 767.98px), (max-aspect-ratio: 1/1) {
   :root { --bar: 4.75rem; --edge: 1.25rem; }
   .name b, .mail b { display: none; }
@@ -149,7 +152,7 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .print { left: 0; right: 0; bottom: 16.5rem; }
   .say { left: var(--edge); bottom: 14.4rem; }
   .index { left: var(--edge); right: var(--edge); bottom: 10.4rem; display: flex; justify-content: space-between; max-width: 26rem; font-size: var(--fs-name); }
-  .who { left: var(--edge); right: var(--edge); bottom: 1.75rem; }
+  .who { right: var(--edge); top: auto; bottom: 1.75rem; width: auto; }
   .who h1 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: var(--fs-title); line-height: 1.08; color: var(--ink); }
   .who p { margin-top: 0.5rem; }
   .who span { display: block; }
@@ -161,18 +164,19 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .stack > * + * { margin-top: 2.75rem; }
   .drive { margin-top: 5.5rem; }
   .drive img { height: auto; aspect-ratio: 4 / 5; object-position: 4% 100%; }
+  .drive--mid img { object-position: 47% 100%; }
   .drive figcaption { padding: 0 var(--edge); }
   .hang figure + figure { margin-top: 2.75rem; }
   .row:nth-of-type(odd) figure + figure { width: 62%; margin-left: auto; }
   .row:nth-of-type(even) figure:first-child { width: 72%; }
   /* A page's own name takes the place Home gives to his. */
-  .title, h1.index { left: var(--edge); right: var(--edge); top: auto; bottom: 4.6rem; font-size: var(--fs-title); line-height: 1.08; }
-  h1.index { display: block; max-width: none; bottom: 6.6rem; }
-  .open--one .print, .open--says .print { bottom: 15.5rem; }
-  .open--one .say, .open--says .say { top: calc(100svh - 14.6rem); bottom: auto; right: var(--edge); }
-  .open--says .say { text-wrap: balance; }
-  .open--says .index { bottom: 8.2rem; }
-  .open--says .title { bottom: 4.1rem; }
+  .title { right: var(--edge); top: auto; bottom: 4.6rem; font-size: var(--fs-title); line-height: 1.08; }
+  .line, .words { bottom: auto; right: var(--edge); width: auto; }
+  .line { top: calc(100% - 4.95rem); }
+  .words { top: calc(100% - 9.1rem); }
+  .open--lines .index { bottom: 11rem; }
+  .open--lines .title { bottom: 5.4rem; }
+  .open--one .title { bottom: 9.6rem; }
   .told p, .word p { max-width: none; }
   .word p { font-size: var(--fs-head); }
   .list li > * { display: block; padding: 1.25rem 0 1.35rem; }
@@ -188,5 +192,7 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .foot nav { margin: 0; }
   .foot nav a { min-height: 44px; }
   .last { justify-self: start; }
+  .is-plain .foot { margin: 0 var(--edge); padding: 1.6rem 0 2.5rem; }
+  .is-plain .foot nav { margin: 0; }
 }
 @media (max-width: 359.98px) { .index { font-size: 1rem; } }

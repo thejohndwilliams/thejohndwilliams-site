@@ -1,6 +1,7 @@
 ---
 // Beyond by day: the five names from /beyond/, each with a Summer print that
-// is itself what the name says. The studies stay in the dark rooms.
+// is itself what the name says. The line about the study stands with the
+// page's name; under the photograph is only its label.
 import Summer from '../../layouts/Summer.astro';
 import Opening from '../../components/summer/Opening.astro';
 import { PRINTS as P } from '../../data/summer-prints';
@@ -8,14 +9,14 @@ import { WAYS } from '../../data/beyond';
 
 const WALL = '(min-width: 768px) 71vw, 200vw';
 const BY = {
-  light: { print: P.lake, at: '45% 60%', sizes: WALL },
-  depth: { print: P.columns, at: '50% 50%', sizes: WALL },
-  surface: { print: P.lions, at: '50% 50%', sizes: WALL },
-  texture: { print: P.holmes, at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw' },
-  systems: { print: P.gate, at: '44% 60%', sizes: WALL },
+  light: { print: P.lake, at: '45% 60%' },
+  depth: { print: P.columns, at: '50% 50%' },
+  surface: { print: P.lily, at: '58% 50%' },
+  texture: { print: P.quilt, at: '50% 50%' },
+  systems: { print: P.arch, at: '50% 40%' },
 } as const;
-const NAMES = WAYS.map((w) => ({ ...BY[w.id as keyof typeof BY], name: w.id[0].toUpperCase() + w.id.slice(1), say: w.line, href: w.href }));
+const NAMES = WAYS.map((w) => ({ ...BY[w.id as keyof typeof BY], sizes: WALL, name: w.id[0].toUpperCase() + w.id.slice(1), line: w.line, href: w.href }));
 ---
 <Summer title="Beyond" say="What a photograph can become once it leaves the frame: measured light, depth, surface, texture and systems." path="/summer/beyond/" card="summer-beyond" cardAlt={P.lake.alt}>
-  <Opening names={NAMES} title="Beyond" says />
+  <Opening names={NAMES} title="Beyond" />
 </Summer>

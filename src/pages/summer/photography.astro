@@ -1,21 +1,22 @@
 ---
 // Photography by day. Four rooms, each opened by one photograph and hung with a
-// few more; then every photograph small, and the way into the dark rooms.
+// few more, then the way into the dark rooms. No photograph here hangs anywhere
+// else in Summer.
 import Summer from '../../layouts/Summer.astro';
 import Opening from '../../components/summer/Opening.astro';
 import Hung from '../../components/summer/Print.astro';
-import { PRINTS as P, ratio, src, srcset } from '../../data/summer-prints';
+import { PRINTS as P } from '../../data/summer-prints';
 import { BODIES, years } from '../../data/bodies';
 import { totalImages } from '../../data/photography';
 
+const WALL = '(min-width: 768px) 71vw, 200vw';
 const NAMES = [
-  { print: P.lawn, name: 'Garden', say: 'Lawn, 2017', href: '#garden', at: '60% 60%', sizes: '(min-width: 768px) 71vw, 200vw' },
-  { print: P.rug, name: 'House', say: 'Holmes again, 2024', href: '#house', at: '50% 70%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw' },
-  { print: P.lilies, name: 'Water', say: 'Lilies, 2011', href: '#water', at: '50% 50%', sizes: '(min-width: 768px) 71vw, 200vw' },
-  { print: P.hills, name: 'Land', say: 'Hills, 2015', href: '#land', at: '50% 80%', whole: true, sizes: '(min-width: 768px) 55vw, 130vw' },
+  { print: P.lawn, name: 'Garden', href: '#garden', at: '60% 60%', sizes: WALL },
+  { print: P.cottage, name: 'House', href: '#house', at: '62% 60%', sizes: WALL },
+  { print: P.court, name: 'Water', href: '#water', at: '50% 50%', sizes: WALL },
+  { print: P.oaks, name: 'Land', href: '#land', at: '60% 50%', sizes: WALL },
 ];
-const ALL = Object.values(P).filter((p) => p !== P.field); // the field is the foot of every page
-const WIDE = '(min-width: 768px) 47vw, 100vw';
+const WIDE = '(min-width: 768px) 47vw, 100vw', SLIM = '(min-width: 768px) 21vw, 62vw';
 ---
 <Summer title="Photography" say="Photographs by day: a garden, a house, the water and the land." path="/summer/photography/" card="summer-photography" cardAlt={P.lawn.alt}>
   <Opening names={NAMES} title="Photography" />
@@ -23,44 +24,36 @@ const WIDE = '(min-width: 768px) 47vw, 100vw';
     <h2 id="h-garden">Garden</h2>
     <div class="stack">
       <div class="row">
-        <Hung print={P.columns} sizes={WIDE} view />
-        <Hung print={P.fruit} sizes="(min-width: 768px) 21vw, 62vw" view />
+        <Hung print={P.peacock} sizes={WIDE} view />
+        <Hung print={P.path} sizes={SLIM} view />
       </div>
       <div class="row">
-        <Hung print={P.blossom} sizes="(min-width: 768px) 25vw, 72vw" view />
-        <Hung print={P.rose} sizes={WIDE} view />
+        <Hung print={P.magnolia} sizes="(min-width: 768px) 25vw, 72vw" view />
+        <Hung print={P.salvia} sizes={WIDE} view />
       </div>
     </div>
   </section>
+  <div class="drive drive--mid"><Hung print={P.boxwood} sizes="(min-width: 768px) 105vw, 170vw" view /></div>
   <section class="wide hang" id="house" aria-labelledby="h-house">
     <h2 id="h-house">House</h2>
-    <div class="stack">
-      <div class="row row--pair">
-        <Hung print={P.hall} sizes="(min-width: 768px) 26vw, 100vw" view />
-        <Hung print={P.books} sizes="(min-width: 768px) 21vw, 62vw" view />
-      </div>
-    </div>
+    <div class="stack"><div class="row">
+      <Hung print={P.dogs} sizes={WIDE} view />
+      <Hung print={P.hall} sizes={SLIM} view />
+    </div></div>
   </section>
-  <div class="drive" id="water"><Hung print={P.lake} sizes="(min-width: 768px) 105vw, 170vw" view /></div>
-  <section class="wide hang wide--near" aria-labelledby="h-water">
+  <section class="wide hang" id="water" aria-labelledby="h-water">
     <h2 id="h-water">Water</h2>
-    <div class="stack"><div class="lead"><Hung print={P.lions} sizes="(min-width: 768px) 71vw, 100vw" view /></div></div>
+    <div class="stack"><div class="row">
+      <Hung print={P.lilies} sizes={WIDE} view />
+      <Hung print={P.pool} sizes={SLIM} view />
+    </div></div>
   </section>
   <section class="wide hang" id="land" aria-labelledby="h-land">
     <h2 id="h-land">Land</h2>
-    <div class="stack"><div class="lead"><Hung print={P.friends} sizes="(min-width: 768px) 71vw, 100vw" view /></div></div>
-  </section>
-  <section class="wide hang" aria-labelledby="h-all">
-    <h2 id="h-all">All</h2>
-    <ul class="sheet">
-      {ALL.map((p) => (
-        <li style={`--r:${ratio(p.file).toFixed(4)}`}>
-          <a class="view" href={src(p.file).src} data-view={p.file} data-in-order data-name={p.name} data-year={p.year} data-alt={p.alt} data-avif={srcset(p.file, 'avif')} data-webp={srcset(p.file, 'webp')} aria-label={`${p.name}, ${p.year}`}>
-            <picture><source type="image/avif" srcset={srcset(p.file, 'avif')} sizes="(min-width: 768px) 14vw, 40vw" /><img {...src(p.file)} srcset={srcset(p.file, 'webp')} sizes="(min-width: 768px) 14vw, 40vw" alt="" loading="lazy" /></picture>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="stack"><div class="row">
+      <Hung print={P.course} sizes={WIDE} view />
+      <Hung print={P.fairway} sizes={SLIM} view />
+    </div></div>
   </section>
   <section class="wide list" aria-labelledby="h-night">
     <h2 id="h-night"><a href="/photography/">Night</a></h2>

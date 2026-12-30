@@ -1,6 +1,6 @@
 ---
 /**
- * Every Summer page: the paper, the header, the red field at the foot. Night
+ * Every Summer page: the paper, the header, the foot. Night
  * (BaseLayout) and Summer share the words, the type and the type scale; the
  * pages stand at /summer/ until they take the site from Memorial Day to Labor
  * Day. Not indexed and not in the sitemap: they are the same rooms by day.
@@ -9,12 +9,12 @@ import '../styles/summer.css';
 import { PRINTS, src, srcset } from '../data/summer-prints';
 import { getCurrentYear, socialLinks } from '../utils/date';
 
-interface Props { title: string; say: string; path: string; card?: string; cardAlt?: string }
-const { title, say, path, card = 'summer', cardAlt = PRINTS.avenue.alt } = Astro.props;
+interface Props { title: string; say: string; path: string; card?: string; cardAlt?: string; field?: boolean }
+const { title, say, path, card = 'summer', cardAlt = PRINTS.avenue.alt, field = false } = Astro.props;
 const at = `https://thejohndwilliams.com${path}`;
 const NAV = [['Photography', '/summer/photography/'], ['Work', '/summer/work/'], ['Beyond', '/summer/beyond/'], ['About', '/summer/about/']];
 const FINE = [['Privacy', '/privacy/'], ['Security', '/security/'], ['Use and credit', '/use-and-credit/'], ['Links', '/links/']];
-const field = PRINTS.field;
+const red = PRINTS.field; // the red field closes Home, and Home only
 ---
 <!doctype html>
 <html lang="en">
@@ -52,8 +52,8 @@ const field = PRINTS.field;
       </header>
       <main><slot /></main>
     </div>
-    <footer>
-      <picture><source type="image/avif" srcset={srcset(field.file, 'avif')} sizes="100vw" /><img {...src(field.file)} srcset={srcset(field.file, 'webp')} sizes="100vw" alt={field.alt} loading="lazy" /></picture>
+    <footer class={field ? undefined : 'is-plain'}>
+      {field && <picture><source type="image/avif" srcset={srcset(red.file, 'avif')} sizes="100vw" /><img {...src(red.file)} srcset={srcset(red.file, 'webp')} sizes="100vw" alt={red.alt} loading="lazy" /></picture>}
       <div class="foot">
         <div>
           <p class="verse"><a href="https://www.biblegateway.com/passage/?search=John%2015%3A13&version=KJV" target="_blank" rel="noopener noreferrer">John 15:13</a></p>

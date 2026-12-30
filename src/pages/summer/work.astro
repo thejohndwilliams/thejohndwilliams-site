@@ -8,16 +8,21 @@ import { RECORD, yearsLabel } from '../../data/experience';
 
 const out = (href: string) => (href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 ---
-<Summer title="Work" say="Case studies in controls, evidence and automated decisions by John D. Williams, with the record of where the work was done." path="/summer/work/" card="summer-work" cardAlt={P.hall.alt}>
-  <Opening names={[{ print: P.hall, name: 'Hall', say: '2013', at: '50% 72%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw' }]} title="Work" label="Work">
-    <a slot="say" class="drawn" href="/files/John-D-Williams-Resume.pdf">Résumé (PDF)</a>
-    <p>Case studies in controls, evidence and automated decisions.</p>
+<Summer title="Work" say="Case studies in controls, evidence and automated decisions by John D. Williams, with the record of where the work was done." path="/summer/work/" card="summer-work" cardAlt={P.dome.alt}>
+  <Opening names={[{ print: P.dome, name: 'Dome', at: '50% 60%', sizes: '(min-width: 768px) 71vw, 180vw' }]} title="Work" label="Work">
+    <div class="words">
+      <p>Case studies in controls, evidence and automated decisions.</p>
+      <p><a class="drawn" href="/files/John-D-Williams-Resume.pdf">Résumé (PDF)</a></p>
+    </div>
   </Opening>
   <section class="wide list list--studies" aria-labelledby="studies">
     <h2 id="studies">Studies</h2>
     <ul>{[...FINDINGS, ...COURSEWORK].map((f) => <li><a href={f.href} {...out(f.href)}><h3>{f.title}</h3><p>{f.say}</p><p>{f.shows}</p></a></li>)}</ul>
   </section>
-  <blockquote class="wide word"><p>Here am I. Send me.</p><cite>Isaiah 6:8</cite></blockquote>
+  <section class="wide word" aria-labelledby="verse">
+    <h2 id="verse">Isaiah 6:8</h2>
+    <blockquote><p>Here am I. Send me.</p></blockquote>
+  </section>
   <section class="wide list list--record" aria-labelledby="record">
     <h2 id="record">Record</h2>
     <ul>{RECORD.map((r) => <li><div><h3>{r.role}</h3><p>{r.org}<br />{yearsLabel(r)}</p><p>{r.line}</p></div></li>)}</ul>

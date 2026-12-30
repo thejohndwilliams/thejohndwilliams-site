@@ -1,17 +1,19 @@
 ---
 /**
- * The opening every Summer page shares: names on the left, one photograph on
- * the right. With several, the page's own scroll rolls through them and a name
- * pointed at brings its photograph (scripts/summer.ts). With one, it develops
- * once and stays.
+ * The opening every Summer page shares. Words keep to the left column: the
+ * page's name at the top with its line, the names (or the page's own words) at
+ * the foot. Under the photograph stands only its label. With several, the
+ * page's scroll rolls through them and a name pointed at brings its photograph
+ * (scripts/summer.ts). With one, it develops once and stays.
  */
 import { src, srcset, type Print } from '../../data/summer-prints';
-export interface Name { print: Print; name: string; say: string; href?: string; at?: string; whole?: boolean; sizes: string }
-interface Props { names: Name[]; title?: string; label?: string; says?: boolean }
-const { names, title, label = 'Opening', says = false } = Astro.props;
+export interface Name { print: Print; name: string; line?: string; href?: string; at?: string; whole?: boolean; sizes: string }
+interface Props { names: Name[]; title?: string; label?: string }
+const { names, title, label = 'Opening' } = Astro.props;
 const one = names.length === 1;
+const labelOf = (p: Print) => (p.year ? `${p.name}, ${p.year}` : p.name);
 ---
-<section class:list={['open', says && 'open--says', one && 'open--one']} data-summer aria-label={label} style={`--n:${names.length}`}>
+<section class:list={['open', names[0].line && 'open--lines', one && 'open--one']} data-summer aria-label={label} style={`--n:${names.length}`}>
   <div class="pin">
     <div class="print">
       {names.map((n, i) => (
@@ -22,11 +24,10 @@ const one = names.length === 1;
       ))}
       <canvas aria-hidden="true"></canvas>
     </div>
-    {title && !one && <h1 class="title">{title}</h1>}
-    {one ? <h1 class="index">{title}</h1> : (
-      <ul class="index">{names.map((n, i) => <li><a href={n.href} class={i ? '' : 'is-lit'} data-say={n.say}>{n.name}</a></li>)}</ul>
-    )}
-    <p class="say">{one ? <slot name="say" /> : names[0].say}</p>
-    <div class="who"><slot /></div>
+    {title && <h1 class="title">{title}</h1>}
+    {names[0].line && <p class="line" data-turns="line">{names[0].line}</p>}
+    {!one && <ul class="index">{names.map((n, i) => <li><a href={n.href} class={i ? '' : 'is-lit'} data-say={labelOf(n.print)} data-line={n.line}>{n.name}</a></li>)}</ul>}
+    {names[0].print.year && <p class="say" data-turns="say">{labelOf(names[0].print)}</p>}
+    <slot />
   </div>
 </section>

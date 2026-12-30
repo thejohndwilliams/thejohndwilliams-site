@@ -18,17 +18,19 @@ const WORK = ['/work/public-ledger/', '/work/figure-proof/', '/work/signal-triag
 // and the chandelier belongs to the dark site.)
 const to = (room: string) => `/summer/photography/#${room}`;
 const NAMES = [
-  { print: P.sailboat, name: 'Sailboat', say: '2023', href: to('water'), at: '50% 66%', whole: true, sizes: '(min-width: 768px) 38vw, 100vw' },
-  { print: P.gate, name: 'Gate', say: '2017', href: to('garden'), at: '44% 60%', sizes: '(min-width: 768px) 71vw, 170vw' },
-  { print: P.holmes, name: 'Holmes', say: '2019', href: to('house'), at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw' },
-  { print: P.terrace, name: 'Terrace', say: '2012', href: to('garden'), at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw' },
-  { print: P.piano, name: 'Piano', say: '2025', href: to('house'), at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw' },
+  { print: P.sailboat, name: 'Sailboat', href: to('water'), at: '50% 66%', whole: true, sizes: '(min-width: 768px) 38vw, 100vw' },
+  { print: P.gate, name: 'Gate', href: to('garden'), at: '44% 60%', sizes: '(min-width: 768px) 71vw, 170vw' },
+  { print: P.holmes, name: 'Holmes', href: to('house'), at: '50% 60%', whole: true, sizes: '(min-width: 768px) 45vw, 100vw' },
+  { print: P.terrace, name: 'Terrace', href: to('garden'), at: '50% 60%', sizes: '(min-width: 768px) 71vw, 200vw' },
+  { print: P.piano, name: 'Piano', href: to('house'), at: '50% 40%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw' },
 ];
 ---
-<Summer title="Summer" say="The light version of the site of John D. Williams." path="/summer/">
+<Summer title="Summer" say="The light version of the site of John D. Williams." path="/summer/" field>
   <Opening names={NAMES}>
+    <div class="who">
     <h1>John D. Williams</h1>
     <p>{WHO.split(/(?<=\.) /).map((line, i) => <Fragment>{i ? ' ' : ''}<span>{line}</span></Fragment>)}</p>
+    </div>
   </Opening>
   <!-- The drive up to the house, the one photograph that leaves the margins and fills the screen. -->
   <div class="drive"><Hung print={P.avenue} sizes="(min-width: 768px) 105vw, 170vw" /></div>

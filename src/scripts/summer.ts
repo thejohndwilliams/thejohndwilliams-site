@@ -17,7 +17,7 @@ const canvas = root.querySelector('canvas')!;
 const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper-rgb').split(',').map((v) => Number(v) / 255) as [number, number, number];
 const paint = prefersReducedMotion() ? null : byLight(canvas, paper);
 const links = [...root.querySelectorAll<HTMLAnchorElement>('.index a')];
-const say = root.querySelector<HTMLElement>('.say')!;
+const turns = [...root.querySelectorAll<HTMLElement>('[data-turns]')]; // the words that change with the photograph
 const photos = [...root.querySelectorAll('img')].map((img, i) => ({ img, link: links[i] as HTMLAnchorElement | undefined, cur: 0, box: [0, 0, 0, 0] as Box, lit: null as Lit | null }));
 
 if (!paint) root.classList.add('is-plain');
@@ -35,8 +35,8 @@ else {
     on = k;
     photos.forEach((p, i) => p.link?.classList.toggle('is-lit', i === k));
     root.classList.toggle('is-past', k > 0);
-    say.classList.add('is-turning');
-    setTimeout(() => { say.textContent = photos[on].link!.dataset.say!; say.classList.remove('is-turning'); }, 250);
+    turns.forEach((t) => t.classList.add('is-turning'));
+    setTimeout(() => turns.forEach((t) => { t.textContent = photos[on].link!.dataset[t.dataset.turns!]!; t.classList.remove('is-turning'); }), 250);
   };
   const frame = (time: number) => {
     raf = 0;
