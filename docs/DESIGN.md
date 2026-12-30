@@ -459,6 +459,22 @@ Phase 2, Draft PR. Shared choreography lives in `src/lib/motion.ts`.
 on dark section seams. Hero photographs and gallery tiles stay clean. The layer
 stands down under reduced motion, reduced transparency, and slow refresh.
 
+## Summer
+
+The site by day (John, 2026-12-28: "American nostalgia, prep/polo, high class"). It
+stands at `/summer/` and takes the site's place from Memorial Day to Labor Day.
+
+- Night turned over: Night's ivory ink is the paper, its black is the ink. Same
+  typefaces, same type scale, same words. No new color.
+- One finish on every photograph (`~/hold/up/code/grade.py`): ivy greens, slate
+  blues, warm whites, soft blacks. A print that has not been through it does not hang.
+- A label is a title and a year. A year comes from the file, never from a guess.
+- Upright and wide by turns, and an upright hangs whole. One photograph on a page
+  may leave the margins and fill the window.
+- What he does is said once. A claim keeps its proof beside it.
+- Never on Summer: other artists' work, faces of friends or children, enlarged
+  files whose detail was invented.
+
 ## Phase 3 cohesion
 
 Draft PR. Tracks 3A, 3B and 3C sit on the OLED ladder and the Phase 2

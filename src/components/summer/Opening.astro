@@ -1,0 +1,32 @@
+---
+/**
+ * The opening every Summer page shares: names on the left, one photograph on
+ * the right. With several, the page's own scroll rolls through them and a name
+ * pointed at brings its photograph (scripts/summer.ts). With one, it develops
+ * once and stays.
+ */
+import { src, srcset, type Print } from '../../data/summer-prints';
+export interface Name { print: Print; name: string; say: string; href?: string; at?: string; whole?: boolean; sizes: string }
+interface Props { names: Name[]; title?: string; label?: string; says?: boolean }
+const { names, title, label = 'Opening', says = false } = Astro.props;
+const one = names.length === 1;
+---
+<section class:list={['open', says && 'open--says', one && 'open--one']} data-summer aria-label={label} style={`--n:${names.length}`}>
+  <div class="pin">
+    <div class="print">
+      {names.map((n, i) => (
+        <picture>
+          <source type="image/avif" srcset={srcset(n.print.file, 'avif')} sizes={n.sizes} />
+          <img {...src(n.print.file)} srcset={srcset(n.print.file, 'webp')} sizes={n.sizes} alt={n.print.alt} style={`object-position:${n.at ?? '50% 50%'}`} class={n.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+        </picture>
+      ))}
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    {title && !one && <h1 class="title">{title}</h1>}
+    {one ? <h1 class="index">{title}</h1> : (
+      <ul class="index">{names.map((n, i) => <li><a href={n.href} class={i ? '' : 'is-lit'} data-say={n.say}>{n.name}</a></li>)}</ul>
+    )}
+    <p class="say">{one ? <slot name="say" /> : names[0].say}</p>
+    <div class="who"><slot /></div>
+  </div>
+</section>

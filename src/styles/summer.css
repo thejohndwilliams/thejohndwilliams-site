@@ -25,7 +25,7 @@ header a { display: inline-flex; align-items: center; min-height: 44px; }
 header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--fs-name); }
 
 .open { position: relative; margin-top: calc(-1 * var(--bar)); }
-.open.is-followed { height: calc(100svh + 4 * 78vh); }
+.open.is-followed { height: calc(100svh + (var(--n) - 1) * 78vh); }
 .pin { position: relative; height: 100vh; height: 100svh; min-height: 20rem; }
 .is-followed .pin { position: sticky; top: 0; }
 .print { position: absolute; left: var(--col); right: var(--edge); top: var(--bar); bottom: calc(var(--edge) + 2.75rem); }
@@ -55,6 +55,8 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 /* What he does is said once, beside the boat. */
 .who p { transition: opacity 0.5s linear; }
 .is-past .who p { opacity: 0; }
+.title { position: absolute; left: var(--edge); top: var(--bar); font-size: var(--fs-head); line-height: 1.15; }
+h1.index { bottom: calc(var(--edge) + 2.4rem); }
 .who h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .wide { display: grid; column-gap: var(--edge); padding: clamp(6rem, 11vw, 12rem) var(--edge) 0; }
@@ -64,10 +66,17 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .drive { margin-top: clamp(4rem, 7vw, 8rem); }
 .drive img { display: block; width: 100%; height: calc(100svh - 0.75 * var(--bar)); object-fit: cover; object-position: 50% 100%; }
 .drive figcaption { padding: 0 var(--edge) 0 var(--col); }
-.hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; row-gap: clamp(3.5rem, 5.5vw, 6rem); }
+.hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: start; }
+.stack { grid-column: 2; display: grid; row-gap: clamp(3.5rem, 5.5vw, 6rem); }
+/* The room's name stays beside its photographs. */
+.wide > h2 { position: sticky; top: var(--bar); }
+:is(section, .drive)[id] { scroll-margin-top: 0; }
+.wide--near { padding-top: clamp(3.5rem, 5.5vw, 6rem); }
 /* Rows hung by turns: one on its lower edge, the next, the other way round, from its upper. */
-.row { grid-column: 2; display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
+.row { display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
 .row:nth-of-type(even) { grid-template-columns: 0.56fr 1fr; align-items: start; }
+.row--pair { grid-template-columns: 0.36fr 0.3fr 0.34fr; }
+.row--one { grid-template-columns: 0.44fr 0.56fr; }
 :is(.hang, .drive) picture { display: block; position: relative; }
 .hang img { display: block; width: 100%; height: auto; }
 :is(.hang, .drive) canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -75,13 +84,48 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 figcaption { margin-top: 0.8rem; color: var(--soft); }
 figcaption b { display: block; font-size: var(--fs-name); line-height: 1.3; color: var(--ink); }
 
-.work { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
-.work li a { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; column-gap: var(--edge); padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--line); transition: opacity 0.35s linear; }
-.work li:last-child a { border-bottom: 1px solid var(--line); }
-.work h3 { font-size: var(--fs-sub); line-height: 1.25; }
-.work p { color: var(--soft); }
+.list { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
+.list li > * { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; column-gap: var(--edge); padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--line); transition: opacity 0.35s linear; }
+.list li:last-child > * { border-bottom: 1px solid var(--line); }
+.list h3 { font-size: var(--fs-sub); line-height: 1.25; }
+.list p { color: var(--soft); }
 /* The one pointed at stays; the others step back, as in the index above. */
-@media (hover: hover) { .work ul:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+@media (hover: hover) { .list ul:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+.list--studies li > *, .list--record li > * { grid-template-columns: 1.15fr 1fr 1fr; }
+
+/* Words that are read, not looked at: the serif, at the size of a study's title. */
+.told { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
+.told p { max-width: 27em; font-size: var(--fs-sub); line-height: 1.4; font-family: 'EB Garamond', Georgia, serif; letter-spacing: -0.008em; text-wrap: pretty; }
+.told p + p { margin-top: 0.9em; }
+.told + .told { padding-top: clamp(3.5rem, 5.5vw, 6rem); }
+.word { margin: 0; grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; }
+.word > * { grid-column: 2; }
+.word p { font-size: var(--fs-title); line-height: 1.1; font-family: 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; }
+.word cite { margin-top: 0.8rem; font-style: normal; color: var(--soft); }
+.drawn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--line); transition: text-decoration-color 0.35s linear; }
+.drawn:hover { text-decoration-color: currentColor; }
+
+/* Every photograph, small, in rows that close at both margins. */
+.sheet { grid-column: 2; display: flex; flex-wrap: wrap; gap: clamp(0.5rem, 1vw, 1.1rem); }
+.sheet li { flex: var(--r) 1 calc(var(--r) * clamp(6rem, 9vw, 13rem)); }
+.sheet::after { content: ''; flex: 1000 1 0; }
+.sheet picture { position: static; }
+.view { display: block; cursor: zoom-in; }
+@media (hover: hover) { .sheet a { transition: opacity 0.35s linear; } .sheet:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+
+/* One photograph on a clean sheet. */
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--paper); }
+.viewer::backdrop { background: var(--paper); }
+.viewer picture { position: absolute; inset: var(--edge) var(--edge) calc(var(--edge) + 4rem); }
+.viewer img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.35s linear; }
+.viewer.is-turning img { opacity: 0; }
+.viewer__say { position: absolute; left: var(--edge); bottom: calc(var(--edge) - 0.3rem); color: var(--soft); }
+.viewer__say b { display: block; font: 400 var(--fs-name) / 1.3 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; color: var(--ink); }
+.viewer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.viewer__step { position: absolute; z-index: 1; top: 0; bottom: 5rem; width: 50%; cursor: w-resize; }
+.viewer__step + .viewer__step { right: 0; cursor: e-resize; }
+.viewer__close { position: absolute; right: var(--edge); bottom: calc(var(--edge) - 0.9rem); min-width: 44px; min-height: 44px; text-align: right; cursor: pointer; font: 400 var(--fs-name) / 1.3 'EB Garamond', Georgia, serif !important; }
+.viewer button:focus-visible { outline: 0; box-shadow: inset 0 -1px currentColor; }
 
 /* The last photograph comes out of the paper, as Night's comes out of the black. */
 footer { position: relative; margin-top: clamp(4rem, 7vw, 8rem); color: #f4ece0; background: #2c1d17; }
@@ -112,15 +156,27 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .wide { display: block; padding-top: 5.5rem; }
   .wide h2 { margin-bottom: 1.5rem; }
   .row { display: block; }
-  .row + .row { margin-top: 2.75rem; }
+  .wide > h2 { position: static; }
+  .stack { display: block; }
+  .stack > * + * { margin-top: 2.75rem; }
   .drive { margin-top: 5.5rem; }
   .drive img { height: auto; aspect-ratio: 4 / 5; object-position: 4% 100%; }
   .drive figcaption { padding: 0 var(--edge); }
   .hang figure + figure { margin-top: 2.75rem; }
   .row:nth-of-type(odd) figure + figure { width: 62%; margin-left: auto; }
   .row:nth-of-type(even) figure:first-child { width: 72%; }
-  .work li a { display: block; padding: 1.25rem 0 1.35rem; }
-  .work p { margin-top: 0.3rem; text-wrap: balance; }
+  /* A page's own name takes the place Home gives to his. */
+  .title, h1.index { left: var(--edge); right: var(--edge); top: auto; bottom: 4.6rem; font-size: var(--fs-title); line-height: 1.08; }
+  h1.index { display: block; max-width: none; bottom: 6.6rem; }
+  .open--one .print, .open--says .print { bottom: 15.5rem; }
+  .open--one .say, .open--says .say { top: calc(100svh - 14.6rem); bottom: auto; right: var(--edge); }
+  .open--says .say { text-wrap: balance; }
+  .open--says .index { bottom: 8.2rem; }
+  .open--says .title { bottom: 4.1rem; }
+  .told p, .word p { max-width: none; }
+  .word p { font-size: var(--fs-head); }
+  .list li > * { display: block; padding: 1.25rem 0 1.35rem; }
+  .list p { margin-top: 0.3rem; text-wrap: balance; }
   /* On a phone the lines stand below the photograph, on the field's own dark. */
   footer { background: #1c110d; }
   footer img { min-height: 0; max-height: none; aspect-ratio: 4 / 5; }

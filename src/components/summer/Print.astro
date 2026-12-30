@@ -1,0 +1,16 @@
+---
+/** One hung photograph: it develops when it is reached (scripts/summer.ts). */
+import { src, srcset, type Print } from '../../data/summer-prints';
+interface Props { print: Print; sizes: string; view?: boolean; say?: string }
+const { print: p, sizes, view = false, say = p.year } = Astro.props;
+---
+<figure>
+  {view ? (
+    <a class="view" href={src(p.file).src} data-view={p.file} aria-label={`${p.name}, larger`}>
+      <picture><source type="image/avif" srcset={srcset(p.file, 'avif')} sizes={sizes} /><img {...src(p.file)} srcset={srcset(p.file, 'webp')} sizes={sizes} alt={p.alt} loading="lazy" data-develop /></picture>
+    </a>
+  ) : (
+    <picture><source type="image/avif" srcset={srcset(p.file, 'avif')} sizes={sizes} /><img {...src(p.file)} srcset={srcset(p.file, 'webp')} sizes={sizes} alt={p.alt} loading="lazy" data-develop /></picture>
+  )}
+  <figcaption><b>{p.name}</b>{say}</figcaption>
+</figure>

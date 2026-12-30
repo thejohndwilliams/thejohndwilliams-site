@@ -1,0 +1,25 @@
+---
+// Work by day: the same studies and the same record as /work/, as two lists.
+import Summer from '../../layouts/Summer.astro';
+import Opening from '../../components/summer/Opening.astro';
+import { PRINTS as P } from '../../data/summer-prints';
+import { COURSEWORK, FINDINGS } from '../../utils/findings';
+import { RECORD, yearsLabel } from '../../data/experience';
+
+const out = (href: string) => (href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+<Summer title="Work" say="Case studies in controls, evidence and automated decisions by John D. Williams, with the record of where the work was done." path="/summer/work/" card="summer-work" cardAlt={P.hall.alt}>
+  <Opening names={[{ print: P.hall, name: 'Hall', say: '2013', at: '50% 72%', whole: true, sizes: '(min-width: 768px) 32vw, 100vw' }]} title="Work" label="Work">
+    <a slot="say" class="drawn" href="/files/John-D-Williams-Resume.pdf">Résumé (PDF)</a>
+    <p>Case studies in controls, evidence and automated decisions.</p>
+  </Opening>
+  <section class="wide list list--studies" aria-labelledby="studies">
+    <h2 id="studies">Studies</h2>
+    <ul>{[...FINDINGS, ...COURSEWORK].map((f) => <li><a href={f.href} {...out(f.href)}><h3>{f.title}</h3><p>{f.say}</p><p>{f.shows}</p></a></li>)}</ul>
+  </section>
+  <blockquote class="wide word"><p>Here am I. Send me.</p><cite>Isaiah 6:8</cite></blockquote>
+  <section class="wide list list--record" aria-labelledby="record">
+    <h2 id="record">Record</h2>
+    <ul>{RECORD.map((r) => <li><div><h3>{r.role}</h3><p>{r.org}<br />{yearsLabel(r)}</p><p>{r.line}</p></div></li>)}</ul>
+  </section>
+</Summer>
