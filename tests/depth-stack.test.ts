@@ -24,8 +24,14 @@ describe('depth stack draft route', () => {
     expect(page).toContain("CF_PAGES === '1'");
     expect(page).toContain("(process.env.CF_PAGES_BRANCH || 'main') === 'main'");
     expect(page).toContain("Astro.redirect('/', 308)");
-    expect(config).toContain("!page.includes('/depth')");
+    expect(config).not.toContain("page.includes('/depth')");
+    expect(config).toContain("pathname === '/depth'");
+    expect(config).toContain("pathname === '/depth/'");
     expect(robots).toContain('Disallow: /depth');
+    const sitemap = read('dist/sitemap-0.xml');
+    expect(sitemap).toContain('https://thejohndwilliams.com/beyond/depth/');
+    expect(sitemap).not.toContain('https://thejohndwilliams.com/depth/');
+    expect(sitemap).not.toContain('https://thejohndwilliams.com/depth<');
   });
 
   it('is not linked from nav, footer, or /beyond, and is not a gallery photograph', () => {

@@ -21,10 +21,12 @@ https://www.thejohndwilliams.com/* https://thejohndwilliams.com/:splat 301
 /feed.xml /rss.xml 301
 /atom.xml /rss.xml 301
 
-# Résumé: the old path (301'd to / from 2026-10-25) and short /resume aliases point at the new file.
-/files/Williams-John-D-Resume.pdf /files/John-D-Williams-Resume.pdf 301
-/resume /files/John-D-Williams-Resume.pdf 301
-/resume/ /files/John-D-Williams-Resume.pdf 301
+# Resume PDF is off the public site until John approves the resume text (2026-12-31).
+# Old file URLs and short aliases land on /work/. No chain through a missing file.
+/files/John-D-Williams-Resume.pdf /work/ 301
+/files/Williams-John-D-Resume.pdf /work/ 301
+/resume /work/ 301
+/resume/ /work/ 301
 
 # Sky curation (owner, 2026-11-24): frames that left the gallery.
 /photography/dscf0088 /photography/ 301

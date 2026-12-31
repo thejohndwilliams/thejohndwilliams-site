@@ -84,6 +84,73 @@ export function caseName(row: LedgerCase): string {
   return name ? name.replace(/ Vulnerability$/, '') : row.description;
 }
 
+const META_MAX = 160;
+const TRAILING_STOP = new Set([
+  'from', 'the', 'a', 'an', 'of', 'to', 'in', 'and', 'or', 'by', 'for', 'with',
+  'this', 'that', 'as', 'at', 'on', 'into', 'than', 'then', 'if', 'when', 'where',
+  'which', 'who', 'whom', 'via', 'per', 'vs',
+  'could', 'would', 'should', 'can', 'may', 'might', 'must',
+  'allow', 'result', 'create',
+]);
+
+function lastToken(text: string): string {
+  const match = text.trim().match(/([A-Za-z0-9&]+)$/);
+  return match ? match[1].toLowerCase() : '';
+}
+
+function stripEllipsis(text: string): string {
+  return text.replace(/(?:\.\.\.|…)+$/g, '').trim();
+}
+
+function dropTrailingConnectors(text: string): string {
+  let out = stripEllipsis(text).replace(/[\s,;:&]+$/g, '');
+  while (out) {
+    const token = lastToken(out);
+    if (!token || (!TRAILING_STOP.has(token) && token !== '&')) break;
+    out = out.replace(new RegExp(`(?:^|\\s)${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'), '');
+    out = stripEllipsis(out).replace(/[\s,;:&]+$/g, '');
+  }
+  return out;
+}
+
+function clipAtWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const words = text.split(' ');
+  let out = '';
+  for (const word of words) {
+    const next = out ? `${out} ${word}` : word;
+    if (next.length > max) break;
+    out = next;
+  }
+  return out || text.slice(0, max);
+}
+
+function lastSentenceWithin(text: string, max: number): string {
+  const window = text.slice(0, max);
+  let end = -1;
+  for (let i = 0; i < window.length; i += 1) {
+    const ch = window[i];
+    if (ch !== '.' && ch !== '!' && ch !== '?') continue;
+    const prev = i > 0 ? window[i - 1] : '';
+    const next = i + 1 < window.length ? window[i + 1] : '';
+    if (/[A-Za-z]/.test(prev) && (next === '' || /\s/.test(next))) end = i;
+  }
+  return end >= 0 ? window.slice(0, end + 1) : '';
+}
+
+/** Search snippet for a case page: CVE id, then a trimmed summary, ending cleanly. */
+export function caseMetaDescription(cveId: string, summary: string): string {
+  const clean = stripEllipsis(summary.replace(/\u2014/g, ', ').replace(/\s+/g, ' ').trim());
+  let text = `${cveId}: ${clean}`;
+  if (text.length > META_MAX) {
+    const sentence = lastSentenceWithin(text, META_MAX);
+    text = sentence.length >= 90 ? sentence : clipAtWord(text, META_MAX);
+  }
+  text = dropTrailingConnectors(text);
+  if (text.length > META_MAX) text = dropTrailingConnectors(clipAtWord(text, META_MAX));
+  return text;
+}
+
 /** 0.99961 reads 99.96. */
 export function percentile(row: LedgerCase): string {
   return typeof row.epssPercentile === 'number' ? (Math.floor(row.epssPercentile * 1e4) / 100).toFixed(2) : 'n/a';

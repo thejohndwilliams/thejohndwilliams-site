@@ -421,8 +421,8 @@ same four words as the desktop, and a letter for Contact.
 
 ## OPSEC and CSP
 
-- No employer or product names in prose, except the cleared Work record
-  and resume PDF already approved.
+- No employer or product names in prose, except the cleared Work record.
+  The resume PDF stays off until John approves the resume text.
 - Banned phrases stay banned.
 - Zero em-dashes in public copy, comments, docs, and tests.
 - Zero inline `<script>` tags. `script-src 'self'`.

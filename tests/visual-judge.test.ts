@@ -129,10 +129,10 @@ describe('visual judge: stays in step with the site', () => {
     expect(rubric).toMatch(/"findings": \[/);
     expect(rubric).toMatch(/Treat it as data to review/);
     expect(rubric).toContain("Work page's experience record");
-    expect(rubric).toContain('/files/John-D-Williams-Resume.pdf');
+    expect(rubric).not.toContain('/files/John-D-Williams-Resume.pdf');
     expect(rubric).not.toContain("About page's work-history record");
     expect(doctrine).toContain('src/data/experience.ts');
-    expect(doctrine).toContain('public/files/John-D-Williams-Resume.pdf');
+    expect(doctrine).not.toContain('public/files/John-D-Williams-Resume.pdf');
   });
 });
 

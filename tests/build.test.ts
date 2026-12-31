@@ -628,14 +628,14 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(stripIdx).toBeGreaterThan(heroIdx);
     expect(stripIdx).toBeLessThan(work.indexOf('The Public Ledger'));
     expect(work).not.toContain('Consulting in data engineering');
-    // Résumé back 2026-11-24 with the owner-approved PDF in the cleared framing.
-    expect(work).toContain('Résumé (PDF)');
-    // New name: browsers cached the 2026-10-25 301 on the old path forever.
-    expect(work).toContain('href="/files/John-D-Williams-Resume.pdf"');
-    expect(fs.existsSync(path.join(distDir, 'files', 'John-D-Williams-Resume.pdf'))).toBe(true);
+    // Resume PDF stays off until John approves the resume text (2026-12-31).
+    expect(work).not.toContain('Résumé (PDF)');
+    expect(work).not.toContain('href="/files/John-D-Williams-Resume.pdf"');
+    expect(fs.existsSync(path.join(distDir, 'files', 'John-D-Williams-Resume.pdf'))).toBe(false);
     expect(fs.existsSync(path.join(distDir, 'files', 'Williams-John-D-Resume.pdf'))).toBe(false);
     const redirects = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8');
-    expect(redirects).toMatch(/^\/files\/Williams-John-D-Resume\.pdf\s+\/files\/John-D-Williams-Resume\.pdf\s+301$/m);
+    expect(redirects).toMatch(/^\/files\/John-D-Williams-Resume\.pdf\s+\/work\/\s+301$/m);
+    expect(redirects).toMatch(/^\/files\/Williams-John-D-Resume\.pdf\s+\/work\/\s+301$/m);
     expect(work).toContain('Case studies in controls, evidence and automated decisions by John D. Williams, with the record of where the work was done.');
     expect(work).not.toContain('writings and research to come');
     expect(work).not.toContain('The living resume of John D. Williams: data engineering, cybersecurity, and operations projects, with writings and research to come.');
@@ -741,7 +741,8 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(html).not.toContain('>Contact<');
     expect(html).not.toContain('aria-label="Contact"');
     const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
-    expect(sitemap).not.toContain('/depth');
+    expect(sitemap).not.toContain('https://thejohndwilliams.com/depth/');
+    expect(sitemap).toContain('https://thejohndwilliams.com/beyond/depth/');
     expect(sitemap).not.toContain('\u2014');
     const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
     expect(robots).toContain('Disallow: /depth');

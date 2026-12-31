@@ -338,8 +338,8 @@ describe('Public Ledger eval routes', () => {
     expect(headers).toContain("connect-src 'self'");
     expect(headers).not.toContain('/api/ledger');
     const work = readDist('work/index.html');
-    expect(work).toContain('Résumé (PDF)');
-    expect(work).toContain('href="/files/John-D-Williams-Resume.pdf"');
+    expect(work).not.toContain('Résumé (PDF)');
+    expect(work).not.toContain('href="/files/John-D-Williams-Resume.pdf"');
     expect(fs.existsSync(path.join(DIST, 'beyond/index.html'))).toBe(true);
     expect(fs.existsSync(path.join(DIST, 'measured-light/index.html'))).toBe(true);
   });
