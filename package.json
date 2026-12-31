@@ -23,6 +23,7 @@
     "test:all": "npm run test && npm run build && npm run test:e2e",
     "build:placeholders": "node scripts/build-photo-placeholders.mjs",
     "audit:pages": "node scripts/audit-pages.mjs",
+    "audit:seo": "node scripts/seo-audit.mjs",
     "kinetic:setup": "node scripts/kinetic/setup.mjs",
     "kinetic:build": "node scripts/kinetic/build.mjs",
     "preview:status": "node scripts/preview-status.mjs",

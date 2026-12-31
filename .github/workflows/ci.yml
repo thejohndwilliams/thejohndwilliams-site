@@ -55,6 +55,9 @@ jobs:
       - name: Build (kinetic frames + site + OG images)
         run: npm run build
 
+      - name: Offline SEO audit
+        run: npm run audit:seo
+
       - name: Unit + lock suites
         run: npx vitest run
 

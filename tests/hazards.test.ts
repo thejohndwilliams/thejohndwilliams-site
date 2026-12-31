@@ -493,7 +493,7 @@ describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped
   const galleryScript = readFileSync(join(SRC, 'scripts', 'photography-gallery.ts'), 'utf8');
   const slugPage = readFileSync(join(SRC, 'pages', 'photography', '[slug].astro'), 'utf8');
   const xpScript = readFileSync(join(SRC, 'scripts', 'experience.ts'), 'utf8');
-  const resumeBytes = readFileSync(join(ROOT, 'public', 'files', 'John-D-Williams-Resume.pdf'));
+  const resumeGone = !existsSync(join(ROOT, 'public', 'files', 'John-D-Williams-Resume.pdf'));
 
   it('lightbox placard links to the active /photography/<slug>/ room and dissolves cleanly on idle', () => {
     expect(galleryPage).toContain('id="lightbox-detail"');
@@ -511,12 +511,11 @@ describe('hazard locks: phase 2 photo-room cohesion, lightbox room link & damped
     expect(slugPage).not.toContain('initPrintPreview');
   });
 
-  it('the experience record folds nothing away, so its script only links rows and spans; the resume links the case studies', () => {
+  it('the experience record folds nothing away, so its script only links rows and spans; the resume PDF stays off the site', () => {
     // Until 2026-12-28 the rows were <details> with a WAAPI fallback for Safari.
     expect(xpScript).not.toMatch(/details|\.animate\(/);
     expect(xpScript).toContain("classList.toggle('is-lit'");
-    const pdfLatin1 = resumeBytes.toString('latin1');
-    expect(pdfLatin1).toContain('thejohndwilliams.com/work/signal-triage');
+    expect(resumeGone).toBe(true);
   });
 });
 
@@ -562,7 +561,8 @@ describe('hazard locks: phase 3 continuity rail, gallery return memory, Connect 
   it('interactive consoles sync non-default state via replaceState and redirects cover /resume and /security.txt', () => {
     expect(enfScript).toContain('window.history.replaceState');
     expect(sigScript).toContain('window.history.replaceState');
-    expect(redirects).toMatch(/^\/resume\s+\/files\/John-D-Williams-Resume\.pdf\s+301$/m);
+    expect(redirects).toMatch(/^\/resume\s+\/work\/\s+301$/m);
+    expect(redirects).toMatch(/^\/files\/John-D-Williams-Resume\.pdf\s+\/work\/\s+301$/m);
     expect(redirects).toMatch(/^\/security\.txt\s+\/\.well-known\/security\.txt\s+301$/m);
   });
 });

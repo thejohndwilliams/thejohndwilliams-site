@@ -51,6 +51,7 @@ npm run gate:quick           # node-check + build + vitest, for copy-only change
 npx astro build              # quick build (npm run build adds kinetic frames + OG images)
 npx vitest run               # unit + lock suites alone; green is a hard gate
 npm run audit:pages -- 390 844 ./audit-out yes all   # headless defect sweep, see scripts/audit-pages.mjs
+npm run audit:seo            # offline SEO audit of dist/, after a build
 npm run test:e2e             # Playwright
 ```
 
@@ -129,9 +130,9 @@ lives in John's private opsec-review skill and vault. The shape of the rule:
 no employer or product names in prose, no customer segments, no operational
 volume metrics, no export-control or program references, anywhere in public
 strings. Owner-approved exception (2026-11-24): the Work page's experience
-record (`src/data/experience.ts`, `/work/#record`) and linked résumé PDF
-(`public/files/John-D-Williams-Resume.pdf`) carry organization names, role
-titles, dates, marks and cleared high-level lines only. Reuse the generic
+record (`src/data/experience.ts`, `/work/#record`) carries organization names, role
+titles, dates, marks and cleared high-level lines only. The resume PDF stays
+off the public site until John approves the resume text. Reuse the generic
 framings already present on /work and /about ("operations, risk and controls").
 Verify every changed public-facing string against the OPSEC rules above (and run
 the opsec-review check when available in your harness) before pushing; any agent

@@ -173,12 +173,12 @@ describe('Public Ledger routes', () => {
 });
 
 describe('Work regrouping for The Public Ledger', () => {
-  it('places the flagship link before the five case study links and keeps the resume', () => {
+  it('places the flagship link before the five case study links and ships no resume', () => {
     const work = readDist('work/index.html');
     const flagship = work.indexOf('href="/work/public-ledger/"');
     expect(flagship).toBeGreaterThan(-1);
-    expect(work).toContain('Résumé (PDF)');
-    expect(work).toContain('href="/files/John-D-Williams-Resume.pdf"');
+    expect(work).not.toContain('Résumé (PDF)');
+    expect(work).not.toContain('href="/files/John-D-Williams-Resume.pdf"');
     for (const href of [
       '/work/enforcement-gates/',
       '/work/verification-gate/',

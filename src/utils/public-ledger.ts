@@ -84,6 +84,34 @@ export function caseName(row: LedgerCase): string {
   return name ? name.replace(/ Vulnerability$/, '') : row.description;
 }
 
+const META_MIN = 150;
+const META_MAX = 160;
+const META_PAD = ' From the Public Ledger snapshot.';
+
+function clipAtWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const words = text.split(' ');
+  let out = '';
+  for (const word of words) {
+    const next = out ? `${out} ${word}` : word;
+    if (next.length > max) break;
+    out = next;
+  }
+  return (out || text.slice(0, max)).replace(/[.,;:\s]+$/, '');
+}
+
+/** Search snippet for a case page: CVE id, then a trimmed summary, 150 to 160 characters. */
+export function caseMetaDescription(cveId: string, summary: string): string {
+  const clean = summary.replace(/\u2014/g, ', ').replace(/\s+/g, ' ').trim();
+  let text = `${cveId}: ${clean}`;
+  if (text.length > META_MAX) text = clipAtWord(text, META_MAX);
+  if (text.length < META_MIN) {
+    const padded = `${text.replace(/\s+$/, '')}${text.endsWith('.') ? '' : '.'}${META_PAD}`;
+    text = padded.length <= META_MAX ? padded : clipAtWord(padded, META_MAX);
+  }
+  return text;
+}
+
 /** 0.99961 reads 99.96. */
 export function percentile(row: LedgerCase): string {
   return typeof row.epssPercentile === 'number' ? (Math.floor(row.epssPercentile * 1e4) / 100).toFixed(2) : 'n/a';

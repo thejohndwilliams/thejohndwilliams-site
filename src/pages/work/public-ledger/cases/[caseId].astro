@@ -8,6 +8,7 @@ import {
   between,
   caseHref,
   caseName,
+  caseMetaDescription,
   chance,
   dayLabel,
   formatEpss,
@@ -36,7 +37,8 @@ interface Props {
 
 const { row } = Astro.props;
 const pageTitle = row.cveId;
-const description = `${row.cveId}: ${row.description}`;
+const description = caseMetaDescription(row.cveId, row.description);
+const jsonLdDescription = `${row.cveId}: ${row.description}`;
 const dateLabel = snapshotDateLabel(snap.snapshotAt);
 const nvdHref = allowedSourceHref(row.evidence.nvd?.url);
 const kevHref = allowedSourceHref(row.evidence.kev?.url);
@@ -59,7 +61,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: `${row.cveId} · The Public Ledger`,
-  description,
+  description: jsonLdDescription,
   url: `https://thejohndwilliams.com/work/public-ledger/cases/${row.id}/`,
   datePublished: '2026-12-20',
   dateModified: '2026-12-20',

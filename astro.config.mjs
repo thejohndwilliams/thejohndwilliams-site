@@ -42,7 +42,12 @@ export default defineConfig({
     sitemap({
       // Keep unlinked preview/lab routes out of the production sitemap.
       // /plane-of-focus and /grown stay out until the placeholder copy is final.
-      filter: (page) => !page.includes('/about-lab') && !page.includes('/glass-lab') && !page.includes('/depth') && !page.includes('/plane-of-focus') && !page.includes('/grown') && !page.includes('/summer'),
+      // Draft /depth/ stays out. Match that path exactly so /beyond/depth/ remains listed.
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        const draftDepth = pathname === '/depth' || pathname === '/depth/' || pathname.startsWith('/depth/');
+        return !page.includes('/about-lab') && !page.includes('/glass-lab') && !draftDepth && !page.includes('/plane-of-focus') && !page.includes('/grown') && !page.includes('/summer');
+      },
       // Google Images sitemap enrichment: attach <image:image> entries to
       // photography URLs so the gallery is discovered as images (not just HTML).
       serialize(item) {

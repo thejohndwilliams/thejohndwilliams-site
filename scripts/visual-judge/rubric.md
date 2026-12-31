@@ -76,11 +76,11 @@ Minor: polish.
   bottom; left, right) so a person can find it.
 - OPSEC: this site never names an employer, a product, a customer segment
   or operational volumes in its prose. The Work page's experience record
-  (`/work/` `#record`: role titles, organizations, years, marks) and its
-  linked résumé PDF (`/files/John-D-Williams-Resume.pdf`) are owner-approved:
-  do not flag organization names there. Anywhere else, if you see a company
-  or product name in body copy, flag it as major with the words "OPSEC
-  review" so a human checks it. Do not speculate beyond that.
+  (`/work/` `#record`: role titles, organizations, years, marks) is owner-approved:
+  do not flag organization names there. The resume PDF stays off the site.
+  Anywhere else, if you see a company or product name in body copy, flag it
+  as major with the words "OPSEC review" so a human checks it. Do not
+  speculate beyond that.
 
 ## Output
 
