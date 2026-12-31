@@ -1,0 +1,73 @@
+---
+// Photography by day. Four rooms, each opened by one photograph and hung with a
+// few more, then the way into the dark rooms. No photograph here hangs anywhere
+// else in Summer.
+import Summer from '../../layouts/Summer.astro';
+import Opening from '../../components/summer/Opening.astro';
+import Hung from '../../components/summer/Print.astro';
+import { PRINTS as P } from '../../data/summer-prints';
+import { BODIES, years } from '../../data/bodies';
+import { totalImages } from '../../data/photography';
+
+const WALL = '(min-width: 768px) 71vw, 200vw';
+const NAMES = [
+  { print: P.lawn, name: 'Garden', href: '#garden', at: '60% 60%', sizes: WALL },
+  { print: P.cottage, name: 'House', href: '#house', at: '62% 60%', sizes: WALL },
+  { print: P.pool, name: 'Water', href: '#water', at: '40% 30%', sizes: WALL },
+  { print: P.canyon, name: 'Land', href: '#land', at: '58% 50%', sizes: WALL },
+];
+const WIDE = '(min-width: 768px) 47vw, 100vw', SLIM = '(min-width: 768px) 21vw, 62vw', HALF = '(min-width: 768px) 34vw, 100vw';
+---
+<Summer title="Photography" say="Photographs by day: a garden, a house, the water and the land." path="/summer/photography/" card="summer-photography" cardAlt={P.lawn.alt}>
+  <Opening names={NAMES} title="Photography" />
+  <section class="wide hang" id="garden" aria-labelledby="h-garden">
+    <h2 id="h-garden">Garden</h2>
+    <div class="stack">
+      <div class="row">
+        <Hung print={P.peacock} sizes={WIDE} view />
+        <Hung print={P.path} sizes={SLIM} view />
+      </div>
+      <div class="row">
+        <Hung print={P.magnolia} sizes="(min-width: 768px) 25vw, 72vw" view />
+        <Hung print={P.pergola} sizes={WIDE} view />
+      </div>
+    </div>
+  </section>
+  <div class="drive drive--mid"><Hung print={P.boxwood} sizes="(min-width: 768px) 105vw, 170vw" view /></div>
+  <section class="wide hang" id="house" aria-labelledby="h-house">
+    <h2 id="h-house">House</h2>
+    <div class="stack"><div class="row row--two">
+      <Hung print={P.hall} sizes={HALF} view />
+      <Hung print={P.herringbone} sizes={HALF} view />
+    </div></div>
+  </section>
+  <section class="wide hang" id="water" aria-labelledby="h-water">
+    <h2 id="h-water">Water</h2>
+    <div class="stack"><div class="row">
+      <Hung print={P.court} sizes={WIDE} view />
+      <Hung print={P.harbor} sizes={SLIM} view />
+    </div></div>
+  </section>
+  <section class="wide hang" id="land" aria-labelledby="h-land">
+    <h2 id="h-land">Land</h2>
+    <div class="stack"><div class="row">
+      <Hung print={P.oaks} sizes={WIDE} view />
+      <Hung print={P.watchtower} sizes={SLIM} view />
+    </div></div>
+  </section>
+  <section class="wide list" aria-labelledby="h-night">
+    <h2 id="h-night"><a href="/photography/">Night</a></h2>
+    <ul>
+      {BODIES.map((b) => <li><a href={`/photography/${b.slug}/`}><h3>{b.title}</h3><p>{b.place}, {years(b)}</p></a></li>)}
+      <li><a href="/photography/archive/"><h3>The archive</h3><p>{totalImages} photographs</p></a></li>
+    </ul>
+  </section>
+  <dialog class="viewer" slot="after" aria-label="Photograph">
+    <button class="viewer__step" data-step="-1" aria-label="The one before"></button>
+    <button class="viewer__step" data-step="1" aria-label="The next one"></button>
+    <picture><source type="image/avif" sizes="100vw" /><img alt="" /></picture>
+    <p class="viewer__say" aria-live="polite"><b></b><span></span></p>
+    <button class="viewer__close" autofocus>Close</button>
+  </dialog>
+</Summer>
+<script>import '../../scripts/summer-viewer.ts';</script>

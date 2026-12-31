@@ -1,0 +1,45 @@
+---
+// About by day: the words of /about/, each beside one photograph, all hung at
+// one height. John is in three of them, the man on the tractor is his father
+// (John, 2026-12-29), and White Sands is John's own photograph.
+import Summer from '../../layouts/Summer.astro';
+import Opening from '../../components/summer/Opening.astro';
+import Hung from '../../components/summer/Print.astro';
+import { FAMILY as F } from '../../data/summer-prints';
+
+const WALL = '(min-width: 768px) 71vw, 100vw', UPRIGHT = '(min-width: 768px) 33vw, 100vw';
+---
+<Summer title="About" say="About John D. Williams. Operations and photographs, from Texas." path="/summer/about/" card="summer-about" cardAlt={F.boardwalk.alt}>
+  <Opening names={[{ print: F.boardwalk, name: 'John', at: '57% 70%', sizes: '(min-width: 768px) 71vw, 180vw' }]} title="About" label="About">
+    <div class="words"><p>Operations and photographs, from Texas.</p></div>
+  </Opening>
+  <section class="wide hang tell" aria-labelledby="background">
+    <div>
+      <h2 id="background">Background</h2>
+      <p>Film came first, at Baylor, and it is still behind the photographs. An MBA in cybersecurity followed.</p>
+    </div>
+    <div><Hung print={F.judge} sizes={WALL} /></div>
+  </section>
+  <section class="wide hang tell" aria-labelledby="work">
+    <div>
+      <h2 id="work"><a href="/summer/work/">Work</a></h2>
+      <p>I work in operations, risk and controls: how a process should run, who hears when it does not, and what the numbers show.</p>
+    </div>
+    <div><Hung print={F.tractor} say="On the Ford" sizes={WALL} /></div>
+  </section>
+  <section class="wide hang tell" aria-labelledby="noticing">
+    <div>
+      <h2 id="noticing"><a href="/summer/photography/">Noticing</a></h2>
+      <p>Most of what matters is already in front of us.</p>
+      <p>Noticing is what I keep outside of work: photographs of land and weather, technology consulting, and a project about faith.</p>
+    </div>
+    <div class="is-upright"><Hung print={F.veranda} say="Kyoto, 2025" sizes={UPRIGHT} /></div>
+  </section>
+  <section class="wide hang tell" aria-labelledby="service">
+    <div>
+      <h2 id="service">Service</h2>
+      <p>I am an Eagle Scout and a person of faith. I believe in service, and in showing up when it is hard.</p>
+    </div>
+    <div><Hung print={F.sands} sizes={WALL} /></div>
+  </section>
+</Summer>

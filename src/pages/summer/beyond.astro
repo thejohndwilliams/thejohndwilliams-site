@@ -1,0 +1,22 @@
+---
+// Beyond by day: the five names from /beyond/, each with a Summer print that
+// is itself what the name says. The line about the study stands with the
+// page's name; under the photograph is only its label.
+import Summer from '../../layouts/Summer.astro';
+import Opening from '../../components/summer/Opening.astro';
+import { PRINTS as P } from '../../data/summer-prints';
+import { WAYS } from '../../data/beyond';
+
+const WALL = '(min-width: 768px) 71vw, 200vw';
+const BY = {
+  light: { print: P.lake, at: '45% 60%' },
+  depth: { print: P.columns, at: '50% 50%' },
+  surface: { print: P.lily, at: '58% 50%' },
+  texture: { print: P.quilt, at: '66% 50%' },
+  systems: { print: P.cedar, at: '50% 50%' },
+} as const;
+const NAMES = WAYS.map((w) => ({ ...BY[w.id as keyof typeof BY], sizes: WALL, name: w.id[0].toUpperCase() + w.id.slice(1), line: w.line, href: w.href }));
+---
+<Summer title="Beyond" say="What a photograph can become once it leaves the frame: measured light, depth, surface, texture and systems." path="/summer/beyond/" card="summer-beyond" cardAlt={P.lake.alt}>
+  <Opening names={NAMES} title="Beyond" />
+</Summer>

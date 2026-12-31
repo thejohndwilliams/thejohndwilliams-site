@@ -12,13 +12,13 @@ function out(p: number, n: number): number[] {
   return Array.from({ length: n }, (_, i) => (i === k ? 1 - soft(t / 0.52) : i === k + 1 ? soft((t - 0.44) / 0.56) : 0));
 }
 
-const root = document.querySelector<HTMLElement>('[data-summer]')!;
+const root = document.querySelector<HTMLElement>('[data-summer]')!; // every Summer page opens on one
 const canvas = root.querySelector('canvas')!;
 const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper-rgb').split(',').map((v) => Number(v) / 255) as [number, number, number];
 const paint = prefersReducedMotion() ? null : byLight(canvas, paper);
 const links = [...root.querySelectorAll<HTMLAnchorElement>('.index a')];
-const say = root.querySelector<HTMLElement>('.say')!;
-const photos = [...root.querySelectorAll('img')].map((img, i) => ({ img, link: links[i], cur: 0, box: [0, 0, 0, 0] as Box, lit: null as Lit | null }));
+const turns = [...root.querySelectorAll<HTMLElement>('[data-turns]')]; // the words that change with the photograph
+const photos = [...root.querySelectorAll('img')].map((img, i) => ({ img, link: links[i] as HTMLAnchorElement | undefined, cur: 0, box: [0, 0, 0, 0] as Box, lit: null as Lit | null }));
 
 if (!paint) root.classList.add('is-plain');
 else {
@@ -33,10 +33,10 @@ else {
   const light = (k: number) => {
     if (k === on) return;
     on = k;
-    photos.forEach((p, i) => p.link.classList.toggle('is-lit', i === k));
+    photos.forEach((p, i) => p.link?.classList.toggle('is-lit', i === k));
     root.classList.toggle('is-past', k > 0);
-    say.classList.add('is-turning');
-    setTimeout(() => { say.textContent = photos[on].link.dataset.say!; say.classList.remove('is-turning'); }, 250);
+    turns.forEach((t) => t.classList.add('is-turning'));
+    setTimeout(() => turns.forEach((t) => { t.textContent = photos[on].link!.dataset[t.dataset.turns!]!; t.classList.remove('is-turning'); }), 250);
   };
   const frame = (time: number) => {
     raf = 0;
@@ -63,11 +63,12 @@ else {
   };
   photos.forEach((p, k) => {
     p.img.addEventListener('load', kick);
+    if (!p.link) return; // one photograph, no names to point at
     if (matchMedia('(hover: hover)').matches) p.link.addEventListener('pointerenter', () => { pick = k; kick(); });
-    p.link.addEventListener('focus', () => { if (p.link.matches(':focus-visible')) { pick = k; kick(); } });
+    p.link.addEventListener('focus', () => { if (p.link!.matches(':focus-visible')) { pick = k; kick(); } });
     p.link.addEventListener('blur', () => { pick = -1; kick(); });
   });
-  root.querySelector('.index')!.addEventListener('pointerleave', () => { pick = -1; kick(); });
+  root.querySelector('.index')?.addEventListener('pointerleave', () => { pick = -1; kick(); });
   addEventListener('scroll', () => { pick = -1; kick(); }, { passive: true });
   new ResizeObserver(measure).observe(canvas);
 }

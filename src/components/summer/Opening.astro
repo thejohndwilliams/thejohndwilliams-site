@@ -1,0 +1,33 @@
+---
+/**
+ * The opening every Summer page shares. Words keep to the left column: the
+ * page's name at the top with its line, the names (or the page's own words) at
+ * the foot. Under the photograph stands only its label. With several, the
+ * page's scroll rolls through them and a name pointed at brings its photograph
+ * (scripts/summer.ts). With one, it develops once and stays.
+ */
+import { src, srcset, type Print } from '../../data/summer-prints';
+export interface Name { print: Print; name: string; line?: string; href?: string; at?: string; whole?: boolean; sizes: string }
+interface Props { names: Name[]; title?: string; label?: string }
+const { names, title, label = 'Opening' } = Astro.props;
+const one = names.length === 1;
+const labelOf = (p: Print) => (p.year ? `${p.name}, ${p.year}` : p.name);
+---
+<section class:list={['open', names[0].line && 'open--lines', one && 'open--one']} data-summer aria-label={label} style={`--n:${names.length}`}>
+  <div class="pin">
+    <div class="print">
+      {names.map((n, i) => (
+        <picture>
+          <source type="image/avif" srcset={srcset(n.print.file, 'avif')} sizes={n.sizes} />
+          <img {...src(n.print.file)} srcset={srcset(n.print.file, 'webp')} sizes={n.sizes} alt={n.print.alt} style={`object-position:${n.at ?? '50% 50%'}`} class={n.whole ? 'is-whole' : undefined} fetchpriority={i ? 'low' : 'high'} draggable="false" />
+        </picture>
+      ))}
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    {title && <h1 class="title">{title}</h1>}
+    {names[0].line && <p class="line" data-turns="line">{names[0].line}</p>}
+    {!one && <ul class="index">{names.map((n, i) => <li><a href={n.href} class={i ? '' : 'is-lit'} data-say={labelOf(n.print)} data-line={n.line}>{n.name}</a></li>)}</ul>}
+    <p class="say" data-turns="say">{labelOf(names[0].print)}</p>
+    <slot />
+  </div>
+</section>

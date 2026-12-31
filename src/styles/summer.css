@@ -4,6 +4,8 @@
 :root {
   --paper-rgb: 244, 236, 224; --paper: rgb(var(--paper-rgb)); --ink: #17130e; --soft: #5f564a; --line: rgba(23, 19, 14, 0.2);
   --edge: max(2.875vw, 1.25rem); --bar: 6.25rem; --col: 27vw;
+  /* Two distances, and no others: between rooms, and between the rows of one room. */
+  --room: clamp(5.5rem, 9.5vw, 10rem); --rows: clamp(3rem, 4.75vw, 5.25rem);
   --fs-name: 1.25rem; --fs-sub: clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem); --fs-head: clamp(1.9rem, 1.5rem + 1.3vw, 2.75rem); --fs-title: clamp(2.5rem, 1.9rem + 2vw, 3.75rem);
 }
 @media (min-width: 2250px) { :root { font-size: min(0.8vw, 1.9rem); } }
@@ -16,16 +18,15 @@ p, ul, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 b { font-weight: 400; }
 
-/* The bar is paper, and what passes under it fades into the paper. */
-header { position: sticky; z-index: 2; top: 0; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
-header::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--paper) 72%, rgba(var(--paper-rgb), 0)); }
+/* The bar is paper, solid: a line fading out behind the menu reads as a stray word. */
+header { background: var(--paper); position: sticky; z-index: 2; top: 0; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
 header a { display: inline-flex; align-items: center; min-height: 44px; }
 .name { font-size: var(--fs-sub); line-height: 1; }
 .name i, .mail svg { display: none; font-style: normal; }
 header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--fs-name); }
 
 .open { position: relative; margin-top: calc(-1 * var(--bar)); }
-.open.is-followed { height: calc(100svh + 4 * 78vh); }
+.open.is-followed { height: calc(100svh + (var(--n) - 1) * 78vh); }
 .pin { position: relative; height: 100vh; height: 100svh; min-height: 20rem; }
 .is-followed .pin { position: sticky; top: 0; }
 .print { position: absolute; left: var(--col); right: var(--edge); top: var(--bar); bottom: calc(var(--edge) + 2.75rem); }
@@ -46,28 +47,42 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 .open:not(.is-followed):has(li:nth-child(5) a:is(:hover, :focus-visible)) picture:nth-of-type(5) img { opacity: 1; }
 .index { position: absolute; left: var(--edge); bottom: calc(var(--edge) + 2.4rem); font-size: var(--fs-head); line-height: 1.2; }
 .index a { display: inline-flex; align-items: center; min-height: 44px; opacity: 0.5; transition: opacity 0.35s linear; }
-.index a:is(.is-lit, :hover, :focus-visible), .is-plain .index a { opacity: 1; }
+.index a:is(.is-lit, :hover, :focus-visible), .open.is-plain .index a { opacity: 1; }
 @media (scripting: none) { .index a { opacity: 1; } }
-.say, .who { position: absolute; bottom: calc(var(--edge) - 0.3em); color: var(--soft); }
-.say { left: var(--col); transition: opacity 0.25s linear; }
-.say.is-turning { opacity: 0; }
-.who { right: var(--edge); }
+/* Words keep to the left column. Under a photograph stands its label, nothing else. */
+.say { position: absolute; left: var(--col); bottom: calc(var(--edge) - 0.3em); color: var(--soft); }
+[data-turns] { transition: opacity 0.25s linear; }
+[data-turns].is-turning { opacity: 0; }
+.line, .words, .who { position: absolute; left: var(--edge); width: calc(var(--col) - 2.4 * var(--edge)); color: var(--soft); text-wrap: balance; }
+.line, .words { top: calc(var(--bar) + var(--fs-head) * 1.15 + 1rem); }
+.words p + p { margin-top: 0.8rem; }
+.who { top: calc(var(--bar) - 0.3em); }
+.who span { display: block; }
 /* What he does is said once, beside the boat. */
 .who p { transition: opacity 0.5s linear; }
 .is-past .who p { opacity: 0; }
+.title { position: absolute; left: var(--edge); top: var(--bar); font-size: var(--fs-head); line-height: 1.15; }
 .who h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.wide { display: grid; column-gap: var(--edge); padding: clamp(6rem, 11vw, 12rem) var(--edge) 0; }
+.wide { display: grid; column-gap: var(--edge); padding: var(--room) var(--edge) 0; }
+/* The opening already keeps a margin under its label. */
+.open + .wide { padding-top: calc(var(--room) - var(--edge)); }
+.open + .drive, .page:has(main > .open:last-child) + footer { margin-top: calc(var(--room) - var(--edge)); }
 .wide h2 { font-size: var(--fs-head); line-height: 1.15; }
 .wide h2 a { display: inline-block; padding: 0.15em 0; margin: -0.15em 0; }
 /* The drive leaves the margins: one screen of trees, edge to edge. */
-.drive { margin-top: clamp(4rem, 7vw, 8rem); }
+.drive { margin-top: var(--room); }
 .drive img { display: block; width: 100%; height: calc(100svh - 0.75 * var(--bar)); object-fit: cover; object-position: 50% 100%; }
 .drive figcaption { padding: 0 var(--edge) 0 var(--col); }
-.hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; row-gap: clamp(3.5rem, 5.5vw, 6rem); }
+.hang { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: start; }
+.stack { grid-column: 2; display: grid; row-gap: var(--rows); }
+/* The room's name stays beside its photographs. */
+.wide > h2 { position: sticky; top: var(--bar); }
+:is(section, .drive)[id] { scroll-margin-top: 0; }
 /* Rows hung by turns: one on its lower edge, the next, the other way round, from its upper. */
-.row { grid-column: 2; display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
+.row { display: grid; grid-template-columns: 1fr 0.44fr; column-gap: var(--edge); align-items: end; }
 .row:nth-of-type(even) { grid-template-columns: 0.56fr 1fr; align-items: start; }
+.row.row--two { grid-template-columns: 1fr 1fr; }
 :is(.hang, .drive) picture { display: block; position: relative; }
 .hang img { display: block; width: 100%; height: auto; }
 :is(.hang, .drive) canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -75,16 +90,44 @@ header nav { display: flex; gap: clamp(1.25rem, 3.2vw, 4rem); font-size: var(--f
 figcaption { margin-top: 0.8rem; color: var(--soft); }
 figcaption b { display: block; font-size: var(--fs-name); line-height: 1.3; color: var(--ink); }
 
-.work { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
-.work li a { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; column-gap: var(--edge); padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--line); transition: opacity 0.35s linear; }
-.work li:last-child a { border-bottom: 1px solid var(--line); }
-.work h3 { font-size: var(--fs-sub); line-height: 1.25; }
-.work p { color: var(--soft); }
+.list { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
+.list li > * { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; column-gap: var(--edge); padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--line); transition: opacity 0.35s linear; }
+.list li:last-child > * { border-bottom: 1px solid var(--line); }
+.list h3 { font-size: var(--fs-sub); line-height: 1.25; }
+.list p { color: var(--soft); }
 /* The one pointed at stays; the others step back, as in the index above. */
-@media (hover: hover) { .work ul:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+@media (hover: hover) { .list ul:has(a:hover) a:not(:hover) { opacity: 0.45; } }
+.list--studies li > *, .list--record li > * { grid-template-columns: 1.15fr 1fr 1fr; }
+
+/* About: the words of a row stand beside its photograph and stay with it. Every
+   photograph hangs at one height, so an upright takes a little under half the wall. */
+.tell > div:first-child { position: sticky; top: var(--bar); }
+.tell p { margin-top: 1rem; font: 400 var(--fs-name) / 1.45 'EB Garamond', Georgia, serif; letter-spacing: -0.006em; text-wrap: pretty; }
+.tell .is-upright { width: 46.5%; }
+.word { grid-template-columns: calc(var(--col) - 2 * var(--edge)) 1fr; align-items: first baseline; }
+.word blockquote { margin: 0; }
+.word p { font-size: var(--fs-title); line-height: 1.1; font-family: 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; }
+.drawn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--line); transition: text-decoration-color 0.35s linear; }
+.drawn:hover { text-decoration-color: currentColor; }
+
+.view { display: block; cursor: zoom-in; }
+
+/* One photograph on a clean sheet. */
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--paper); }
+.viewer::backdrop { background: var(--paper); }
+.viewer picture { position: absolute; inset: var(--edge) var(--edge) calc(var(--edge) + 4rem); }
+.viewer img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.35s linear; }
+.viewer.is-turning img { opacity: 0; }
+.viewer__say { position: absolute; left: var(--edge); bottom: calc(var(--edge) - 0.3rem); color: var(--soft); }
+.viewer__say b { display: block; font: 400 var(--fs-name) / 1.3 'EB Garamond', Georgia, serif; letter-spacing: -0.014em; color: var(--ink); }
+.viewer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.viewer__step { position: absolute; z-index: 1; top: 0; bottom: 5rem; width: 50%; cursor: w-resize; }
+.viewer__step + .viewer__step { right: 0; cursor: e-resize; }
+.viewer__close { position: absolute; right: var(--edge); bottom: calc(var(--edge) - 0.9rem); min-width: 44px; min-height: 44px; text-align: right; cursor: pointer; font: 400 var(--fs-name) / 1.3 'EB Garamond', Georgia, serif !important; }
+.viewer button:focus-visible { outline: 0; box-shadow: inset 0 -1px currentColor; }
 
 /* The last photograph comes out of the paper, as Night's comes out of the black. */
-footer { position: relative; margin-top: clamp(4rem, 7vw, 8rem); color: #f4ece0; background: #2c1d17; }
+footer { position: relative; margin-top: var(--room); color: #f4ece0; background: #2c1d17; }
 footer img { display: block; width: 100%; height: auto; min-height: 36rem; max-height: 118svh; object-fit: cover; object-position: 50% 100%; }
 footer::before { content: ''; position: absolute; z-index: 1; inset: -1px 0 auto; height: 42%; background: linear-gradient(var(--paper), rgba(var(--paper-rgb), 0.86) 18%, rgba(var(--paper-rgb), 0.56) 42%, rgba(var(--paper-rgb), 0.2) 72%, rgba(var(--paper-rgb), 0)); }
 footer picture { display: block; position: relative; }
@@ -96,8 +139,15 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
 .verse, .last { font-size: var(--fs-sub); line-height: 1.2; }
 .last { justify-self: end; margin-bottom: -0.5rem; }
 
+/* Every other page ends on the paper: one red field is a last photograph, five are a pattern. */
+footer.is-plain { color: var(--ink); background: none; }
+footer.is-plain::before { display: none; }
+.is-plain .foot { position: relative; inset: auto; margin: 0 var(--edge); padding: 1.6rem 0 var(--edge); border-top: 1px solid var(--line); align-items: start; }
+.is-plain .foot nav { margin-bottom: 0; margin-top: -0.35rem; }
+.is-plain .last { margin: -0.35rem 0 0; }
+
 @media (max-width: 767.98px), (max-aspect-ratio: 1/1) {
-  :root { --bar: 4.75rem; --edge: 1.25rem; }
+  :root { --bar: 4.75rem; --edge: 1.25rem; --room: 5.5rem; --rows: 2.75rem; }
   .name b, .mail b { display: none; }
   .name i, .mail svg { display: block; }
   header nav { gap: clamp(0.5rem, 4.2vw - 0.1rem, 1.5rem); font-size: 1rem; }
@@ -105,22 +155,39 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .print { left: 0; right: 0; bottom: 16.5rem; }
   .say { left: var(--edge); bottom: 14.4rem; }
   .index { left: var(--edge); right: var(--edge); bottom: 10.4rem; display: flex; justify-content: space-between; max-width: 26rem; font-size: var(--fs-name); }
-  .who { left: var(--edge); right: var(--edge); bottom: 1.75rem; }
+  .who { right: var(--edge); top: auto; bottom: 1.75rem; width: auto; }
   .who h1 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: var(--fs-title); line-height: 1.08; color: var(--ink); }
   .who p { margin-top: 0.5rem; }
   .who span { display: block; }
-  .wide { display: block; padding-top: 5.5rem; }
+  .wide { display: block; }
+  .open + .wide { padding-top: var(--room); }
+  .open + .drive, .page:has(main > .open:last-child) + footer { margin-top: var(--room); }
   .wide h2 { margin-bottom: 1.5rem; }
   .row { display: block; }
-  .row + .row { margin-top: 2.75rem; }
-  .drive { margin-top: 5.5rem; }
+  .wide > h2 { position: static; }
+  .stack { display: block; }
+  .stack > * + * { margin-top: var(--rows); }
   .drive img { height: auto; aspect-ratio: 4 / 5; object-position: 4% 100%; }
+  .drive--mid img { object-position: 47% 100%; }
   .drive figcaption { padding: 0 var(--edge); }
-  .hang figure + figure { margin-top: 2.75rem; }
+  .hang figure + figure { margin-top: var(--rows); }
   .row:nth-of-type(odd) figure + figure { width: 62%; margin-left: auto; }
   .row:nth-of-type(even) figure:first-child { width: 72%; }
-  .work li a { display: block; padding: 1.25rem 0 1.35rem; }
-  .work p { margin-top: 0.3rem; text-wrap: balance; }
+  /* A page's own name takes the place Home gives to his. */
+  .title { right: var(--edge); top: auto; bottom: 4.6rem; font-size: var(--fs-title); line-height: 1.08; }
+  .line, .words { bottom: auto; right: var(--edge); width: auto; }
+  .line { top: calc(100% - 4.95rem); }
+  .words { top: calc(100% - 9.1rem); }
+  .open--lines .index { bottom: 11rem; }
+  .open--lines .title { bottom: 5.4rem; }
+  .open--one .title { bottom: 9.6rem; }
+  .tell > div:first-child { position: static; margin-bottom: 1.75rem; }
+  .tell h2 { margin-bottom: 0; }
+  .tell p { margin-top: 0.8rem; }
+  .tell .is-upright { width: auto; }
+  .word p { font-size: var(--fs-head); }
+  .list li > * { display: block; padding: 1.25rem 0 1.35rem; }
+  .list p { margin-top: 0.3rem; text-wrap: balance; }
   /* On a phone the lines stand below the photograph, on the field's own dark. */
   footer { background: #1c110d; }
   footer img { min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
@@ -132,5 +199,7 @@ footer picture::after { content: ''; position: absolute; inset: auto 0 0; height
   .foot nav { margin: 0; }
   .foot nav a { min-height: 44px; }
   .last { justify-self: start; }
+  .is-plain .foot { margin: 0 var(--edge); padding: 1.6rem 0 2.5rem; }
+  .is-plain .foot nav { margin: 0; }
 }
 @media (max-width: 359.98px) { .index { font-size: 1rem; } }

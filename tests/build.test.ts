@@ -747,6 +747,27 @@ describe('The spread (owner order 2026-08-01): the material takes its seats', ()
     expect(robots).toContain('Disallow: /depth');
   });
 
+  it('summer: every page ships, out of the index and the sitemap, with a card and no missing picture', () => {
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    expect(sitemap).not.toContain('/summer');
+    for (const [page, card] of [['', 'summer'], ['photography', 'summer-photography'], ['work', 'summer-work'], ['beyond', 'summer-beyond'], ['about', 'summer-about']]) {
+      const html = fs.readFileSync(path.join(distDir, 'summer', page, 'index.html'), 'utf8');
+      expect(html).toContain('content="noindex, nofollow"');
+      expect(html).toContain(`/og/pages/${card}.jpg`);
+      expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+      expect(html).not.toMatch(/<style|\u2014/);
+      const files = new Set([...html.matchAll(/\/images\/summer\/[a-z0-9.-]+/g)].map((m) => m[0]));
+      expect(files.size).toBeGreaterThan(5);
+      for (const f of files) expect(fs.existsSync(path.join(distDir, f)), f).toBe(true);
+    }
+    // John, 2026-12-29: "some of the images are still repetitive". One photograph, one place.
+    const hung = ['', 'photography', 'work', 'beyond', 'about'].flatMap((page) => [...new Set([...fs.readFileSync(path.join(distDir, 'summer', page, 'index.html'), 'utf8').matchAll(/\/summer\/(print-[a-z-]+)-\d/g)].map((m) => m[1]))]);
+    expect(hung.filter((f, i) => hung.indexOf(f) !== i)).toEqual([]);
+    // The studies carry the same findings by day as they do on /work/.
+    const work = fs.readFileSync(path.join(distDir, 'summer/work/index.html'), 'utf8');
+    for (const href of ['public-ledger', 'enforcement-gates', 'verification-gate', 'figure-proof', 'agent-governance', 'signal-triage']) expect(work).toContain(`/work/${href}/`);
+  });
+
   it('plane of focus: ships, stays out of the sitemap, and carries no inline style or script', () => {
     const html = fs.readFileSync(path.join(distDir, 'plane-of-focus/index.html'), 'utf8');
     expect(html).toContain('The plane of focus');
