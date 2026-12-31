@@ -54,7 +54,7 @@ export const PRINTS = {
 /** On About only: John, one print from the family album, and White Sands, which is his photograph. */
 export const FAMILY = {
   boardwalk: print('boardwalk', 'Boardwalk', '', 'John D. Williams in sunglasses, leaning on the rail of a boardwalk over green dunes, white clouds along the horizon'),
-  gown: print('gown', 'Cap and gown', '2024', 'John D. Williams in cap and gown before a clipped hedge, the gold dome of Pat Neff Hall behind him'),
+  judge: print('judge', 'Baylor', '2024', 'John D. Williams in cap and gown beside the bronze statue of Judge Baylor on pink granite, roses and the gold dome of Pat Neff Hall behind'),
   tractor: print('tractor', 'My father', '', 'A man in a polo shirt on a blue Ford tractor, smiling, trees behind him'),
   veranda: print('veranda', 'Veranda', '2025', 'John D. Williams seated on the floor of a dark room, looking out at a garden'),
   sands: print('sands', 'White Sands', '2015', 'One person standing far off on a white dune under a pale, wide sky'),
